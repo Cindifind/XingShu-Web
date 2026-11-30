@@ -172,8 +172,9 @@ export function pruneTargets() {
  * <p>withNode=false 用于只吃单位目标的卡（如单体伤害）：点人只选人，不把地块塞进 targetNodeIds。
  */
 export function toggleNodeTargets(nodeId: number, unitIds: number[] = [], withNode = true) {
-  const id = Number(nodeId) || 0
-  if (!id) return
+  // 0 号出生点也是合法地块：只拦非数字，不能拿 !id 判断
+  const id = Number(nodeId)
+  if (!Number.isFinite(id)) return
   const ids = unitIds.map(Number).filter(Boolean)
   const hasNode = withNode && store.targetNodes.includes(id)
   const allUnits = ids.length > 0 && ids.every((u) => store.targets.includes(u))

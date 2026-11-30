@@ -78,12 +78,19 @@ export function withinRange(nodeId: unknown, range: number | null, dist: Map<num
 }
 
 /** 单位是否符合关系口径 */
-export function relationMatches(rel: UnitRelation | undefined, u: TargetUnitLite): boolean {
+export function relationMatches(
+  rel: UnitRelation | undefined,
+  u: TargetUnitLite,
+  g: GameSnapshot = game.value,
+): boolean {
   switch (rel) {
     case 'self': return u.isSelf
     case 'ally': return !u.monster && !u.isSelf
     case 'player': return !u.monster
-    case 'hostile': return u.monster
+    // hostile 在两种模式里指向不同目标：PVE 只有怪物是敌人（玩家都是队友）；
+    // PVP 没有怪物，其他玩家都是对手。只认 monster 会让南希露 12001「远程挑战一个
+    // 敌方角色」在 PVP 里永远选不到目标、技能放不出来（点谁都是「不是敌对单位」）。
+    case 'hostile': return u.monster || (!u.isSelf && !isPve(g))
     case 'monster': return u.monster
     case 'any': return true
     default: return true
@@ -95,7 +102,7 @@ export function relationName(rel?: UnitRelation): string {
     case 'self': return '自己'
     case 'ally': return '其他玩家'
     case 'player': return '玩家'
-    case 'hostile': return '敌对单位'
+    case 'hostile': return isPve(game.value) ? '怪物' : '敌方角色'
     case 'monster': return '怪物'
     case 'any': return '单位'
     default: return '单位'
@@ -114,18 +121,41 @@ export function unitCandidates(ab: AbilityCondition | null, g: GameSnapshot = ga
   const dist = distanceFromMe(g)
   return targetUnits(g).filter((u) => {
     if (u.dead) return false
-    if (!relationMatches(ab.units?.relation, u)) return false
+    if (!relationMatches(ab.units?.relation, u, g)) return false
     return withinRange(u.nodeId, ab.range, dist)
   })
 }
 
-/** 当前有哪些地块可以作为目标（已过距离；buildable 无法从快照判断，先全放行） */
+/**
+ * 某地块上的可建造槽位 id（地图资源 LandBuildingPlants.Id）。
+ *
+ * <p>UseEffectCardC2S.TargetBuildingGuids 要填的是这串 id，**不是 nodeId**：
+ * Map_024（森秋幻境 82017）里节点 49 的槽位是 15，按 nodeId 填服务端回 11032
+ * RoomNotSpecifyLandType。数据来自 map-graphs：网关把 mapNodes[nodeId].buildings
+ * 原样透传给前端。
+ */
+export function buildSlots(g: GameSnapshot, nodeId: number): number[] {
+  const info = (g.mapNodes || {})[String(nodeId)]
+  return (info && Array.isArray(info.buildings) ? info.buildings : []) as number[]
+}
+
+/** 当前地图有没有建筑槽位数据（只有森秋幻境这类支持建造的图才有） */
+export function hasBuildSlots(g: GameSnapshot = game.value): boolean {
+  const nodes = g.mapNodes || {}
+  return Object.keys(nodes).some((k) => (nodes[k].buildings || []).length > 0)
+}
+
+/** 当前有哪些地块可以作为目标（已过距离；buildable 只留带建筑槽位的地块） */
 export function nodeCandidates(ab: AbilityCondition | null, g: GameSnapshot = game.value): number[] {
   if (!ab || !ab.nodes) return []
   const dist = distanceFromMe(g)
-  return (g.lands || [])
+  const ids = (g.lands || [])
     .map((l) => Number(l.nodeId))
     .filter((id) => withinRange(id, ab.range, dist))
+  if (ab.nodes.land !== 'buildable' || !hasBuildSlots(g)) return ids
+  // 建筑卡（21026-21031）：只有地图资源里挂了槽位的地块能建，
+  // 否则服务端回 11032 / 11056
+  return ids.filter((id) => buildSlots(g, id).length > 0)
 }
 
 /** 高亮用：候选地块 + 候选单位所在格 */
@@ -146,7 +176,7 @@ export function presenceOk(p: AbilityPresenceRule, g: GameSnapshot = game.value)
   const need = Math.max(1, Number(p.min) || 1)
   const hit = targetUnits(g).filter((u) => {
     if (u.dead) return false
-    if (!relationMatches(p.relation, u)) return false
+    if (!relationMatches(p.relation, u, g)) return false
     return withinRange(u.nodeId, p.range, dist)
   })
   return hit.length >= need
@@ -176,9 +206,9 @@ export function abilityUseError(ab: AbilityCondition | null, g: GameSnapshot = g
   }
 }
 
-function targetWhy(ab: AbilityCondition, u: TargetUnitLite): string {
+function targetWhy(ab: AbilityCondition, u: TargetUnitLite, g: GameSnapshot = game.value): string {
   if (u.dead) return '已经倒下'
-  if (ab.units && !relationMatches(ab.units.relation, u)) {
+  if (ab.units && !relationMatches(ab.units.relation, u, g)) {
     return '不是' + relationName(ab.units.relation)
   }
   if (ab.range != null) return '超出 ' + ab.range + ' 格距离'
@@ -197,7 +227,7 @@ export function unitPickError(ab: AbilityCondition | null, u: TargetUnitLite, g:
   if (why) return ab.name + '：' + why
   if (!ab.units || ab.units.max === 0) return ab.name + '：不需要选单位，直接选地块或按「打出」'
   if (u.dead) return ab.name + '：' + u.name + ' 已经倒下'
-  if (!relationMatches(ab.units.relation, u)) {
+  if (!relationMatches(ab.units.relation, u, g)) {
     return ab.name + '：' + u.name + ' 不是' + relationName(ab.units.relation)
   }
   if (!withinRange(u.nodeId, ab.range, distanceFromMe(g))) {
@@ -236,9 +266,9 @@ export function abilityCheck(ab: AbilityCondition | null, g: GameSnapshot = game
     if (rule.max != null && picked.length > rule.max) {
       return { ok: false, reason: ab.name + '：最多选 ' + rule.max + ' 个' + relationName(rule.relation) }
     }
-    const bad = picked.find((u) => !relationMatches(rule.relation, u) || u.dead || !withinRange(u.nodeId, ab.range, dist))
+    const bad = picked.find((u) => !relationMatches(rule.relation, u, g) || u.dead || !withinRange(u.nodeId, ab.range, dist))
     if (bad) {
-      return { ok: false, reason: ab.name + '：' + bad.name + ' ' + targetWhy(ab, bad) }
+      return { ok: false, reason: ab.name + '：' + bad.name + ' ' + targetWhy(ab, bad, g) }
     }
     // requiresBuff（如 21015 需要【改造】）快照里看不到 buff，无法前端校验，
     // 只在上方摘要里提醒，交给服务端判定，不能因为看不见就拦死。
@@ -260,6 +290,20 @@ export function abilityCheck(ab: AbilityCondition | null, g: GameSnapshot = game
           (d == null ? '' : '（实际 ' + d + ' 格）'),
       }
     }
+    if (ab.nodes.land === 'buildable') {
+      // 槽位数据在 mapNodes[nodeId].buildings 里；页面是老快照 / 老构建时这份数据可能缺失，
+      // 此时任何地块都发不出合法 guid，直接说清楚，别再发 nodeId 去换一个 11032。
+      if (!hasBuildSlots(g)) {
+        return {
+          ok: false,
+          reason: ab.name + '：当前快照没有这张图的建筑槽位数据，先刷新页面（还是旧的就去重启网关）',
+        }
+      }
+      const noSlot = pickedNodes.find((id) => buildSlots(g, id).length === 0)
+      if (noSlot != null) {
+        return { ok: false, reason: ab.name + '：地块 ' + noSlot + ' 没有建筑槽位，只能放在可建造地块上' }
+      }
+    }
   }
 
   if (ab.presence && !presenceOk(ab.presence, g)) {
@@ -273,16 +317,21 @@ export function abilityCheck(ab: AbilityCondition | null, g: GameSnapshot = game
 }
 
 /**
- * 发送时整理目标：只带元数据认可的 targetIds / targetNodeIds。
+ * 发送时整理目标：只带元数据认可的 targetIds / targetNodeIds / targetBuildingGuids。
  *
  * <p>没有元数据的条目保持原样（兼容旧表 / 没导出的新卡）。
  */
 export function resolveTargets(ab: AbilityCondition | null, g: GameSnapshot = game.value): {
   targetIds: number[]
   targetNodeIds: number[]
+  targetBuildingGuids: number[]
 } {
   if (!ab) {
-    return { targetIds: store.targets.slice(), targetNodeIds: store.targetNodes.slice() }
+    return {
+      targetIds: store.targets.slice(),
+      targetNodeIds: store.targetNodes.slice(),
+      targetBuildingGuids: [],
+    }
   }
   const dist = distanceFromMe(g)
   const units = targetUnits(g)
@@ -290,13 +339,26 @@ export function resolveTargets(ab: AbilityCondition | null, g: GameSnapshot = ga
   const targetIds = rule && rule.max !== 0
     ? store.targets.filter((id) => {
       const u = units.find((x) => x.id === id)
-      return !!u && !u.dead && relationMatches(rule.relation, u) && withinRange(u.nodeId, ab.range, dist)
+      return !!u && !u.dead && relationMatches(rule.relation, u, g) && withinRange(u.nodeId, ab.range, dist)
     })
     : []
   const targetNodeIds = ab.nodes
     ? store.targetNodes.filter((id) => withinRange(id, ab.range, dist))
     : []
-  return { targetIds, targetNodeIds }
+  // 建筑卡（21026-21031）服务端还要一份 targetBuildingGuids：官方客户端在
+  // CardWindow.RefreshCardInfo_SelectLandBuilding 的确认回调里，用
+  // LandBuildingManager.GetLandBuildingIds(landId) 把选中地块上的可建造槽位 id
+  // 聚合后随包发出。槽位 id 来自地图资源（LandBuildingPlants.Id），**不等于 nodeId**
+  // （Map_024 节点 49 的槽位是 15）——以前按 nodeId 填，服务端无法把它换算成
+  // 地块类型，回 11032 RoomNotSpecifyLandType（早期同类请求回 11055 RoomNoChoiceLand）。
+  // 拿不到槽位数据的旧地图保留 nodeId 兜底（反正会被拒，至少错误码能看出是卡在这一步）。
+  const targetBuildingGuids = ab.nodes?.land === 'buildable'
+    ? targetNodeIds.flatMap((id) => {
+      const slots = buildSlots(g, id)
+      return slots.length ? slots : [id]
+    })
+    : []
+  return { targetIds, targetNodeIds, targetBuildingGuids }
 }
 
 /** 条件摘要：显示在底部操作栏，让人知道为什么要选目标 / 为什么点不动 */
@@ -318,11 +380,10 @@ export function abilitySummary(ab: AbilityCondition): string {
     if (ab.units.requiresBuff) parts.push('目标需有【' + ab.units.requiresBuff + '】')
   }
   if (ab.nodes) {
-    // buildable = 植物建筑卡（21026-21031，森秋幻境奖励）这类“只能放在可建造地块”的卡：
-    // Room 的 BaseLand 只有 nodeId/landType/isCloudPoint/isRemote，没有可建造标记，
-    // 前端无法预先筛格，只能在条件摘要里说清楚，具体哪格能建由服务端校验。
+    // buildable = 植物建筑卡（21026-21031，森秋幻境奖励）：只能落在带建筑槽位
+    // （地图资源 LandBuilding_*）的地块上，前端按 mapNodes[nodeId].buildings 筛。
     parts.push('需要 ' + countText(ab.nodes.min, ab.nodes.max) + '地块'
-      + (ab.nodes.land === 'buildable' ? '（仅可建造地块）' : ''))
+      + (ab.nodes.land === 'buildable' ? '（仅可建造地块，地图上有槽位的格子）' : ''))
   }
   if (ab.presence) {
     parts.push(ab.presence.range + ' 格内需有' + relationName(ab.presence.relation))

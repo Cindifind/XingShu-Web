@@ -182,7 +182,14 @@ export function moveCandidates(
     out.push(n)
   }
   const graph = g.mapGraph || {}
-  const graphNexts = (graph[String(me.nodeId)] || []).map(Number)
+  let graphNexts = (graph[String(me.nodeId)] || []).map(Number)
+  if (!graphNexts.length) {
+    // 森秋幻境这类地图不导出 0 号出生点自己的邻接条目（只把 0 写在 1 / 37 的邻居里）：
+    // 正查为空就反查一遍，否则走到出生点后一个候选都算不出来，粉色圈会直接消失
+    graphNexts = Object.keys(graph)
+      .filter((from) => Number(from) !== here && (graph[from] || []).map(Number).includes(here))
+      .map(Number)
+  }
   const front = (me.frontNodeIds || []).map(Number)
   if (graphNexts.length) {
     // frontNodeIds 是「下一个岔路口的候选」，不是相邻格：只有过邻接表校验才能发

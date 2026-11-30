@@ -240,7 +240,10 @@ main.stage.stage-match .hub .board-box {
   padding: 6px; border-radius: 14px; overflow-y: auto; scrollbar-width: thin;
   background: rgba(255, 255, 255, .9); border: 2px solid var(--ink);
   box-shadow: 0 3px 0 rgba(37, 37, 46, .2);
+  transition: opacity .14s;
 }
+/* 出牌区展开时（里面已经列了一份友方 / 敌人），左上角那列先让位，别压在一起 */
+.board-box:has(.play-zone.pz-on) .ally-panel { opacity: 0; pointer-events: none; }
 .ap-head {
   display: flex; align-items: center; gap: 6px; padding: 0 3px 2px;
   font-size: 11px; font-weight: 800; letter-spacing: .4px; color: var(--ink-3); white-space: nowrap;
@@ -289,26 +292,77 @@ main.stage.stage-match .hub .board-box {
 .ap-hp { height: 4px; border-radius: 999px; background: rgba(37, 37, 46, .14); overflow: hidden; }
 .ap-hp i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #ff7ab5, var(--pink)); transition: width .2s; }
 
-/* 上方出牌区：拖卡时才显形；落在这里松手 = 打出，拖回手牌 = 不打出 */
+/* 上方出牌区：大块投放面板（挡住地图也没关系）。
+   拖卡时显形，落在这里松手 = 打出；手里举着需要**选单位**的卡 / 技能时，
+   这里直接列出所有敌人 / 友方，点名字 = 选中并把地图视角移过去。
+   只吃地块目标的卡 / 技能收起来不摆，让玩家点地图上的高亮格。 */
 .play-zone {
-  position: absolute; left: 50%; top: 70px; z-index: 7;
-  transform: translateX(-50%) translateY(-6px);
-  display: flex; align-items: center; gap: 8px; white-space: nowrap;
-  padding: 7px 16px; border-radius: 14px; pointer-events: none;
-  border: 2.5px dashed rgba(37, 37, 46, .3); background: rgba(255, 255, 255, .78);
+  position: absolute; left: 50%; top: 84px; z-index: 4;
+  transform: translateX(-50%) translateY(-8px);
+  width: min(860px, calc(100vw - 32px));
+  /* 别盖住底部手牌：剩下的高度（要留出扇形手牌）才是列表的滚动上限 */
+  max-height: min(48vh, 420px, calc(100% - 84px - 230px));
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 10px 12px; border-radius: 18px; overflow: hidden;
+  border: 2.5px dashed rgba(37, 37, 46, .3); background: rgba(255, 255, 255, .9);
   color: var(--ink-3); font-size: 12px;
-  opacity: 0; transition: opacity .14s, transform .14s, border-color .12s, background .12s;
+  box-shadow: 0 10px 30px rgba(37, 37, 46, .12);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .14s, transform .14s, border-color .12s, background .12s;
 }
-.play-zone .pz-ico { color: var(--pink); font-size: 15px; }
-.play-zone b { font-size: 13px; letter-spacing: .5px; color: var(--ink-2); }
-.play-zone .pz-sub { font-size: 11px; }
-body.card-dragging .play-zone { opacity: 1; transform: translateX(-50%); }
+.play-zone.pz-on,
+body.card-dragging .play-zone {
+  opacity: 1; visibility: visible; pointer-events: auto;
+  transform: translateX(-50%);
+}
+.pz-head { display: flex; align-items: center; gap: 8px; white-space: nowrap; flex: 0 0 auto; }
+.play-zone .pz-ico { color: var(--pink); font-size: 16px; }
+.play-zone b { font-size: 14px; letter-spacing: .5px; color: var(--ink-2); }
+.play-zone .pz-sub { font-size: 12px; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; }
+.pz-picked {
+  margin-left: auto; flex: 0 0 auto; padding: 1px 9px; border-radius: 999px;
+  font-size: 11px; font-weight: 800; color: #b3135f;
+  background: var(--pink-soft); border: 1.5px solid var(--pink);
+}
+.pz-lists { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; min-height: 0; scrollbar-width: thin; }
+.pz-group { display: flex; flex-direction: column; gap: 5px; }
+.pz-ghead {
+  display: flex; align-items: center; gap: 6px; white-space: nowrap;
+  font-size: 11px; font-weight: 800; letter-spacing: .4px; color: var(--ink-3);
+}
+.pz-ghead .pz-n {
+  min-width: 17px; padding: 0 5px; border-radius: 999px; text-align: center;
+  font-size: 10px; background: var(--ink); color: var(--paper);
+}
+.pz-ghead .pz-gtip { font-size: 10px; font-weight: 600; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; }
+.pz-dot { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto; border: 1.5px solid var(--ink); background: var(--pink-soft); }
+.pz-dot.foe { background: var(--red, #e2453f); }
+.pz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 6px; }
+/* 目标行沿用左上角色列表的样式（.ap-row），这里只补选中 / 置灰态 */
+.pz-unit { position: relative; pointer-events: auto; }
+.pz-unit .ap-face { width: 28px; height: 28px; }
+.pz-unit.on { border-color: var(--pink); background: var(--pink-soft); box-shadow: 0 0 0 2px rgba(255, 39, 148, .2); }
+.pz-unit.off { opacity: .5; filter: grayscale(.35); }
+.pz-unit.dead { opacity: .38; }
+.pz-check { flex: 0 0 auto; font-size: 12px; font-weight: 800; color: var(--pink); }
+.pz-tag {
+  flex: 0 0 auto; padding: 0 5px; border-radius: 999px;
+  font-size: 9px; font-weight: 800; color: #fff; background: var(--ink-3);
+}
+/* 不需要选人时的整块投放区 */
+.pz-drop {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  min-height: 118px; padding: 22px 0 18px; border-radius: 12px;
+  border: 2px dashed rgba(37, 37, 46, .16);
+}
+.pz-drop b { font-size: 20px; letter-spacing: 2px; color: var(--ink-2); }
+.pz-drop span { font-size: 11px; }
 body.card-dragging .play-zone.hot {
   border-color: var(--pink); border-style: solid; background: var(--pink-soft); color: #b3135f;
-  box-shadow: 0 0 0 4px rgba(255, 39, 148, .18), 0 10px 26px rgba(255, 39, 148, .26);
-  transform: translateX(-50%) scale(1.05);
+  box-shadow: 0 0 0 4px rgba(255, 39, 148, .18), 0 14px 34px rgba(255, 39, 148, .26);
+  transform: translateX(-50%) scale(1.01);
 }
-.play-zone.hot b { color: #b3135f; }
+body.card-dragging .play-zone.hot b { color: #b3135f; }
 
 .center {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
@@ -1066,8 +1120,13 @@ main.stage.stage-lobby { max-width: 1440px; padding-bottom: 20px; }
   /* 顶部一排控件占满：徽标收到右侧缩放控件下面，出牌区再往下，别压按钮 */
   .board-full .board-todo { left: auto; right: 10px; top: 88px; transform: none; }
   .board-full .board-todo:hover { transform: translateY(-1px); }
-  .board-full .play-zone { top: 142px; padding: 6px 12px; }
+  .board-full .play-zone {
+    top: 132px; width: calc(100vw - 20px); padding: 8px 10px;
+    max-height: min(42vh, calc(100% - 132px - 190px));
+  }
   .play-zone .pz-sub { display: none; }
+  .pz-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  .pz-drop b { font-size: 16px; }
   .ally-panel { left: 10px; top: 10px; width: min(158px, 44vw); max-height: calc(100% - 270px); }
   .ap-face { width: 26px; height: 26px; }
   .board-tools { top: 10px; gap: 4px; }

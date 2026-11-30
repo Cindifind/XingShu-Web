@@ -129,16 +129,29 @@ export const battlePointLimit = computed(() => {
   return max > 0 ? max : 3 + pveBattleLevel()
 })
 
-/** 已用点数：服务端回推的 cost 与网关本地累计取大（服务端不一定每次都重推 Battle） */
-export const battlePointSpent = computed(() => {
-  const server = Number(myBattleRole.value.cost || 0)
-  const me = String(game.value.myPlayerId || 0)
-  const local = Number(((game.value.battle as any)?.pveSpent || {})[me] || 0)
-  return Math.max(server > 0 ? server : 0, local > 0 ? local : 0)
+/**
+ * 我方本场战斗的剩余资源点数。
+ *
+ * <p>BattleRole.cost 是「剩余点数」而不是「已用点数」：实测开局 cost = maxCost = 3，
+ * 每打出一张牌扣掉这张牌的 cost（《防御(中)》cost=1 → 3 变 2）。以前当成已用点数，
+ * 刚进战斗就显示 0/3「点数已用完」。
+ *
+ * <p>cost 为 0 时 protobuf 会省掉这个字段，这时用 useCards 判断是不是真的用完了。
+ */
+export const battlePointLeft = computed(() => {
+  const role = myBattleRole.value
+  const limit = battlePointLimit.value
+  const cost = Number(role.cost)
+  if (role.cost != null && Number.isFinite(cost)) {
+    return Math.max(0, Math.min(limit, cost))
+  }
+  const used = Array.isArray(role.useCards) ? role.useCards : []
+  return used.length > 0 ? 0 : limit
 })
 
-export const battlePointLeft = computed(() =>
-  Math.max(0, battlePointLimit.value - battlePointSpent.value))
+/** 已用点数（只用于显示）：上限 - 剩余 */
+export const battlePointSpent = computed(() =>
+  Math.max(0, battlePointLimit.value - battlePointLeft.value))
 
 /** 一张战斗牌的消耗：CardInfo.battleCost，卡表没这个字段时退回普通 cost */
 export function battleCostOfCard(c: HandCard): number {
@@ -320,8 +333,9 @@ export function pickSkill(s: SkillEntry) {
 /**
  * 发出当前选中（卡或技能）。
  *
- * <p>两份目标都带上：单位 targetIds + 地块 targetNodeIds，
- * 读哪份由服务端 IL 决定，空数组不会序列化，不影响只吃单位的老卡。
+ * <p>三份目标都带上：单位 targetIds + 地块 targetNodeIds + 建筑槽位
+ * targetBuildingGuids，读哪份由服务端决定，空数组不会序列化，
+ * 不影响只吃单位的老卡。
  */
 export function releaseSelected() {
   const c = selectedCard.value
@@ -339,6 +353,8 @@ export function releaseSelected() {
       cardUniqueIds: [c.uniqueId],
       targetIds: t.targetIds,
       targetNodeIds: t.targetNodeIds,
+      // 建筑卡的可建造槽位 id（普通卡是空数组，不序列化）
+      targetBuildingGuids: t.targetBuildingGuids,
     })
     // 方向抉择 / 定向加速：下一次移动允许选来路
     if (ab?.directionBreakBacktrack) store.directionBreak = true
@@ -357,6 +373,7 @@ export function releaseSelected() {
       useSkill: true,
       targetIds: t.targetIds,
       targetNodeIds: t.targetNodeIds,
+      targetBuildingGuids: t.targetBuildingGuids,
     })
     clearSelection()
   }

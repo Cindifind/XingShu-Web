@@ -126,6 +126,11 @@ export interface MapNodeInfo {
   type?: number
   x?: number
   z?: number
+  /**
+   * 可建造槽位 id（地图资源 LandBuildingPlants.Id，森秋幻境 82017 这类图才有）。
+   * UseEffectCardC2S.TargetBuildingGuids 要填这串 id，**不是 nodeId**
+   */
+  buildings?: number[]
 }
 
 export interface TalentUpInfo {

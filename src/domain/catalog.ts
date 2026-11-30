@@ -186,9 +186,14 @@ export function skillSetOf(heroId?: number, pve = false, me?: any): HeroSkillSet
   const seen = new Set<number>()
   Object.keys((me && me.skillCds) || {}).forEach((k) => seen.add(Number(k) || 0))
   if (me && me.lastSkillId) seen.add(Number(me.lastSkillId) || 0)
+  // 快照 players[].pveTalentId 是服务端在选英雄时回显的「这个潜能正在生效」，
+  // 比 roleCard.talents 更不容易被裁剪掉（登录应答 / Room 里那份经常是空表）。
+  // 只看 talents 会让南希露一直按未突破显示 / 发送 12002，服务端回 10013 / 11065。
+  const echoed = potId > 0 && Number(me?.pveTalentId || 0) === potId
   const unlocked =
     pot.length > 0 &&
-    (hasRole && potId > 0 ? talents.includes(potId) : pot.some((s) => seen.has(Number(s.id))))
+    (echoed ||
+      (hasRole && potId > 0 ? talents.includes(potId) : pot.some((s) => seen.has(Number(s.id)))))
   if (unlocked) {
     const kept = base.filter((b) => !pot.some((s) => !!s.name && s.name === b.name))
     return {

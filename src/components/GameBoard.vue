@@ -14,6 +14,7 @@ import type { AbilityCondition } from '../types'
 import AllyPanel from './AllyPanel.vue'
 import BoardCenter from './BoardCenter.vue'
 import MapLegend from './MapLegend.vue'
+import PlayZone from './PlayZone.vue'
 
 /**
  * 棋盘：对局中铺满整屏，所有操作都在图上完成。
@@ -33,8 +34,8 @@ const inMatch = computed(() => Number(game.value.state || 0) === 25)
 const svgHtml = ref('')
 const lastSig = ref('')
 const pendingClick = ref(false)
-/** 移动窗口里「点过一次、已经选中单位」的格子：再点同一格才真的移动过去 */
-const moveArmed = ref(0)
+/** 移动窗口里「点过一次、已经选中单位」的格子：再点同一格才真的移动过去（-1 = 还没点过；0 号出生点也是合法格） */
+const moveArmed = ref(-1)
 
 // ---------------------------------------------------------------- 视图（平移 / 缩放）
 const cam = reactive({ x: 0, y: 0, s: 1 })
@@ -67,7 +68,8 @@ function fit() {
   let pt = { x: 500, y: 500 }
   if (inMatch.value) {
     const node = Number(mePlayer.value?.nodeId ?? 0)
-    const me = node ? boardLayout(game.value).pos[node] : null
+    // 0 号出生点也是合法地块，不能拿 !node 当「没定位」
+    const me = Number.isFinite(node) ? boardLayout(game.value).pos[node] : null
     if (me) pt = me
   }
   // 留白也在 stage 里，会跟着一起缩放，所以抵掉时要乘上 s
@@ -88,6 +90,33 @@ function zoomBy(k: number) {
   const el = box.value
   if (!el) return
   zoomAt(el.clientWidth / 2, el.clientHeight / 2, k)
+}
+
+/**
+ * 把某个地块摆到可视区中间：出牌区列出的敌人 / 友方点中后，视角跟过去。
+ *
+ * <p>出牌区占着上半屏，所以垂直方向取「面板下沿 ~ 屏幕底」的正中，
+ * 目标不会藏在面板后面；面板没开（选地块目标时收起）就照常摆屏幕正中。
+ */
+function focusNode(nodeId: number) {
+  const el = box.value
+  const id = Number(nodeId)
+  if (!el || !Number.isFinite(id)) return
+  const pt = boardLayout(game.value).pos[id]
+  if (!pt) return
+  const w = el.clientWidth
+  const h = el.clientHeight
+  if (!w || !h) return
+  const size = Math.min(w, h)
+  const k = (size / 1000) * cam.s
+  let cy = h / 2
+  const zone = el.querySelector('.play-zone') as HTMLElement | null
+  if (zone && (zone.classList.contains('pz-on') || document.body.classList.contains('card-dragging'))) {
+    const bottom = zone.getBoundingClientRect().bottom - el.getBoundingClientRect().top
+    if (bottom > 0 && bottom < h - 80) cy = (bottom + h) / 2
+  }
+  cam.x = w / 2 - ((w - size) / 2) * cam.s - pt.x * k
+  cam.y = cy - ((h - size) / 2) * cam.s - pt.y * k
 }
 
 function onWheel(e: WheelEvent) {
@@ -248,7 +277,7 @@ const aimNodes = computed(() => new Set(nodeCandidates(activeAbility.value)))
 watch(moveAction, (a) => {
   if (a) return
   store.directionBreak = false
-  moveArmed.value = 0
+  moveArmed.value = -1
 })
 
 watch(
@@ -277,7 +306,12 @@ function pickWhy(ab: AbilityCondition, units: TargetUnitLite[]): string {
     if (!units.length) return ab.name + '：这一格没有可选的' + relationName(ab.units.relation)
     return unitPickError(ab, units[0]) || ab.name + '：这里的单位不能选'
   }
-  if (ab.nodes) return ab.name + '：这个地块不能作为目标' + (ab.range != null ? '（' + ab.range + ' 格内）' : '')
+  if (ab.nodes) {
+    // 植物建筑卡有槽位约束：点到的格子没有 LandBuilding 槽位时，说清楚是哪一条不满足
+    return ab.name + '：' + (ab.nodes.land === 'buildable'
+      ? '这一格没有建筑槽位，只能放在可建造地块上'
+      : '这个地块不能作为目标' + (ab.range != null ? '（' + ab.range + ' 格内）' : ''))
+  }
   return ab.name + '：不需要选目标，直接按右下角「打出 / 释放」'
 }
 
@@ -288,33 +322,38 @@ function onSvgClick(e: MouseEvent) {
   // 棋子 / 怪物都渲染了 data-node：点它们就等于点脚下的地块
   const token = target?.closest?.('.p-token, .monster') as Element | null
   const nodeEl = target?.closest?.('.node') as Element | null
-  const node = Number(
-    (token && token.getAttribute('data-node')) || (nodeEl && nodeEl.getAttribute('data-node')) || 0,
-  )
-  if (!node) return
+  // 0 号出生点也是合法地块（data-node="0"）：没有属性才算没点到，不能拿 !node 判断
+  const rawNode = (token && token.getAttribute('data-node')) || (nodeEl && nodeEl.getAttribute('data-node'))
+  if (rawNode == null || rawNode === '') return
+  const node = Number(rawNode)
+  if (!Number.isFinite(node)) return
   // 移动窗口：点粉色圈里的格子直接走 / 选方向。
   // 例外：这一格上有活单位（最常见的是想点怪物 / 追击目标）时，第一下只选中单位，
   // 再点同一格才移动过去 —— 怪物的可点区域只有半径 20 的圆盘，圆盘外到候选圈之间
   // 会命中 .node.cand 直接发 MoveC2S，老逻辑看起来就是「点怪物，人物瞬移过去」。
+  // 棋子（.p-token）/ 怪物（.monster）是 .node 的兄弟节点、不在格子里，点它们时
+  // nodeEl 为空 —— 所以候选格必须用 data-node 对照 cands 判断，只看 .node.cand 的话
+  // 「目标格上站着单位」就永远只能在选目标、发不出移动。
   const mv = moveAction.value
-  if (mv && nodeEl && !token && nodeEl.classList.contains('cand')) {
+  if (mv) {
+    const isCand = cands.value.includes(node)
     const units = unitsOnNode(node)
-    if (units.length && moveArmed.value !== node) {
-      moveArmed.value = node
-      toggleNodeTargets(node, units.map((u) => u.id))
-      toast('已选中这一格上的单位；要移动过去请再点一次这一格')
+    if (isCand) {
+      if (units.length && moveArmed.value !== node) {
+        moveArmed.value = node
+        toggleNodeTargets(node, units.map((u) => u.id))
+        toast('已选中这一格上的单位；要移动过去请再点一次这一格')
+        return
+      }
+      if (pendingClick.value) return
+      pendingClick.value = true
+      const action = mv.name === 'ChoiceDirectionC2S' ? 'choiceDirection' : 'move'
+      act({ action, direction: node }).finally(() => { pendingClick.value = false })
       return
     }
-    if (pendingClick.value) return
-    pendingClick.value = true
-    const action = mv.name === 'ChoiceDirectionC2S' ? 'choiceDirection' : 'move'
-    act({ action, direction: node }).finally(() => { pendingClick.value = false })
-    return
-  }
-  if (mv) {
-    // 移动窗口里点到棋子 / 怪物本身：只做目标选中，绝不发移动
     if (token) {
-      toggleNodeTargets(node, unitsOnNode(node).map((u) => u.id))
+      // 不在候选里：点棋子 / 怪物只做目标选中，绝不发移动
+      toggleNodeTargets(node, units.map((u) => u.id))
       return
     }
     toast('这一步先选方向：点棋盘上粉色虚线圈的格子')
@@ -364,15 +403,11 @@ function exitRoom() {
     <!-- 对局中：手牌 / 技能 / 主按钮由父级塞进地图里（全屏地图上的浮层） -->
     <div v-if="inMatch" class="board-ui"><slot /></div>
 
-    <!-- 左上角友方角色：点一行 = 在地图上点这个角色（转账 / 选目标通用） -->
-    <AllyPanel />
+    <!-- 左上角友方角色：点一行 = 在地图上点这个角色（转账 / 选目标通用），选中后视角跟过去 -->
+    <AllyPanel @focus="focusNode" />
 
-    <!-- 出牌区：拖卡到这里松手才打出；拖回手牌不打出 -->
-    <div v-if="inMatch" class="play-zone">
-      <span class="pz-ico">✦</span>
-      <b>出牌区</b>
-      <span class="pz-sub">把卡拖到这里松手打出</span>
-    </div>
+    <!-- 出牌区：大块投放区；需要选单位时列出所有敌人 / 友方，点中视角跟过去 -->
+    <PlayZone v-if="inMatch" @focus="focusNode" />
 
     <BoardCenter />
 
