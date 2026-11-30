@@ -1,0 +1,1075 @@
+/* ============================================================
+   星宿 · 网页对局
+   配色与形状照客户端皮肤（XingShu-Dev/assets/vanilla-ui-r3 的 tokens）：
+   ink #25252e / paper #faf9f6 / pink #ff2794 / yellow #ffbf00。
+   规则：2~3px ink 描边 + 硬投影 + 大圆角；顶栏是 ink 底，内容区是纸底。
+   ============================================================ */
+:root {
+  --ink: #25252e;
+  --ink-2: #4b4b59;
+  --ink-3: #83818f;
+  --paper: #faf9f6;
+  --paper-2: #f1efe8;
+  --paper-3: #e4e0d5;
+  --white: #fff;
+  --pink: #ff2794;
+  --pink-2: #ff5caf;
+  --pink-soft: #ffe2ef;
+  --yellow: #ffbf00;
+  --yellow-2: #ffd45c;
+  --yellow-soft: #fff4cc;
+  --mint: #17b890;
+  --sky: #4da3ff;
+  --purple: #a970ff;
+  --red: #ef4b4b;
+
+  --r-lg: 18px;
+  --r-md: 14px;
+  --r-sm: 10px;
+  --edge: 2px solid var(--ink);
+  --raise: 0 4px 0 var(--ink);
+  --raise-sm: 0 2px 0 var(--ink);
+
+  /* 兼容旧变量名：组件内联样式与老选择器还在引用 */
+  --bg: var(--paper);
+  --panel: var(--white);
+  --panel2: var(--paper-2);
+  --line: var(--ink);
+  --text: var(--ink);
+  --dim: var(--ink-2);
+  --accent: var(--pink);
+  --ok: var(--mint);
+  --warn: #b5790a;
+  --err: var(--red);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: var(--ink);
+  font: 14px/1.6 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  /* 纸底 + 顶部粉/蓝两团光 + 半调网点（客户端面板上的那种颗粒感） */
+  background:
+    radial-gradient(880px 420px at 10% -10%, rgba(255, 39, 148, .18), transparent 70%),
+    radial-gradient(760px 400px at 92% -12%, rgba(77, 163, 255, .2), transparent 70%),
+    radial-gradient(circle at 1px 1px, rgba(37, 37, 46, .06) 1px, transparent 0) 0 0 / 12px 12px,
+    var(--paper);
+  background-attachment: fixed;
+}
+
+header {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 10px 18px; background: var(--ink); color: var(--paper);
+  border-bottom: 3px solid var(--ink);
+}
+header h1 { font-size: 17px; margin: 0; font-weight: 700; letter-spacing: .6px; }
+header .sub { color: #b6b4c4; font-size: 12px; }
+header .spacer { flex: 1; }
+
+.badge {
+  padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  border: 2px solid #55535f; color: #cfcddb; background: #3a3a46;
+}
+.badge.on { color: var(--mint); border-color: #2f7361; }
+.badge.wait { color: var(--yellow); border-color: #7a6220; }
+.badge.err { color: #ff9b9b; border-color: #7a2f2f; }
+
+a.link, .navlink {
+  padding: 4px 12px; border-radius: 999px; border: var(--edge);
+  background: var(--yellow); color: var(--ink); font-size: 13px; font-weight: 700;
+  text-decoration: none; box-shadow: var(--raise-sm);
+  transition: transform .1s, box-shadow .1s;
+}
+a.link:hover, .navlink:hover { transform: translateY(-1px); box-shadow: 0 3px 0 var(--ink); }
+
+main {
+  display: grid; grid-template-columns: minmax(420px, 1fr) 420px; gap: 16px;
+  padding: 16px; max-width: 1600px; margin: 0 auto; align-items: start;
+}
+main.gate { grid-template-columns: 340px 1fr; gap: 18px; max-width: 1280px; }
+@media (max-width: 980px) { main, main.gate { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--white); border: var(--edge); border-radius: var(--r-lg);
+  padding: 14px; box-shadow: var(--raise);
+}
+.card + .card { margin-top: 16px; }
+.card h2 {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 12px; margin: 0 0 10px; color: var(--ink-3);
+  font-weight: 700; letter-spacing: .8px; text-transform: uppercase;
+}
+.card h2::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto;
+  background: var(--pink); box-shadow: 0 0 0 3px var(--pink-soft);
+}
+h2 .tag { text-transform: none; }
+
+label { display: block; font-size: 12px; color: var(--ink-2); margin: 10px 0 4px; font-weight: 600; }
+input {
+  width: 100%; padding: 9px 12px; border-radius: var(--r-sm); border: var(--edge);
+  background: var(--white); color: var(--ink); font-size: 14px; outline: none;
+  transition: box-shadow .12s, border-color .12s;
+}
+input:focus { border-color: var(--pink); box-shadow: 0 0 0 3px var(--pink-soft); }
+.row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.row > * { flex: 1; min-width: 90px; }
+
+button, select, input[type=text], input[type=number], input[type=password] {
+  padding: 8px 12px; border-radius: 12px; border: var(--edge);
+  background: var(--white); color: var(--ink); font-size: 13px; font-weight: 600;
+  outline: none; font-family: inherit; box-shadow: var(--raise-sm);
+  transition: transform .1s, box-shadow .1s, background .12s, border-color .12s;
+}
+button { cursor: pointer; }
+button:hover { background: var(--yellow-soft); transform: translateY(-1px); box-shadow: 0 3px 0 var(--ink); }
+button:active { transform: translateY(2px); box-shadow: 0 0 0 var(--ink); }
+button.primary { background: var(--pink); border-color: var(--ink); color: #fff; }
+button.primary:hover { background: var(--pink-2); }
+button.danger { background: var(--white); border-color: var(--red); color: #c22b2b; box-shadow: 0 2px 0 var(--red); }
+button.danger:hover { background: #ffecec; box-shadow: 0 3px 0 var(--red); }
+button.ghost { background: transparent; box-shadow: none; border-style: dashed; }
+button.ghost:hover { background: var(--paper-2); }
+button:disabled { opacity: .42; cursor: not-allowed; transform: none; box-shadow: none; }
+.hint { color: var(--ink-3); font-size: 12px; margin: 6px 0; }
+.warn-text { color: var(--warn); font-size: 12px; }
+
+/* ---- 网关页 ---- */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.kv { background: var(--paper-2); border: 2px solid var(--paper-3); border-radius: 12px; padding: 9px 12px; }
+.kv .k { color: var(--ink-3); font-size: 11px; letter-spacing: .4px; font-weight: 600; }
+.kv .v { font-size: 15px; margin-top: 2px; word-break: break-all; font-weight: 600; }
+.kv .v.mono { font-family: Consolas, "Courier New", monospace; font-size: 13px; }
+.toolbar { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.toolbar .spacer { flex: 1; }
+.toolbar button { flex: 0 0 auto; padding: 5px 10px; font-size: 12px; }
+
+/* ---- 对局页 ---- */
+.stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+@media (max-width: 1100px) { .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.stats .kv { padding: 7px 10px; }
+.stats .kv .k { font-size: 10px; }
+.stats .kv .v { font-size: 15px; margin-top: 1px; font-weight: 700; }
+.stats .kv .v.gold { color: #a87600; }
+.stats .kv .v.hp { color: #10795d; }
+
+.board-box {
+  position: relative; overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, #fff 0%, var(--paper-2) 72%);
+  border: var(--edge); border-radius: 22px;
+  box-shadow: inset 0 0 0 8px rgba(37, 37, 46, .035);
+  aspect-ratio: 1 / 1; max-height: calc(100vh - 210px);
+}
+.board-box svg { width: 100%; height: 100%; display: block; }
+
+/* 地图画布：拖动平移 / 滚轮·双指缩放；touch-action 关掉浏览器自己的滚动与缩放 */
+.board-viewport {
+  position: absolute; inset: 0; overflow: hidden;
+  touch-action: none; cursor: grab; user-select: none;
+}
+.board-viewport.grabbing { cursor: grabbing; }
+.board-stage { position: absolute; inset: 0; transform-origin: 0 0; will-change: transform; }
+
+/* 地图右上角：战况 / 日志 / 退出（对局中浮在图上）与缩放控件 */
+.board-tools, .board-zoom {
+  position: absolute; right: 12px; z-index: 3;
+  display: flex; align-items: center; gap: 6px;
+}
+.board-tools { top: 12px; }
+.board-zoom { top: 52px; }
+.board-tools button, .board-zoom button {
+  padding: 4px 10px; border-radius: 10px; font-size: 11px; font-weight: 700;
+  border: var(--edge); background: rgba(255, 255, 255, .92); color: var(--ink);
+  box-shadow: 0 2px 0 var(--ink);
+}
+.board-tools button:hover, .board-zoom button:hover { background: var(--yellow-soft); }
+.board-tools button.on { background: var(--yellow); }
+.board-tools button.danger { color: #c22b2b; border-color: #e7a5a5; box-shadow: 0 2px 0 #e7a5a5; }
+.board-tools button.danger:hover { background: #ffecec; }
+.board-zoom button { width: 30px; height: 28px; padding: 0; display: grid; place-items: center; font-size: 13px; }
+.board-zoom button.bz-fit { width: auto; padding: 0 9px; font-size: 11px; }
+
+/* 对局中：地图铺满整屏（HUD 以下），右侧操作台不再占版面 */
+main.stage.stage-match { max-width: none; padding: 0; }
+.stage-match .hub {
+  display: block; padding: 0; gap: 0;
+  border: 0; border-radius: 0; box-shadow: none; background: transparent;
+}
+.stage-match .hub-main { gap: 0; }
+main.stage.stage-match .hub .board-box {
+  width: 100%;
+  /* HUD 高度由 GameBoard 量出来写进 --hud-h（窄屏换行会变高），地图正好铺到视口底 */
+  height: calc(100vh - var(--hud-h, 63px));
+  height: calc(100dvh - var(--hud-h, 63px));
+  max-height: none;
+  aspect-ratio: auto; border: 0; border-radius: 0; margin: 0;
+  box-shadow: inset 0 0 0 8px rgba(37, 37, 46, .035);
+}
+/* 底栏浮在图上：徽标抬到地图顶部中央，避开底部操作栏 */
+.board-full .board-todo { left: 50%; top: 12px; bottom: auto; transform: translateX(-50%); }
+.board-full .board-todo:hover { transform: translateX(-50%) translateY(-1px); }
+
+/* ============================================================
+   全屏地图上的浮层：左上友方 / 上方出牌区 / 底部手牌（.board-ui）
+   ============================================================ */
+/* 回合数 HUD 里已有：全屏时中央回合牌收掉，左上角让给友方面板 */
+.board-full .center { display: none; }
+
+/* 手牌 / 技能 / 主圆钮由父级塞进地图：铺满但不挡点击，只有里面的控件能点 */
+.board-ui { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+/* 底栏从视口 fixed 改成地图内的浮层：手牌贴在图上，地图本身还是铺满整屏 */
+.board-ui .dock {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(180deg, rgba(250, 249, 246, 0) 0%, rgba(250, 249, 246, .55) 30%, rgba(250, 249, 246, .9) 68%, var(--paper) 100%);
+}
+.board-ui .dock-side-l { max-width: min(30vw, 340px); padding: 0 2px 14px; }
+/* 说明字压在图上要垫一层纸，否则看不清 */
+.board-ui .dock-note {
+  display: inline-block; width: auto; max-width: 100%; max-height: none;
+  padding: 4px 10px; border-radius: 10px;
+  background: rgba(255, 255, 255, .84); border: 1.5px solid rgba(37, 37, 46, .12);
+}
+/* 扇形上方的状态标签在手机上一行放不下：省略号截断，别撑出屏幕 */
+.board-ui .fan-hint { max-width: calc(100% - 24px); overflow: hidden; text-overflow: ellipsis; }
+
+/* 左上角：友方角色列（点一行 = 在地图上点这个角色，再点一次取消） */
+.ally-panel {
+  position: absolute; left: 12px; top: 12px; z-index: 5;
+  display: flex; flex-direction: column; gap: 4px;
+  width: min(216px, 44vw); max-height: calc(100% - 210px);
+  padding: 6px; border-radius: 14px; overflow-y: auto; scrollbar-width: thin;
+  background: rgba(255, 255, 255, .9); border: 2px solid var(--ink);
+  box-shadow: 0 3px 0 rgba(37, 37, 46, .2);
+}
+.ap-head {
+  display: flex; align-items: center; gap: 6px; padding: 0 3px 2px;
+  font-size: 11px; font-weight: 800; letter-spacing: .4px; color: var(--ink-3); white-space: nowrap;
+}
+.ap-head .ap-n {
+  min-width: 17px; padding: 0 5px; border-radius: 999px; text-align: center;
+  font-size: 10px; background: var(--ink); color: var(--paper);
+}
+.ap-head .ap-cond {
+  margin-left: auto; padding: 0 7px; border-radius: 999px; letter-spacing: 0;
+  max-width: 60%; overflow: hidden; text-overflow: ellipsis;
+  font-size: 10px; font-weight: 700; color: #b3135f;
+  background: var(--pink-soft); border: 1.5px solid var(--pink);
+}
+.ap-row {
+  display: flex; align-items: center; gap: 7px; width: 100%;
+  padding: 4px 6px; border-radius: 10px; text-align: left;
+  border: 2px solid transparent; background: var(--paper-2); box-shadow: none;
+}
+.ap-row:hover { background: var(--pink-soft); transform: none; }
+.ap-row.on { border-color: var(--pink); background: var(--pink-soft); box-shadow: 0 0 0 2px rgba(255, 39, 148, .2); }
+/* 手里举着卡 / 技能时：条件不满足的行置灰（和棋盘上的青色圈同一套判定） */
+.ap-row.off { opacity: .45; filter: grayscale(.4); }
+.ap-row.dead { opacity: .38; }
+.ap-face {
+  width: 30px; height: 30px; border-radius: 50%; flex: 0 0 auto; overflow: hidden;
+  display: grid; place-items: center; font-size: 13px; font-weight: 800; color: var(--ink);
+  border: 2px solid var(--ink); background-color: var(--pink-soft);
+  background-size: 250% auto; background-position: 50% 2%;
+}
+.ap-face.fallback { background-image: none; }
+.ap-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.ap-name {
+  display: flex; align-items: center; gap: 4px; min-width: 0;
+  font-size: 12px; font-weight: 700; color: var(--ink);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.ap-me {
+  flex: 0 0 auto; padding: 0 5px; border-radius: 999px;
+  font-size: 9px; font-weight: 800; color: #fff; background: var(--pink);
+}
+.ap-meta {
+  font-size: 10px; color: var(--ink-3); font-family: Consolas, monospace;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.ap-hp { height: 4px; border-radius: 999px; background: rgba(37, 37, 46, .14); overflow: hidden; }
+.ap-hp i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #ff7ab5, var(--pink)); transition: width .2s; }
+
+/* 上方出牌区：拖卡时才显形；落在这里松手 = 打出，拖回手牌 = 不打出 */
+.play-zone {
+  position: absolute; left: 50%; top: 70px; z-index: 7;
+  transform: translateX(-50%) translateY(-6px);
+  display: flex; align-items: center; gap: 8px; white-space: nowrap;
+  padding: 7px 16px; border-radius: 14px; pointer-events: none;
+  border: 2.5px dashed rgba(37, 37, 46, .3); background: rgba(255, 255, 255, .78);
+  color: var(--ink-3); font-size: 12px;
+  opacity: 0; transition: opacity .14s, transform .14s, border-color .12s, background .12s;
+}
+.play-zone .pz-ico { color: var(--pink); font-size: 15px; }
+.play-zone b { font-size: 13px; letter-spacing: .5px; color: var(--ink-2); }
+.play-zone .pz-sub { font-size: 11px; }
+body.card-dragging .play-zone { opacity: 1; transform: translateX(-50%); }
+body.card-dragging .play-zone.hot {
+  border-color: var(--pink); border-style: solid; background: var(--pink-soft); color: #b3135f;
+  box-shadow: 0 0 0 4px rgba(255, 39, 148, .18), 0 10px 26px rgba(255, 39, 148, .26);
+  transform: translateX(-50%) scale(1.05);
+}
+.play-zone.hot b { color: #b3135f; }
+
+.center {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  text-align: center; pointer-events: none; width: 44%;
+  padding: 12px 10px; border-radius: var(--r-md);
+  background: rgba(255, 255, 255, .88); border: 2px solid var(--ink);
+  box-shadow: var(--raise);
+}
+.center .round { font-size: 20px; font-weight: 800; letter-spacing: .5px; }
+.center .dice { color: var(--pink); font-size: 15px; margin-top: 2px; font-weight: 700; }
+.center .turn { color: var(--ink-2); font-size: 12px; margin-top: 4px; }
+.center .nodes { color: var(--ink-3); font-size: 11px; margin-top: 6px; }
+/* 有真实坐标的地图节点会铺满整块画布，中心面板改成左上角小牌，别挡棋盘 */
+.center.corner {
+  left: 12px; top: 12px; transform: none; text-align: left; width: auto;
+  padding: 7px 11px; border-radius: 12px; box-shadow: 0 2px 0 var(--ink);
+}
+.center.corner .round { font-size: 13px; letter-spacing: .3px; }
+.center.corner .dice { font-size: 11px; margin-top: 1px; }
+.center.corner .turn { font-size: 11px; margin-top: 1px; }
+.center.corner .nodes { font-size: 10px; margin-top: 2px; }
+
+.node-label { fill: #6d6b7a; font-size: 11px; font-weight: 600; text-anchor: middle; pointer-events: none; }
+.node-label.tiny { font-size: 9px; fill: #7d7b8a; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; font-size: 11px; color: var(--ink-2); }
+.legend .lg-item { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.legend .lg-item i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; border: 1.5px solid var(--ink); }
+.legend .lg-map { font-family: Consolas, monospace; color: var(--ink-3); }
+
+/* 普通格子可点（选地块目标）；可走格另有粉色脉冲圈 */
+.node { cursor: pointer; }
+.node:hover circle.core { stroke: var(--pink); stroke-width: 3; }
+.node.cand { cursor: pointer; }
+.node.cand circle.halo {
+  stroke: var(--pink); stroke-width: 3; stroke-dasharray: 5 5; fill: none;
+  transform-box: fill-box; transform-origin: 50% 50%;
+  animation: candPulse 1.6s ease-in-out infinite;
+}
+.node.cand:hover circle.halo { stroke: var(--pink-2); stroke-width: 4; }
+@keyframes candPulse {
+  0%, 100% { opacity: .5; transform: scale(.92); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+.node.me circle.core { stroke: var(--pink); stroke-width: 3.5; }
+/* 已选地块：黄色描边（对应 boardSvg 的黄色双环） */
+.node.picked circle.core { stroke: var(--yellow); stroke-width: 3.5; }
+/* 怪物：整组可点，点一下选中/取消单位目标 */
+.monster { cursor: pointer; }
+.monster:hover { filter: brightness(1.06) saturate(1.2); }
+.token-text { font-size: 11px; font-weight: 800; text-anchor: middle; fill: var(--ink); pointer-events: none; }
+
+.panel-row {
+  display: flex; align-items: center; gap: 8px; padding: 6px 9px; border-radius: 12px;
+  background: var(--paper-2); border: 2px solid var(--paper-3); margin-bottom: 6px;
+}
+.panel-row.self { border-color: var(--pink); background: var(--pink-soft); }
+.panel-row .dot { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; border: 1.5px solid var(--ink); }
+.panel-row .nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.panel-row .meta { color: var(--ink-2); font-size: 12px; white-space: nowrap; }
+.panel-row .hero-face {
+  width: 26px; height: 26px; border-radius: 50%; flex: 0 0 auto;
+  border: 2px solid var(--ink); background-color: var(--pink-soft);
+  background-size: 250% auto; background-position: 50% 2%;
+}
+
+.tag {
+  font-size: 10px; padding: 1px 7px; border-radius: 999px;
+  border: 1.5px solid var(--paper-3); color: var(--ink-2); background: var(--white); font-weight: 600;
+}
+.tag.ready { color: #0d7a5e; border-color: #9fdccb; background: #e7f8f3; }
+.tag.turn { color: #8a6300; border-color: #f2d98a; background: var(--yellow-soft); }
+.tag.hero { color: #b3135f; border-color: #ff9ec9; background: var(--pink-soft); }
+.tag.warn { color: #fff; border-color: var(--ink); background: var(--red); }
+
+.action {
+  border: var(--edge); border-radius: var(--r-md); padding: 10px 11px; margin-bottom: 12px;
+  background: var(--white); box-shadow: var(--raise-sm);
+}
+.action .head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.action .head .proto { font-family: Consolas, monospace; font-size: 11px; color: var(--ink-3); }
+.action .head .sn { color: var(--ink-3); font-size: 11px; margin-left: auto; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.chip {
+  font-family: Consolas, monospace; font-size: 11px; padding: 2px 8px; border-radius: 999px;
+  background: var(--paper-2); border: 1.5px solid var(--paper-3); color: var(--ink-2);
+}
+
+/* 选英雄网格：id + 名称 + 称号 */
+.hero-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 6px;
+  margin-top: 8px; max-height: 330px; overflow-y: auto; padding-right: 4px;
+}
+.hero-grid button {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 6px 8px;
+  min-width: 0; text-align: left; line-height: 1.3; border-radius: 10px; box-shadow: none;
+  border-color: var(--paper-3); background: var(--paper-2);
+}
+.hero-grid button:hover { background: var(--pink-soft); border-color: var(--pink); transform: none; }
+.hero-grid .hn { font-size: 13px; font-weight: 700; }
+.hero-grid .ht { color: var(--ink-3); font-size: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.hero-grid .hid { color: var(--ink-3); font-size: 10px; font-family: Consolas, monospace; }
+.hero-grid button.sel { border-color: var(--pink); background: var(--pink-soft); box-shadow: 0 0 0 2px var(--pink-soft); }
+
+.shop-item { display: flex; align-items: center; gap: 8px; padding: 4px 0; font-family: Consolas, monospace; font-size: 12px; }
+.shop-item input { width: auto; }
+/* 手牌行：按钮 + 名字 + uid/cost */
+.cardRow { display: flex; align-items: center; gap: 8px; padding: 3px 0; font-size: 12px; }
+.cardRow .cid { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cardRow .cid.ok { color: #b3135f; font-weight: 700; }
+.cardRow .meta { color: var(--ink-3); font-size: 11px; font-family: Consolas, monospace; white-space: nowrap; }
+.cardRow button { padding: 3px 9px; font-size: 12px; }
+
+/* 选项列表（筹码 / 天赋）：标题 + 效果说明，点整块即选 */
+.opt-list { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.opt-list button {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 7px 10px;
+  text-align: left; line-height: 1.4; box-shadow: none; border-color: var(--paper-3); background: var(--paper-2);
+}
+.opt-list button:hover { border-color: var(--pink); background: var(--pink-soft); transform: none; }
+.opt-list .ot { font-size: 13px; font-weight: 700; }
+.opt-list .od { color: var(--ink-2); font-size: 11px; font-weight: 400; }
+
+details { margin-top: 10px; }
+summary { cursor: pointer; color: var(--ink-3); font-size: 12px; }
+textarea {
+  width: 100%; min-height: 92px; margin-top: 8px; padding: 8px 10px; border-radius: 12px;
+  border: var(--edge); background: var(--white); color: var(--ink);
+  font-family: Consolas, monospace; font-size: 12px; resize: vertical; outline: none;
+}
+
+/* ---- 日志（控制台风格，纸底上留一块 ink） ---- */
+.log {
+  height: 220px; overflow-y: auto; background: var(--ink); border: var(--edge);
+  border-radius: 12px; padding: 8px 10px;
+  font-family: Consolas, "Courier New", monospace; font-size: 12px; line-height: 1.55;
+  color: #e8e6f0;
+}
+.log.tall { height: 340px; }
+.log div { white-space: pre-wrap; word-break: break-all; }
+.log .t { color: #8b899c; margin-right: 6px; }
+.log .info { color: #cfcddb; }
+.log .warn { color: var(--yellow-2); }
+.log .error { color: #ff9b9b; }
+
+/* ---- toast ---- */
+.toast {
+  position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%);
+  background: var(--ink); border: 2px solid var(--yellow); color: var(--paper);
+  padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 600;
+  box-shadow: 0 6px 0 rgba(37, 37, 46, .18);
+  transition: opacity .2s; pointer-events: none; z-index: 20; max-width: 80vw;
+  opacity: 0;
+}
+.toast.show { opacity: 1; }
+/* 对局页底部有固定操作栏（约 180px 高），toast 抬到它上面，别被挡住 */
+body:has(.dock) .toast { bottom: 196px; }
+
+/* ============================================================
+   客户端版式
+   ============================================================ */
+
+/* ---- 顶部 HUD：客户端顶栏就是 ink 底 ---- */
+.hud {
+  position: sticky; top: 0; z-index: 12;
+  gap: 14px; padding: 7px 16px;
+  background: linear-gradient(180deg, #2e2e39, var(--ink));
+  border-bottom: 3px solid var(--ink);
+  box-shadow: 0 3px 0 rgba(37, 37, 46, .12);
+}
+.hud .spacer { flex: 1; }
+.hud-who { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.hud .avatar {
+  width: 46px; height: 46px; border-radius: 16px; flex: 0 0 auto; overflow: hidden;
+  display: grid; place-items: center; font-weight: 800; font-size: 17px; color: var(--ink);
+  background-color: var(--yellow); background-size: cover; background-position: 50% 0;
+  border: 3px solid var(--paper); box-shadow: 0 0 0 2px var(--ink);
+}
+/* 英雄立绘做头像：放大到只露头部（立绘是全身，头在顶部中间） */
+.hud .avatar.art {
+  background-size: 250% auto; background-position: 50% 2%;
+  background-color: var(--pink-soft);
+}
+.who-text { min-width: 0; line-height: 1.25; }
+.hud .nick {
+  font-size: 15px; font-weight: 700; color: var(--paper); max-width: 200px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.hud .role {
+  color: #a9a7b8; font-size: 11px; max-width: 280px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.hud-bars { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.hpbar {
+  position: relative; width: 176px; height: 24px; border-radius: 999px;
+  background: var(--paper); border: 2px solid var(--ink); overflow: hidden;
+  box-shadow: inset 0 2px 0 rgba(37, 37, 46, .12);
+}
+.hpbar i {
+  display: block; height: 100%; width: 0;
+  background: linear-gradient(90deg, var(--pink), #ff74bc);
+  transition: width .25s ease;
+}
+.hpbar.low i { background: linear-gradient(90deg, #c22b2b, #ff6b6b); }
+.hpbar span {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-size: 11px; font-weight: 800; letter-spacing: .3px; color: var(--ink);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .7);
+}
+.hud .pill {
+  display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+  padding: 3px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  background: #3a3a46; border: 2px solid #55535f; color: #cfcddb;
+}
+.hud .pill b { color: var(--paper); font-size: 13px; }
+.hud .pill em { font-style: normal; }
+.hud .pill.gold {
+  background: var(--yellow); border-color: var(--ink); color: var(--ink);
+  box-shadow: 0 2px 0 var(--ink);
+}
+.hud .pill.gold b { color: var(--ink); }
+.hud .pill.dice { background: var(--paper); border-color: var(--ink); color: var(--ink); }
+.hud-conn {
+  color: #8e8c9d; font-size: 11px; max-width: 260px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* ---- 舞台：画面正中的一张大卡片（局内：棋盘 + 操作台；局外：操作台撑满） ---- */
+main.stage {
+  display: block; max-width: 1240px; margin: 0 auto;
+  padding: 14px 16px 190px;
+}
+/* 没进房间：卡片放到最大，操作全都在这张卡里；页面正好一屏不滚 */
+main.stage.stage-lobby { max-width: 1440px; padding-bottom: 20px; }
+.hub {
+  display: grid; grid-template-columns: minmax(0, 1fr) 460px; gap: 12px;
+  padding: 12px; background: var(--white);
+  border: var(--edge); border-radius: 22px; box-shadow: var(--raise);
+  align-items: start;
+}
+.hub-main { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+/* 局外：单列，操作台就是整张卡片（stretch 才不会被 align-items:start 收成内容宽） */
+.stage-lobby .hub { display: flex; flex-direction: column; align-items: stretch; min-height: calc(100vh - 100px); }
+/* 棋盘保正方形：宽度按视口高度收，旁边 460px 是操作台 */
+.hub .board-box {
+  width: min(100%, max(340px, calc(100vh - 420px)));
+  max-height: none; margin: 0 auto;
+}
+.hub .map-banner { margin-bottom: 0; }
+.hub .stage-tip { margin-top: 0; }
+/* 对局中操作台自己滚，不让页面长到把确认按钮顶到底栏下面 */
+.hub > .console { max-height: calc(100vh - 260px); }
+.hub > .console .side-body { min-height: 0; overflow-y: auto; }
+.stage-lobby .hub > .console { max-height: none; }
+
+/* 地图横幅：客户端对局页顶上那张地图插画 */
+.map-banner {
+  position: relative; height: 74px; margin-bottom: 10px;
+  border: var(--edge); border-radius: 16px; overflow: hidden; background: var(--paper-3);
+}
+.mb-art { position: absolute; inset: 0; background-size: cover; background-position: 50% 48%; }
+.mb-veil {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(37, 37, 46, .68) 0%, rgba(37, 37, 46, .12) 50%, rgba(37, 37, 46, .5) 100%);
+}
+.mb-text {
+  position: absolute; left: 14px; bottom: 11px; z-index: 1;
+  display: flex; flex-direction: column; line-height: 1.25;
+}
+.mb-text b { font-size: 16px; font-weight: 800; color: var(--paper); letter-spacing: .5px; }
+.mb-text span { font-size: 11px; color: rgba(250, 249, 246, .82); }
+.mb-badge {
+  position: absolute; right: 12px; top: 10px; z-index: 1;
+  padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 800;
+  background: var(--yellow); color: var(--ink); border: 2px solid var(--ink);
+}
+
+.stage-tip {
+  margin-top: 10px; padding: 8px 12px; border-radius: 12px;
+  background: var(--yellow-soft); border: 2px dashed #e3b93a;
+  color: #6f5400; font-size: 12px; line-height: 1.5;
+}
+.hub .legend { margin-top: 8px; }
+
+/* 中央操作台：整个对局只有这一个容器，标题与内容跟着选中切换 */
+.console {
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--paper-2); border: var(--edge); border-radius: 18px;
+}
+.stage-lobby .console { flex: 1; }
+/* 操作台头部：标题跟着当前选中切换（出牌 / 释放技能 / 目标 / 待处理 / 战况） */
+.console-head {
+  display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+  border-bottom: 2px solid var(--ink); background: var(--paper-2);
+}
+.ch-title { font-size: 13px; font-weight: 800; letter-spacing: .5px; color: var(--ink); }
+.ch-btn {
+  padding: 4px 10px; border-radius: 10px; font-size: 11px; font-weight: 700;
+  display: inline-flex; align-items: center; gap: 5px;
+  border: var(--edge); background: var(--white); color: var(--ink); box-shadow: 0 2px 0 var(--ink);
+}
+.ch-btn:hover { background: var(--yellow-soft); }
+.ch-btn.on { background: var(--yellow); border-color: var(--ink); }
+.ch-btn .n {
+  min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px;
+  display: inline-grid; place-items: center;
+  background: var(--pink); color: #fff; font-size: 10px; font-weight: 800; border: 1.5px solid var(--ink);
+}
+.side-body { flex: 1; padding: 14px; }
+.side-body > * + * { margin-top: 12px; }
+.side-body > .card { margin-top: 0; }
+/* 局外：建房表单在巨大的中间卡片里居中，别拉成一整行 */
+.stage-lobby .side-body { width: 100%; max-width: 760px; margin: 0 auto; }
+/* ---- 悬浮窗（战况 / 日志）：按住标题栏拖动，位置记在 localStorage ---- */
+.fw {
+  position: fixed; z-index: 30; display: flex; flex-direction: column;
+  background: var(--white); border: var(--edge); border-radius: 16px; overflow: hidden;
+  box-shadow: 0 10px 0 rgba(37, 37, 46, .16), 0 18px 40px rgba(37, 37, 46, .22);
+}
+.fw-head {
+  display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 10px;
+  background: var(--ink); color: var(--paper);
+  cursor: grab; touch-action: none; user-select: none;
+}
+.fw-head:active { cursor: grabbing; }
+.fw-grip { font-size: 12px; color: #8e8c9d; letter-spacing: -1px; }
+.fw-title { flex: 1; font-size: 12px; font-weight: 800; letter-spacing: .5px; }
+.fw-x {
+  width: 22px; height: 22px; padding: 0; border-radius: 7px; font-size: 14px; font-weight: 800;
+  display: grid; place-items: center; cursor: pointer;
+  background: var(--paper); color: var(--ink); border: 2px solid var(--ink); box-shadow: none;
+}
+.fw-x:hover { background: var(--yellow); transform: none; box-shadow: none; }
+.fw-body { padding: 10px; overflow-y: auto; scrollbar-width: thin; }
+/* 浮窗里的卡片不再套边框，省空间 */
+.fw-body > .card { border: 0; box-shadow: none; padding: 0; }
+.fw-body > .card + .card { margin-top: 10px; }
+/* 战况嵌在悬浮窗里：2 列就够，再多名字要拆行 */
+.fw-body .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* 日志浮窗：标题栏已经写着「对局日志」，内容里那份 h2 就不重复；控制台区跟着窗口撑高 */
+.fw-log h2 { display: none; }
+.fw-log .log { height: min(40vh, 320px); }
+
+/* ---- 底部操作栏：左说明 / 中扇形手牌 / 右技能 + 主操作圆钮（对齐客户端） ----
+   浮在棋盘上，但不挡住点击：dock 本身 pointer-events:none，只有里面的控件可点 */
+.dock {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 15;
+  display: grid; grid-template-columns: minmax(180px, 1fr) auto minmax(180px, 1fr);
+  align-items: end; gap: 14px;
+  padding: 0 max(16px, calc((100vw - 1560px) / 2 + 16px)) calc(8px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(250, 249, 246, 0) 0%, rgba(250, 249, 246, .88) 44%, var(--paper) 100%);
+  pointer-events: none;
+}
+.dock > * { pointer-events: auto; }
+.dock-side { flex: 0 0 auto; }
+.dock-side-l { max-width: 24vw; padding: 0 2px 16px; }
+.dock-side-r { display: flex; align-items: flex-end; gap: 10px; padding-bottom: 10px; justify-self: end; }
+.dock-fan { display: flex; justify-content: center; min-width: 0; }
+.dock-targets { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; color: var(--ink-2); font-size: 12px; font-weight: 600; }
+.dt-label { color: var(--ink-3); font-size: 11px; letter-spacing: .4px; }
+.dt-chip {
+  padding: 1px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+  background: var(--pink-soft); border: 1.5px solid var(--pink); color: #b3135f;
+}
+.dt-clear { padding: 2px 9px; font-size: 11px; border-radius: 8px; box-shadow: none; font-weight: 600; }
+.dock-note { margin: 0; color: var(--ink-2); font-size: 12px; line-height: 1.5; max-height: 3em; overflow: hidden; }
+
+/* ---- 右下角：技能圆（发动技能）+ 主操作大圆钮 ---- */
+.cast-zone { display: flex; align-items: flex-end; gap: 12px; }
+.skill-col { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 64px; }
+.skill-stack { display: flex; flex-direction: column-reverse; gap: 4px; align-items: center; }
+.skill-cap { font-size: 10px; font-weight: 800; letter-spacing: .5px; color: var(--ink-3); white-space: nowrap; }
+.skill-cap.warn { color: var(--red); }
+.skill-none { font-size: 10px; color: var(--ink-3); }
+.big-act {
+  width: 106px; height: 106px; padding: 0; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
+  background: var(--paper); border: 3px solid var(--ink-3); color: var(--ink-3);
+  box-shadow: 0 5px 0 rgba(37, 37, 46, .18);
+  transition: transform .12s, box-shadow .12s, background .12s, color .12s;
+}
+.big-act .ba-sub { font-size: 10px; font-weight: 800; letter-spacing: .5px; opacity: .85; }
+.big-act .ba-label { font-size: 18px; font-weight: 800; line-height: 1.15; }
+.big-act .ba-note { font-size: 9px; opacity: .7; margin-top: 1px; }
+.big-act.ready {
+  background: var(--pink); border-color: var(--ink); color: #fff;
+  box-shadow: 0 5px 0 var(--ink), 0 0 22px rgba(255, 39, 148, .42);
+}
+.big-act.ready:hover { transform: translateY(-3px); box-shadow: 0 8px 0 var(--ink), 0 0 30px rgba(255, 39, 148, .55); }
+.big-act.ready:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--ink); }
+.big-act:disabled { cursor: not-allowed; }
+
+/* 快捷动作：右下角主圆钮左边的小胶囊（应战 / 闪避 / 继续前进 …） */
+.quick-col { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; padding-bottom: 8px; }
+.quick-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 5px;
+  border-radius: 999px; font-size: 12px; font-weight: 700;
+  border: var(--edge); background: var(--white); color: var(--ink); box-shadow: 0 2px 0 var(--ink);
+  white-space: nowrap;
+}
+.quick-pill:hover { background: var(--yellow-soft); transform: translateY(-1px); }
+.quick-pill .qp-ico {
+  width: 22px; height: 22px; border-radius: 50%; flex: 0 0 auto;
+  display: grid; place-items: center; font-size: 11px; font-weight: 800;
+  background: var(--paper-2); color: var(--ink); border: 2px solid var(--ink);
+}
+.quick-pill.danger { background: var(--red); color: #fff; }
+.quick-pill.danger .qp-ico { background: var(--paper); color: var(--red); }
+.quick-pill.gold { background: var(--yellow); }
+.quick-pill.gold .qp-ico { background: var(--ink); color: var(--yellow); }
+.quick-pill.info .qp-ico { background: var(--sky); color: #fff; }
+.quick-pill.ghost { background: rgba(255, 255, 255, .86); border-style: dashed; box-shadow: none; }
+
+/* 选中卡 / 技能：中间容器里的详情（窄栏，竖着排） */
+.cast-detail { display: flex; flex-direction: column; gap: 8px; }
+.cast-art {
+  position: relative; width: min(100%, 224px); aspect-ratio: 244 / 242; margin: 2px auto 0;
+  border-radius: 16px; border: var(--edge); box-shadow: var(--raise);
+  background-color: var(--paper-3); background-size: cover; background-position: 50% 18%;
+}
+.cast-art .hc-cost { left: 8px; top: 8px; min-width: 24px; height: 24px; font-size: 13px; }
+.cast-orb {
+  width: 92px; height: 92px; margin: 6px auto 0; border-radius: 50%;
+  display: grid; place-items: center; font-size: 32px; font-weight: 800; color: #fff;
+  background: radial-gradient(circle at 35% 30%, #ff9ccd, var(--pink) 70%);
+  border: 3px solid var(--ink); box-shadow: 0 5px 0 var(--ink), 0 0 24px rgba(255, 39, 148, .45);
+}
+.cast-orb.off { filter: grayscale(.75); box-shadow: 0 4px 0 var(--ink); }
+.cast-name {
+  margin: 0; font-size: 16px; font-weight: 800; color: var(--ink);
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.cast-name .tag { font-size: 10px; }
+.cast-slots { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+/* 待处理 + 目标：操作台是窄栏，统一竖排（局外建房表单自己有 max-width 居中） */
+.console-todo { display: grid; grid-template-columns: 1fr; gap: 12px; align-items: start; }
+.console-todo > * { min-width: 0; }
+.console-todo .action:last-child { margin-bottom: 0; }
+
+/* ---- 手牌：直接用客户端卡面（UT_HandCard_*），扇形展开（对齐客户端） ---- */
+.hand { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.hand-fan-box { position: relative; align-items: center; }
+.hand-fan {
+  display: flex; align-items: flex-end; justify-content: center;
+  padding: 42px 26px 6px; min-height: 168px;
+}
+/* 外层只管旋转：原点放在卡片下方很远处，旋转自然形成「中间高、两边低」的弧 */
+.fan-slot { flex: 0 0 auto; transform: rotate(var(--a, 0deg)); transform-origin: 50% 420px; }
+.fan-slot + .fan-slot { margin-left: -20px; }
+.fan-slot:hover { z-index: 60 !important; }
+.fan-slot:has(.hand-card.on) { z-index: 70 !important; }
+/* 扇形上方的状态小标签（未开窗 / 已选中） */
+.fan-hint {
+  position: absolute; top: 4px; left: 50%; transform: translateX(-50%); z-index: 2;
+  padding: 2px 10px; border-radius: 999px; white-space: nowrap;
+  font-size: 10px; font-weight: 700; background: var(--paper); color: var(--ink-3);
+  border: 2px solid var(--ink-3);
+}
+.fan-hint.on { background: var(--pink); border-color: var(--ink); color: #fff; }
+.hand-card {
+  position: relative; flex: 0 0 auto; width: 82px; height: 108px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  padding: 10px 6px 8px; border-radius: 13px; text-align: center; overflow: hidden;
+  border: var(--edge); background: var(--paper-2);
+  background-image: linear-gradient(160deg, var(--pink-soft), var(--paper-2) 70%);
+  background-size: cover; background-position: 50% 18%;
+  color: var(--ink); font-size: 11px; line-height: 1.25; font-weight: 600;
+  box-shadow: 0 3px 0 var(--ink);
+  /* 手牌拖出手牌区出牌：禁掉浏览器滚动 / 缩放手势，pointer 事件全归我们 */
+  touch-action: none;
+  transition: transform .12s, box-shadow .12s, border-color .12s;
+}
+.hand-card.ok { cursor: pointer; border-color: var(--ink); box-shadow: 0 3px 0 var(--pink); }
+.hand-card.ok:hover {
+  transform: translateY(-8px) rotate(-1deg);
+  box-shadow: 0 9px 0 rgba(255, 39, 148, .55), 0 14px 22px rgba(37, 37, 46, .22);
+}
+/* 选中：浮起 + 粉描边 + 黄“选中”角标（对齐客户端举牌） */
+.hand-card.on, .hand-card.ok.on:hover {
+  transform: translateY(-14px) scale(1.04) rotate(0deg);
+  border-color: var(--pink); z-index: 3;
+  box-shadow: 0 0 0 3px var(--pink), 0 10px 0 rgba(255, 39, 148, .35), 0 18px 26px rgba(37, 37, 46, .26);
+}
+.hand-card.art.on .hc-name { background: var(--pink); color: #fff; }
+/* 扇形里选中 / 悬停要抬得更高（外层 rotate 不动，卡片自己上浮） */
+.fan-slot .hand-card.ok:hover { transform: translateY(-14px) rotate(-2deg); }
+.fan-slot .hand-card.on,
+.fan-slot .hand-card.ok.on:hover { transform: translateY(-26px) scale(1.06); }
+.hc-sel {
+  position: absolute; left: 50%; top: -11px; transform: translateX(-50%); z-index: 4;
+  padding: 1px 8px; border-radius: 999px; white-space: nowrap;
+  font-size: 10px; font-weight: 800; color: var(--ink);
+  background: var(--yellow); border: 2px solid var(--ink);
+}
+.hand-card:disabled, .hand-card.locked { opacity: .58; cursor: not-allowed; filter: grayscale(.45); box-shadow: none; }
+.hand-card .hc-name {
+  font-size: 11px; font-weight: 700; word-break: break-all;
+  max-height: 3.6em; overflow: hidden;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .8);
+}
+/* 有卡面时：名字压成底部条，别盖住画 */
+.hand-card.art { justify-content: flex-start; padding: 0; }
+.hand-card.art .hc-name {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
+  padding: 3px 4px 4px; font-size: 10px; line-height: 1.25; max-height: 2.9em;
+  background: rgba(37, 37, 46, .84); color: var(--paper); text-shadow: none;
+  border-top: 2px solid var(--ink);
+}
+.hand-card.art .hc-id { display: none; }
+.hc-cost {
+  position: absolute; left: 5px; top: 5px; z-index: 2; min-width: 20px; height: 20px; padding: 0 4px;
+  border-radius: 999px; display: grid; place-items: center;
+  font-size: 11px; font-weight: 800; color: #fff;
+  background: var(--pink); border: 2px solid var(--ink);
+}
+.hc-id { color: var(--ink-3); font-size: 10px; font-family: Consolas, monospace; font-weight: 400; }
+.hc-temp {
+  position: absolute; right: 4px; top: 5px; z-index: 2; padding: 1px 5px;
+  font-size: 9px; font-weight: 800; color: var(--ink);
+  background: var(--yellow); border: 1.5px solid var(--ink); border-radius: 999px;
+}
+.hand-empty { color: var(--ink-3); font-size: 12px; padding: 10px 2px; }
+
+/* 战斗手牌的「攻 / 防」角标（临时标签往下错开一格） */
+.hc-type {
+  position: absolute; right: 4px; top: 5px; z-index: 2; padding: 1px 5px;
+  font-size: 9px; font-weight: 800; color: #fff;
+  background: var(--red); border: 1.5px solid var(--ink); border-radius: 999px;
+}
+.hand-card:has(.hc-type) .hc-temp { top: 28px; }
+/* 战斗手牌的状态条：黑底更醒目，能出牌时转粉 */
+.fan-hint.battle { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.fan-hint.battle.on { background: var(--pink); color: #fff; }
+
+/* ---- 拖牌出牌：跟随指针的幽灵卡 + 棋盘落点高亮 ---- */
+.card-ghost {
+  position: fixed; z-index: 130; pointer-events: none;
+  transform: translate(-50%, -62%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.cg-card {
+  position: relative; width: 82px; height: 108px; border-radius: 13px; overflow: hidden;
+  display: flex; align-items: flex-end; justify-content: center;
+  border: 2px solid var(--ink);
+  background: var(--paper-2) 50% 18% / cover no-repeat;
+  box-shadow: 0 8px 0 rgba(37, 37, 46, .22), 0 16px 26px rgba(37, 37, 46, .3);
+  transform: rotate(-4deg);
+  transition: transform .1s, border-color .1s, box-shadow .1s;
+}
+.cg-name {
+  width: 100%; max-height: 2.9em; overflow: hidden;
+  padding: 4px 5px; font-size: 10px; font-weight: 700; line-height: 1.25; text-align: center;
+  background: rgba(37, 37, 46, .86); color: var(--paper);
+}
+.cg-cost {
+  position: absolute; left: 5px; top: 5px; min-width: 20px; height: 20px; padding: 0 4px;
+  border-radius: 999px; display: grid; place-items: center;
+  font-size: 11px; font-weight: 800; color: #fff;
+  background: var(--pink); border: 2px solid var(--ink);
+}
+.cg-tip {
+  padding: 2px 10px; border-radius: 999px; white-space: nowrap;
+  font-size: 11px; font-weight: 800; color: var(--paper); background: var(--ink);
+}
+.card-ghost.over .cg-card {
+  transform: rotate(0deg) scale(1.06); border-color: var(--pink);
+  box-shadow: 0 0 0 3px var(--pink), 0 10px 0 rgba(255, 39, 148, .4), 0 18px 30px rgba(255, 39, 148, .3);
+}
+.card-ghost.over .cg-tip { background: var(--pink); }
+/* 拖回手牌：卡面回灰缩小，提示「松手不打出」 */
+.card-ghost.back .cg-card {
+  transform: rotate(3deg) scale(.92); opacity: .82;
+  border-color: var(--ink-3); box-shadow: 0 4px 0 rgba(37, 37, 46, .16);
+}
+.card-ghost.back .cg-tip { background: var(--ink-3); }
+
+/* ---- 技能圆：右下角「发动技能」竖列（主圆钮左边） ---- */
+.skill-orb {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  width: 60px; padding: 2px; border-radius: 14px;
+  border: 2px solid transparent; background: transparent; box-shadow: none;
+}
+.skill-orb:hover { background: transparent; transform: none; box-shadow: none; }
+.orb-ico {
+  width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 16px; font-weight: 800; color: var(--ink-3);
+  background: radial-gradient(circle at 35% 30%, #fff, var(--paper-3) 75%);
+  border: 2px solid var(--ink); box-shadow: inset 0 -3px 0 rgba(37, 37, 46, .12);
+  transition: transform .12s, box-shadow .12s;
+}
+.skill-orb.ready .orb-ico {
+  color: #fff; border-color: var(--ink);
+  background: radial-gradient(circle at 35% 30%, #ff9ccd, var(--pink) 70%);
+  box-shadow: 0 4px 0 var(--ink), inset 0 -3px 0 rgba(37, 37, 46, .18);
+}
+.skill-orb.ready:hover .orb-ico { transform: scale(1.06); }
+.skill-orb.active .orb-ico { outline: 3px dashed var(--yellow); outline-offset: 3px; }
+.skill-orb.passive .orb-ico { border-style: dashed; opacity: .82; }
+/* 选中：黄光圈呼吸，和卡片同一个“举起”语义 */
+.skill-orb.on .orb-ico {
+  transform: scale(1.12);
+  animation: orbPulse 1.4s ease-in-out infinite;
+}
+.skill-orb.on .orb-name { color: var(--ink); font-weight: 800; }
+@keyframes orbPulse {
+  0%, 100% { box-shadow: 0 0 0 3px var(--yellow), 0 6px 0 var(--ink), 0 0 14px rgba(255, 191, 0, .55); }
+  50% { box-shadow: 0 0 0 4px var(--yellow), 0 6px 0 var(--ink), 0 0 26px rgba(255, 191, 0, .85); }
+}
+.orb-cd {
+  position: absolute; top: -1px; right: 1px; min-width: 18px; height: 18px; padding: 0 3px;
+  border-radius: 999px; display: grid; place-items: center;
+  font-size: 9px; font-weight: 800; color: var(--yellow);
+  background: var(--ink); border: 2px solid var(--ink);
+}
+.orb-cd.zero { color: var(--mint); }
+.orb-name { font-size: 9px; color: var(--ink-2); font-weight: 600; max-width: 58px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.skill-orb.ready .orb-name { color: var(--ink); }
+.skill-orb:disabled { cursor: not-allowed; }
+
+/* ---- 操作块头：中文标题 + 图标，协议名退成小字 ---- */
+.action .head { gap: 8px; }
+.action .head .ico {
+  width: 26px; height: 26px; border-radius: 9px; flex: 0 0 auto;
+  display: grid; place-items: center; font-size: 12px; font-weight: 800;
+  background: var(--paper-2); color: var(--ink); border: 2px solid var(--ink);
+}
+.action .head .title { font-size: 13px; font-weight: 700; }
+.action .head .proto {
+  margin-left: auto; max-width: 46%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 11px; color: var(--ink-3); font-family: Consolas, monospace;
+}
+.action.tone-main { border-color: var(--ink); }
+.action.tone-main .ico { background: var(--pink); color: #fff; }
+.action.tone-gold { border-color: #d7a200; }
+.action.tone-gold .ico { background: var(--yellow); color: var(--ink); }
+.action.tone-danger { border-color: var(--red); }
+.action.tone-danger .ico { background: var(--red); color: #fff; }
+.action.tone-muted .ico { background: var(--paper-2); color: var(--ink-3); border-color: var(--ink-3); }
+
+/* 抽屉 / 日志滚动条压细，别抢戏 */
+.side-body::-webkit-scrollbar, .log::-webkit-scrollbar { width: 8px; height: 8px; }
+.side-body::-webkit-scrollbar-thumb, .log::-webkit-scrollbar-thumb {
+  background: #d4d0c3; border-radius: 8px;
+}
+
+/* ---- 地图左下角的「待处理」徽标：右侧操作台不再摆待处理表单，入口收在这里 ---- */
+.board-todo {
+  position: absolute; left: 12px; bottom: 12px; z-index: 2;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px 5px 9px; border-radius: 999px;
+  border: var(--edge); background: var(--yellow); color: var(--ink);
+  font-size: 12px; font-weight: 800; box-shadow: 0 3px 0 var(--ink);
+  animation: todoPulse 1.6s ease-in-out infinite;
+}
+.board-todo:hover { background: var(--yellow-2); transform: translateY(-1px); }
+.board-todo .bt-dot {
+  width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto;
+  background: var(--pink); border: 1.5px solid var(--ink);
+}
+.board-todo .bt-n {
+  min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px;
+  display: inline-grid; place-items: center;
+  background: var(--pink); color: #fff; font-size: 10px; font-weight: 800; border: 1.5px solid var(--ink);
+}
+.board-todo.throw { background: var(--pink); color: #fff; }
+.board-todo.throw .bt-dot { background: var(--yellow); }
+@keyframes todoPulse {
+  0%, 100% { box-shadow: 0 3px 0 var(--ink), 0 0 0 0 rgba(255, 191, 0, 0); }
+  50% { box-shadow: 0 3px 0 var(--ink), 0 0 18px 4px rgba(255, 191, 0, .55); }
+}
+
+/* ---- 待处理弹窗：地图上方居中，不锁页面（棋盘照样能点、能收起） ---- */
+.amodal {
+  position: fixed; left: 50%; top: calc(var(--hud-h, 63px) + 12px); transform: translateX(-50%);
+  z-index: 25; width: min(560px, calc(100vw - 24px));
+  display: flex; flex-direction: column;
+  background: var(--white); border: var(--edge); border-radius: 18px;
+  box-shadow: 0 10px 0 rgba(37, 37, 46, .16), 0 18px 40px rgba(37, 37, 46, .22);
+  overflow: hidden;
+}
+.amodal-head {
+  display: flex; align-items: center; gap: 8px; padding: 7px 9px 7px 10px;
+  background: var(--ink); color: var(--paper);
+}
+.amodal-head .ico {
+  width: 26px; height: 26px; border-radius: 9px; flex: 0 0 auto;
+  display: grid; place-items: center; font-size: 12px; font-weight: 800;
+  background: var(--paper-2); color: var(--ink); border: 2px solid var(--paper);
+}
+.amodal.tone-main .ico { background: var(--pink); color: #fff; }
+.amodal.tone-gold .ico { background: var(--yellow); color: var(--ink); }
+.amodal.tone-danger .ico { background: var(--red); color: #fff; }
+.amodal.tone-muted .ico { background: var(--paper-2); color: var(--ink-3); }
+.amodal-title { font-size: 14px; font-weight: 800; letter-spacing: .5px; }
+.amodal-proto { font-family: Consolas, monospace; font-size: 11px; color: #a7a5b6; }
+.amodal-head .spacer { flex: 1; }
+.amodal-count { font-size: 11px; color: #cfcddb; }
+.amodal-x {
+  width: 22px; height: 22px; padding: 0; border-radius: 7px; font-size: 14px; font-weight: 800;
+  display: grid; place-items: center;
+  background: var(--paper); color: var(--ink); border: 2px solid var(--ink); box-shadow: none;
+}
+.amodal-x:hover { background: var(--yellow); transform: none; box-shadow: none; }
+.amodal-tabs { display: flex; gap: 6px; flex-wrap: wrap; padding: 8px 10px 0; }
+.amodal-tabs button { padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; box-shadow: none; }
+.amodal-tabs button.on { background: var(--yellow); border-color: var(--ink); }
+.amodal-body { padding: 10px; max-height: 56vh; overflow-y: auto; scrollbar-width: thin; }
+/* 弹窗里的操作块不再套一层边框，省空间；标题行已在弹窗头部，不重复 */
+.amodal-body .action { margin-bottom: 0; border: 0; box-shadow: none; padding: 0; background: transparent; }
+.amodal-body .action > .head { display: none; }
+.amodal-err { margin-top: 8px; color: #c22b2b; font-size: 12px; }
+.amodal-throw { margin-top: 10px; }
+
+/* 对局中右侧操作台的空态：弹窗才是操作入口，这里只留一句说明 */
+.todo-empty { display: flex; flex-direction: column; gap: 2px; }
+.ch-exit { color: #c22b2b; border-color: #e7a5a5; box-shadow: 0 2px 0 #e7a5a5; }
+
+/* ---- 窄屏：中央卡片单列，底栏回到文档流 ---- */
+@media (max-width: 1180px) {
+  .hub { grid-template-columns: minmax(0, 1fr) 420px; }
+  .hub > .console { max-height: none; }
+}
+@media (max-width: 980px) {
+  main.stage { padding-bottom: 16px; }
+  .hub { display: flex; flex-direction: column; padding: 10px; }
+  .hub .board-box { width: 100%; }
+  .console-todo { grid-template-columns: 1fr; }
+  .dock {
+    position: static; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+    margin: 0 12px 24px; border-radius: 20px; border: var(--edge);
+    padding: 10px 12px; box-shadow: var(--raise); background: var(--paper); pointer-events: auto;
+  }
+  .dock-fan { order: 1; width: 100%; }
+  .dock-side-r { order: 2; width: 100%; justify-content: flex-end; justify-self: auto; padding: 0; }
+  .dock-side-l { order: 3; width: 100%; max-width: none; padding: 0; }
+  .quick-col { flex-direction: row; flex-wrap: wrap; justify-content: flex-end; padding: 0; }
+  .hand-fan { padding: 30px 14px 4px; min-height: 150px; }
+  body:has(.dock) .toast { bottom: 22px; }
+  .hpbar { width: 120px; }
+  .hud-conn { display: none; }
+  .map-banner { height: 62px; }
+
+  /* 对局中地图仍铺满：底栏放进地图里做浮层（absolute，跟着 board-box 走） */
+  .board-ui .dock {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 15;
+    margin: 0; padding: 0 10px calc(6px + env(safe-area-inset-bottom));
+    border: 0; border-radius: 0; box-shadow: none; gap: 6px; pointer-events: none;
+    background: linear-gradient(180deg, rgba(250, 249, 246, 0) 0%, rgba(250, 249, 246, .9) 26%, var(--paper) 100%);
+  }
+  /* 说明字在手机上太占地，收掉；待处理 / 主圆钮本身已经写明 */
+  .board-ui .dock-side-l { display: none; }
+  .board-ui .dock-fan { order: 1; width: 100%; }
+  .board-ui .dock-side-r { order: 2; width: 100%; justify-content: flex-end; justify-self: auto; padding: 0 0 4px; }
+  .board-ui .hand-fan { padding: 24px 10px 2px; min-height: 138px; }
+  body:has(main.stage.stage-match) .toast { bottom: calc(240px + env(safe-area-inset-bottom)); }
+  /* 顶部一排控件占满：徽标收到右侧缩放控件下面，出牌区再往下，别压按钮 */
+  .board-full .board-todo { left: auto; right: 10px; top: 88px; transform: none; }
+  .board-full .board-todo:hover { transform: translateY(-1px); }
+  .board-full .play-zone { top: 142px; padding: 6px 12px; }
+  .play-zone .pz-sub { display: none; }
+  .ally-panel { left: 10px; top: 10px; width: min(158px, 44vw); max-height: calc(100% - 270px); }
+  .ap-face { width: 26px; height: 26px; }
+  .board-tools { top: 10px; gap: 4px; }
+  .board-zoom { top: 48px; }
+}
