@@ -1,5 +1,6 @@
 import { reactive } from 'vue'
 import { store } from './store'
+import { authToken, withAuthQuery } from './shared/auth'
 import type { GameView } from './types'
 
 /**
@@ -34,7 +35,8 @@ function wsUrl(): string {
   const proto = location.protocol === 'https:' ? 'wss:' : 'ws:'
   const key = new URLSearchParams(location.search).get('key') || ''
   const path = key ? '/api/s/' + encodeURIComponent(key) + '/web/ws' : '/api/web/ws'
-  return proto + '//' + location.host + path
+  // WebSocket 在浏览器里设不了自定义头，AuthToken 只能挂 query
+  return withAuthQuery(proto + '//' + location.host + path)
 }
 
 export function startLive(): void {
@@ -80,6 +82,16 @@ function open(): void {
       return
     }
     // 只有 turn 带 game；hello / ping / ack / error 只当保活
+    if (msg && msg.t === 'auth-required') {
+      // URL 里没带上 token 时用首包补一次，补不上就提示用户去登录
+      const token = authToken()
+      if (token && ws && ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({ authToken: token }))
+      } else {
+        live.error = '未登录：缺少 AuthToken'
+      }
+      return
+    }
     if (msg && msg.game) applyTurn(msg)
   }
   ws.onerror = () => {

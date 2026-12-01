@@ -3,6 +3,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref } from 'v
 import { api, toast } from '../api'
 import ToastHost from '../components/ToastHost.vue'
 import { PHASE_TEXT } from '../domain/lands'
+import { setAuthToken } from '../shared/auth'
 import type { ConnState, LogLine } from '../types'
 
 /**
@@ -41,7 +42,7 @@ const logoutDisabled = computed(() => phase.value === 'loggedout' || phase.value
 
 const hint = computed(() => st.autoLogin
   ? '已保存 accessToken，刷新页面或重启服务都会自动续登，不需要再输密码。'
-  : '密码只在本进程内存中使用，登录成功后立刻清掉，本地只保存 accessToken（30 天有效）。')
+  : '密码只在本进程内存中使用，登录成功后立刻清掉，本地只保存 accessToken（30 天有效）。登录成功后浏览器会存下 AuthToken（X-Auth-Token），之后所有接口、SSE、WebSocket 都靠它确认账号归属。')
 
 function fmtUptime(sec?: number) {
   if (!sec) return '-'
@@ -68,13 +69,14 @@ const cells = computed(() => {
 })
 
 /** 所有会写服务端的按钮都走这里：busy 期间不重复发，错误原样 toast */
-async function call(path: string, body?: unknown) {
+async function call<T = any>(path: string, body?: unknown): Promise<T | null> {
   if (busy.value) return null
   busy.value = true
   try {
-    const data = await api<any>(path, body)
-    if (data && !data.ok && data.error) toast(data.error)
-    else if (data && data.msg) toast(data.msg)
+    const data = await api<T>(path, body)
+    const any = data as any
+    if (any && !any.ok && any.error) toast(any.error)
+    else if (any && any.msg) toast(any.msg)
     return data
   } finally {
     busy.value = false
@@ -88,7 +90,9 @@ async function login() {
   const pw = password.value
   localStorage.setItem('xingshu.phone', p)
   password.value = ''
-  await call('/api/login', { phone: p, password: pw, deviceId: deviceId.value.trim() })
+  const data = await call<any>('/api/login', { phone: p, password: pw, deviceId: deviceId.value.trim() })
+  // 登录成功服务端会回发 AuthToken：存下来，后续所有请求都带上它
+  if (data && data.ok && data.authToken) setAuthToken(String(data.authToken))
 }
 
 async function logout() {

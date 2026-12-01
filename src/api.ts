@@ -1,14 +1,17 @@
 import { reactive } from 'vue'
 import { store } from './store'
+import { withAuthHeaders } from './shared/auth'
 
 /** POST/GET 统一入口：网络异常也返回 {ok:false,error}，调用方不用写 try/catch */
 export async function api<T = any>(path: string, body?: unknown): Promise<T> {
   try {
-    const res = await fetch(path, body === undefined ? undefined : {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-    })
+    const res = await fetch(path, body === undefined
+      ? { headers: withAuthHeaders() }
+      : {
+          method: 'POST',
+          headers: withAuthHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify(body),
+        })
     return (await res.json()) as T
   } catch (e: any) {
     return { ok: false, error: '请求失败：' + (e?.message ?? String(e)) } as T
