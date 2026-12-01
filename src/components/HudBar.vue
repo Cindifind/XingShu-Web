@@ -39,6 +39,8 @@ const roleText = computed(() => {
   const h = hero.value
   if (h && h !== '—') parts.push(h)
   if (g.value.roomId) parts.push('#' + g.value.roomId)
+  // 观战码：对局开始后才有，放在房号后面，人类看顶部就知道怎么观战
+  if (g.value.watchCode) parts.push('观战码 ' + g.value.watchCode)
   if (g.value.modeName) parts.push(g.value.modeName)
   return parts.length ? parts.join(' · ') : '未进房间'
 })

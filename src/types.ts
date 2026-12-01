@@ -62,6 +62,11 @@ export interface MonsterInfo {
   heroName?: string
   monsterType?: number
   monsterIndex?: number
+  /**
+   * 被主动攻击时会不会反击攻击者（官方 MonsterInfoConfigure.CanCounter）。
+   * false = 遇到可以先手随便打；true = 先算能不能一击击杀、挨一下反击掉多少血
+   */
+  canCounter?: boolean
   nodeId?: number
   hp?: number
   maxHp?: number
@@ -185,6 +190,10 @@ export interface GameSnapshot {
   mapMatch: number
   lastError: LastError | null
   cardInHandLimit: number
+  /** 观战码（Room.watchCode）：对局开始后凭它观战，服务端可能晚一帧才下发 */
+  watchCode?: string
+  /** 当前观战人数（Room.watchPlayers.size） */
+  watchCount?: number
   talentUp: TalentUpInfo
   /** 角色 id → 养成（登录应答里拿，潜能解锁看它） */
   pveRoles: Record<string, RolePveInfo>
@@ -245,6 +254,8 @@ export interface ConnState {
   myPlayerId?: number
   roomId?: number
   roomState?: number
+  /** 观战码（/api/state）：对局开始后才下发 */
+  watchCode?: string
 }
 
 export interface EventsResponse {

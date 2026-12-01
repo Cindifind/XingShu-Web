@@ -227,7 +227,7 @@ async function sendRaw() {
 
   <!-- ==================== 等待开局 ==================== -->
   <template v-else-if="state === 1">
-    <p class="hint">房间 #{{ g.roomId }}{{ roomTitle ? ' · ' + roomTitle : '' }}{{ roomDiff }}，等所有人准备后由房主开局。</p>
+    <p class="hint">房间 #{{ g.roomId }}{{ roomTitle ? ' · ' + roomTitle : '' }}{{ roomDiff }}{{ g.watchCode ? ' · 观战码 ' + g.watchCode : '' }}，等所有人准备后由房主开局。</p>
     <div class="row">
       <Btn :payload="{ action: 'ready', isReady: !isReady }" :primary="!isReady">
         {{ isReady ? '取消准备' : '准备' }}

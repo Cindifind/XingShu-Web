@@ -10,6 +10,8 @@ const cells = computed(() => {
   const dice = g.lastDice
   const list: Array<{ k: string; v: string | number; cls?: string }> = [
     { k: '房间', v: g.roomId ? '#' + g.roomId : '—' },
+    // 观战码：Room.watchCode，对局开始后才下发
+    { k: '观战码', v: g.watchCode || '—', cls: g.watchCode ? 'watch' : '' },
     { k: '模式', v: g.modeName || (g.mode ? '模式' + g.mode : '—') },
     { k: '状态', v: STATE_TEXT[g.state] ?? String(g.state) },
     { k: '回合', v: g.round || '—' },
