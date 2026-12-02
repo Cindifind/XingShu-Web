@@ -16,13 +16,5 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src"],
-  "exclude": [
-    "src/views",
-    "src/entries",
-    "src/domain",
-    "src/api.ts",
-    "src/store.ts",
-    "src/live.ts"
-  ]
+  "include": ["src"]
 }

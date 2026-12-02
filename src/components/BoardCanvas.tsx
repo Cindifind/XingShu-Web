@@ -24,6 +24,14 @@ export interface BoardCanvasProps {
   selectedPreviewScene?: string;
   onSelectPreviewScene?: (sceneKey: string) => void;
   onTriggerNodeAction?: (opt: ActionOption) => void;
+  /**
+   * 点任意地块（含不可走 / 不可选目标的格子）：分发逻辑由页面决定。
+   *
+   * <p>传了它之后棋盘不再只认「粉色圈」里的格子 —— 出牌选目标需要点
+   * 目标单位脚下的格子，而它可能不在高亮集合里。不传时退回
+   * onTriggerNodeAction（只响应 actionableByNode 命中的格）。
+   */
+  onNodeClick?: (nodeId: number) => void;
   isPreviewMode?: boolean;
 }
 
@@ -43,6 +51,7 @@ export const BoardCanvas: React.FC<BoardCanvasProps> = ({
   selectedPreviewScene,
   onSelectPreviewScene,
   onTriggerNodeAction,
+  onNodeClick,
   isPreviewMode,
 }) => {
   const [showIds, setShowIds] = useState(false);
@@ -267,7 +276,9 @@ export const BoardCanvas: React.FC<BoardCanvasProps> = ({
 
               const handleTileClick = () => {
                 setSelectedNodeId(n.id);
-                if (nodeOpt && onTriggerNodeAction) {
+                if (onNodeClick) {
+                  onNodeClick(n.id);
+                } else if (nodeOpt && onTriggerNodeAction) {
                   onTriggerNodeAction(nodeOpt);
                 }
               };

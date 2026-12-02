@@ -1,0 +1,45 @@
+/**
+ * 网关接口地址。
+ *
+ * <p>网页不再假设「页面和网关同源」：接口一律拼到公网网关
+ * https://astral.muqingxi.com:33221 上。页面本身也由这个网关发出时
+ * （/app/、/console），浏览器仍按同源处理，不会多一次 CORS 预检。
+ *
+ * <p>本地调试要改连本地网关时，打开页面加参数：
+ *  · ?apiBase=http://127.0.0.1:32112 —— 直接指定网关；
+ *  · ?apiBase=same —— 回到当前页面所在主机（同源部署时用）。
+ */
+const DEFAULT_API_BASE = 'https://astral.muqingxi.com:33221'
+
+function trimSlash(base: string): string {
+  return base.replace(/\/+$/, '')
+}
+
+/** 空字符串表示同源相对路径。 */
+export function apiBase(): string {
+  try {
+    const override = new URL(window.location.href).searchParams.get('apiBase')
+    // ?apiBase=same 回到当前页面所在主机；?apiBase=http://127.0.0.1:32112 指定其他网关
+    if (override != null) return override === 'same' ? '' : trimSlash(override)
+  } catch {
+    // 非浏览器环境：用默认地址
+  }
+  return DEFAULT_API_BASE
+}
+
+/** HTTP：/api/... → 网关上的绝对地址；已经是绝对地址的原样返回。 */
+export function apiUrl(path: string): string {
+  if (!path.startsWith('/')) return path
+  const base = apiBase()
+  return base ? base + path : path
+}
+
+/** WebSocket：跨源时换成网关主机的 ws / wss；同源时沿用当前主机。 */
+export function wsUrl(path: string): string {
+  const base = apiBase()
+  if (!base) {
+    const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
+    return `${proto}//${window.location.host}${path}`
+  }
+  return base.replace(/^http/, 'ws') + path
+}

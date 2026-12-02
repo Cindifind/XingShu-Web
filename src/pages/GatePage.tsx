@@ -12,8 +12,9 @@ import {
   Users,
 } from 'lucide-react';
 import { TopNavShell } from '../components/TopNavShell';
-import { api, useWebGateway, type LobbyRoomItem, type RoomOptionsResponse } from '../shared/api';
+import { api, useGameLive, type LobbyRoomItem, type RoomOptionsResponse } from '../shared/api';
 import { authToken } from '../shared/auth';
+import { playHref } from '../shared/links';
 
 const DIFFICULTIES = [
   { id: 0, label: '普通' },
@@ -53,7 +54,12 @@ export const GatePage: React.FC = () => {
     const u = new URLSearchParams(window.location.search);
     return u.get('key') || '';
   });
-  const { wsState, turn, lastWsError, setLastWsError, roomsResult, sendWsCommand } = useWebGateway(sessionKey);
+  // 开房页也不再连 AI 的 /api/web/ws：SSE 通知 + GET /api/game 快照 + POST /api/act
+  const live = useGameLive(sessionKey);
+  const snapshot = live.snapshot;
+  const game = live.game;
+  const connected = Boolean(snapshot?.connected);
+  const busy = live.busy;
 
   const [optionsData, setOptionsData] = useState<RoomOptionsResponse | null>(null);
   const [mode, setMode] = useState<number>(4);
@@ -83,12 +89,7 @@ export const GatePage: React.FC = () => {
     }).catch(() => {});
   }, []);
 
-  useEffect(() => {
-    if (roomsResult) {
-      setLobbyMode(roomsResult.mode);
-      setLobbyRooms(roomsResult.list);
-    }
-  }, [roomsResult]);
+  // 大厅列表只走 GET /api/.../rooms（点「刷新列表」拉取），不再依赖 WS 推送
 
   const modes = optionsData?.modes || [];
   const currentModeSpec = useMemo(() => modes.find((m) => m.id === mode) || null, [modes, mode]);
@@ -122,9 +123,8 @@ export const GatePage: React.FC = () => {
   const handleCreateRoom = async () => {
     setCreating(true);
     setFeedback('');
-    setLastWsError('');
     try {
-      const res = await api.act(sessionKey, {
+      const err = await live.act({
         action: 'createRoom',
         mode,
         mapId,
@@ -137,11 +137,15 @@ export const GatePage: React.FC = () => {
         name: roomName.trim() || undefined,
         skipStory: Boolean(selectedMapSpec?.hasStory && skipStory),
       });
-      if (res.ok) {
-        setFeedback('已发送建房指令，正在同步房间状态...');
-      } else {
-        setFeedback(String(res.error || '建房失败'));
+      if (err) {
+        setFeedback(err);
+        return;
       }
+      // 建好房直接进对局页：准备 / 选英雄 / 开局都在那边的房间面板里
+      setFeedback('房间已创建，正在进入对局页...');
+      window.setTimeout(() => {
+        window.location.href = playHref(sessionKey);
+      }, 600);
     } catch (err) {
       setFeedback(String(err));
     } finally {
@@ -169,31 +173,56 @@ export const GatePage: React.FC = () => {
 
   const handleJoinRoom = async (roomId: number, pwd: string) => {
     setFeedback('');
-    const res = await api.act(sessionKey, {
-      action: 'joinRoom',
-      roomId,
-      password: pwd,
-    });
-    if (res.ok) {
-      setFeedback(`已尝试加入房间 #${roomId}`);
-    } else {
-      setFeedback(String(res.error || '加入房间失败'));
+    const err = await live.act({ action: 'joinRoom', roomId, password: pwd });
+    if (err) {
+      setFeedback(err);
+      return;
     }
+    setFeedback(`已加入房间 #${roomId}，正在进入对局页...`);
+    window.setTimeout(() => {
+      window.location.href = playHref(sessionKey);
+    }, 600);
   };
 
-  const game = turn?.game;
+  /** 开局：POST /api/act 成功后直接跳转对局页（/app/play） */
+  const handleStart = async () => {
+    setFeedback('');
+    const err = await live.act({ action: 'start' });
+    if (err) {
+      setFeedback(err);
+      return;
+    }
+    setFeedback('对局已开始，正在进入棋盘...');
+    window.setTimeout(() => {
+      window.location.href = playHref(sessionKey);
+    }, 600);
+  };
+
+  const handleReady = () => {
+    setFeedback('');
+    void live.act({ action: 'ready', isReady: true }).then((err) => {
+      if (err) setFeedback(err);
+    });
+  };
+
+  const handleExitRoom = () => {
+    setFeedback('');
+    void live.act({ action: 'exitRoom', exitType: 3 }).then((err) => {
+      if (err) setFeedback(err);
+    });
+  };
+
   const inRoom = Boolean(game && game.roomId > 0);
-  const connected = Boolean(turn?.connected);
 
   return (
     <TopNavShell
       activeTab="gate"
       sessionKey={sessionKey}
       onSessionChange={setSessionKey}
-      wsState={wsState}
-      connectedNick={turn?.nick}
+      wsState={live.sseState}
+      linkKind="sse"
+      connectedNick={snapshot?.nick}
       connectedOnline={connected}
-      onSendCmd={sendWsCommand}
     >
       {/* 顶部控制条（对齐截图 1 头部概览） */}
       <section className="xs-card xs-gate-banner">
@@ -201,7 +230,7 @@ export const GatePage: React.FC = () => {
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
             <h1 style={{ margin: 0, fontSize: 18, fontWeight: 900 }}>网页联机开房 · 实时协议网关</h1>
             <span className={`xs-badge ${connected ? 'ok' : 'warn'}`}>
-              {connected ? `已在线 · ${turn?.phase || 'lobby'}` : '未登录官方服'}
+              {connected ? `已在线 · ${snapshot?.phase || 'lobby'}` : '未登录官方服'}
             </span>
             {inRoom ? <span className="xs-badge">当前房间 #{game?.roomId}</span> : null}
           </div>
@@ -210,11 +239,15 @@ export const GatePage: React.FC = () => {
           </p>
         </div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          <a href={`/play?mode=preview&key=${encodeURIComponent(sessionKey)}`} className="xs-btn">
+          <button type="button" className="xs-btn" onClick={live.refresh}>
+            <RefreshCw size={14} />
+            刷新状态
+          </button>
+          <a href={playHref(sessionKey, { preview: true })} className="xs-btn">
             <Compass size={14} />
             预览官方地格棋盘
           </a>
-          <a href={`/play?key=${encodeURIComponent(sessionKey)}`} className="xs-btn xs-btn-primary">
+          <a href={playHref(sessionKey)} className="xs-btn xs-btn-primary">
             <Gamepad2 size={14} />
             进入网页对局棋盘
           </a>
@@ -244,10 +277,10 @@ export const GatePage: React.FC = () => {
         </section>
       )}
 
-      {(feedback || lastWsError) && (
+      {(feedback || live.lastError) && (
         <div className="xs-card" style={{ padding: '10px 14px', borderColor: 'rgba(var(--xs-3-rgb), 0.35)' }}>
           <span style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--xs-2)' }}>
-            {lastWsError || feedback}
+            {feedback || live.lastError}
           </span>
         </div>
       )}
@@ -410,13 +443,13 @@ export const GatePage: React.FC = () => {
               type="button"
               className="xs-btn xs-btn-primary"
               style={{ flex: 1 }}
-              disabled={!connected || creating}
+              disabled={!connected || creating || busy}
               onClick={handleCreateRoom}
             >
               <Play size={14} />
-              {creating ? '正在创建...' : connected ? '创建房间' : '请先登录官方服后建房'}
+              {creating ? '正在创建...' : connected ? '创建房间并进入对局页' : '请先登录官方服后建房'}
             </button>
-            <a href={`/play?key=${encodeURIComponent(sessionKey)}`} className="xs-btn">
+            <a href={playHref(sessionKey)} className="xs-btn">
               实时棋盘
               <ArrowRight size={14} />
             </a>
@@ -432,7 +465,7 @@ export const GatePage: React.FC = () => {
                 <span>当前网关房间状态</span>
               </div>
               <span className={`xs-badge ${inRoom ? 'ok' : 'neutral'}`}>
-                {inRoom ? `房间 #${game?.roomId} · ${turn?.roomStateText || '等待中'}` : connected ? '大厅待命' : '未连接'}
+                {inRoom ? `房间 #${game?.roomId} · ${snapshot?.roomStateText || '等待中'}` : connected ? '大厅待命' : '未连接'}
               </span>
             </div>
 
@@ -450,24 +483,43 @@ export const GatePage: React.FC = () => {
                   ))}
                 </div>
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                  <button type="button" className="xs-btn xs-btn-sm" onClick={() => api.act(sessionKey, { action: 'ready', isReady: true })}>
+                  <button type="button" className="xs-btn xs-btn-sm" disabled={busy} onClick={handleReady}>
                     准备
                   </button>
-                  <button type="button" className="xs-btn xs-btn-sm xs-btn-primary" onClick={() => api.act(sessionKey, { action: 'start' })}>
+                  <button type="button" className="xs-btn xs-btn-sm xs-btn-primary" disabled={busy} onClick={handleStart}>
+                    <Play size={13} />
                     开始对局
                   </button>
-                  <button type="button" className="xs-btn xs-btn-sm" onClick={() => api.act(sessionKey, { action: 'exitRoom' })}>
+                  <button type="button" className="xs-btn xs-btn-sm" disabled={busy} onClick={handleExitRoom}>
                     <DoorOpen size={13} />
                     退房
                   </button>
-                  <a href={`/play?key=${encodeURIComponent(sessionKey)}`} className="xs-btn xs-btn-sm">
+                  <a href={playHref(sessionKey)} className="xs-btn xs-btn-sm">
                     打开实时棋盘 →
                   </a>
                 </div>
+
+                {/* 选英雄 / 选皮肤 / 局内出牌统一去对局页做，这里只同步进度 */}
+                {(game.pending?.length || 0) > 0 && (
+                  <div>
+                    <div className="xs-section-label">当前待处理（{game.pending.length}）</div>
+                    <div className="xs-pill-wrap">
+                      {game.pending.slice(0, 6).map((p, idx) => (
+                        <span key={`${p.name || p.proto || 'pending'}-${p.sn ?? idx}`} className="xs-badge">
+                          {p.name || p.proto || `#${p.id}`}
+                          {p.isMine ? ' · 待我处理' : ''}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="xs-subtext" style={{ marginTop: 6 }}>
+                      选英雄 / 出牌 / 选目标都在实时对局页完成，这里不再走 AI 的 options 通道。
+                    </div>
+                  </div>
+                )}
               </div>
             ) : (
               <div style={{ padding: '12px 14px', borderRadius: 12, background: 'var(--xs-8)', fontSize: 12.5, color: 'var(--xs-muted)' }}>
-                {turn?.note || '尚未进入房间。在左侧创建房间或从下方实时大厅加入房间后，可直接在「实时对局」内通过官方地格棋盘操控。'}
+                {'尚未进入房间。在左侧创建房间或从下方实时大厅加入房间后，会自动跳到「实时对局」页准备与开局。'}
               </div>
             )}
           </section>
@@ -570,7 +622,7 @@ export const GatePage: React.FC = () => {
               {PREVIEW_SHORTCUTS.map((item) => (
                 <a
                   key={item.scene}
-                  href={`/play?mode=preview&scene=${encodeURIComponent(item.scene)}&key=${encodeURIComponent(sessionKey)}`}
+                  href={playHref(sessionKey, { preview: true, scene: item.scene })}
                   className="xs-choice-pill"
                 >
                   {item.label}

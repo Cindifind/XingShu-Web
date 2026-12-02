@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { authToken, withAuthHeaders, withAuthQuery } from './auth';
+import { apiUrl } from './config';
 
 export interface SessionSummary {
   key: string;
@@ -80,12 +81,36 @@ export interface GameLogEntry {
   kind?: string;
 }
 
+export interface HandCardSnapshot {
+  cardId?: number;
+  uniqueId?: number;
+  name?: string;
+  cost?: number;
+  battleCost?: number;
+  cardType?: number;
+  description?: string;
+  temp?: boolean;
+}
+
+export interface CardCatalogEntry {
+  name?: string;
+  cost?: number | string;
+  cardType?: number | string;
+  target?: unknown;
+  description?: string;
+}
+
 export interface GamePlayerSnapshot {
   id: number;
   nick?: string;
   slot?: number;
   heroId?: number;
   heroName?: string;
+  activeSkillId?: number;
+  skillCd?: number;
+  skillCds?: Record<string, number>;
+  /** 服务端 RoomHeroCardChangeS2C 写入的权威手牌（带 name / uniqueId） */
+  cards?: HandCardSnapshot[];
   nodeId?: number;
   hp?: number;
   maxHp?: number;
@@ -98,6 +123,18 @@ export interface GamePlayerSnapshot {
   ready?: boolean;
   roomReady?: boolean;
   isBot?: boolean;
+  /** /api/game 会补上「是不是我」：前端不必自己比 myPlayerId */
+  isSelf?: boolean;
+  /** 上一步从哪来（移动时排除来路，除非方向卡生效） */
+  backNodeId?: number;
+  /** 下一个岔路口的候选（不是相邻格，必须过邻接表校验） */
+  frontNodeIds?: number[];
+  /** 服务端回显「这个潜能正在生效」（PVE 技能 id 靠它判定） */
+  pveTalentId?: number;
+  /** 服务端实际接受过的技能 id（潜能换 id 的运行时证据） */
+  lastSkillId?: number;
+  lv?: number;
+  useAdorn?: number;
   hand?: Array<{
     id?: number;
     cardId?: number;
@@ -136,6 +173,42 @@ export interface GameLandSnapshot {
   ownerId?: number;
 }
 
+/** 服务端下发的待处理动作（PredictActionS2C 的队列条目）。 */
+export interface PendingAction {
+  /** 对应 C2S 协议号 */
+  id?: number;
+  /** C2S 协议名（如 UseEffectCardC2S） */
+  name?: string;
+  proto?: string;
+  playerId?: number;
+  /** 回显序号：直接发协议时必须带进 info.sn */
+  sn?: number;
+  notBro?: boolean;
+  /** /api/game 补的「这条等我处理」 */
+  isMine?: boolean;
+  data?: Record<string, unknown> | null;
+}
+
+/** 战斗一方（Battle.BattleRole）：cost 是剩余资源点数，不是已用点数。 */
+export interface GameBattleRole {
+  playerId?: number;
+  heroId?: number;
+  hp?: number;
+  maxHp?: number;
+  cost?: number;
+  maxCost?: number;
+  useCards?: Array<Record<string, unknown>>;
+  [k: string]: unknown;
+}
+
+export interface GameBattleSnapshot {
+  attacker?: GameBattleRole;
+  defender?: GameBattleRole;
+  /** playerId → 本场是否已出过牌（PVP 一场一张） */
+  cardUseState?: Record<string, unknown>;
+  [k: string]: unknown;
+}
+
 export interface GameSnapshot {
   roomId: number;
   state: number;
@@ -156,33 +229,145 @@ export interface GameSnapshot {
   skipStory: boolean;
   mapKey: string;
   mapGraph: Record<string, number[]>;
-  mapNodes: Record<string, { x?: number; z?: number; type?: number; spawn?: number; name?: string }>;
+  mapNodes: Record<
+    string,
+    { x?: number; z?: number; type?: number; spawn?: number; name?: string; buildings?: number[] }
+  >;
   players: GamePlayerSnapshot[];
   monsters: GameMonsterSnapshot[];
   lands: GameLandSnapshot[];
-  pending: Array<{ name?: string; playerId?: number; isMine?: boolean; data?: Record<string, unknown> }>;
-  lastDice: Record<string, unknown> | null;
+  pending: PendingAction[];
+  lastDice: { playerId?: number; vals?: number[]; point?: number; movePoint?: number } | null;
   lastMove: { playerId?: number; from?: number; to?: number; path?: number[] } | null;
-  battle: Record<string, unknown> | null;
+  battle: GameBattleSnapshot | null;
   logs: GameLogEntry[];
-  lastError: { code?: number; err?: number; msg?: string } | null;
+  lastError: { code?: number; err?: number; msg?: string; proto?: string; t?: string } | null;
+  watchCode?: string;
+  /** 账号养成（PVE 技能 id / 潜能突破判定）：{ "112": {lv,pveLevel,talents} } */
+  pveRoles?: Record<string, { lv?: number; pveLevel?: number; talents?: number[] }>;
+  talentUp?: Record<string, unknown>;
+  gameFinish?: { winer?: number; t?: string } | null;
+  cardInHandLimit?: number;
 }
 
-export interface WebTurnState {
-  phase: string;
+/** GET /api/game 的响应体：快照 + 连接信息 */
+export interface GameViewResponse {
+  ok: boolean;
   connected: boolean;
+  phase: string;
   nick: string;
   accountId: number;
+  sessionKey: string;
   roomStateText: string;
-  waiting: boolean;
-  note: string;
-  options: ActionOption[];
-  errors: Array<{ err?: number; msg?: string; t?: string }>;
-  game: GameSnapshot | null;
+  game: GameSnapshot;
+}
+
+/** 单位 / 地块的关系口径：PVE 里敌方 = 怪物，友方 / 角色 = 玩家 */
+export type UnitRelation = 'self' | 'ally' | 'player' | 'hostile' | 'monster' | 'any';
+
+/** 单位限制：需要几个、什么关系（max=null 表示不限） */
+export interface AbilityUnitRule {
+  min: number;
+  max: number | null;
+  relation?: UnitRelation;
+  /** 目标需带这个 buff（快照看不到，只做提示，服务端校验） */
+  requiresBuff?: string;
+}
+
+/** 地块限制：需要几个、什么地块（buildable = 只能落在带建筑槽位的地块） */
+export interface AbilityNodeRule {
+  min: number;
+  max: number | null;
+  land?: 'any' | 'buildable';
+}
+
+/** 释放前提：不消耗目标，只要求范围内存在满足关系的单位 */
+export interface AbilityPresenceRule {
+  range: number;
+  relation: UnitRelation;
+  min?: number;
+}
+
+/** 技能 / 卡牌的释放条件（GET /api/abilities） */
+export interface AbilityCondition {
+  id: number;
+  kind: 'card' | 'skill';
+  name: string;
+  desc: string;
+  /** normal=普通主动；battle=战斗窗口；counter=反制；auto=自动；unusable=不能用；passive=被动 */
+  use: 'normal' | 'battle' | 'counter' | 'auto' | 'unusable' | 'passive' | 'special';
+  /** 距离上限（BFS 最短步数）；null = 不限距离 */
+  range: number | null;
+  units: AbilityUnitRule | null;
+  nodes: AbilityNodeRule | null;
+  presence: AbilityPresenceRule | null;
+  aoe: { range: number; relation: UnitRelation } | null;
+  extra: 'dice' | 'direction' | 'choice' | 'cardSelect' | null;
+  /** 方向类卡牌（20011 方向抉择 / 20026 定向加速）可以选来路 */
+  directionBreakBacktrack?: boolean;
+  cardSelect?: { min: number; max: number | null };
+  /** normal=正常；ignore=PVP 专用，PVE 忽略；unsupported=PVE 不支持 */
+  pve: 'normal' | 'ignore' | 'unsupported';
+  source?: string;
+  note?: string;
+  heroId?: number;
+  heroName?: string;
+  cooldown?: number;
+}
+
+export interface AbilitiesResponse {
+  ok?: boolean;
+  version?: number;
+  generatedAt?: string;
+  cards?: Record<string, AbilityCondition>;
+  skills?: Record<string, AbilityCondition>;
+  [k: string]: unknown;
+}
+
+export interface HeroSkillInfo {
+  id?: number;
+  name?: string;
+  cooldown?: number;
+}
+
+/** /api/heroes 的英雄条目：PVP / PVE / 潜能是三套技能 id */
+export interface HeroCatalogEntry {
+  id: number;
+  name?: string;
+  skills?: HeroSkillInfo[];
+  pveSkills?: HeroSkillInfo[];
+  pvePotentialSkills?: HeroSkillInfo[];
+  activeSkillId?: number;
+  pveActiveSkillId?: number;
+  pvePotentialActiveSkillId?: number;
+  pvePotentialId?: number;
+}
+
+export interface HeroesResponse {
+  ok: boolean;
+  count: number;
+  heroes: HeroCatalogEntry[];
+  names: Record<string, string>;
+  skillTable: Record<string, { name?: string; cooldown?: number; heroId?: number }>;
+}
+
+/** 筹码 / 遗物 / 天赋表（PVE 候选的名字与描述都在这） */
+export interface ChipEntry {
+  name?: string;
+  qualityName?: string;
+  desc?: string;
+  [k: string]: unknown;
+}
+
+export interface ChipsResponse {
+  ok: boolean;
+  count: number;
+  chips: Record<string, ChipEntry>;
+  modes?: Array<Record<string, unknown>>;
 }
 
 async function reqJson<T>(url: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(url, {
+  const res = await fetch(apiUrl(url), {
     ...init,
     // headers 必须放在 ...init 之后：否则调用方传的空 init.headers 会把 X-Auth-Token 盖掉
     headers: withAuthHeaders({ 'Content-Type': 'application/json', ...((init?.headers as Record<string, string>) || {}) }),
@@ -226,6 +411,18 @@ export const api = {
   reconnect: (key: string) =>
     reqJson<Record<string, unknown>>(`${sessionPrefix(key)}/reconnect`, { method: 'POST' }),
   getRoomOptions: () => reqJson<RoomOptionsResponse>('/api/room-options'),
+  getCards: () =>
+    reqJson<{ ok: boolean; count: number; cards: Record<string, CardCatalogEntry> }>('/api/cards'),
+  getChips: () => reqJson<ChipsResponse>('/api/chips'),
+  getGame: (key: string) => reqJson<GameViewResponse>(`${sessionPrefix(key)}/game`),
+  getAbilities: () => reqJson<AbilitiesResponse>('/api/abilities'),
+  getHeroes: () => reqJson<HeroesResponse>('/api/heroes'),
+  /** 原始协议：values 必须自带 info.sn（/api/send 不像 /api/act 那样自动补） */
+  sendRaw: (key: string, type: string, values: Record<string, unknown>) =>
+    reqJson<{ ok: boolean; sent?: Record<string, unknown>; error?: string }>(
+      `${sessionPrefix(key)}/send`,
+      { method: 'POST', body: JSON.stringify({ type, values }) },
+    ),
   getRooms: (key: string, mode: string | number = 4) =>
     reqJson<{ ok: boolean; count: number; rooms: LobbyRoomItem[]; error?: string }>(
       `${sessionPrefix(key)}/rooms?mode=${encodeURIComponent(String(mode))}`,
@@ -235,8 +432,6 @@ export const api = {
       method: 'POST',
       body: JSON.stringify(body),
     }),
-  aiViewWeb: (key: string) =>
-    reqJson<WebTurnState & { ok: boolean }>(`${sessionPrefix(key)}/ai/view?format=web`),
   aiHelp: (key: string) =>
     reqJson<{ ok: boolean; help: string; ws: string; webWs: string }>(`${sessionPrefix(key)}/ai/help`),
   aiCmd: (key: string, c: string) =>
@@ -248,166 +443,235 @@ export const api = {
     reqJson<Record<string, unknown>>(`${sessionPrefix(key)}/illegal?limit=${limit}`),
 };
 
-export function useWebGateway(sessionKey: string) {
-  const [wsState, setWsState] = useState<'connecting' | 'open' | 'closed'>('connecting');
-  const [turn, setTurn] = useState<WebTurnState | null>(null);
+// -------------------------------------------------------------------- SSE 对局
+
+/** 日志最多留这么多条：/api/game 每次都回全量，不截会越滚越大 */
+const MAX_LOGS = 320;
+
+function mergeLogs(prev: GameLogEntry[], next: GameLogEntry[]): GameLogEntry[] {
+  if (!next.length) return prev;
+  const seen = new Set(prev.map((x) => `${x.seq ?? ''}|${x.t ?? ''}|${x.msg ?? x.text ?? ''}`));
+  const merged = [...prev];
+  for (const item of next) {
+    const sig = `${item.seq ?? ''}|${item.t ?? ''}|${item.msg ?? item.text ?? ''}`;
+    if (seen.has(sig)) continue;
+    seen.add(sig);
+    merged.push(item);
+  }
+  return merged.slice(-MAX_LOGS);
+}
+
+export interface GameLive {
+  snapshot: GameViewResponse | null;
+  game: GameSnapshot | null;
+  logs: GameLogEntry[];
+  /** connecting=正在建连；open=已收到 hello/ping；closed=断了（自动重连 + 轮询兜底） */
+  sseState: 'connecting' | 'open' | 'closed';
+  lastError: string;
+  busy: boolean;
+  setLastError: (msg: string) => void;
+  /** POST /api/act：高层动作，sn 由网关按 pending 自动补；返回空串 = 成功，否则是失败原因 */
+  act: (body: Record<string, unknown>) => Promise<string>;
+  /** POST /api/send：原始协议，values 必须自带 info.sn；返回空串 = 成功 */
+  sendRaw: (proto: string, values: Record<string, unknown>) => Promise<string>;
+  refresh: () => void;
+}
+
+/**
+ * 人的对局链路：SSE 通知 + HTTP 拉快照 + POST 发动作。
+ *
+ * <p>和 AI 专用（/api/web/ws）的区别：那边推的是网关已经算好的选项 id，
+ * 这里是原始协议 + 完整快照，卡片 / 技能 / 目标全部由页面自己拼
+ * （和旧 Vue 版 PlayView 完全一致）。
+ *
+ * <p>SSE 只告诉「状态变了」（changed 带 changeSeq），真正的数据靠
+ * {@code GET /api/game}；SSE 没通（或 30 秒没消息）时退回 1.2s 轮询，
+ * 保证断线也不会卡死。
+ */
+export function useGameLive(sessionKey: string): GameLive {
+  const [snapshot, setSnapshot] = useState<GameViewResponse | null>(null);
   const [logs, setLogs] = useState<GameLogEntry[]>([]);
-  const [lastWsError, setLastWsError] = useState<string>('');
-  const [roomsResult, setRoomsResult] = useState<{ mode: number; list: LobbyRoomItem[] } | null>(null);
-  const wsRef = useRef<WebSocket | null>(null);
+  const [sseState, setSseState] = useState<'connecting' | 'open' | 'closed'>('connecting');
+  const [lastError, setLastError] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  const keyRef = useRef(sessionKey);
+  const aliveRef = useRef(true);
+  const busyRef = useRef(false);
+  /** SSE 是否处于可用状态（hello/ping 置真，error 置假） */
+  const liveOkRef = useRef(false);
+  /** 最后一次收到 SSE 消息的时间（ping 也算） */
+  const lastAtRef = useRef(0);
+  const debounceRef = useRef<number | undefined>(undefined);
+
+  const refresh = useCallback(async () => {
+    if (!authToken()) return;
+    try {
+      const res = await api.getGame(keyRef.current);
+      if (!aliveRef.current) return;
+      if (res && res.ok) {
+        setSnapshot(res);
+        setLastError('');
+        setLogs((prev) => mergeLogs(prev, res.game?.logs || []));
+      } else {
+        setLastError((res as { error?: string })?.error || '网关无响应：/api/game 没有返回 ok');
+      }
+    } catch (e) {
+      if (!aliveRef.current) return;
+      setLastError(`拉取对局快照失败：${(e as Error)?.message || e}`);
+    }
+  }, []);
 
   useEffect(() => {
-    let alive = true;
-    let retryTimer: number | undefined;
-    let attempt = 0;
+    keyRef.current = sessionKey;
+    aliveRef.current = true;
+    liveOkRef.current = false;
+    lastAtRef.current = 0;
 
-    // 切账号时先拉一次 HTTP 快照，免得等首帧期间空白；没 token 时接口一律 401，不拉
-    if (authToken()) {
-      api.aiViewWeb(sessionKey).then((snap) => {
-        if (!alive || !snap || snap.ok === false) return;
-        setTurn(snap);
-        if (snap.game?.logs?.length) {
-          setLogs(snap.game.logs);
-        } else {
-          setLogs([]);
-        }
-      }).catch(() => {});
+    if (!authToken()) {
+      setSseState('closed');
+      setLastError('未绑定 AuthToken：点右上角「登录」填写');
+      return () => {
+        aliveRef.current = false;
+      };
     }
 
-    const connect = () => {
-      if (!alive) return;
-      // 没 token 连也白连（服务端 4001 踢掉），干脆不建连：页面保持可看
-      if (!authToken()) {
-        setWsState('closed');
-        setLastWsError('未绑定 AuthToken：点右上角「登录」填写');
-        return;
-      }
-      setWsState('connecting');
-      const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-      // 不再有 default 会话：没指定账号就不带 key，由 AuthToken 决定归属
-      const key = sessionKey.trim();
-      const base = `${proto}//${window.location.host}/api/web/ws`;
-      const wsUrl = withAuthQuery(key ? `${base}?key=${encodeURIComponent(key)}` : base);
-      const ws = new WebSocket(wsUrl);
-      wsRef.current = ws;
+    setSseState('connecting');
+    refresh();
 
-      ws.onopen = () => {
-        if (!alive) return;
-        attempt = 0;
-        setWsState('open');
-      };
+    let source: EventSource | null = null;
 
-      ws.onmessage = (ev) => {
-        if (!alive) return;
-        try {
-          const msg = JSON.parse(ev.data) as Record<string, unknown>;
-          const t = String(msg.t || '');
-          if (t === 'auth-required') {
-            // URL 里没带 token（或服务端没拿到）时，用首包补一次
-            const token = authToken();
-            if (token && ws.readyState === WebSocket.OPEN) {
-              ws.send(JSON.stringify({ authToken: token }));
-            } else {
-              setLastWsError('未登录：缺少 AuthToken');
-            }
-            return;
-          }
-          if (t === 'turn') {
-            const nextGame = (msg.game as GameSnapshot | undefined) ?? null;
-            if (nextGame?.logs && nextGame.logs.length > 0) {
-              setLogs((prev) => {
-                const seen = new Set(prev.map((x) => `${x.seq ?? ''}|${x.t ?? ''}|${x.msg ?? x.text ?? ''}`));
-                const merged = [...prev];
-                for (const item of nextGame.logs) {
-                  const sig = `${item.seq ?? ''}|${item.t ?? ''}|${item.msg ?? item.text ?? ''}`;
-                  if (!seen.has(sig)) {
-                    seen.add(sig);
-                    merged.push(item);
-                  }
-                }
-                return merged.slice(-240);
-              });
-            }
-            setTurn({
-              phase: String(msg.phase || ''),
-              connected: Boolean(msg.connected),
-              nick: String(msg.nick || ''),
-              accountId: Number(msg.accountId || 0),
-              roomStateText: String(msg.roomStateText || ''),
-              waiting: Boolean(msg.waiting),
-              note: String(msg.note || ''),
-              options: Array.isArray(msg.options) ? (msg.options as ActionOption[]) : [],
-              errors: Array.isArray(msg.errors) ? (msg.errors as Array<{ err?: number; msg?: string; t?: string }>) : [],
-              game: nextGame,
-            });
-          } else if (t === 'rooms') {
-            setRoomsResult({
-              mode: Number(msg.mode || 4),
-              list: Array.isArray(msg.roomList) ? (msg.roomList as LobbyRoomItem[]) : [],
-            });
-            if (Array.isArray(msg.options)) {
-              setTurn((prev) => (prev ? { ...prev, options: msg.options as ActionOption[] } : prev));
-            }
-          } else if (t === 'error') {
-            setLastWsError(String(msg.error || '操作失败'));
-            if (Array.isArray(msg.options)) {
-              setTurn((prev) => (prev ? { ...prev, options: msg.options as ActionOption[] } : prev));
-            }
-          } else if (t === 'ack' || t === 'ok') {
-            setLastWsError('');
-          }
-        } catch {
-          // ignore malformed keepalive
-        }
-      };
-
-      ws.onclose = () => {
-        if (!alive) return;
-        setWsState('closed');
-        const wait = Math.min(8000, 1000 * Math.pow(1.5, Math.min(attempt++, 5)));
-        retryTimer = window.setTimeout(connect, wait);
-      };
-
-      ws.onerror = () => {
-        ws.close();
+    const open = () => {
+      if (!aliveRef.current || typeof EventSource === 'undefined') return;
+      // EventSource 不能带自定义头，AuthToken 只能挂 query
+      source = new EventSource(withAuthQuery(apiUrl(`${sessionPrefix(sessionKey)}/sse`)));
+      source.addEventListener('hello', () => {
+        if (!aliveRef.current) return;
+        liveOkRef.current = true;
+        lastAtRef.current = Date.now();
+        setSseState('open');
+      });
+      source.addEventListener('changed', () => {
+        if (!aliveRef.current) return;
+        liveOkRef.current = true;
+        lastAtRef.current = Date.now();
+        setSseState('open');
+        // changed 只带变更计数：去抖后拉一次完整快照（连续帧不重复打网关）
+        if (debounceRef.current) window.clearTimeout(debounceRef.current);
+        debounceRef.current = window.setTimeout(() => {
+          debounceRef.current = undefined;
+          refresh();
+        }, 120);
+      });
+      source.addEventListener('ping', () => {
+        if (!aliveRef.current) return;
+        liveOkRef.current = true;
+        lastAtRef.current = Date.now();
+      });
+      source.onerror = () => {
+        if (!aliveRef.current) return;
+        // 浏览器会自己重连；这里只把状态标成 closed，让下面的轮询兜底
+        liveOkRef.current = false;
+        setSseState('closed');
       };
     };
 
-    connect();
+    open();
+
+    let lastPoll = 0;
+    const poll = window.setInterval(() => {
+      if (!aliveRef.current || busyRef.current) return;
+      // SSE 活着就不轮询（服务端 20 秒一个 ping，30 秒没动静当断了）
+      if (liveOkRef.current && Date.now() - lastAtRef.current < 30_000) return;
+      if (Date.now() - lastPoll < 1200) return;
+      lastPoll = Date.now();
+      refresh();
+    }, 400);
 
     return () => {
-      alive = false;
-      if (retryTimer) window.clearTimeout(retryTimer);
-      wsRef.current?.close();
-      wsRef.current = null;
-    };
-  }, [sessionKey]);
-
-  const sendWsCommand = useCallback(
-    (idOrCmd: string) => {
-      setLastWsError('');
-      const ws = wsRef.current;
-      if (ws && ws.readyState === WebSocket.OPEN) {
-        ws.send(JSON.stringify({ id: idOrCmd }));
-        return true;
+      aliveRef.current = false;
+      window.clearInterval(poll);
+      if (debounceRef.current) {
+        window.clearTimeout(debounceRef.current);
+        debounceRef.current = undefined;
       }
-      api.aiCmd(sessionKey, idOrCmd).then((res) => {
-        if (!res.ok) {
-          setLastWsError(String(res.error || '指令执行失败'));
+      if (source) {
+        source.close();
+        source = null;
+      }
+    };
+  }, [sessionKey, refresh]);
+
+  const act = useCallback(
+    async (body: Record<string, unknown>) => {
+      if (busyRef.current) return '上一条动作还在发送中';
+      busyRef.current = true;
+      setBusy(true);
+      setLastError('');
+      try {
+        const res = await api.act(keyRef.current, body);
+        const ok = (res as { ok?: boolean } | null)?.ok;
+        if (ok === false) {
+          const msg = String((res as { error?: string }).error || '动作发送失败');
+          setLastError(msg);
+          return msg;
         }
-      });
-      return false;
+        return '';
+      } catch (e) {
+        const msg = `动作发送失败：${(e as Error)?.message || e}`;
+        setLastError(msg);
+        return msg;
+      } finally {
+        busyRef.current = false;
+        setBusy(false);
+        // 回包后状态会变，但 changed 可能还没到：补拉一次
+        window.setTimeout(() => {
+          if (aliveRef.current) refresh();
+        }, 90);
+      }
     },
-    [sessionKey],
+    [refresh],
+  );
+
+  const sendRaw = useCallback(
+    async (proto: string, values: Record<string, unknown>) => {
+      if (busyRef.current) return '上一条协议还在发送中';
+      busyRef.current = true;
+      setBusy(true);
+      setLastError('');
+      try {
+        const res = await api.sendRaw(keyRef.current, proto, values);
+        if (!res || res.ok === false) {
+          const msg = String(res?.error || `${proto} 发送失败`);
+          setLastError(msg);
+          return msg;
+        }
+        return '';
+      } catch (e) {
+        const msg = `${proto} 发送失败：${(e as Error)?.message || e}`;
+        setLastError(msg);
+        return msg;
+      } finally {
+        busyRef.current = false;
+        setBusy(false);
+        window.setTimeout(() => {
+          if (aliveRef.current) refresh();
+        }, 90);
+      }
+    },
+    [refresh],
   );
 
   return {
-    wsState,
-    turn,
+    snapshot,
+    game: snapshot?.game ?? null,
     logs,
-    lastWsError,
-    setLastWsError,
-    roomsResult,
-    sendWsCommand,
+    sseState,
+    lastError,
+    busy,
+    setLastError,
+    act,
+    sendRaw,
+    refresh,
   };
 }

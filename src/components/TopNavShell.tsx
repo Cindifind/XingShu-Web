@@ -14,6 +14,8 @@ import {
 import { api, type SessionSummary } from '../shared/api';
 import { AuthTokenPanel } from './AuthTokenPanel';
 import { authToken, maskToken } from '../shared/auth';
+import { apiBase } from '../shared/config';
+import { gateHref, playHref } from '../shared/links';
 
 export type NavTab = 'gate' | 'play' | 'preview';
 export type ThemeKind = 'rose' | 'azure' | 'obsidian';
@@ -23,9 +25,10 @@ export interface TopNavShellProps {
   sessionKey: string;
   onSessionChange: (nextKey: string) => void;
   wsState: 'connecting' | 'open' | 'closed';
+  /** 页脚连接文案：对局页 / 开房页都走 SSE（/api/sse），不再连 AI 的 ws；默认 ws */
+  linkKind?: 'ws' | 'sse';
   connectedNick?: string;
   connectedOnline?: boolean;
-  onSendCmd?: (cmd: string) => void;
   children: React.ReactNode;
 }
 
@@ -40,9 +43,9 @@ export const TopNavShell: React.FC<TopNavShellProps> = ({
   sessionKey,
   onSessionChange,
   wsState,
+  linkKind = 'ws',
   connectedNick,
   connectedOnline,
-  onSendCmd,
   children,
 }) => {
   const [theme, setTheme] = useState<ThemeKind>(() => {
@@ -122,28 +125,31 @@ export const TopNavShell: React.FC<TopNavShellProps> = ({
   const runRawCmd = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!rawCmd.trim()) return;
-    if (onSendCmd) {
-      onSendCmd(rawCmd.trim());
-    }
     const res = await api.aiCmd(sessionKey, rawCmd.trim());
     setCmdResult(JSON.stringify(res, null, 2));
   };
 
   const keyParam = sessionKey ? `key=${encodeURIComponent(sessionKey)}` : '';
+  const gateUrl = gateHref(sessionKey);
+  const playUrl = playHref(sessionKey);
+  const previewUrl = playHref(sessionKey, { preview: true });
+
+  // 页脚显示实际请求的网关：同源部署显示当前主机，跨源时显示 config 里配的公网地址
+  const gatewayLabel = apiBase() ? apiBase().replace(/^https?:\/\//, '') : window.location.host;
 
   const wsLabel = !authToken()
     ? '未绑定 AuthToken'
     : wsState === 'open'
-      ? '网关 WS 已连接'
+      ? (linkKind === 'sse' ? '网关 SSE 已连接' : '网关 WS 已连接')
       : wsState === 'connecting'
         ? '网关连接中...'
-        : '网关已断开（自动重连）';
+        : (linkKind === 'sse' ? '网关 SSE 已断开（轮询兜底中）' : '网关已断开（自动重连）');
 
   return (
     <div className="xs-shell">
       <header className="xs-topbar">
         <div className="xs-brand">
-          <a href="/" className="xs-brand-mark" title="返回星枢网页网关">
+          <a href={gateUrl} className="xs-brand-mark" title="返回星枢网页网关">
             <img src="/app/brand/xingshu-mark.svg" alt="星枢" />
           </a>
           <span className="xs-brand-title">星枢</span>
@@ -153,15 +159,15 @@ export const TopNavShell: React.FC<TopNavShellProps> = ({
         </div>
 
         <nav className="xs-nav-pills" aria-label="主导航">
-          <a href={keyParam ? `/?${keyParam}` : '/'} className={`xs-nav-pill ${activeTab === 'gate' ? 'active' : ''}`}>
+          <a href={gateUrl} className={`xs-nav-pill ${activeTab === 'gate' ? 'active' : ''}`}>
             <Server size={14} />
             <span>网关开房</span>
           </a>
-          <a href={keyParam ? `/play?${keyParam}` : '/play'} className={`xs-nav-pill ${activeTab === 'play' ? 'active' : ''}`}>
+          <a href={playUrl} className={`xs-nav-pill ${activeTab === 'play' ? 'active' : ''}`}>
             <Gamepad2 size={14} />
             <span>实时对局</span>
           </a>
-          <a href={keyParam ? `/play?mode=preview&${keyParam}` : '/play?mode=preview'} className={`xs-nav-pill ${activeTab === 'preview' ? 'active' : ''}`}>
+          <a href={previewUrl} className={`xs-nav-pill ${activeTab === 'preview' ? 'active' : ''}`}>
             <MapIcon size={14} />
             <span>地格预览</span>
           </a>
@@ -211,7 +217,7 @@ export const TopNavShell: React.FC<TopNavShellProps> = ({
             {wsLabel}
           </span>
           <span>·</span>
-          <span>端口 :32112 (Java WebServe)</span>
+          <span>接口 {gatewayLabel}</span>
           {connectedNick ? (
             <>
               <span>·</span>
