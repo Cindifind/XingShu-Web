@@ -43,3 +43,14 @@ export function wsUrl(path: string): string {
   }
   return base.replace(/^http/, 'ws') + path
 }
+
+/**
+ * public/ 下的静态资源（brand / catalog / boards / platform-tiles …）。
+ *
+ * <p>跟着 vite base 走：构建到 /app/ 时是 /app/xxx，部署在站点根目录时是 /xxx，
+ * 不用在页面里写死 /app/。
+ */
+export function assetUrl(path: string): string {
+  const base = import.meta.env.BASE_URL || '/'
+  return `${base.replace(/\/+$/, '')}/${path.replace(/^\/+/, '')}`
+}

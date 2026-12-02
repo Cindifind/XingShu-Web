@@ -1,4 +1,5 @@
 import type { ActionOption, GameSnapshot } from './api';
+import { assetUrl } from './config';
 
 export interface OfficialSceneNode {
   id: number;
@@ -149,7 +150,7 @@ let manifestPromise: Promise<AssetManifest | null> | null = null;
 
 export function loadBoardsCatalog(): Promise<BoardsCatalog | null> {
   if (!boardsPromise) {
-    boardsPromise = fetch('/app/boards/replay_boards.json')
+    boardsPromise = fetch(assetUrl('boards/replay_boards.json'))
       .then((r) => (r.ok ? (r.json() as Promise<BoardsCatalog>) : null))
       .catch(() => null);
   }
@@ -158,7 +159,7 @@ export function loadBoardsCatalog(): Promise<BoardsCatalog | null> {
 
 export function loadAssetManifest(): Promise<AssetManifest | null> {
   if (!manifestPromise) {
-    manifestPromise = fetch('/app/boards/asset-manifest.json')
+    manifestPromise = fetch(assetUrl('boards/asset-manifest.json'))
       .then((r) => (r.ok ? (r.json() as Promise<AssetManifest>) : null))
       .catch(() => null);
   }
@@ -168,7 +169,7 @@ export function loadAssetManifest(): Promise<AssetManifest | null> {
 export function heroAvatarUrl(manifest: AssetManifest | null, heroId?: number): string | null {
   if (!manifest || !heroId) return null;
   const img = manifest.heroAvatars[String(heroId)];
-  return img ? `/app/catalog/${img}.webp` : null;
+  return img ? assetUrl(`catalog/${img}.webp`) : null;
 }
 
 export function sceneDisplayName(catalog: BoardsCatalog | null, sceneKey: string): string {

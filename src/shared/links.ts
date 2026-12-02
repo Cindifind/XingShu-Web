@@ -1,8 +1,9 @@
 /**
  * 页面之间跳转的地址。
  *
- * <p>dev（vite base=/app/）页面在 {@code /app/} 下，线上网关则把同一份构建挂在根路径；
- * 这里只按当前 pathname 判断所在目录，不写死 /app，换部署方式也不用改页面。
+ * <p>同一份构建可能挂在两种位置：
+ *  · {@code /app/}（vite base=/app/，Java 网关的 /app/play）——按当前 pathname 判断；
+ *  · 站点根目录（EdgeOne 等静态宿主）——对局页直接用真实的 play.html，避免 /play 被 404。
  */
 function appRoot(): string {
   const p = window.location.pathname;
@@ -20,7 +21,7 @@ export function gateHref(key = ''): string {
   return withKey(`${appRoot()}/`, key);
 }
 
-/** 对局页：/app/ 部署时是 /app/play，根路径部署时是 /play */
+/** 对局页：/app/ 部署时是 /app/play，根目录部署时是真实的 /play.html */
 export function playHref(key = '', opts?: { preview?: boolean; scene?: string }): string {
   const params = new URLSearchParams();
   if (opts?.preview) params.set('mode', 'preview');
@@ -28,5 +29,7 @@ export function playHref(key = '', opts?: { preview?: boolean; scene?: string })
   const k = key.trim();
   if (k) params.set('key', k);
   const q = params.toString();
-  return `${appRoot()}/play${q ? `?${q}` : ''}`;
+  const root = appRoot();
+  const path = root ? `${root}/play` : '/play.html';
+  return `${path}${q ? `?${q}` : ''}`;
 }

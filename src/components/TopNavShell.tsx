@@ -14,7 +14,7 @@ import {
 import { api, type SessionSummary } from '../shared/api';
 import { AuthTokenPanel } from './AuthTokenPanel';
 import { authToken, maskToken } from '../shared/auth';
-import { apiBase } from '../shared/config';
+import { apiBase, assetUrl } from '../shared/config';
 import { gateHref, playHref } from '../shared/links';
 
 export type NavTab = 'gate' | 'play' | 'preview';
@@ -150,7 +150,7 @@ export const TopNavShell: React.FC<TopNavShellProps> = ({
       <header className="xs-topbar">
         <div className="xs-brand">
           <a href={gateUrl} className="xs-brand-mark" title="返回星枢网页网关">
-            <img src="/app/brand/xingshu-mark.svg" alt="星枢" />
+            <img src={assetUrl('brand/xingshu-mark.svg')} alt="星枢" />
           </a>
           <span className="xs-brand-title">星枢</span>
           <span className="xs-brand-pill">

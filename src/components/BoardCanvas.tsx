@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Hash, MapPin, Sparkles } from 'lucide-react';
 import type { ActionOption, GameMonsterSnapshot, GamePlayerSnapshot } from '../shared/api';
+import { assetUrl } from '../shared/config';
 import {
   LAND_FALLBACK_COLORS,
   LAND_ICON_BY_TYPE,
@@ -348,7 +349,7 @@ export const BoardCanvas: React.FC<BoardCanvasProps> = ({
                     <g>
                       <circle cx={cx} cy={cy} r={iconRadius} fill={fallbackFill} />
                       <image
-                        href={`/app/platform-tiles/${iconKey}.webp`}
+                        href={assetUrl(`platform-tiles/${iconKey}.webp`)}
                         x={cx - iconRadius}
                         y={cy - iconRadius}
                         width={iconRadius * 2}

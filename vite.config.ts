@@ -3,6 +3,8 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
+  // Java 网关把构建产物挂在 /app/ 下；部署到站点根目录（EdgeOne 等）时用
+  // `npm run build:root`（= vite build --base=/），资源/图标会改成 /assets、/brand。
   base: '/app/',
   plugins: [react()],
   build: {
