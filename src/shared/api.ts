@@ -503,6 +503,10 @@ export function useGameLive(sessionKey: string): GameLive {
   /** 最后一次收到 SSE 消息的时间（ping 也算） */
   const lastAtRef = useRef(0);
   const debounceRef = useRef<number | undefined>(undefined);
+  /** changed 触发拉取的最小间隔：一回合里 S2C 帧可能连着来，每帧拉一次全量快照太重 */
+  const lastPullRef = useRef(0);
+  /** 被节流推迟的那一次拉取（尾随补拉，保证最后一帧不丢） */
+  const trailingRef = useRef<number | undefined>(undefined);
 
   const refresh = useCallback(async () => {
     if (!authToken()) return;
@@ -521,6 +525,30 @@ export function useGameLive(sessionKey: string): GameLive {
       setLastError(`拉取对局快照失败：${(e as Error)?.message || e}`);
     }
   }, []);
+
+  /**
+   * changed 触发的拉取：最小间隔 500ms。
+   *
+   * <p>服务端每帧 S2C 都会通知一次变更，移动 / 属性 / 战斗常常一回合连推十几帧；
+   * 每帧都拉一遍整份快照（几十 KB）会把网关和带宽打满。节流期间来的变更不丢，
+   * 到点后再补拉一次。
+   */
+  const pullThrottled = useCallback(() => {
+    const MIN_GAP = 500;
+    const now = Date.now();
+    const gap = now - lastPullRef.current;
+    if (gap >= MIN_GAP) {
+      lastPullRef.current = now;
+      void refresh();
+      return;
+    }
+    if (trailingRef.current) return;
+    trailingRef.current = window.setTimeout(() => {
+      trailingRef.current = undefined;
+      lastPullRef.current = Date.now();
+      void refresh();
+    }, MIN_GAP - gap);
+  }, [refresh]);
 
   useEffect(() => {
     keyRef.current = sessionKey;
@@ -560,7 +588,7 @@ export function useGameLive(sessionKey: string): GameLive {
         if (debounceRef.current) window.clearTimeout(debounceRef.current);
         debounceRef.current = window.setTimeout(() => {
           debounceRef.current = undefined;
-          refresh();
+          pullThrottled();
         }, 120);
       });
       source.addEventListener('ping', () => {
@@ -595,12 +623,16 @@ export function useGameLive(sessionKey: string): GameLive {
         window.clearTimeout(debounceRef.current);
         debounceRef.current = undefined;
       }
+      if (trailingRef.current) {
+        window.clearTimeout(trailingRef.current);
+        trailingRef.current = undefined;
+      }
       if (source) {
         source.close();
         source = null;
       }
     };
-  }, [sessionKey, refresh]);
+  }, [sessionKey, refresh, pullThrottled]);
 
   const act = useCallback(
     async (body: Record<string, unknown>) => {
