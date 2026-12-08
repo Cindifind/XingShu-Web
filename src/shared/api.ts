@@ -461,6 +461,18 @@ function mergeLogs(prev: GameLogEntry[], next: GameLogEntry[]): GameLogEntry[] {
   return merged.slice(-MAX_LOGS);
 }
 
+/** changed 事件里的 changeSeq；解析失败返回 0（当作「变了」处理）。 */
+function readChangeSeq(ev: Event): number {
+  try {
+    const raw = (ev as MessageEvent).data;
+    if (!raw) return 0;
+    const n = Number(JSON.parse(raw).changeSeq || 0);
+    return Number.isFinite(n) ? n : 0;
+  } catch {
+    return 0;
+  }
+}
+
 export interface GameLive {
   snapshot: GameViewResponse | null;
   game: GameSnapshot | null;
@@ -507,6 +519,8 @@ export function useGameLive(sessionKey: string): GameLive {
   const lastPullRef = useRef(0);
   /** 被节流推迟的那一次拉取（尾随补拉，保证最后一帧不丢） */
   const trailingRef = useRef<number | undefined>(undefined);
+  /** 已处理过的 changeSeq：服务端重复推同一条时不再白拉一次快照 */
+  const lastChangeSeqRef = useRef(0);
 
   const refresh = useCallback(async () => {
     if (!authToken()) return;
@@ -555,6 +569,7 @@ export function useGameLive(sessionKey: string): GameLive {
     aliveRef.current = true;
     liveOkRef.current = false;
     lastAtRef.current = 0;
+    lastChangeSeqRef.current = 0;
 
     if (!authToken()) {
       setSseState('closed');
@@ -579,11 +594,18 @@ export function useGameLive(sessionKey: string): GameLive {
         lastAtRef.current = Date.now();
         setSseState('open');
       });
-      source.addEventListener('changed', () => {
+      source.addEventListener('changed', (ev) => {
         if (!aliveRef.current) return;
         liveOkRef.current = true;
         lastAtRef.current = Date.now();
         setSseState('open');
+        // changeSeq 没变 = 服务端把同一条变更又推了一遍（去抖合并 / 代理重连），
+        // 不用再拉快照。
+        const changeSeq = readChangeSeq(ev);
+        if (changeSeq > 0) {
+          if (changeSeq === lastChangeSeqRef.current) return;
+          lastChangeSeqRef.current = changeSeq;
+        }
         // changed 只带变更计数：去抖后拉一次完整快照（连续帧不重复打网关）
         if (debounceRef.current) window.clearTimeout(debounceRef.current);
         debounceRef.current = window.setTimeout(() => {
