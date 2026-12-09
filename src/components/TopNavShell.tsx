@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Bot,
   Gamepad2,
@@ -14,7 +14,7 @@ import {
 import { api, type SessionSummary } from '../shared/api';
 import { AuthTokenPanel } from './AuthTokenPanel';
 import { authToken, maskToken } from '../shared/auth';
-import { apiBase, assetUrl } from '../shared/config';
+import { apiBase, assetUrl, wsUrl } from '../shared/config';
 import { gateHref, playHref } from '../shared/links';
 
 export type NavTab = 'gate' | 'play' | 'preview';
@@ -38,6 +38,27 @@ const THEME_LABELS: Record<ThemeKind, string> = {
   obsidian: '暗夜曜石',
 };
 
+type AiWsState = 'idle' | 'connecting' | 'open' | 'closed';
+type AiFrameDir = 'in' | 'out' | 'sys';
+
+interface AiFrame {
+  id: number;
+  dir: AiFrameDir;
+  time: string;
+  kind: string;
+  text: string;
+}
+
+const AI_WS_STATE_LABEL: Record<AiWsState, string> = {
+  idle: '未连接',
+  connecting: '连接中',
+  open: '已连接',
+  closed: '已断开',
+};
+
+/** WS 调试日志最多保留多少帧：turn 帧带全量 context，不截会越滚越卡 */
+const MAX_AI_FRAMES = 200;
+
 export const TopNavShell: React.FC<TopNavShellProps> = ({
   activeTab,
   sessionKey,
@@ -53,7 +74,8 @@ export const TopNavShell: React.FC<TopNavShellProps> = ({
     return saved && saved in THEME_LABELS ? saved : 'rose';
   });
   const [showAuthModal, setShowAuthModal] = useState(false);
-  const [showAiModal, setShowAiModal] = useState(false);
+  /** AI 调试是整页页签，不是弹窗 */
+  const [aiTabOpen, setAiTabOpen] = useState(false);
 
   const [sessions, setSessions] = useState<SessionSummary[]>([]);
   const [tokenPreview, setTokenPreview] = useState<string>(() => authToken());
@@ -61,7 +83,18 @@ export const TopNavShell: React.FC<TopNavShellProps> = ({
   const [aiHelpText, setAiHelpText] = useState('');
   const [illegalJson, setIllegalJson] = useState('');
   const [rawCmd, setRawCmd] = useState('');
-  const [cmdResult, setCmdResult] = useState('');
+  const [aiWsState, setAiWsState] = useState<AiWsState>('idle');
+  const [aiFrames, setAiFrames] = useState<AiFrame[]>([]);
+
+  const aiWsRef = useRef<WebSocket | null>(null);
+  const aiRetryRef = useRef<number | undefined>(undefined);
+  const aiModalOpenRef = useRef(false);
+  const aiFrameIdRef = useRef(0);
+  const aiLogBoxRef = useRef<HTMLDivElement | null>(null);
+  /** 日志区是否贴底：用户上翻查看历史时不强行拉回底部 */
+  const aiStickBottomRef = useRef(true);
+  /** 最新的连接函数：onclose 里的自动重连要拿到当前 sessionKey / token */
+  const connectAiWsRef = useRef<() => void>(() => {});
 
   useEffect(() => {
     document.documentElement.setAttribute('data-xs-theme', theme);
@@ -103,8 +136,167 @@ export const TopNavShell: React.FC<TopNavShellProps> = ({
     setTheme((prev) => order[(order.indexOf(prev) + 1) % order.length]);
   };
 
-  const openAiDrawer = async () => {
-    setShowAiModal(true);
+  const appendAiFrame = (dir: AiFrameDir, kind: string, text: string) => {
+    const time = new Date().toLocaleTimeString('zh-CN', { hour12: false });
+    setAiFrames((prev) => {
+      const next = [...prev, { id: ++aiFrameIdRef.current, dir, time, kind, text }];
+      return next.length > MAX_AI_FRAMES ? next.slice(-MAX_AI_FRAMES) : next;
+    });
+  };
+
+  /**
+   * 打开调试弹窗即连 /api/ai/ws：token 挂 query（浏览器 WebSocket 设不了自定义头），
+   * 会话 key 可省略，由服务端按 token 归属解析。
+   */
+  const connectAiWs = () => {
+    if (!aiModalOpenRef.current) return;
+    const existing = aiWsRef.current;
+    if (existing && (existing.readyState === WebSocket.CONNECTING || existing.readyState === WebSocket.OPEN)) {
+      return;
+    }
+    window.clearTimeout(aiRetryRef.current);
+    const token = authToken();
+    if (!token) {
+      setAiWsState('idle');
+      appendAiFrame('sys', 'auth', '未绑定 AuthToken：先点右上角「登录」填写后再试');
+      return;
+    }
+    const params = new URLSearchParams();
+    if (sessionKey) params.set('key', sessionKey);
+    params.set('authToken', token);
+    let sock: WebSocket;
+    try {
+      sock = new WebSocket(wsUrl(`/api/ai/ws?${params.toString()}`));
+    } catch (err) {
+      setAiWsState('closed');
+      appendAiFrame('sys', 'error', `无法建立连接：${(err as Error)?.message || err}`);
+      return;
+    }
+    aiWsRef.current = sock;
+    setAiWsState('connecting');
+    appendAiFrame(
+      'sys',
+      'connect',
+      `连接 /api/ai/ws${sessionKey ? `?key=${encodeURIComponent(sessionKey)}` : ''}`,
+    );
+
+    sock.onopen = () => {
+      if (aiWsRef.current !== sock) return;
+      setAiWsState('open');
+      appendAiFrame('sys', 'open', 'WebSocket 已连接');
+    };
+    sock.onmessage = (ev) => {
+      if (aiWsRef.current !== sock) return;
+      const text = typeof ev.data === 'string' ? ev.data : '[binary frame]';
+      let kind = 'raw';
+      try {
+        const frame = JSON.parse(text) as { t?: unknown; help?: unknown };
+        kind = typeof frame.t === 'string' ? frame.t : 'json';
+        // hello 帧自带完整指令说明，直接填到下方折叠区
+        if (frame.t === 'hello' && typeof frame.help === 'string') setAiHelpText(frame.help);
+      } catch {
+        // 非 JSON 原样展示
+      }
+      appendAiFrame('in', kind, text);
+    };
+    sock.onerror = () => {
+      if (aiWsRef.current !== sock) return;
+      appendAiFrame('sys', 'error', 'WebSocket 传输错误');
+    };
+    sock.onclose = (ev) => {
+      if (aiWsRef.current !== sock) return;
+      aiWsRef.current = null;
+      setAiWsState('closed');
+      appendAiFrame('sys', 'close', `连接已断开（code=${ev.code}${ev.reason ? `，${ev.reason}` : ''}）`);
+      // 4001/4003 = token 无效或账号不匹配，重连也没用；其余弹窗还开着就 3 秒后再试
+      const authFailed = ev.code === 4001 || ev.code === 4003;
+      if (aiModalOpenRef.current && !authFailed) {
+        aiRetryRef.current = window.setTimeout(() => connectAiWsRef.current(), 3000);
+      }
+    };
+  };
+  connectAiWsRef.current = connectAiWs;
+
+  // 打开 AI 页签即建连；切回其他页签 / 切会话时主动断开（onclose 置空，避免触发自动重连）
+  useEffect(() => {
+    if (!aiTabOpen) return;
+    aiModalOpenRef.current = true;
+    // StrictMode 下 effect 会 mount→cleanup→mount，延时一拍避免白连一次
+    const timer = window.setTimeout(() => connectAiWsRef.current(), 0);
+    return () => {
+      window.clearTimeout(timer);
+      window.clearTimeout(aiRetryRef.current);
+      aiModalOpenRef.current = false;
+      const sock = aiWsRef.current;
+      aiWsRef.current = null;
+      if (sock) {
+        sock.onopen = null;
+        sock.onmessage = null;
+        sock.onerror = null;
+        sock.onclose = null;
+        try {
+          sock.close();
+        } catch {
+          // 已经断开
+        }
+      }
+      setAiWsState('idle');
+    };
+  }, [aiTabOpen, sessionKey]);
+
+  // 贴底跟随：只有用户已经滚到接近底部时新帧才自动滚动，上翻查历史不被打断
+  const handleAiLogScroll = () => {
+    const box = aiLogBoxRef.current;
+    if (!box) return;
+    aiStickBottomRef.current = box.scrollHeight - box.scrollTop - box.clientHeight < 40;
+  };
+
+  // 切到 AI 页签时重新贴底
+  useEffect(() => {
+    if (aiTabOpen) aiStickBottomRef.current = true;
+  }, [aiTabOpen]);
+
+  useEffect(() => {
+    const box = aiLogBoxRef.current;
+    if (box && aiStickBottomRef.current) box.scrollTop = box.scrollHeight;
+  }, [aiFrames, aiTabOpen]);
+
+  /** 手动重连：先舍掉旧连接（回调置空，不触发自动重连），再建新连接 */
+  const reconnectAiWs = () => {
+    const sock = aiWsRef.current;
+    aiWsRef.current = null;
+    if (sock) {
+      sock.onopen = null;
+      sock.onmessage = null;
+      sock.onerror = null;
+      sock.onclose = null;
+      try {
+        sock.close();
+      } catch {
+        // 已经断开
+      }
+    }
+    connectAiWsRef.current();
+  };
+
+  const sendAiCmd = (e: React.FormEvent) => {
+    e.preventDefault();
+    const cmd = rawCmd.trim();
+    if (!cmd) return;
+    const sock = aiWsRef.current;
+    if (!sock || sock.readyState !== WebSocket.OPEN) {
+      appendAiFrame('sys', 'error', 'WS 未连接，指令未发送（可点「重连」）');
+      return;
+    }
+    sock.send(cmd);
+    appendAiFrame('out', 'cmd', cmd);
+    setRawCmd('');
+    // 刚发完指令，拉回底部看回执
+    aiStickBottomRef.current = true;
+  };
+
+  const openAiTab = async () => {
+    setAiTabOpen(true);
     if (!authToken()) {
       setAiHelpText('未绑定 AuthToken：点右上角「登录」填写后再试。');
       setIllegalJson('');
@@ -122,14 +314,8 @@ export const TopNavShell: React.FC<TopNavShellProps> = ({
     }
   };
 
-  const runRawCmd = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!rawCmd.trim()) return;
-    const res = await api.aiCmd(sessionKey, rawCmd.trim());
-    setCmdResult(JSON.stringify(res, null, 2));
-  };
-
   const keyParam = sessionKey ? `key=${encodeURIComponent(sessionKey)}` : '';
+  const aiWsAddr = `/api/ai/ws${keyParam ? `?${keyParam}` : ''}`;
   const gateUrl = gateHref(sessionKey);
   const playUrl = playHref(sessionKey);
   const previewUrl = playHref(sessionKey, { preview: true });
@@ -146,7 +332,7 @@ export const TopNavShell: React.FC<TopNavShellProps> = ({
         : (linkKind === 'sse' ? '网关 SSE 已断开（轮询兜底中）' : '网关已断开（自动重连）');
 
   return (
-    <div className="xs-shell">
+    <div className={`xs-shell${aiTabOpen ? ' xs-shell-ai' : ''}`}>
       <header className="xs-topbar">
         <div className="xs-brand">
           <a href={gateUrl} className="xs-brand-mark" title="返回星枢网页网关">
@@ -154,7 +340,7 @@ export const TopNavShell: React.FC<TopNavShellProps> = ({
           </a>
           <span className="xs-brand-title">星枢</span>
           <span className="xs-brand-pill">
-            {activeTab === 'gate' ? '网页开房' : activeTab === 'play' ? '实时棋盘' : '地格预览'}
+            {aiTabOpen ? 'AI 调试' : activeTab === 'gate' ? '网页开房' : activeTab === 'play' ? '实时棋盘' : '地格预览'}
           </span>
         </div>
 
@@ -171,7 +357,11 @@ export const TopNavShell: React.FC<TopNavShellProps> = ({
             <MapIcon size={14} />
             <span>地格预览</span>
           </a>
-          <button type="button" className="xs-nav-pill" onClick={openAiDrawer}>
+          <button
+            type="button"
+            className={`xs-nav-pill ${aiTabOpen ? 'active' : ''}`}
+            onClick={openAiTab}
+          >
             <Bot size={14} />
             <span>AI 协议调试</span>
           </button>
@@ -208,7 +398,90 @@ export const TopNavShell: React.FC<TopNavShellProps> = ({
         </div>
       </header>
 
-      <main className="xs-main">{children}</main>
+      <main className="xs-main">
+        {aiTabOpen ? (
+          <section className="xs-card xs-ai-page">
+            <div className="xs-card-header" style={{ marginBottom: 0 }}>
+              <div className="xs-card-title">
+                <Terminal size={16} />
+                <span>AI 协议与网关调试</span>
+                <span className="xs-ws-addr">{aiWsAddr}</span>
+                <span
+                  className={`xs-dot ${
+                    aiWsState === 'open' ? 'ok' : aiWsState === 'connecting' ? 'warn' : 'off'
+                  }`}
+                />
+                <span className="xs-badge">{AI_WS_STATE_LABEL[aiWsState]}</span>
+              </div>
+              <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+                <button type="button" className="xs-btn xs-btn-sm" onClick={reconnectAiWs}>
+                  <RefreshCw size={12} />
+                  重连
+                </button>
+                <button type="button" className="xs-btn xs-btn-sm" onClick={() => setAiFrames([])}>
+                  <Trash2 size={12} />
+                  清空
+                </button>
+              </div>
+            </div>
+
+            <div className="xs-ws-log" ref={aiLogBoxRef} onScroll={handleAiLogScroll}>
+              {aiFrames.length === 0 && <div className="xs-ws-empty">等待 WS 推送…</div>}
+              {aiFrames.map((frame) => (
+                <div key={frame.id} className={`xs-ws-line ${frame.dir}`}>
+                  <div className="xs-ws-meta">
+                    <span className="xs-ws-dir">
+                      {frame.dir === 'in' ? '←' : frame.dir === 'out' ? '→' : '·'}
+                    </span>
+                    <span>{frame.time}</span>
+                    <span className={`xs-ws-kind ${frame.kind === 'error' ? 'bad' : ''}`}>
+                      {frame.kind}
+                    </span>
+                    {frame.dir !== 'sys' && <span className="xs-ws-size">{frame.text.length}B</span>}
+                  </div>
+                  {frame.dir === 'sys' ? (
+                    <div className={`xs-ws-sys ${frame.kind === 'error' ? 'bad' : ''}`}>{frame.text}</div>
+                  ) : (
+                    <pre className="xs-ws-body">{frame.text}</pre>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            <form onSubmit={sendAiCmd} className="xs-ws-form" style={{ marginTop: 0 }}>
+              <input
+                className="xs-input"
+                placeholder="输入指令，例如 help / rooms:4 / mk:4:82017 / mv:15（回车发送）"
+                value={rawCmd}
+                onChange={(e) => setRawCmd(e.target.value)}
+                spellCheck={false}
+                autoComplete="off"
+              />
+              <button
+                type="submit"
+                className="xs-btn xs-btn-primary"
+                disabled={aiWsState !== 'open' || !rawCmd.trim()}
+              >
+                发送
+              </button>
+            </form>
+
+            <div className="xs-ai-more">
+              <details className="xs-ws-more">
+                <summary>AI 指令说明（/api/ai/help，hello 帧同步）</summary>
+                <pre className="xs-code" style={{ maxHeight: 220 }}>{aiHelpText || '加载中...'}</pre>
+              </details>
+
+              <details className="xs-ws-more">
+                <summary>最近非法/异常操作记录（/api/illegal）</summary>
+                <pre className="xs-code" style={{ maxHeight: 160 }}>{illegalJson || '无'}</pre>
+              </details>
+            </div>
+          </section>
+        ) : (
+          children
+        )}
+      </main>
 
       <footer className="xs-statusbar">
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -326,47 +599,6 @@ export const TopNavShell: React.FC<TopNavShellProps> = ({
         </div>
       )}
 
-      {showAiModal && (
-        <div className="xs-modal-backdrop" onClick={() => setShowAiModal(false)}>
-          <div className="xs-modal" onClick={(e) => e.stopPropagation()}>
-            <div className="xs-card-header">
-              <div className="xs-card-title">
-                <Terminal size={16} />
-                <span>AI 协议与网关调试（ws://.../api/ai/ws{keyParam ? `?${keyParam}` : ''}）</span>
-              </div>
-              <button type="button" className="xs-btn xs-btn-sm" onClick={() => setShowAiModal(false)}>
-                <X size={14} />
-                关闭
-              </button>
-            </div>
-
-            <form onSubmit={runRawCmd} style={{ display: 'flex', gap: 8, marginBottom: 10 }}>
-              <input
-                className="xs-input"
-                placeholder="输入指令，例如 help / rooms:4 / mk:4:82017 / mv:15"
-                value={rawCmd}
-                onChange={(e) => setRawCmd(e.target.value)}
-              />
-              <button type="submit" className="xs-btn xs-btn-primary">
-                发送指令
-              </button>
-            </form>
-
-            {cmdResult && (
-              <div style={{ marginBottom: 12 }}>
-                <div className="xs-section-label">执行结果</div>
-                <pre className="xs-code">{cmdResult}</pre>
-              </div>
-            )}
-
-            <div className="xs-section-label">AI 指令说明 (/api/ai/help)</div>
-            <pre className="xs-code" style={{ maxHeight: 220 }}>{aiHelpText || '加载中...'}</pre>
-
-            <div className="xs-section-label">最近非法/异常操作记录 (/api/illegal)</div>
-            <pre className="xs-code" style={{ maxHeight: 160 }}>{illegalJson || '无'}</pre>
-          </div>
-        </div>
-      )}
     </div>
   );
 };

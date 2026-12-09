@@ -1118,6 +1118,200 @@ select {
   white-space: pre-wrap;
 }
 
+/* ---------------- AI 调试页签：整页视图 + WS 帧流 ---------------- */
+/* AI 页签锁定一屏高：日志区内部滚动，推送再多也不把页面越撑越长 */
+.xs-shell-ai {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.xs-shell-ai .xs-topbar,
+.xs-shell-ai .xs-statusbar {
+  flex-shrink: 0;
+}
+
+.xs-shell-ai .xs-main {
+  min-height: 0;
+}
+
+.xs-ai-page {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+}
+
+/* 标题 / 输入行 / 折叠区不参与收缩，剩余高度全部给日志区 */
+.xs-ai-page > .xs-card-header,
+.xs-ai-page > .xs-ws-form,
+.xs-ai-page > .xs-ai-more {
+  flex-shrink: 0;
+}
+
+.xs-ai-page .xs-card-header {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.xs-ai-page .xs-card-title {
+  flex-wrap: wrap;
+}
+
+.xs-ai-page .xs-ws-log {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+}
+
+.xs-ai-more {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+  max-height: 45vh;
+  overflow-y: auto;
+}
+
+@media (max-width: 1080px) {
+  .xs-ai-more {
+    grid-template-columns: 1fr;
+  }
+}
+
+.xs-ws-addr {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--xs-2);
+  word-break: break-all;
+}
+
+.xs-ws-log {
+  max-height: 320px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.24) transparent;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #18181b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.xs-ws-log::-webkit-scrollbar {
+  width: 8px;
+}
+
+.xs-ws-log::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+}
+
+.xs-ws-log::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.xs-ws-empty {
+  color: #71717a;
+}
+
+.xs-ws-line {
+  margin-bottom: 8px;
+}
+
+.xs-ws-line:last-child {
+  margin-bottom: 0;
+}
+
+.xs-ws-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #a1a1aa;
+  font-size: 11px;
+}
+
+.xs-ws-dir {
+  font-weight: 900;
+  color: #71717a;
+}
+
+.xs-ws-line.in .xs-ws-dir {
+  color: #4ade80;
+}
+
+.xs-ws-line.out .xs-ws-dir {
+  color: #60a5fa;
+}
+
+.xs-ws-kind {
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #d4d4d8;
+}
+
+.xs-ws-kind.bad {
+  background: rgba(248, 113, 113, 0.18);
+  color: #fca5a5;
+}
+
+.xs-ws-size {
+  color: #52525b;
+}
+
+.xs-ws-body {
+  margin: 3px 0 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  white-space: pre-wrap;
+  word-break: break-all;
+  color: #e4e4e7;
+}
+
+.xs-ws-sys {
+  margin-top: 2px;
+  color: #a1a1aa;
+  word-break: break-all;
+}
+
+.xs-ws-line.sys .xs-ws-sys {
+  color: #71717a;
+}
+
+.xs-ws-sys.bad,
+.xs-ws-line.sys .xs-ws-sys.bad {
+  color: #fca5a5;
+}
+
+.xs-ws-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.xs-ws-more {
+  margin-top: 10px;
+}
+
+.xs-ws-more > summary {
+  padding: 4px 0;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--xs-muted);
+  cursor: pointer;
+}
+
+.xs-ws-more[open] > summary {
+  margin-bottom: 6px;
+}
+
 @media (max-width: 1080px) {
   .xs-gate-grid,
   .xs-play-grid {
