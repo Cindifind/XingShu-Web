@@ -3,9 +3,10 @@ import {
   Bot,
   Gamepad2,
   Map as MapIcon,
-  Palette,
+  Moon,
   RefreshCw,
   Server,
+  Sun,
   Terminal,
   Trash2,
   UserCheck,
@@ -18,7 +19,7 @@ import { apiBase, assetUrl, wsUrl } from '../shared/config';
 import { gateHref, playHref } from '../shared/links';
 
 export type NavTab = 'gate' | 'play' | 'preview';
-export type ThemeKind = 'rose' | 'azure' | 'obsidian';
+export type ThemeKind = 'light' | 'twilight';
 
 export interface TopNavShellProps {
   activeTab: NavTab;
@@ -33,10 +34,21 @@ export interface TopNavShellProps {
 }
 
 const THEME_LABELS: Record<ThemeKind, string> = {
-  rose: '星樱粉',
-  azure: '星海蓝',
-  obsidian: '暗夜曜石',
+  light: '昼印白',
+  twilight: '暮星夜',
 };
+
+function loadInitialTheme(): ThemeKind {
+  try {
+    const saved = localStorage.getItem('xs_atelier_theme');
+    if (saved === 'light' || saved === 'twilight') return saved;
+    const legacy = localStorage.getItem('xs_web_theme');
+    if (legacy === 'obsidian') return 'twilight';
+  } catch {
+    // ignore
+  }
+  return 'light';
+}
 
 type AiWsState = 'idle' | 'connecting' | 'open' | 'closed';
 type AiFrameDir = 'in' | 'out' | 'sys';
@@ -69,10 +81,8 @@ export const TopNavShell: React.FC<TopNavShellProps> = ({
   connectedOnline,
   children,
 }) => {
-  const [theme, setTheme] = useState<ThemeKind>(() => {
-    const saved = localStorage.getItem('xs_web_theme') as ThemeKind | null;
-    return saved && saved in THEME_LABELS ? saved : 'rose';
-  });
+  const [theme, setTheme] = useState<ThemeKind>(loadInitialTheme);
+  const scrollFillRef = useRef<HTMLDivElement | null>(null);
   const [showAuthModal, setShowAuthModal] = useState(false);
   /** AI 调试是整页页签，不是弹窗 */
   const [aiTabOpen, setAiTabOpen] = useState(false);
@@ -97,9 +107,28 @@ export const TopNavShell: React.FC<TopNavShellProps> = ({
   const connectAiWsRef = useRef<() => void>(() => {});
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-xs-theme', theme);
-    localStorage.setItem('xs_web_theme', theme);
+    document.documentElement.setAttribute('data-atelier-theme', theme);
+    document.documentElement.setAttribute('data-xs-theme', theme === 'twilight' ? 'obsidian' : 'rose');
+    try {
+      localStorage.setItem('xs_atelier_theme', theme);
+    } catch {
+      // ignore
+    }
   }, [theme]);
+
+  useEffect(() => {
+    const updateRail = () => {
+      const fill = scrollFillRef.current;
+      if (!fill) return;
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, (window.scrollY / max) * 100));
+      fill.style.width = `${pct.toFixed(1)}%`;
+    };
+    window.addEventListener('scroll', updateRail, { passive: true });
+    updateRail();
+    return () => window.removeEventListener('scroll', updateRail);
+  }, []);
 
   const refreshSessions = async () => {
     // 没 token 时 /api/sessions 必然 401，干脆不请求（保存 / 换绑 token 会重载页面）
@@ -132,8 +161,7 @@ export const TopNavShell: React.FC<TopNavShellProps> = ({
   }, []);
 
   const cycleTheme = () => {
-    const order: ThemeKind[] = ['rose', 'azure', 'obsidian'];
-    setTheme((prev) => order[(order.indexOf(prev) + 1) % order.length]);
+    setTheme((prev) => (prev === 'light' ? 'twilight' : 'light'));
   };
 
   const appendAiFrame = (dir: AiFrameDir, kind: string, text: string) => {
@@ -332,71 +360,97 @@ export const TopNavShell: React.FC<TopNavShellProps> = ({
         : (linkKind === 'sse' ? '网关 SSE 已断开（轮询兜底中）' : '网关已断开（自动重连）');
 
   return (
-    <div className={`xs-shell${aiTabOpen ? ' xs-shell-ai' : ''}`}>
-      <header className="xs-topbar">
-        <div className="xs-brand">
-          <a href={gateUrl} className="xs-brand-mark" title="返回星枢网页网关">
-            <img src={assetUrl('brand/xingshu-mark.svg')} alt="星枢" />
-          </a>
-          <span className="xs-brand-title">星枢</span>
-          <span className="xs-brand-pill">
-            {aiTabOpen ? 'AI 调试' : activeTab === 'gate' ? '网页开房' : activeTab === 'play' ? '实时棋盘' : '地格预览'}
-          </span>
-        </div>
+    <div className={`xs-shell${aiTabOpen ? ' xs-shell-ai' : ''}`} data-atelier-theme={theme}>
+      <div className="xs-scroll-rail" aria-hidden="true">
+        <div className="xs-scroll-fill" ref={scrollFillRef} />
+      </div>
 
-        <nav className="xs-nav-pills" aria-label="主导航">
-          <a href={gateUrl} className={`xs-nav-pill ${activeTab === 'gate' ? 'active' : ''}`}>
-            <Server size={14} />
-            <span>网关开房</span>
-          </a>
-          <a href={playUrl} className={`xs-nav-pill ${activeTab === 'play' ? 'active' : ''}`}>
-            <Gamepad2 size={14} />
-            <span>实时对局</span>
-          </a>
-          <a href={previewUrl} className={`xs-nav-pill ${activeTab === 'preview' ? 'active' : ''}`}>
-            <MapIcon size={14} />
-            <span>地格预览</span>
-          </a>
-          <button
-            type="button"
-            className={`xs-nav-pill ${aiTabOpen ? 'active' : ''}`}
-            onClick={openAiTab}
-          >
-            <Bot size={14} />
-            <span>AI 协议调试</span>
-          </button>
-        </nav>
+      <div className="xs-topbar-wrap">
+        <header className="xs-topbar">
+          <div className="xs-nav-left">
+            <a href={gateUrl} className="xs-brand" title="返回星枢工坊网页网关">
+              <div className="xs-brand-mark" aria-hidden="true">
+                <img src={assetUrl('brand/xingshu.svg')} alt="" />
+              </div>
+              <div className="xs-brand-text">
+                <div className="xs-brand-row">
+                  <span className="xs-brand-title">星枢工坊</span>
+                  <span className="xs-brand-pill">ATELIER</span>
+                </div>
+                <span className="xs-brand-sub">
+                  {aiTabOpen
+                    ? 'AI PROTOCOL · WS STREAM'
+                    : activeTab === 'gate'
+                      ? 'WEB GATEWAY · CONSOLE'
+                      : activeTab === 'play'
+                        ? 'LIVE BOARD · TACTICAL'
+                        : 'BOARD ATLAS · 28 MAPS'}
+                </span>
+              </div>
+            </a>
 
-        <div className="xs-topbar-right">
-          <button
-            type="button"
-            className="xs-top-chip"
-            onClick={() => {
-              setTokenPreview(authToken());
-              refreshSessions();
-              setShowAuthModal(true);
-            }}
-            title="切换或登录游戏账号会话"
-          >
-            <span className={`xs-dot ${connectedOnline ? 'ok' : wsState === 'open' ? 'warn' : 'off'}`} />
-            <UserCheck size={13} />
-            <span>
-              {connectedNick
-                ? `${connectedNick} (${sessionKey})`
-                : sessionKey
-                  ? `会话: ${sessionKey}`
-                  : tokenPreview
-                    ? `已绑定 ${maskToken(tokenPreview)}`
-                    : '登录'}
-            </span>
-          </button>
+            <nav className="xs-nav-pills" aria-label="主导航">
+              <a href={gateUrl} className={`xs-nav-pill ${activeTab === 'gate' && !aiTabOpen ? 'active' : ''}`}>
+                <Server size={14} />
+                <span>网关开房</span>
+              </a>
+              <a href={playUrl} className={`xs-nav-pill ${activeTab === 'play' && !aiTabOpen ? 'active' : ''}`}>
+                <Gamepad2 size={14} />
+                <span>实时对局</span>
+              </a>
+              <a href={previewUrl} className={`xs-nav-pill ${activeTab === 'preview' && !aiTabOpen ? 'active' : ''}`}>
+                <MapIcon size={14} />
+                <span>地格预览</span>
+              </a>
+              <button
+                type="button"
+                className={`xs-nav-pill ${aiTabOpen ? 'active' : ''}`}
+                onClick={openAiTab}
+              >
+                <Bot size={14} />
+                <span>AI 协议调试</span>
+              </button>
+            </nav>
+          </div>
 
-          <button type="button" className="xs-top-chip" onClick={cycleTheme} title="切换主题配色">
-            <Palette size={13} />
-            <span>{THEME_LABELS[theme]}</span>
-          </button>
-        </div>
-      </header>
+          <div className="xs-topbar-right">
+            <button
+              type="button"
+              className="xs-top-chip"
+              onClick={() => {
+                setTokenPreview(authToken());
+                refreshSessions();
+                setShowAuthModal(true);
+              }}
+              title="切换或登录游戏账号会话"
+            >
+              <span className={`xs-dot ${connectedOnline ? 'ok' : wsState === 'open' ? 'warn' : 'off'}`} />
+              <UserCheck size={13} />
+              <span>
+                {connectedNick
+                  ? `${connectedNick} (${sessionKey})`
+                  : sessionKey
+                    ? `会话: ${sessionKey}`
+                    : tokenPreview
+                      ? `已绑定 ${maskToken(tokenPreview)}`
+                      : '登录'}
+              </span>
+            </button>
+
+            <div className="xs-utility-group">
+              <button
+                type="button"
+                className="xs-utility-btn"
+                onClick={cycleTheme}
+                title={theme === 'light' ? '切换至暮星夜（暗色）' : '切换至昼印白（亮色）'}
+                aria-label={theme === 'light' ? '切换至暮星夜' : '切换至昼印白'}
+              >
+                {theme === 'light' ? <Moon size={15} /> : <Sun size={15} />}
+              </button>
+            </div>
+          </div>
+        </header>
+      </div>
 
       <main className="xs-main">
         {aiTabOpen ? (

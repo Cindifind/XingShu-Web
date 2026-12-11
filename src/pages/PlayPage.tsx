@@ -90,7 +90,7 @@ const DEMO_PLAYERS: GamePlayerSnapshot[] = [
     id: 1002,
     slot: 1,
     heroId: 102,
-    heroName: '阿尔',
+    heroName: '芬妮',
     nodeId: 8,
     hp: 9,
     maxHp: 9,
@@ -108,14 +108,14 @@ const DEMO_PLAYERS: GamePlayerSnapshot[] = [
   {
     id: 1003,
     slot: 2,
-    heroId: 107,
-    heroName: '娜蒂斯',
+    heroId: 307,
+    heroName: '二阶堂希罗',
     nodeId: 18,
-    hp: 9,
-    maxHp: 9,
+    hp: 10,
+    maxHp: 10,
     star: 0,
     gold: 12,
-    attack: 1,
+    attack: 2,
     defense: 1,
     hand: [
       { id: 9, name: '以毒攻毒' },
@@ -127,8 +127,8 @@ const DEMO_PLAYERS: GamePlayerSnapshot[] = [
   {
     id: 1004,
     slot: 3,
-    heroId: 109,
-    heroName: '星魅琉华',
+    heroId: 308,
+    heroName: '樱羽艾玛',
     nodeId: 28,
     hp: 9,
     maxHp: 9,
@@ -145,9 +145,11 @@ const DEMO_PLAYERS: GamePlayerSnapshot[] = [
   },
 ];
 
-/** 描述里的 Unity 富文本标记（[color=#94FF46]+1[/color]）原样显示会露标签 */
+/** 描述里的 Unity 富文本标记（[color=#94FF46]、[Astral=Buff:...]、<img...>）原样显示会露标签 */
 function cleanDesc(text?: string): string {
-  return String(text || '').replace(/\[\/?color[^\]]*\]/gi, '');
+  return String(text || '')
+    .replace(/\[\/?(?:color|Astral)[^\]]*\]/gi, '')
+    .replace(/<img[^>]*>/gi, '');
 }
 
 /** 战斗牌的消耗：CardInfo.battleCost，卡表没这个字段时退回普通 cost */

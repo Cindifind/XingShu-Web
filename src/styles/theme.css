@@ -1,68 +1,127 @@
-:root {
-  --xs-1: #432334;
-  --xs-2: #b93262;
-  --xs-3: #d9467a;
-  --xs-4: #f472a8;
-  --xs-5: #f8b4d0;
-  --xs-6: #fde0ec;
-  --xs-7: #feeaf2;
-  --xs-8: #fff3f8;
-  --xs-3-rgb: 217, 70, 122;
-  --xs-title-start: #cf3d71;
-  --xs-title-end: #ea6196;
-  --xs-bg-canvas: linear-gradient(155deg, #fff8fb 0%, #fceef4 52%, #fffafc 100%);
-  --xs-card-bg: rgba(255, 255, 255, 0.96);
+/* ==========================================================================
+   星枢工坊 · 网页协议网关 & 实时棋盘
+   Aligned with XingShu Workshop · Celestial Print Atelier Edition (`.atelier-root`)
+   ========================================================================== */
+
+:root,
+[data-atelier-theme='light'] {
+  --at-bg: #f7f8fb;
+  --at-bg-subtle: #f1f3f8;
+  --at-well: #eef1f7;
+  --at-surface: #ffffff;
+  --at-surface-elevated: #ffffff;
+  --at-glass: rgba(247, 248, 251, 0.86);
+  --at-ink: #111827;
+  --at-ink-secondary: #4b566b;
+  --at-ink-muted: #7c879c;
+  --at-border: rgba(17, 24, 39, 0.088);
+  --at-border-strong: rgba(17, 24, 39, 0.16);
+  --at-bevel-top: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --at-rose: #c82d5c;
+  --at-rose-hover: #af224e;
+  --at-rose-soft: rgba(200, 45, 92, 0.095);
+  --at-cobalt: #2d52b8;
+  --at-cobalt-soft: rgba(45, 82, 184, 0.095);
+  --at-gold: #b97812;
+  --at-gold-soft: rgba(185, 120, 18, 0.105);
+  --at-mint: #158f68;
+  --at-mint-soft: rgba(21, 143, 104, 0.105);
+  --at-danger: #dc2626;
+  --at-danger-soft: rgba(220, 38, 38, 0.095);
+  --at-shadow-card: 0 1px 2px rgba(17, 24, 39, 0.035), 0 8px 24px -14px rgba(17, 24, 39, 0.075);
+  --at-ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --at-board-bg: #f3f5fa;
+  --at-board-grid: rgba(17, 24, 39, 0.065);
+  --at-track-outer: #3e4656;
+  --at-track-inner: #636c7e;
+  --at-tile-fill: #5c6374;
+  --at-tile-active: #3f485e;
+  --at-tile-stroke: #ffffff;
+
+  --xs-1: #111827;
+  --xs-2: #af224e;
+  --xs-3: #c82d5c;
+  --xs-4: #2d52b8;
+  --xs-5: rgba(17, 24, 39, 0.16);
+  --xs-6: rgba(200, 45, 92, 0.12);
+  --xs-7: #eef1f7;
+  --xs-8: #f1f3f8;
+  --xs-3-rgb: 200, 45, 92;
+  --xs-title-start: #c82d5c;
+  --xs-title-end: #af224e;
+  --xs-bg-canvas: #f7f8fb;
+  --xs-card-bg: #ffffff;
   --xs-card-hover: #ffffff;
-  --xs-ink: #263040;
-  --xs-muted: #647082;
-  --xs-border: rgba(67, 35, 52, 0.11);
-  --xs-card-shadow: 0 2px 10px rgba(96, 28, 56, 0.06), 0 1px 2px rgba(96, 28, 56, 0.04);
+  --xs-ink: #111827;
+  --xs-muted: #4b566b;
+  --xs-border: rgba(17, 24, 39, 0.088);
+  --xs-card-shadow: var(--at-bevel-top), var(--at-shadow-card);
   --xs-radius-lg: 16px;
-  --xs-radius-md: 12px;
-  --xs-radius-sm: 9px;
-  --xs-green: #10b981;
-  --xs-amber: #f59e0b;
-  --xs-red: #ef4444;
-  --xs-blue: #2563eb;
-  --xs-purple: #7c3aed;
+  --xs-radius-md: 11px;
+  --xs-radius-sm: 8px;
+  --xs-green: #158f68;
+  --xs-amber: #b97812;
+  --xs-red: #dc2626;
+  --xs-blue: #2d52b8;
+  --xs-purple: #6d28d9;
+  color-scheme: light;
 }
 
-[data-xs-theme='azure'] {
-  --xs-1: #1f2f46;
-  --xs-2: #1d4ed8;
-  --xs-3: #2563eb;
-  --xs-4: #60a5fa;
-  --xs-5: #bfdbfe;
-  --xs-6: #dbeafe;
-  --xs-7: #eff6ff;
-  --xs-8: #f8fbff;
-  --xs-3-rgb: 37, 99, 235;
-  --xs-title-start: #1d4ed8;
-  --xs-title-end: #3b82f6;
-  --xs-bg-canvas: linear-gradient(155deg, #f5f9ff 0%, #eaf2ff 55%, #f9fbff 100%);
-  --xs-border: rgba(31, 47, 70, 0.11);
-  --xs-card-shadow: 0 2px 10px rgba(29, 78, 216, 0.07), 0 1px 2px rgba(29, 78, 216, 0.04);
-}
-
+[data-atelier-theme='twilight'],
 [data-xs-theme='obsidian'] {
-  --xs-1: #f8fafc;
-  --xs-2: #f472b6;
-  --xs-3: #ec4899;
-  --xs-4: #f9a8d4;
-  --xs-5: #502238;
-  --xs-6: #3a1a29;
-  --xs-7: #271520;
-  --xs-8: #1c1219;
-  --xs-3-rgb: 236, 72, 153;
-  --xs-title-start: #231622;
-  --xs-title-end: #3b1c31;
-  --xs-bg-canvas: linear-gradient(160deg, #12131a 0%, #191520 55%, #111319 100%);
-  --xs-card-bg: rgba(28, 26, 36, 0.94);
-  --xs-card-hover: #242130;
-  --xs-ink: #f1f5f9;
-  --xs-muted: #94a3b8;
-  --xs-border: rgba(255, 255, 255, 0.1);
-  --xs-card-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+  --at-bg: #11151f;
+  --at-bg-subtle: #161c29;
+  --at-well: #1b2232;
+  --at-surface: #181f2e;
+  --at-surface-elevated: #1e2638;
+  --at-glass: rgba(17, 21, 31, 0.86);
+  --at-ink: #eef2fa;
+  --at-ink-secondary: #a6b2ca;
+  --at-ink-muted: #7a87a3;
+  --at-border: rgba(226, 232, 240, 0.1);
+  --at-border-strong: rgba(226, 232, 240, 0.19);
+  --at-bevel-top: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  --at-rose: #f05d88;
+  --at-rose-hover: #f5779d;
+  --at-rose-soft: rgba(240, 93, 136, 0.155);
+  --at-cobalt: #7d9eff;
+  --at-cobalt-soft: rgba(125, 158, 255, 0.155);
+  --at-gold: #e8b44c;
+  --at-gold-soft: rgba(232, 180, 76, 0.155);
+  --at-mint: #3dc699;
+  --at-mint-soft: rgba(61, 198, 153, 0.155);
+  --at-danger: #f87171;
+  --at-danger-soft: rgba(248, 113, 113, 0.16);
+  --at-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28), 0 12px 30px -14px rgba(0, 0, 0, 0.44);
+
+  --at-board-bg: #121826;
+  --at-board-grid: rgba(226, 232, 240, 0.06);
+  --at-track-outer: #262f42;
+  --at-track-inner: #3a4660;
+  --at-tile-fill: #2c3549;
+  --at-tile-active: #394664;
+  --at-tile-stroke: rgba(238, 242, 250, 0.72);
+
+  --xs-1: #eef2fa;
+  --xs-2: #f5779d;
+  --xs-3: #f05d88;
+  --xs-4: #7d9eff;
+  --xs-5: rgba(226, 232, 240, 0.19);
+  --xs-6: rgba(240, 93, 136, 0.16);
+  --xs-7: #1b2232;
+  --xs-8: #161c29;
+  --xs-3-rgb: 240, 93, 136;
+  --xs-title-start: #f05d88;
+  --xs-title-end: #d9467a;
+  --xs-bg-canvas: #11151f;
+  --xs-card-bg: #181f2e;
+  --xs-card-hover: #1e2638;
+  --xs-ink: #eef2fa;
+  --xs-muted: #a6b2ca;
+  --xs-border: rgba(226, 232, 240, 0.1);
+  --xs-card-shadow: var(--at-bevel-top), var(--at-shadow-card);
+  color-scheme: dark;
 }
 
 * {
@@ -75,10 +134,32 @@ body,
   margin: 0;
   padding: 0;
   min-height: 100%;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  color: var(--xs-ink);
-  background: var(--xs-bg-canvas);
+  font-family:
+    'Plus Jakarta Sans',
+    'PingFang SC',
+    'HarmonyOS Sans SC',
+    'Microsoft YaHei UI',
+    'Noto Sans SC',
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  color: var(--at-ink);
+  background-color: var(--at-bg);
+  background-image:
+    radial-gradient(
+      ellipse 68% 42% at 14% -6%,
+      color-mix(in srgb, var(--at-rose) 5.5%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 56% 38% at 88% 4%,
+      color-mix(in srgb, var(--at-cobalt) 5%, transparent),
+      transparent 60%
+    );
+  background-attachment: fixed;
   font-variant-numeric: tabular-nums;
+  overflow-x: clip;
+  transition: background-color 0.3s var(--at-ease-expo), color 0.22s ease;
 }
 
 a {
@@ -93,154 +174,252 @@ select {
   color: inherit;
 }
 
+.xs-scroll-rail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 99;
+  pointer-events: none;
+}
+
+.xs-scroll-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--at-rose);
+  transform-origin: left center;
+  transition: width 0.08s linear;
+}
+
 .xs-shell {
-  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
 
-/* 顶部星枢渐变标题栏（对齐 Hub 星樱粉） */
+/* 顶部星枢工坊悬浮磨砂命令栏（Atelier Stitch Frosted Command Dock） */
+.xs-topbar-wrap {
+  position: sticky;
+  top: 10px;
+  z-index: 60;
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 12px 20px 0;
+}
+
 .xs-topbar {
-  height: 54px;
-  padding: 0 18px;
+  height: 60px;
+  padding: 0 14px;
+  border-radius: 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  background: linear-gradient(95deg, var(--xs-title-start) 0%, var(--xs-title-end) 100%);
-  color: #ffffff;
-  box-shadow: 0 2px 10px rgba(157, 36, 81, 0.22);
-  position: sticky;
-  top: 0;
-  z-index: 40;
+  gap: 12px;
+  background: var(--at-glass);
+  backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  color: var(--at-ink);
+  border: 1px solid var(--at-border);
+  box-shadow: var(--at-bevel-top), var(--at-shadow-card);
 }
 
-.xs-brand {
+.xs-nav-left {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
   min-width: 0;
 }
 
-.xs-brand-mark {
-  width: 26px;
-  height: 26px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.18);
-  padding: 3px;
-  display: flex;
+.xs-brand {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
+  gap: 10px;
+  min-width: 0;
   flex-shrink: 0;
 }
 
+.xs-brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--at-surface);
+  border: 1px solid var(--at-border);
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
 .xs-brand-mark img {
-  width: 100%;
-  height: 100%;
+  width: 28px;
+  height: 28px;
   display: block;
+}
+
+.xs-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.12;
+}
+
+.xs-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .xs-brand-title {
   font-size: 15px;
   font-weight: 800;
-  letter-spacing: 0.2px;
+  letter-spacing: -0.02em;
   white-space: nowrap;
+  color: var(--at-ink);
 }
 
 .xs-brand-pill {
-  padding: 3px 10px;
-  border-radius: 999px;
-  font-size: 12px;
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 10px;
   font-weight: 700;
-  background: rgba(255, 255, 255, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  color: #ffffff;
+  letter-spacing: 0.06em;
+  background: var(--at-well);
+  border: 1px solid var(--at-border);
+  color: var(--at-ink-muted);
   white-space: nowrap;
 }
 
-/* 中央磨砂胶囊导航 */
+.xs-brand-sub {
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: var(--at-ink-muted);
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+/* 中央磨砂胶囊导航（Atelier Well Pill Bar） */
 .xs-nav-pills {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   padding: 4px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  backdrop-filter: blur(8px);
+  background: var(--at-well);
+  border: 1px solid var(--at-border);
 }
 
 .xs-nav-pill {
+  height: 30px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 14px;
+  padding: 0 13px;
   border-radius: 999px;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.9);
-  border: none;
+  font-size: 12.6px;
+  font-weight: 600;
+  color: var(--at-ink-secondary);
+  border: 1px solid transparent;
   background: transparent;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
   white-space: nowrap;
 }
 
 .xs-nav-pill:hover {
-  background: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
+  color: var(--at-ink);
 }
 
 .xs-nav-pill.active {
-  background: #ffffff;
-  color: var(--xs-2);
-  box-shadow: 0 2px 8px rgba(67, 35, 52, 0.18);
+  background: var(--at-surface);
+  color: var(--at-ink);
+  border-color: var(--at-border);
+  box-shadow: 0 1px 3px rgba(17, 24, 39, 0.06);
+  font-weight: 700;
 }
 
 .xs-topbar-right {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .xs-top-chip {
+  height: 34px;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
+  gap: 7px;
+  padding: 0 12px;
   border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
-  background: rgba(255, 255, 255, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  color: #ffffff;
+  font-size: 12.2px;
+  font-weight: 600;
+  background: var(--at-surface);
+  border: 1px solid var(--at-border);
+  color: var(--at-ink);
   cursor: pointer;
   white-space: nowrap;
+  transition: border-color 0.16s ease, box-shadow 0.18s ease;
 }
 
 .xs-top-chip:hover {
-  background: rgba(255, 255, 255, 0.28);
+  border-color: var(--at-border-strong);
+  box-shadow: 0 2px 8px rgba(17, 24, 39, 0.06);
+}
+
+.xs-utility-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--at-well);
+  border: 1px solid var(--at-border);
+}
+
+.xs-utility-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--at-ink-secondary);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  transition: color 0.16s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.xs-utility-btn:hover {
+  color: var(--at-ink);
+  background: var(--at-surface);
+  border-color: var(--at-border);
 }
 
 .xs-dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   display: inline-block;
   flex-shrink: 0;
 }
 
 .xs-dot.ok {
-  background: #34d399;
-  box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.28);
+  background: var(--at-mint);
+  box-shadow: 0 0 0 3px var(--at-mint-soft);
 }
 
 .xs-dot.warn {
-  background: #fbbf24;
+  background: var(--at-gold);
+  box-shadow: 0 0 0 3px var(--at-gold-soft);
 }
 
 .xs-dot.off {
-  background: #94a3b8;
+  background: var(--at-danger);
+  box-shadow: 0 0 0 3px var(--at-danger-soft);
 }
 
 /* 主体容器 */
@@ -389,20 +568,16 @@ select {
 
 /* 底部状态栏（对齐 Hub 左下连接状态 + 右下主题版本） */
 .xs-statusbar {
-  height: 30px;
-  padding: 0 18px;
+  height: 32px;
+  padding: 0 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   font-size: 11.5px;
-  color: var(--xs-muted);
-  border-top: 1px solid var(--xs-border);
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(6px);
-}
-
-[data-xs-theme='obsidian'] .xs-statusbar {
-  background: rgba(18, 19, 26, 0.85);
+  color: var(--at-ink-muted);
+  border-top: 1px solid var(--at-border);
+  background: var(--at-glass);
+  backdrop-filter: blur(12px);
 }
 
 /* 开房网关页双栏布局（对齐截图 1） */
@@ -1699,4 +1874,28 @@ select {
 [data-xs-theme='obsidian'] .xs-act-json {
   background: rgba(255, 255, 255, 0.04);
   color: var(--xs-ink);
+}
+
+@media (max-width: 820px) {
+  .xs-topbar-wrap {
+    padding: 8px 12px 0;
+    top: 4px;
+  }
+  .xs-topbar {
+    height: auto;
+    padding: 10px 12px;
+    flex-wrap: wrap;
+    border-radius: 14px;
+  }
+  .xs-nav-left {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .xs-nav-pills {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    overflow-x: auto;
+  }
 }

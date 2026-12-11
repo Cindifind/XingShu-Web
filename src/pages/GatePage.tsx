@@ -42,11 +42,12 @@ const UPGRADES = [
 
 const PREVIEW_SHORTCUTS = [
   { scene: 'Map_024', label: '森秋幻境 (56格)' },
-  { scene: 'Map_023', label: '异变图书馆' },
-  { scene: 'Map_016', label: '水乡古镇' },
-  { scene: 'Map_012', label: '御魂庆典' },
-  { scene: 'Map_003', label: '游乐园' },
-  { scene: 'Map_005', label: '樱花小镇' },
+  { scene: 'Map_010', label: '水乡古镇 (56格)' },
+  { scene: 'Map_023', label: '异变图书馆 (42格)' },
+  { scene: 'Map_008', label: '御魂庆典 (65格)' },
+  { scene: 'Map_012', label: '魔法学院 (48格)' },
+  { scene: 'Map_016', label: '幽魂暗巷 (42格)' },
+  { scene: 'Map_005', label: '樱花小镇 (81格)' },
 ];
 
 export const GatePage: React.FC = () => {

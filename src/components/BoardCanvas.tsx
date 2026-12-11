@@ -224,10 +224,10 @@ export const BoardCanvas: React.FC<BoardCanvasProps> = ({
           {isOfficialGrid && (
             <g aria-hidden="true">
               {geometry.gridLinesX.map((gx, i) => (
-                <line key={`gx-${i}`} x1={gx} y1={0} x2={gx} y2={geometry.vbH} stroke="#e7ebf2" strokeWidth={1} />
+                <line key={`gx-${i}`} x1={gx} y1={0} x2={gx} y2={geometry.vbH} stroke="var(--at-board-grid)" strokeWidth={1} />
               ))}
               {geometry.gridLinesY.map((gy, i) => (
-                <line key={`gy-${i}`} x1={0} y1={gy} x2={geometry.vbW} y2={gy} stroke="#e7ebf2" strokeWidth={1} />
+                <line key={`gy-${i}`} x1={0} y1={gy} x2={geometry.vbW} y2={gy} stroke="var(--at-board-grid)" strokeWidth={1} />
               ))}
             </g>
           )}
@@ -241,8 +241,8 @@ export const BoardCanvas: React.FC<BoardCanvasProps> = ({
               if (isOfficialGrid) {
                 return (
                   <g key={`e-${u}-${v}`}>
-                    <line x1={p1.cx} y1={p1.cy} x2={p2.cx} y2={p2.cy} stroke="#4b5160" strokeWidth={19} strokeLinecap="round" />
-                    <line x1={p1.cx} y1={p1.cy} x2={p2.cx} y2={p2.cy} stroke="#6d7382" strokeWidth={14} strokeLinecap="round" />
+                    <line x1={p1.cx} y1={p1.cy} x2={p2.cx} y2={p2.cy} stroke="var(--at-track-outer)" strokeWidth={19} strokeLinecap="round" />
+                    <line x1={p1.cx} y1={p1.cy} x2={p2.cx} y2={p2.cy} stroke="var(--at-track-inner)" strokeWidth={14} strokeLinecap="round" />
                   </g>
                 );
               }
@@ -253,7 +253,7 @@ export const BoardCanvas: React.FC<BoardCanvasProps> = ({
                   y1={p1.cy}
                   x2={p2.cx}
                   y2={p2.cy}
-                  stroke="#cbd5e1"
+                  stroke="var(--at-border-strong)"
                   strokeWidth={3}
                   strokeLinecap="round"
                 />
@@ -311,8 +311,8 @@ export const BoardCanvas: React.FC<BoardCanvasProps> = ({
                     width={geometry.tileSize}
                     height={geometry.tileSize}
                     rx={9}
-                    fill={isActorTile ? '#4d5568' : '#656a78'}
-                    stroke={nodeOpt ? '#ec4899' : isSelected ? '#f97316' : isActorTile ? '#6366f1' : '#ffffff'}
+                    fill={isActorTile ? 'var(--at-tile-active)' : 'var(--at-tile-fill)'}
+                    stroke={nodeOpt ? 'var(--at-rose)' : isSelected ? 'var(--at-gold)' : isActorTile ? 'var(--at-cobalt)' : 'var(--at-tile-stroke)'}
                     strokeWidth={nodeOpt ? 3.8 : isSelected ? 3.4 : isActorTile ? 3 : 2.2}
                     className={nodeOpt ? 'xs-tile-actionable' : undefined}
                   />
