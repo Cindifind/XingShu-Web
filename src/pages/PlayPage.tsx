@@ -1,9 +1,15 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Activity, Play, RefreshCw, Send, Swords, Users } from 'lucide-react';
+import { Activity, Crosshair, Play, RefreshCw, Send, Swords, Terminal, Users } from 'lucide-react';
 import { BoardCanvas, heroTitle } from '../components/BoardCanvas';
 import { TopNavShell } from '../components/TopNavShell';
-import { CardDock, type DockCard, type DockSkill, type HeldCast } from '../components/CardDock';
-import { TurnActions, type MainAction, type QuickAction } from '../components/TurnActions';
+import {
+  CardDock,
+  type DockCard,
+  type DockSkill,
+  type HeldCast,
+  type TargetCandidateChip,
+} from '../components/CardDock';
+import type { MainAction, QuickAction } from '../components/TurnActions';
 import { PendingPanel } from '../components/PendingPanel';
 import { RoomPhasePanel } from '../components/RoomPhasePanel';
 import {
@@ -395,6 +401,25 @@ export const PlayPage: React.FC = () => {
   const [pick, setPick] = useState<AbilitySelection>({ targets: [], targetNodes: [] });
   const [directionBreak, setDirectionBreak] = useState(false);
   const [moveArmed, setMoveArmed] = useState(-1);
+  const [debugOpen, setDebugOpen] = useState(false);
+  const [quickCast, setQuickCast] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('xs_quick_cast') !== '0';
+    } catch {
+      return true;
+    }
+  });
+  const toggleQuickCast = useCallback(() => {
+    setQuickCast((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem('xs_quick_cast', next ? '1' : '0');
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  }, []);
 
   const pickedUnits = pick.targets;
   const pickedNodes = pick.targetNodes;
@@ -454,6 +479,7 @@ export const PlayPage: React.FC = () => {
         return {
           sid,
           name: skillNameOf(sid) || `技能 #${sid}`,
+          description: cleanDesc(ab?.desc),
           max,
           left,
           active: activeId === sid,
@@ -554,6 +580,17 @@ export const PlayPage: React.FC = () => {
         toast(pickWhy(ab, units));
         return;
       }
+      // 单目标一键直出：点中唯一合法单位或地块时直接发出，省去折返再点「打出」
+      const isSingleUnit = wantsUnit && !wantsNode && ab.units!.min === 1 && ab.units!.max === 1 && allowed.length === 1;
+      const isSingleNode = wantsNode && !wantsUnit && ab.nodes!.min === 1 && ab.nodes!.max === 1 && nodeOk;
+      if (quickCast && isSingleUnit) {
+        releaseSelected({ targets: [allowed[0].id], targetNodes: [] });
+        return;
+      }
+      if (quickCast && isSingleNode) {
+        releaseSelected({ targets: [], targetNodes: [node] });
+        return;
+      }
       // 同时满足地块和单位就两块都收；只满足一边就只收那一边
       toggleNodeTargets(node, allowed.map((u) => u.id), nodeOk);
       return;
@@ -596,14 +633,15 @@ export const PlayPage: React.FC = () => {
    * <p>三份目标都带上：单位 targetIds + 地块 targetNodeIds + 建筑槽位
    * targetBuildingGuids，读哪份由服务端决定，空数组不会序列化。
    */
-  function releaseSelected() {
+  function releaseSelected(overridePick?: AbilitySelection) {
     if (!liveGame) return;
+    const usePick = overridePick ?? pick;
     if (heldCard) {
       if (battleView) { playBattleCard(heldCard); return; }
       const ab = abilityOfCard(abilities, heldCard.cardId);
-      const chk = abilityCheck(ab, liveGame, pve, myId, pick);
+      const chk = abilityCheck(ab, liveGame, pve, myId, usePick);
       if (!chk.ok) { toast(chk.reason); return; }
-      const t = resolveTargets(ab, liveGame, pve, myId, pick);
+      const t = resolveTargets(ab, liveGame, pve, myId, usePick);
       act({
         action: 'useEffectCard',
         cardId: Number(heldCard.cardId || 0),
@@ -620,9 +658,9 @@ export const PlayPage: React.FC = () => {
     }
     if (heldSkillRow) {
       const ab = abilityOfSkill(abilities, heldSkillRow.sid);
-      const chk = abilityCheck(ab, liveGame, pve, myId, pick);
+      const chk = abilityCheck(ab, liveGame, pve, myId, usePick);
       if (!chk.ok) { toast(chk.reason); return; }
-      const t = resolveTargets(ab, liveGame, pve, myId, pick);
+      const t = resolveTargets(ab, liveGame, pve, myId, usePick);
       act({
         action: 'useEffectCard',
         skillId: heldSkillRow.sid,
@@ -688,9 +726,10 @@ export const PlayPage: React.FC = () => {
         const playable = canBattlePlay && afford;
         return {
           uid,
+          cardId: Number(c.cardId || 0),
           name: c.name || cardNameOf(c.cardId) || `卡 #${c.cardId ?? uid}`,
           cost,
-          description: cleanDesc(c.description),
+          description: cleanDesc(c.description) || cleanDesc(cardTable?.[String(c.cardId || '')]?.description),
           cardType: cardTypeOf(c.cardId),
           temp: Boolean(c.temp),
           playable,
@@ -707,6 +746,7 @@ export const PlayPage: React.FC = () => {
         const reason = !castOpen ? '现在不是用牌窗口：等服务端下发 UseEffectCardC2S' : why;
         return {
           uid,
+          cardId: Number(c.cardId || 0),
           name: c.name || cardNameOf(c.cardId) || `卡 #${c.cardId ?? uid}`,
           cost: Number(c.cost || 0),
           description: cleanDesc(c.description) || cleanDesc(cardTable?.[String(c.cardId || '')]?.description),
@@ -717,6 +757,92 @@ export const PlayPage: React.FC = () => {
           needsTarget: Boolean(ab && ((ab.units && ab.units.max !== 0) || ab.nodes)),
         };
       });
+
+  const isSingleTargetAb = Boolean(
+    activeAb &&
+      activeAb.use === 'normal' &&
+      ((activeAb.units && activeAb.units.min === 1 && activeAb.units.max === 1 && !activeAb.nodes) ||
+        (activeAb.nodes && activeAb.nodes.min === 1 && activeAb.nodes.max === 1 && (!activeAb.units || activeAb.units.max === 0))),
+  );
+
+  // 快捷目标候选胶囊（与棋盘点击、右侧角色卡片 1:1 同步）
+  const targetCandidates: TargetCandidateChip[] = useMemo(() => {
+    if (!activeAb || activeAb.use !== 'normal' || !liveGame) return [];
+    const out: TargetCandidateChip[] = [];
+    const wantsUnit = Boolean(activeAb.units) && activeAb.units!.max !== 0;
+    const wantsNode = Boolean(activeAb.nodes);
+    if (wantsUnit) {
+      for (const p of liveGame.players || []) {
+        if (!legalUnitIds.has(p.id)) continue;
+        const slotNum = typeof p.slot === 'number' ? p.slot + 1 : 1;
+        const hName = heroTitle(manifest, p.heroId, p.heroName || p.nick);
+        const isSelf = p.id === myId;
+        out.push({
+          kind: 'unit',
+          id: p.id,
+          label: `P${slotNum} ${hName}${isSelf ? ' (我)' : ''}`,
+          sub: `HP ${p.hp ?? '?'}/${p.maxHp ?? '?'} · #${p.nodeId ?? 0}`,
+          picked: pickedUnits.includes(p.id),
+          tone: isSelf ? 'self' : 'player',
+        });
+      }
+      for (const m of liveGame.monsters || []) {
+        if (!legalUnitIds.has(m.id)) continue;
+        out.push({
+          kind: 'unit',
+          id: m.id,
+          label: `${m.name || '怪物'}`,
+          sub: `HP ${m.hp ?? '?'}/${m.maxHp ?? '?'} · #${m.nodeId ?? 0}`,
+          picked: pickedUnits.includes(m.id),
+          tone: 'monster',
+        });
+      }
+    }
+    if (wantsNode) {
+      const nodeLabelMap = new Map<number, string>();
+      for (const bn of board?.nodes || []) nodeLabelMap.set(bn.id, bn.label);
+      const sortedNodes = Array.from(legalNodeIds).sort((a, b) => a - b);
+      for (const nid of sortedNodes.slice(0, 14)) {
+        const lbl = nodeLabelMap.get(nid) || '';
+        out.push({
+          kind: 'node',
+          id: nid,
+          label: `格 #${nid}`,
+          sub: lbl && lbl !== '普通格' ? lbl : undefined,
+          picked: pickedNodes.includes(nid),
+          tone: 'node',
+        });
+      }
+    }
+    return out;
+  }, [activeAb, liveGame, legalUnitIds, legalNodeIds, pickedUnits, pickedNodes, manifest, myId, board]);
+
+  const handlePickTargetCandidate = (cand: TargetCandidateChip) => {
+    if (busy) return;
+    if (cand.kind === 'unit') {
+      if (quickCast && isSingleTargetAb) {
+        releaseSelected({ targets: [cand.id], targetNodes: [] });
+        return;
+      }
+      setPick((prev) => ({
+        ...prev,
+        targets: prev.targets.includes(cand.id)
+          ? prev.targets.filter((x) => x !== cand.id)
+          : [...prev.targets, cand.id],
+      }));
+    } else {
+      if (quickCast && isSingleTargetAb) {
+        releaseSelected({ targets: [], targetNodes: [cand.id] });
+        return;
+      }
+      setPick((prev) => ({
+        ...prev,
+        targetNodes: prev.targetNodes.includes(cand.id)
+          ? prev.targetNodes.filter((x) => x !== cand.id)
+          : [...prev.targetNodes, cand.id],
+      }));
+    }
+  };
 
   const held: HeldCast | null = (() => {
     if (heldCard && !battleView) {
@@ -731,6 +857,7 @@ export const PlayPage: React.FC = () => {
         reason: chk.reason,
         targetNames: pickedUnits.map(unitNameOf),
         targetNodes: pickedNodes,
+        singleTarget: isSingleTargetAb,
       };
     }
     if (heldCard && battleView) {
@@ -747,6 +874,7 @@ export const PlayPage: React.FC = () => {
           : `点数不够：这张牌要 ${cost} 点，只剩 ${battlePointLeft} 点`,
         targetNames: [],
         targetNodes: [],
+        singleTarget: false,
       };
     }
     if (heldSkillRow) {
@@ -761,6 +889,7 @@ export const PlayPage: React.FC = () => {
         reason: noSkill ? '本回合禁放技能' : chk.reason,
         targetNames: pickedUnits.map(unitNameOf),
         targetNodes: pickedNodes,
+        singleTarget: isSingleTargetAb,
       };
     }
     return null;
@@ -879,6 +1008,25 @@ export const PlayPage: React.FC = () => {
       out.push({ key: 'point', label: `上报点数 ${p}`, icon: '点', tone: 'main', run: () => act({ action: 'throwDiceResult', point: p }) });
     }
     if (has('MoveAgainC2S')) out.push({ key: 'again', label: '再走一次', icon: '行', tone: 'main', run: () => act({ action: 'moveAgain' }) });
+    if (movePending && moveCands.length > 0) {
+      const nodeLabelMap = new Map<number, string>();
+      for (const bn of board?.nodes || []) nodeLabelMap.set(bn.id, bn.label);
+      for (const nid of moveCands) {
+        const lbl = nodeLabelMap.get(nid);
+        out.push({
+          key: `mv-${nid}`,
+          label: `走格 #${nid}${lbl && lbl !== '普通格' ? ` · ${lbl}` : ''}`,
+          icon: '走',
+          tone: 'main',
+          sub: `${movePending.name} direction=${nid}`,
+          run: () =>
+            act({
+              action: movePending.name === 'ChoiceDirectionC2S' ? 'choiceDirection' : 'move',
+              direction: nid,
+            }),
+        });
+      }
+    }
     if (has('UseEffectCardC2S') && !heldCard && !heldSkillRow && !battleView) {
       out.push({ key: 'skip', label: '结束用牌', icon: '牌', tone: 'ghost', sub: 'UseEffectCardC2S{cardId:0}', run: () => act({ action: 'useEffectCard', cardId: 0 }) });
     }
@@ -980,6 +1128,37 @@ export const PlayPage: React.FC = () => {
     ? `${board?.mapTitle || '森秋幻境'} · 演示模式`
     : `${liveGame?.mapName || '等待进入对局'}${liveGame?.modeName ? ` · ${liveGame.modeName}` : ''}`;
 
+  // 用牌 / 掷骰 / 移动 / 战斗出牌已由底部宽屏操作坞和棋盘原生承接，右侧不再弹出冗余提示框；
+  // 只有商店、遗物、选卡、弃牌、应战、事件等真正需要选项面板的待处理协议才在右侧置顶展开。
+  const DOCK_HANDLED_PROTOS = new Set([
+    'UseEffectCardC2S',
+    'ThrowDiceC2S',
+    'MoveC2S',
+    'ChoiceDirectionC2S',
+    'BattleUseCardC2S',
+  ]);
+  const modalActions = myActions.filter((a) => !DOCK_HANDLED_PROTOS.has(String(a.name || '')));
+  const aimingBoard = Boolean(!isPreviewMode && (movePending || (activeAb && activeAb.use === 'normal' && nodeActionMap.size > 0)));
+  const selectedNodeSet = useMemo(() => new Set(pickedNodes), [pickedNodes]);
+  const selectedUnitSet = useMemo(() => new Set(pickedUnits), [pickedUnits]);
+
+  // 键盘快捷键：Esc 放下当前举起卡牌/技能；Space 触发主行动
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.key === 'Escape' && (heldCardUid || heldSkillId)) {
+        e.preventDefault();
+        clearSelection();
+      } else if (e.key === ' ' && main.ready && !busy) {
+        e.preventDefault();
+        main.run();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [heldCardUid, heldSkillId, clearSelection, main, busy]);
+
   return (
     <TopNavShell
       activeTab={isPreviewMode && !hasLiveBoard ? 'preview' : 'play'}
@@ -991,7 +1170,7 @@ export const PlayPage: React.FC = () => {
       connectedOnline={live.snapshot?.connected}
     >
       <div className="xs-play-grid">
-        {/* 左主区：官方地格棋盘 */}
+        {/* 左主舞台：官方地格棋盘 + 紧贴下方的宽屏一体化手牌/目标/主行动坞 */}
         <div className="xs-stack">
           <BoardCanvas
             board={board}
@@ -1001,6 +1180,9 @@ export const PlayPage: React.FC = () => {
             myPlayerId={isPreviewMode ? demoPlayers[0].id : liveGame?.myPlayerId}
             lastMove={isPreviewMode ? demoLastMove : liveGame?.lastMove}
             actionableByNode={nodeActionMap}
+            aiming={aimingBoard}
+            selectedNodeIds={selectedNodeSet}
+            selectedUnitIds={selectedUnitSet}
             manifest={manifest}
             sceneOptions={sceneOptions}
             selectedPreviewScene={previewScene}
@@ -1012,48 +1194,108 @@ export const PlayPage: React.FC = () => {
             }}
             isPreviewMode={isPreviewMode}
           />
+
+          {/* 宽屏一体化手牌 / 技能 / 选目标 / 主行动坞（紧贴棋盘下方，一屏直达） */}
+          {(inMatch || isPreviewMode) && (
+            <section className="xs-card xs-dock-card">
+              <CardDock
+                cards={isPreviewMode ? [] : dockCards}
+                skills={isPreviewMode ? [] : dockSkills}
+                held={isPreviewMode ? null : held}
+                targetCandidates={isPreviewMode ? [] : targetCandidates}
+                quickCast={quickCast}
+                onToggleQuickCast={toggleQuickCast}
+                onPickTargetCandidate={handlePickTargetCandidate}
+                mainAction={main}
+                quickActions={isPreviewMode ? [] : quick}
+                phaseNote={note}
+                castOpen={!isPreviewMode && castOpen}
+                noSkill={noSkill}
+                battle={!isPreviewMode && battleView}
+                battleHint={battleHintText}
+                battlePointLeft={pve ? battlePointLeft : null}
+                battlePointLimit={pve ? battlePointLimit : null}
+                handLimit={handLimit}
+                busy={busy}
+                onPickCard={pickCard}
+                onPickSkill={pickSkill}
+                onRelease={() => releaseSelected()}
+                onCancelHeld={clearSelection}
+                onClearTargets={clearTargets}
+                onSkip={() => act({ action: 'useEffectCard', cardId: 0 })}
+                onFinishBattle={finishBattleCards}
+              />
+            </section>
+          )}
         </div>
 
-        {/* 右列：局势 + 待处理 + 手牌 + 主圆钮 + 角色 + 事件轴 */}
+        {/* 右侧紧凑战术栏：状态顶条 + 交互式待处理（商店/遗物/选将）+ 可直选角色的4人状态栏 + 事件轴 */}
         <div className="xs-stack">
-          <section className="xs-card">
-            <div className="xs-card-header" style={{ marginBottom: 8 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <span className="xs-badge">{stageBadge}</span>
-                <strong style={{ fontSize: 15 }}>
-                  {isPreviewMode ? '棋盘演示中' : hasLiveBoard ? '实时对局接管中' : '等待进入对局'}
+          <section className="xs-card xs-status-compact">
+            <div className="xs-card-header" style={{ marginBottom: 6 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 7, minWidth: 0 }}>
+                <span className={`xs-badge ${hasLiveBoard ? 'ok' : ''}`}>{stageBadge}</span>
+                <strong style={{ fontSize: 13.5, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  {mapSummary}
                 </strong>
               </div>
-              <span className="xs-subtext">第 {roundNum} 轮</span>
+              <span className="xs-badge neutral">第 {roundNum} 轮</span>
             </div>
-
-            <div className="xs-subtext" style={{ marginBottom: 10 }}>{mapSummary}</div>
 
             {notice ? <div className="xs-badge warn" style={{ marginBottom: 8 }}>{notice}</div> : null}
             {!notice && lastError ? <div className="xs-badge warn" style={{ marginBottom: 8 }}>{lastError}</div> : null}
 
-            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
               <button type="button" className="xs-btn xs-btn-sm" onClick={refresh}>
                 <RefreshCw size={12} />
-                刷新快照
+                刷新
               </button>
               {isPreviewMode && inLiveRoom ? (
                 <button type="button" className="xs-btn xs-btn-sm xs-btn-primary" onClick={() => setForcePreview(false)}>
                   <Play size={12} />
-                  切回当前真实对局
+                  切回真实对局
                 </button>
               ) : null}
               {!isPreviewMode && hasLiveBoard ? (
                 <button type="button" className="xs-btn xs-btn-sm" onClick={() => setForcePreview(true)}>
-                  切到预览图鉴
+                  图鉴预览
                 </button>
               ) : null}
               {!inLiveRoom ? (
                 <a className="xs-btn xs-btn-sm xs-btn-primary" href={gateHref(sessionKey)}>
-                  前往网关开房 / 加房
+                  前往网关开房
                 </a>
               ) : null}
+              {!isPreviewMode && inLiveRoom ? (
+                <button
+                  type="button"
+                  className={`xs-btn xs-btn-sm ${debugOpen ? 'xs-btn-primary' : ''}`}
+                  style={{ marginLeft: 'auto' }}
+                  onClick={() => setDebugOpen((v) => !v)}
+                  title="展开快捷指令与原始协议调试面板"
+                >
+                  <Terminal size={12} />
+                  {debugOpen ? '收起调试' : '指令/协议'}
+                </button>
+              ) : null}
             </div>
+
+            {debugOpen && !isPreviewMode && inLiveRoom ? (
+              <div style={{ marginTop: 10, paddingTop: 10, borderTop: '1px solid var(--at-border)' }}>
+                <form onSubmit={runCmd} style={{ display: 'flex', gap: 6 }}>
+                  <input
+                    className="xs-input"
+                    placeholder="指令：roll / mv:15 / dir:8 / skip / end / room 或 JSON"
+                    value={cmdInput}
+                    onChange={(e) => setCmdInput(e.target.value)}
+                  />
+                  <button type="submit" className="xs-btn xs-btn-sm xs-btn-primary">
+                    <Send size={12} />
+                    发
+                  </button>
+                </form>
+              </div>
+            ) : null}
           </section>
 
           {!isPreviewMode ? (
@@ -1069,10 +1311,10 @@ export const PlayPage: React.FC = () => {
             />
           ) : null}
 
-          {!isPreviewMode && myActions.length > 0 ? (
+          {!isPreviewMode && (modalActions.length > 0 || (debugOpen && myActions.length > 0)) ? (
             <div id="xs-pending">
               <PendingPanel
-                actions={myActions}
+                actions={debugOpen ? myActions : modalActions}
                 game={liveGame}
                 me={mePlayer}
                 cardTable={cardTable}
@@ -1085,79 +1327,17 @@ export const PlayPage: React.FC = () => {
             </div>
           ) : null}
 
-          {inMatch ? (
-            <section className="xs-card">
-              <CardDock
-                cards={dockCards}
-                skills={dockSkills}
-                held={held}
-                castOpen={castOpen}
-                noSkill={noSkill}
-                battle={battleView}
-                battleHint={battleHintText}
-                battlePointLeft={pve ? battlePointLeft : null}
-                battlePointLimit={pve ? battlePointLimit : null}
-                handLimit={handLimit}
-                busy={busy}
-                onPickCard={pickCard}
-                onPickSkill={pickSkill}
-                onRelease={releaseSelected}
-                onCancelHeld={clearSelection}
-                onClearTargets={clearTargets}
-                onSkip={() => act({ action: 'useEffectCard', cardId: 0 })}
-                onFinishBattle={finishBattleCards}
-              />
-            </section>
-          ) : null}
-
-          {inMatch ? (
-            <section className="xs-card">
-              <TurnActions
-                main={main}
-                quick={quick}
-                note={note}
-                busy={busy}
-                heldLabel={heldCard ? (heldCard.name || cardNameOf(heldCard.cardId) || '手牌') : heldSkillRow?.name || ''}
-                targetUnitCount={pickedUnits.length}
-                targetUnitNames={pickedUnits.map(unitNameOf)}
-                targetNodes={pickedNodes}
-                onCancelHeld={clearSelection}
-                onClearTargets={clearTargets}
-              />
-            </section>
-          ) : null}
-
-          {!isPreviewMode && inLiveRoom ? (
-            <section className="xs-card">
-              <form onSubmit={runCmd} style={{ display: 'flex', gap: 6 }}>
-                <input
-                  className="xs-input"
-                  placeholder="快捷指令：roll / mv:15 / dir:8 / skip / end / room，或粘 JSON"
-                  value={cmdInput}
-                  onChange={(e) => setCmdInput(e.target.value)}
-                />
-                <button type="submit" className="xs-btn xs-btn-sm xs-btn-primary">
-                  <Send size={12} />
-                  发送
-                </button>
-              </form>
-              <p className="xs-subtext" style={{ marginTop: 6 }}>
-                全部走 POST /api/act（网关自动补 info.sn）；需要改原始协议时用「待处理」卡片底部的「原始协议」。
-              </p>
-            </section>
-          ) : null}
-
-          {/* 四个角色实时状态与手牌 */}
+          {/* 四个角色实时状态与手牌（举起指人牌时直接点角色卡即可施放/选中） */}
           <section className="xs-card">
-            <div className="xs-card-header">
+            <div className="xs-card-header" style={{ marginBottom: 8 }}>
               <div className="xs-card-title">
-                <Users size={16} />
-                <span>当前{displayPlayers.length || 4}位角色实时状态与手牌</span>
+                <Users size={15} />
+                <span>{displayPlayers.length || 4} 位角色实时状态</span>
               </div>
               {displayMonsters.length > 0 && (
                 <span className="xs-badge warn">
                   <Swords size={12} />
-                  场上怪物 {displayMonsters.length}
+                  怪物 {displayMonsters.length}
                 </span>
               )}
             </div>
@@ -1176,9 +1356,34 @@ export const PlayPage: React.FC = () => {
                 const isTurn = (isPreviewMode ? demoPlayers[demoStep % demoPlayers.length]?.id : liveGame?.curPlayerId) === p.id;
                 const isMine = !isPreviewMode && liveGame?.myPlayerId === p.id;
                 const hand = p.cards ?? p.hand ?? [];
+                const isUnitTargetable = Boolean(
+                  !isPreviewMode &&
+                    activeAb &&
+                    activeAb.use === 'normal' &&
+                    activeAb.units &&
+                    activeAb.units.max !== 0 &&
+                    legalUnitIds.has(p.id),
+                );
+                const isUnitPicked = pickedUnits.includes(p.id);
 
                 return (
-                  <div key={p.id || idx} className={`xs-player-card ${isTurn ? 'active' : ''}`}>
+                  <div
+                    key={p.id || idx}
+                    className={`xs-player-card ${isTurn ? 'active' : ''} ${isUnitTargetable ? 'targetable' : ''} ${isUnitPicked ? 'picked' : ''}`}
+                    onClick={
+                      isUnitTargetable
+                        ? () =>
+                            handlePickTargetCandidate({
+                              kind: 'unit',
+                              id: p.id,
+                              label: `P${slotNum} ${name}`,
+                              picked: isUnitPicked,
+                              tone: isMine ? 'self' : 'player',
+                            })
+                        : undefined
+                    }
+                    title={isUnitTargetable ? (quickCast && isSingleTargetAb ? `点击直接对 ${name} 使用` : `点击选中 ${name} 为目标`) : undefined}
+                  >
                     <div className="xs-player-top">
                       <div className="xs-player-who">
                         {avatar ? (
@@ -1203,9 +1408,15 @@ export const PlayPage: React.FC = () => {
                           P{slotNum} {name}
                         </span>
                         {isMine && <span className="xs-badge" style={{ padding: '1px 6px', fontSize: 10 }}>我</span>}
+                        {isUnitTargetable && (
+                          <span className={`xs-badge ${isUnitPicked ? 'ok' : ''}`} style={{ padding: '1px 7px', fontSize: 10 }}>
+                            <Crosshair size={10} />
+                            {isUnitPicked ? '已选中' : quickCast && isSingleTargetAb ? '点此直出' : '可选目标'}
+                          </span>
+                        )}
                       </div>
                       <span className="xs-player-stats">
-                        格#{p.nodeId ?? 0} · ★{p.star ?? 0} · {p.gold ?? 0}币 · ⚔ {atk} / 🛡 {def}
+                        #{p.nodeId ?? 0} · ★{p.star ?? 0} · {p.gold ?? 0}币 · ⚔{atk}/🛡{def}
                       </span>
                     </div>
 

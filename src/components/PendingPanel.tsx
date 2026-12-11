@@ -74,7 +74,9 @@ export interface PendingPanelProps {
 }
 
 function cleanDesc(text?: string): string {
-  return String(text || '').replace(/\[\/?color[^\]]*\]/gi, '');
+  return String(text || '')
+    .replace(/\[\/?(?:color|Astral)[^\]]*\]/gi, '')
+    .replace(/<img[^>]*>/gi, '');
 }
 
 export const PendingPanel: React.FC<PendingPanelProps> = ({

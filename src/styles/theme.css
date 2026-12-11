@@ -1899,3 +1899,560 @@ select {
     overflow-x: auto;
   }
 }
+
+/* ==========================================================================
+   V2 宽屏一体化底部手牌/目标/主行动坞 + 首屏自适应棋盘 + 可直选角色卡
+   ========================================================================== */
+.xs-play-grid {
+  grid-template-columns: minmax(0, 1.65fr) minmax(330px, 390px);
+  gap: 14px;
+}
+
+.xs-board-svg {
+  max-height: clamp(320px, calc(100vh - 355px), 570px);
+}
+
+.xs-dock-card {
+  padding: 13px 16px;
+}
+
+.xs-status-compact {
+  padding: 12px 14px;
+}
+
+.xs-dock-wide {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.xs-dock-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.xs-dock-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.xs-dock-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--at-ink);
+}
+
+.xs-dock-heading svg {
+  color: var(--at-rose);
+}
+
+.xs-passive-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.xs-passive-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--at-well);
+  color: var(--at-ink-secondary);
+  border: 1px solid var(--at-border);
+  cursor: help;
+}
+
+.xs-passive-pill:hover {
+  border-color: var(--at-border-strong);
+  color: var(--at-ink);
+}
+
+.xs-toggle-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  border: 1px solid var(--at-border);
+  background: var(--at-well);
+  color: var(--at-ink-secondary);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.xs-toggle-chip.on {
+  background: var(--at-rose-soft);
+  border-color: color-mix(in srgb, var(--at-rose) 38%, transparent);
+  color: var(--at-rose);
+}
+
+/* 举牌选目标 & 快捷目标栏 */
+.xs-target-banner {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--at-rose) 7%, var(--at-bg-subtle));
+  border: 1px solid color-mix(in srgb, var(--at-rose) 34%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.xs-target-banner-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.xs-target-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--at-ink);
+}
+
+.xs-target-title svg {
+  color: var(--at-rose);
+}
+
+.xs-target-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.xs-target-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.xs-target-chips-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--at-ink-secondary);
+}
+
+.xs-target-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid color-mix(in srgb, var(--at-rose) 42%, transparent);
+  background: var(--at-surface);
+  color: var(--at-ink);
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.16s ease;
+}
+
+.xs-target-chip:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--at-rose);
+  background: var(--at-rose-soft);
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--at-rose) 18%, transparent);
+}
+
+.xs-target-chip.tone-monster {
+  border-color: color-mix(in srgb, var(--at-danger) 48%, transparent);
+}
+
+.xs-target-chip.tone-self {
+  border-color: color-mix(in srgb, var(--at-cobalt) 48%, transparent);
+}
+
+.xs-target-chip.picked {
+  background: var(--at-mint);
+  border-color: var(--at-mint);
+  color: #ffffff;
+}
+
+.xs-target-chip-sub {
+  font-size: 10.5px;
+  font-weight: 600;
+  opacity: 0.78;
+}
+
+/* 快捷阶段按钮条（方向、应战、继续/停下） */
+.xs-quick-strip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.xs-quick-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12.2px;
+  font-weight: 700;
+  border: 1px solid var(--at-border-strong);
+  background: var(--at-surface);
+  color: var(--at-ink);
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.xs-quick-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--at-rose);
+  background: var(--at-rose-soft);
+}
+
+.xs-quick-btn.tone-main {
+  border-color: color-mix(in srgb, var(--at-rose) 48%, transparent);
+  background: var(--at-rose-soft);
+  color: var(--at-rose);
+}
+
+.xs-quick-btn.tone-danger {
+  border-color: color-mix(in srgb, var(--at-danger) 48%, transparent);
+  background: var(--at-danger-soft);
+  color: var(--at-danger);
+}
+
+.xs-quick-btn.tone-gold {
+  border-color: color-mix(in srgb, var(--at-gold) 48%, transparent);
+  background: var(--at-gold-soft);
+  color: var(--at-gold);
+}
+
+.xs-quick-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-size: 10.5px;
+  font-weight: 900;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+/* 主操作区：左侧宽屏卡排 + 右侧主动技与大主按钮 */
+.xs-dock-main {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.xs-dock-cards {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 6px 2px 4px;
+}
+
+.xs-dock-empty {
+  flex: 1;
+  min-height: 108px;
+  border-radius: 12px;
+  border: 1px dashed var(--at-border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12.5px;
+  color: var(--at-ink-muted);
+  padding: 12px;
+}
+
+.xs-v2-card {
+  position: relative;
+  width: 90px;
+  min-width: 90px;
+  height: 122px;
+  padding: 0;
+  border-radius: 12px;
+  border: 1.5px solid var(--at-border);
+  background: var(--at-bg-subtle);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  box-shadow: var(--at-shadow-card);
+  transition: transform 0.16s var(--at-ease-expo), border-color 0.16s ease, box-shadow 0.18s ease, opacity 0.16s ease;
+}
+
+.xs-v2-card.locked {
+  opacity: 0.45;
+  filter: grayscale(0.4);
+  cursor: not-allowed;
+}
+
+.xs-v2-card.playable:hover {
+  transform: translateY(-6px);
+  border-color: var(--at-rose);
+  box-shadow: 0 10px 22px -8px color-mix(in srgb, var(--at-rose) 38%, transparent);
+}
+
+.xs-v2-card.armed {
+  transform: translateY(-8px);
+  border-color: var(--at-rose);
+  box-shadow:
+    0 0 0 2.5px color-mix(in srgb, var(--at-rose) 34%, transparent),
+    0 12px 24px -8px color-mix(in srgb, var(--at-rose) 48%, transparent);
+}
+
+.xs-v2-cost {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  z-index: 3;
+  min-width: 21px;
+  height: 21px;
+  padding: 0 5px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 900;
+  background: rgba(17, 24, 39, 0.84);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+}
+
+.xs-v2-aim {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  z-index: 3;
+  padding: 1px 5px;
+  border-radius: 6px;
+  font-size: 9.5px;
+  font-weight: 800;
+  background: var(--at-rose);
+  color: #ffffff;
+}
+
+.xs-v2-art {
+  flex: 1;
+  width: 100%;
+  overflow: hidden;
+  background: var(--at-well);
+}
+
+.xs-v2-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.xs-v2-art-fallback {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--at-ink-muted);
+}
+
+.xs-v2-card-foot {
+  padding: 5px 6px;
+  background: var(--at-surface);
+  border-top: 1px solid var(--at-border);
+  text-align: center;
+}
+
+.xs-v2-name {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--at-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 右端：主动技能 + 主行动大按钮 */
+.xs-dock-right {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  flex-shrink: 0;
+  padding-top: 6px;
+}
+
+.xs-v2-skill {
+  width: 82px;
+  min-height: 116px;
+  padding: 10px 6px;
+  border-radius: 13px;
+  border: 1.5px solid color-mix(in srgb, var(--at-cobalt) 42%, transparent);
+  background: color-mix(in srgb, var(--at-cobalt) 8%, var(--at-surface));
+  color: var(--at-ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.xs-v2-skill svg {
+  color: var(--at-cobalt);
+}
+
+.xs-v2-skill.locked {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.xs-v2-skill.playable:hover {
+  transform: translateY(-4px);
+  border-color: var(--at-cobalt);
+  box-shadow: 0 8px 18px -6px color-mix(in srgb, var(--at-cobalt) 35%, transparent);
+}
+
+.xs-v2-skill.armed {
+  transform: translateY(-6px);
+  border-color: var(--at-rose);
+  background: var(--at-rose-soft);
+  box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--at-rose) 30%, transparent);
+}
+
+.xs-v2-skill-name {
+  font-size: 11.5px;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.xs-v2-skill-cd {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--at-well);
+  color: var(--at-ink-secondary);
+}
+
+.xs-v2-skill-cd.ready {
+  background: var(--at-mint-soft);
+  color: var(--at-mint);
+}
+
+.xs-v2-cta {
+  min-width: 112px;
+  min-height: 116px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.15s ease, box-shadow 0.18s ease, background-color 0.16s ease;
+}
+
+.xs-v2-cta.tone-main {
+  background: linear-gradient(145deg, var(--at-rose) 0%, var(--at-rose-hover) 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--at-rose) 52%, transparent);
+}
+
+.xs-v2-cta.tone-main:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -6px color-mix(in srgb, var(--at-rose) 62%, transparent);
+}
+
+.xs-v2-cta.tone-ghost {
+  background: var(--at-well);
+  border-color: var(--at-border-strong);
+  color: var(--at-ink);
+}
+
+.xs-v2-cta.disabled,
+.xs-v2-cta:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.xs-v2-cta-label {
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+.xs-v2-cta-sub {
+  font-size: 10.5px;
+  font-weight: 600;
+  opacity: 0.88;
+}
+
+.xs-dock-footnote {
+  font-size: 11.8px;
+  color: var(--at-ink-secondary);
+  padding-top: 6px;
+  border-top: 1px solid var(--at-border);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 右侧玩家卡片支持直接点击作为施法目标 */
+.xs-player-card.targetable {
+  cursor: pointer;
+  border-color: color-mix(in srgb, var(--at-rose) 55%, transparent);
+  background: color-mix(in srgb, var(--at-rose) 6%, var(--at-surface));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--at-rose) 14%, transparent);
+}
+
+.xs-player-card.targetable:hover {
+  transform: translateY(-1px);
+  border-color: var(--at-rose);
+  background: var(--at-rose-soft);
+}
+
+.xs-player-card.picked {
+  border-color: var(--at-mint);
+  background: var(--at-mint-soft);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--at-mint) 25%, transparent);
+}
+
+@media (max-width: 900px) {
+  .xs-dock-main {
+    flex-direction: column;
+  }
+  .xs-dock-right {
+    width: 100%;
+    padding-top: 0;
+  }
+  .xs-v2-skill,
+  .xs-v2-cta {
+    flex: 1;
+    min-height: 62px;
+  }
+}

@@ -20,6 +20,10 @@ export interface BoardCanvasProps {
   myPlayerId?: number;
   lastMove?: { playerId?: number; from?: number; to?: number } | null;
   actionableByNode?: Map<number, ActionOption>;
+  /** 是否正处于选目标 / 选移动方向瞄准状态（非候选格轻微压暗、候选格/单位脉冲高亮） */
+  aiming?: boolean;
+  selectedNodeIds?: Set<number>;
+  selectedUnitIds?: Set<number>;
   manifest: AssetManifest | null;
   sceneOptions?: Array<{ key: string; label: string }>;
   selectedPreviewScene?: string;
@@ -47,6 +51,9 @@ export const BoardCanvas: React.FC<BoardCanvasProps> = ({
   myPlayerId,
   lastMove,
   actionableByNode,
+  aiming,
+  selectedNodeIds,
+  selectedUnitIds,
   manifest,
   sceneOptions,
   selectedPreviewScene,
@@ -269,8 +276,10 @@ export const BoardCanvas: React.FC<BoardCanvasProps> = ({
               const { cx, cy } = pos;
               const iconKey = n.icon || LAND_ICON_BY_TYPE[n.type] || '';
               const isSelected = activeNodeId === n.id;
+              const isPickedTarget = Boolean(selectedNodeIds?.has(n.id));
               const isActorTile = curActor?.nodeId === n.id;
               const nodeOpt = actionableByNode?.get(n.id);
+              const dimmed = Boolean(aiming && !nodeOpt && !isPickedTarget);
               const spawnIdx = typeof n.spawn === 'number' ? n.spawn : 0;
               const spawnStyle = SPAWN_STYLES[spawnIdx] || SPAWN_STYLES[0];
               const fallbackFill = LAND_FALLBACK_COLORS[n.type] || '#94a3b8';
@@ -303,8 +312,26 @@ export const BoardCanvas: React.FC<BoardCanvasProps> = ({
               }
 
               return (
-                <g key={`n-${n.id}`} className="xs-tile-hit" onClick={handleTileClick}>
+                <g
+                  key={`n-${n.id}`}
+                  className="xs-tile-hit"
+                  opacity={dimmed ? 0.52 : 1}
+                  onClick={handleTileClick}
+                >
                   <title>{`#${n.id} ${n.label}${nodeOpt ? ` · 点击执行: ${nodeOpt.desc}` : ''}`}</title>
+                  {(nodeOpt || isPickedTarget) && (
+                    <rect
+                      x={cx - halfTile - 5}
+                      y={cy - halfTile - 5}
+                      width={geometry.tileSize + 10}
+                      height={geometry.tileSize + 10}
+                      rx={13}
+                      fill={isPickedTarget ? 'rgba(21, 143, 104, 0.22)' : 'rgba(200, 45, 92, 0.2)'}
+                      stroke={isPickedTarget ? '#10b981' : '#f43f5e'}
+                      strokeWidth={3.2}
+                      className={isPickedTarget ? undefined : 'xs-tile-actionable'}
+                    />
+                  )}
                   <rect
                     x={cx - halfTile}
                     y={cy - halfTile}
@@ -312,9 +339,8 @@ export const BoardCanvas: React.FC<BoardCanvasProps> = ({
                     height={geometry.tileSize}
                     rx={9}
                     fill={isActorTile ? 'var(--at-tile-active)' : 'var(--at-tile-fill)'}
-                    stroke={nodeOpt ? 'var(--at-rose)' : isSelected ? 'var(--at-gold)' : isActorTile ? 'var(--at-cobalt)' : 'var(--at-tile-stroke)'}
-                    strokeWidth={nodeOpt ? 3.8 : isSelected ? 3.4 : isActorTile ? 3 : 2.2}
-                    className={nodeOpt ? 'xs-tile-actionable' : undefined}
+                    stroke={isPickedTarget ? '#10b981' : nodeOpt ? '#f43f5e' : isSelected ? 'var(--at-gold)' : isActorTile ? 'var(--at-cobalt)' : 'var(--at-tile-stroke)'}
+                    strokeWidth={isPickedTarget || nodeOpt ? 4 : isSelected ? 3.4 : isActorTile ? 3 : 2.2}
                   />
                   <rect
                     x={cx - halfTile + 2}
@@ -418,10 +444,23 @@ export const BoardCanvas: React.FC<BoardCanvasProps> = ({
                 const mx = pos.cx + (isOfficialGrid ? 16 : 12) + idx * 8;
                 const my = pos.cy - (isOfficialGrid ? 16 : 12);
                 const label = (mon.name || '怪').slice(0, 1);
+                const monPicked = Boolean(selectedUnitIds?.has(mon.id));
+                const monTargetable = Boolean(aiming && actionableByNode?.has(nid));
                 return (
                   <g key={`mon-${mon.id}`}>
-                    <circle cx={mx} cy={my} r={11.5} fill="#1f2937" stroke="#f43f5e" strokeWidth={2} />
-                    <text x={mx} y={my + 4} textAnchor="middle" fontSize="10" fontWeight={900} fill="#fecdd3">
+                    {(monPicked || monTargetable) && (
+                      <circle
+                        cx={mx}
+                        cy={my}
+                        r={16.5}
+                        fill="none"
+                        stroke={monPicked ? '#10b981' : '#f43f5e'}
+                        strokeWidth={3}
+                        className={monPicked ? undefined : 'xs-tile-actionable'}
+                      />
+                    )}
+                    <circle cx={mx} cy={my} r={12.5} fill="#1f2937" stroke={monPicked ? '#10b981' : '#f43f5e'} strokeWidth={2.2} />
+                    <text x={mx} y={my + 4} textAnchor="middle" fontSize="10.5" fontWeight={900} fill="#fecdd3">
                       {label}
                     </text>
                   </g>
@@ -450,26 +489,39 @@ export const BoardCanvas: React.FC<BoardCanvasProps> = ({
                 const color = playerColor(slotNum);
                 const isTurn = curPlayerId ? player.id === curPlayerId : false;
                 const isMine = myPlayerId ? player.id === myPlayerId : false;
-                const r = isOfficialGrid ? (occ.length > 1 ? 12.5 : 15) : 11;
+                const isPicked = Boolean(selectedUnitIds?.has(player.id));
+                const isTargetable = Boolean(aiming && actionableByNode?.has(nid));
+                const r = isOfficialGrid ? (occ.length > 1 ? 13.5 : 16.5) : 12;
                 return (
                   <g key={`tok-${player.id}-${slotNum}`}>
-                    {(isTurn || isMine) && (
+                    {(isPicked || isTargetable) && (
                       <circle
                         cx={px}
                         cy={py}
-                        r={r + 4}
+                        r={r + 7}
+                        fill={isPicked ? 'rgba(16, 185, 129, 0.22)' : 'rgba(244, 63, 94, 0.22)'}
+                        stroke={isPicked ? '#10b981' : '#f43f5e'}
+                        strokeWidth={3.2}
+                        className={isPicked ? undefined : 'xs-tile-actionable'}
+                      />
+                    )}
+                    {(isTurn || isMine) && !isPicked && !isTargetable && (
+                      <circle
+                        cx={px}
+                        cy={py}
+                        r={r + 4.5}
                         fill="none"
                         stroke={isMine ? '#ec4899' : '#f59e0b'}
-                        strokeWidth={2.4}
+                        strokeWidth={2.5}
                         strokeDasharray={isMine ? undefined : '4 2'}
                       />
                     )}
-                    <circle cx={px} cy={py} r={r} fill={color} stroke="#ffffff" strokeWidth={2.4} />
+                    <circle cx={px} cy={py} r={r} fill={color} stroke="#ffffff" strokeWidth={2.6} />
                     <text
                       x={px}
                       y={py + (isOfficialGrid ? 4.5 : 3.5)}
                       textAnchor="middle"
-                      fontSize={isOfficialGrid ? (occ.length > 1 ? '10' : '11.5') : '9.5'}
+                      fontSize={isOfficialGrid ? (occ.length > 1 ? '10.5' : '12') : '9.5'}
                       fontWeight={900}
                       fill="#ffffff"
                     >
