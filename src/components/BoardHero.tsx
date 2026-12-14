@@ -1,0 +1,52 @@
+import { ReducedMotion } from '../shared/arenaMotion';
+import { useContext, useEffect, useRef, useState } from 'react';
+import type { GamePlayerSnapshot } from '../shared/api';
+import { assetUrl } from '../shared/config';
+import library from '../shared/boardMotion.json';
+
+type Motion = { file: string; ms: number };
+const heroes: Record<string, Record<string, Motion>> = library;
+
+export const canCheer = (hero: number) => Boolean(heroes[hero]?.cheer);
+
+export function BoardHero({ player, moving, cheering, children }: {
+  player: Pick<GamePlayerSnapshot, 'heroId' | 'hp' | 'star'>;
+  moving: boolean;
+  cheering: boolean;
+  children: React.ReactNode;
+}) {
+  const reduced = useContext(ReducedMotion);
+  const { heroId, hp, star } = player;
+  const clips = heroes[String(heroId)];
+  const previous = useRef({ heroId, hp, star });
+  const [reaction, setReaction] = useState<string>();
+  const [broken, setBroken] = useState<string>();
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  useEffect(() => {
+    const old = previous.current;
+    previous.current = { heroId, hp, star };
+    if (old.heroId !== heroId || reduced) {
+      clearTimeout(timer.current);
+      setReaction(undefined);
+      return;
+    }
+    const action = hp != null && old.hp != null && hp < old.hp ? 'hit'
+      : star != null && old.star != null && star > old.star ? 'cheer' : '';
+    const clip = clips?.[action];
+    if (clip) {
+      clearTimeout(timer.current);
+      setReaction(action);
+      timer.current = window.setTimeout(() => setReaction(undefined), clip.ms);
+    }
+  }, [clips, heroId, hp, star, reduced]);
+
+  const action = hp != null && hp <= 0 ? 'die' : moving ? 'walk-back'
+    : reaction ?? (cheering ? 'cheer' : 'idle');
+  const clip = clips?.[action] ?? clips?.idle;
+  if (reduced || !clip || broken === clip.file) return <>{children}</>;
+  return <img className="arena-motion" data-hero={heroId} data-action={action}
+    src={assetUrl('art/motion/' + clip.file)} alt="" draggable={false}
+    onError={() => setBroken(clip.file)} />;
+}
+

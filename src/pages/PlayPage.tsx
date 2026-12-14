@@ -1,6 +1,10 @@
+import { MarketPanel } from '../components/MarketPanel';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Activity, Crosshair, Play, RefreshCw, Send, Swords, Terminal, Users } from 'lucide-react';
 import { BoardCanvas, heroTitle } from '../components/BoardCanvas';
+import { ReducedMotion, useArenaMotion } from '../shared/arenaMotion';
+import { MatchArena, type ArenaPanel } from '../components/MatchArena';
+import { authToken } from '../shared/auth';
 import { TopNavShell } from '../components/TopNavShell';
 import {
   CardDock,
@@ -21,6 +25,7 @@ import {
   type CardCatalogEntry,
   type ChipEntry,
   type GameLogEntry,
+  type GameSnapshot,
   type GamePlayerSnapshot,
   type HandCardSnapshot,
   type HeroCatalogEntry,
@@ -76,27 +81,29 @@ const DEMO_PLAYERS: GamePlayerSnapshot[] = [
   {
     id: 1001,
     slot: 0,
-    heroId: 101,
-    heroName: '帕露南',
+    heroId: 112,
+    heroName: '璐璐',
     nodeId: 0,
-    hp: 10,
-    maxHp: 10,
+    hp: 9,
+    maxHp: 9,
     star: 0,
     gold: 12,
-    attack: 1,
+    attack: 2,
     defense: 2,
     hand: [
-      { id: 1, name: '狂暴' },
-      { id: 2, name: '加急加快' },
-      { id: 3, name: '防御(中)' },
-      { id: 4, name: '攻击(中)' },
+      { id: 1, cardId: 20008, name: '狂暴' },
+      { id: 2, cardId: 21003, name: '加急加快' },
+      { id: 3, cardId: 20006, name: '以毒攻毒' },
+      { id: 4, cardId: 10002, name: '防御(中)' },
+      { id: 5, cardId: 10001, name: '攻击(中)' },
+      { id: 6, cardId: 21001, name: '轨道炮' },
     ],
   },
   {
     id: 1002,
     slot: 1,
-    heroId: 102,
-    heroName: '芬妮',
+    heroId: 103,
+    heroName: '阿兰娜',
     nodeId: 8,
     hp: 9,
     maxHp: 9,
@@ -114,8 +121,8 @@ const DEMO_PLAYERS: GamePlayerSnapshot[] = [
   {
     id: 1003,
     slot: 2,
-    heroId: 307,
-    heroName: '二阶堂希罗',
+    heroId: 108,
+    heroName: '米米',
     nodeId: 18,
     hp: 10,
     maxHp: 10,
@@ -133,8 +140,8 @@ const DEMO_PLAYERS: GamePlayerSnapshot[] = [
   {
     id: 1004,
     slot: 3,
-    heroId: 308,
-    heroName: '樱羽艾玛',
+    heroId: 102,
+    heroName: '芬妮',
     nodeId: 28,
     hp: 9,
     maxHp: 9,
@@ -165,18 +172,19 @@ function battleCostOfCard(c: HandCardSnapshot): number {
 }
 
 export const PlayPage: React.FC = () => {
+  const motion = useArenaMotion();
   const params = new URLSearchParams(window.location.search);
   const [sessionKey, setSessionKey] = useState<string>(() => params.get('key') || '');
   const [forcePreview, setForcePreview] = useState<boolean>(() => params.get('mode') === 'preview');
-  const [previewScene, setPreviewScene] = useState<string>(() => params.get('scene') || 'Map_024');
+  const [previewScene, setPreviewScene] = useState<string>(() => params.get('scene') || 'Map_023');
 
   // ------------------------------------------------------------ 对局链路（SSE + POST）
   const live = useGameLive(sessionKey);
-  const liveGame = live.game;
+  const snapshotGame = live.game;
   const logs = live.logs;
   const sseState = live.sseState;
   const busy = live.busy;
-  const lastError = live.lastError;
+  const lastError = authToken() ? live.lastError : '';
   const liveAct = live.act;
   const liveSendRaw = live.sendRaw;
   const refresh = live.refresh;
@@ -229,35 +237,69 @@ export const PlayPage: React.FC = () => {
 
   // ------------------------------------------------------------ 预览 / 演示
   const hasLiveBoard = Boolean(
-    liveGame && ((liveGame.lands?.length || 0) > 0 || Object.keys(liveGame.mapNodes || {}).length > 0),
+    snapshotGame && ((snapshotGame.lands?.length || 0) > 0 || Object.keys(snapshotGame.mapNodes || {}).length > 0),
   );
-  const inLiveRoom = Boolean(liveGame && liveGame.roomId > 0);
+  const inLiveRoom = Boolean(snapshotGame && snapshotGame.roomId > 0);
   const isPreviewMode = forcePreview || (!hasLiveBoard && !inLiveRoom);
-  const inMatch = !isPreviewMode && Number(liveGame?.state || 0) === 25;
+  const inMatch = !isPreviewMode && Number(snapshotGame?.state || 0) === 25;
 
   const [demoStep, setDemoStep] = useState(0);
-  const [demoLastMove, setDemoLastMove] = useState<{ playerId: number; from: number; to: number } | null>(null);
+  const [demoLastMove, setDemoLastMove] = useState<GameSnapshot['lastMove']>(null);
+  const [demoDice, setDemoDice] = useState<GameSnapshot['lastDice']>(null);
+  const [rolling, setRolling] = useState(false);
+  const demoTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => clearTimeout(demoTimer.current), []);
   const [demoPlayers, setDemoPlayers] = useState<GamePlayerSnapshot[]>(DEMO_PLAYERS);
   const [demoLogs, setDemoLogs] = useState<GameLogEntry[]>([
-    { seq: 1, t: 'init', msg: '游戏开始 · 森秋幻境（官方地格拓扑演示）' },
+    { seq: 1, t: 'init', msg: '游戏开始 · 异变图书馆（官方地格拓扑演示）' },
   ]);
 
   const board = useMemo(
-    () => resolveBoardFromLiveOrPreview(catalog, isPreviewMode ? null : liveGame, previewScene),
-    [catalog, isPreviewMode, liveGame, previewScene],
+    () => resolveBoardFromLiveOrPreview(catalog, isPreviewMode ? null : snapshotGame, previewScene),
+    [catalog, isPreviewMode, snapshotGame, previewScene],
   );
+
+  // 部分地图只有地块列表。用已匹配的地图补齐缺失的邻接表，移动和技能距离共用这一份。
+  const liveGame = useMemo(() => {
+    if (!snapshotGame || isPreviewMode || !hasLiveBoard || board?.layoutMode !== 'official_grid') return snapshotGame;
+    const graph = { ...snapshotGame.mapGraph };
+    const missing = new Map<number, Set<number>>();
+    for (const [a, b] of board.edges) {
+      for (const [from, to] of [[a, b], [b, a]]) {
+        if (graph[from]?.length) continue;
+        if (!missing.has(from)) missing.set(from, new Set());
+        missing.get(from)!.add(to);
+      }
+    }
+    for (const [id, neighbors] of missing) graph[id] = [...neighbors];
+    return missing.size ? { ...snapshotGame, mapGraph: graph } : snapshotGame;
+  }, [snapshotGame, isPreviewMode, hasLiveBoard, board]);
+
+  const rejection = liveGame?.lastError;
+  const previousRoom = useRef<number | undefined>(undefined);
+  const rejectionCode = rejection?.err ?? rejection?.code;
+  useEffect(() => {
+    const sameRoom = previousRoom.current === liveGame?.roomId;
+    previousRoom.current = liveGame?.roomId;
+    if (!sameRoom || !inMatch || !rejectionCode) return;
+    toast(rejectionCode === 11058 ? '当前无法使用这张牌，请确认距离和目标' :
+      `操作未生效 · ${rejection?.msg || '错误码 ' + rejectionCode}`);
+  }, [rejection?.t, rejectionCode, rejection?.msg, liveGame?.roomId, inMatch, toast]);
 
   // 切换预览地图时把演示棋子挪到该图的合法出生点
   useEffect(() => {
     if (!isPreviewMode || !board || board.nodes.length === 0) return;
     const nodeIds = board.nodes.map((n) => n.id);
-    const spawns = board.nodes.filter((n) => n.type === 1).map((n) => n.id);
+    const spawns = board.nodes.filter((n) => n.type === 1).sort((a, b) => (a.spawn ?? 0) - (b.spawn ?? 0)).map((n) => n.id);
     setDemoPlayers(
       DEMO_PLAYERS.map((p, idx) => ({
         ...p,
         nodeId: spawns[idx] ?? nodeIds[Math.min(idx * 8, nodeIds.length - 1)] ?? 0,
       })),
     );
+    clearTimeout(demoTimer.current);
+    setRolling(false);
+    setDemoDice(null);
     setDemoLastMove(null);
     setDemoStep(0);
     setDemoLogs([{ seq: 1, t: 'init', msg: `已加载官方地图：${board.mapTitle}（${board.nodes.length} 格）` }]);
@@ -271,16 +313,33 @@ export const PlayPage: React.FC = () => {
   }, [catalog]);
 
   function demoRoll() {
-    if (!board || board.nodes.length === 0) return;
+    if (rolling || !board || board.nodes.length === 0) return;
     const actorIdx = demoStep % demoPlayers.length;
     const actor = demoPlayers[actorIdx];
     const roll = Math.floor(Math.random() * 6) + 1;
     const fromId = actor.nodeId ?? board.nodes[0].id;
-    const curIndex = Math.max(0, board.nodes.findIndex((n) => n.id === fromId));
-    const nextNode = board.nodes[(curIndex + roll) % board.nodes.length];
-    setDemoPlayers((prev) => prev.map((p, i) => (i === actorIdx ? { ...p, nodeId: nextNode.id } : p)));
-    setDemoLastMove({ playerId: actor.id, from: fromId, to: nextNode.id });
-    setDemoStep((s) => s + 1);
+    const nodeIds: number[] = [];
+    let current = fromId;
+    let previous = actor.backNodeId;
+    for (let i = 0; i < roll; i++) {
+      const neighbors = board.edges.flatMap(([a,b]) => a === current ? [b] : b === current ? [a] : []);
+      const next = neighbors.find(id => id !== previous) ?? neighbors[0];
+      if (next == null) break;
+      previous = current;
+      current = next;
+      nodeIds.push(current);
+    }
+    const nextNode = board.nodes.find(n => n.id === current);
+    if (!nextNode || !nodeIds.length) return;
+    setRolling(true);
+    setDemoDice({ playerId: actor.id, point: roll, vals: [roll] });
+    setDemoPlayers(prev => prev.map((p,i) => i === actorIdx ? { ...p, nodeId: current, backNodeId: previous } : p));
+    setDemoLastMove({ playerId: actor.id, from: fromId, to: current, nodeIds });
+    demoTimer.current = window.setTimeout(() => {
+      toast(`${actor.heroName} 掷出 ${roll} 点，抵达${nextNode.label}`);
+      setDemoStep(s => s + 1);
+      setRolling(false);
+    }, motion.reduced ? 100 : 1180 + nodeIds.length * 240);
     setDemoLogs((prev) => [
       ...prev.slice(-60),
       {
@@ -310,12 +369,10 @@ export const PlayPage: React.FC = () => {
   const handLimit = Number(liveGame?.cardInHandLimit || 0);
 
   const cardNameOf = (cardId?: number): string => {
-    if (!cardTable || !cardId) return '';
-    return cardTable[String(cardId)]?.name || '';
+    return cardTable?.[String(cardId)]?.name || manifest?.cardNames[String(cardId)]?.name || '';
   };
   const cardTypeOf = (cardId?: number): number => {
-    if (!cardTable || !cardId) return 0;
-    return Number(cardTable[String(cardId)]?.cardType || 0) || 0;
+    return Number(cardTable?.[String(cardId)]?.cardType || manifest?.cardNames[String(cardId)]?.type || 0);
   };
   const skillNameOf = (sid: number): string => skillTable?.[String(sid)]?.name || '';
   const skillMaxCd = (sid: number): number => Number(skillTable?.[String(sid)]?.cooldown || 0) || 0;
@@ -383,7 +440,7 @@ export const PlayPage: React.FC = () => {
     if (!typed.length && handCards.length && handCards.every((c) => !cardTypeOf(c.cardId))) return handCards;
     return typed;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [battleType, handCards, cardTable]);
+  }, [battleType, handCards, cardTable, manifest]);
   const battleHintText = (() => {
     if (!battleSide) return '';
     const what = battleSide === 'attacker' ? '攻击牌' : '防御牌';
@@ -401,6 +458,7 @@ export const PlayPage: React.FC = () => {
   const [pick, setPick] = useState<AbilitySelection>({ targets: [], targetNodes: [] });
   const [directionBreak, setDirectionBreak] = useState(false);
   const [moveArmed, setMoveArmed] = useState(-1);
+  const [panel, setPanel] = useState<ArenaPanel | null>(null);
   const [debugOpen, setDebugOpen] = useState(false);
   const [quickCast, setQuickCast] = useState<boolean>(() => {
     try {
@@ -743,16 +801,19 @@ export const PlayPage: React.FC = () => {
         const uid = Number(c.uniqueId || 0);
         const ab = abilityOfCard(abilities, c.cardId);
         const why = abilityUseError(ab, pve);
-        const reason = !castOpen ? '现在不是用牌窗口：等服务端下发 UseEffectCardC2S' : why;
+        const noTargets = liveGame && ab?.use === 'normal' && ab.units && ab.units.min > 0
+          && unitCandidates(ab, liveGame, pve, myId).length < ab.units.min;
+        const reason = !castOpen ? '进入用牌阶段后即可选牌' : why ||
+          (noTargets ? '范围内没有足够的可选目标' : '');
         return {
           uid,
           cardId: Number(c.cardId || 0),
           name: c.name || cardNameOf(c.cardId) || `卡 #${c.cardId ?? uid}`,
-          cost: Number(c.cost || 0),
+          cost: Number(c.cost || manifest?.cardNames[String(c.cardId)]?.cost || 0),
           description: cleanDesc(c.description) || cleanDesc(cardTable?.[String(c.cardId || '')]?.description),
           cardType: cardTypeOf(c.cardId),
           temp: Boolean(c.temp),
-          playable: castOpen && !why,
+          playable: castOpen && !reason,
           reason,
           needsTarget: Boolean(ab && ((ab.units && ab.units.max !== 0) || ab.nodes)),
         };
@@ -765,7 +826,7 @@ export const PlayPage: React.FC = () => {
         (activeAb.nodes && activeAb.nodes.min === 1 && activeAb.nodes.max === 1 && (!activeAb.units || activeAb.units.max === 0))),
   );
 
-  // 快捷目标候选胶囊（与棋盘点击、右侧角色卡片 1:1 同步）
+  // 快捷目标与棋盘、左侧玩家栏共用同一批候选。
   const targetCandidates: TargetCandidateChip[] = useMemo(() => {
     if (!activeAb || activeAb.use !== 'normal' || !liveGame) return [];
     const out: TargetCandidateChip[] = [];
@@ -925,13 +986,13 @@ export const PlayPage: React.FC = () => {
 
   const main: MainAction = (() => {
     if (isPreviewMode) {
-      return { label: '试玩掷骰', sub: 'DEMO', note: '只在本地挪棋子', ready: true, run: demoRoll };
+      return { label: rolling ? '移动中' : '试玩掷骰', sub: 'GO GO GO', note: '本地试玩', ready: !rolling && Boolean(board?.nodes.length), run: demoRoll };
     }
     if (heldCard) {
       return { label: '打出！', sub: battleView ? '战斗出牌' : '出牌', note: castSub, ready: held?.canRelease ?? true, run: releaseSelected };
     }
     if (heldSkillRow) {
-      return { label: '释放！', sub: '发动技能', note: castSub, ready: !noSkill, run: releaseSelected };
+      return { label: '释放！', sub: '发动技能', note: castSub, ready: !noSkill && Boolean(held?.canRelease), run: releaseSelected };
     }
     if (battleView) {
       return {
@@ -945,41 +1006,42 @@ export const PlayPage: React.FC = () => {
       };
     }
     if (has('AskBattleC2S')) {
-      return { label: '应战', sub: '「不战」在快捷区', note: 'AskBattleC2S', ready: true, run: () => act({ action: 'askBattle', isBattle: true }) };
+      return { label: '应战', sub: '接受挑战', note: '发起战斗', ready: true, run: () => act({ action: 'askBattle', isBattle: true }) };
     }
     if (has('BattleChoiceC2S')) {
-      return { label: '闪避', sub: '「硬抗」在快捷区', note: 'BattleChoiceC2S', ready: true, run: () => act({ action: 'battleChoice', dodge: true }) };
+      return { label: '闪避', sub: '尝试躲避', note: '闪避攻击', ready: true, run: () => act({ action: 'battleChoice', dodge: true }) };
     }
     if (has('BattleThrowDiceC2S')) {
-      return { label: '战斗掷骰', sub: 'DANGER', note: 'BattleThrowDiceC2S', ready: true, run: () => act({ action: 'battleDice' }) };
+      return { label: '战斗掷骰', sub: 'GO GO GO', note: '战斗掷骰', ready: true, run: () => act({ action: 'battleDice' }) };
     }
     if (has('ThrowDiceC2S')) {
-      return { label: '掷骰子', sub: 'GO GO GO', note: 'ThrowDiceC2S', ready: true, run: () => act({ action: 'throwDice' }) };
+      return { label: '掷骰子', sub: 'GO GO GO', note: '掷骰决定步数', ready: true, run: () => act({ action: 'throwDice' }) };
     }
     if (has('UseEffectCardC2S')) {
       return { label: '结束用牌', sub: '服务器掷骰', note: castSub, ready: true, run: () => act({ action: 'useEffectCard', cardId: 0 }) };
     }
+    if (movePending && !moveCands.length) {
+      return { label: '刷新方向', sub: '未获取到路径', note: '重新同步对局', ready: true, run: refresh };
+    }
     if (has('ChoiceDirectionC2S')) {
-      return { label: '点棋盘', sub: '粉圈格 = 选方向', note: 'ChoiceDirectionC2S', ready: false, run: () => {} };
+      return { label: '点棋盘', sub: '粉圈格 = 选方向', note: '点击粉圈选择方向', ready: false, run: () => {} };
     }
     if (has('MoveC2S')) {
-      return { label: '点棋盘', sub: '粉圈格 = 移动', note: 'MoveC2S', ready: false, run: () => {} };
+      return { label: '点棋盘', sub: '粉圈格 = 移动', note: '点击粉圈移动', ready: false, run: () => {} };
     }
     if (myActions.length) {
       return {
         label: '待处理',
-        sub: myActions[0].name || '协议',
-        note: '在右侧「待处理」卡片里处理',
+        sub: '查看选项',
+        note: '查看待处理事项',
         ready: true,
-        run: () => {
-          document.getElementById('xs-pending')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        },
+        run: () => setPanel('pending'),
       };
     }
     const cur = Number(liveGame?.curPlayerId || 0);
     // pending 空但轮到我：服务端要等用牌窗口处理完才下发掷骰，这里直接补上
     if (!cur || cur === myId) {
-      return { label: '掷骰子', sub: 'GO GO GO', note: '没有待处理协议', ready: true, run: () => act({ action: 'throwDice' }) };
+      return { label: '掷骰子', sub: 'GO GO GO', note: '掷骰决定步数', ready: true, run: () => act({ action: 'throwDice' }) };
     }
     return { label: '等待', sub: '对手行动中', note: `当前行动者 #${cur}`, ready: false, run: () => {} };
   })();
@@ -990,11 +1052,11 @@ export const PlayPage: React.FC = () => {
     // 战斗类先出：不应战 / 不闪避会把整局卡住
     if (has('AskBattleC2S')) {
       out.push({ key: 'ask', label: '应战', icon: '战', tone: 'danger', sub: 'AskBattleC2S{isBattle:true}', run: () => act({ action: 'askBattle', isBattle: true }) });
-      out.push({ key: 'noask', label: '不战', icon: '避', tone: 'ghost', sub: 'AskBattleC2S{isBattle:false}', run: () => act({ action: 'askBattle', isBattle: false }) });
+      out.push({ key: 'noask', label: '不战', icon: '避', tone: 'ghost', sub: '放弃本次战斗', run: () => act({ action: 'askBattle', isBattle: false }) });
     }
     if (has('BattleChoiceC2S')) {
       out.push({ key: 'dodge', label: '闪避', icon: '闪', tone: 'danger', sub: 'BattleChoiceC2S{dodge:true}', run: () => act({ action: 'battleChoice', dodge: true }) });
-      out.push({ key: 'tank', label: '硬抗', icon: '抗', tone: 'ghost', sub: 'BattleChoiceC2S{dodge:false}', run: () => act({ action: 'battleChoice', dodge: false }) });
+      out.push({ key: 'tank', label: '硬抗', icon: '抗', tone: 'ghost', sub: '承受攻击', run: () => act({ action: 'battleChoice', dodge: false }) });
     }
     if (has('BattleThrowDiceC2S')) out.push({ key: 'bdice', label: '战斗掷骰', icon: '战', tone: 'danger', run: () => act({ action: 'battleDice' }) });
     if (has('BombThrowDiceC2S')) out.push({ key: 'bomb', label: '炸弹骰', icon: '炸', tone: 'danger', run: () => act({ action: 'bombDice' }) });
@@ -1015,10 +1077,10 @@ export const PlayPage: React.FC = () => {
         const lbl = nodeLabelMap.get(nid);
         out.push({
           key: `mv-${nid}`,
-          label: `走格 #${nid}${lbl && lbl !== '普通格' ? ` · ${lbl}` : ''}`,
+          label: `#${nid}${lbl && lbl !== '普通格' ? ` · ${lbl}` : ''}`,
           icon: '走',
           tone: 'main',
-          sub: `${movePending.name} direction=${nid}`,
+          sub: `前往 #${nid}`,
           run: () =>
             act({
               action: movePending.name === 'ChoiceDirectionC2S' ? 'choiceDirection' : 'move',
@@ -1036,47 +1098,9 @@ export const PlayPage: React.FC = () => {
     return out;
   })();
 
-  const note = (() => {
-    if (isPreviewMode) return '演示模式：不会发送任何协议，「试玩掷骰」只在本地挪棋子。';
-    if (battleView) return battleHintText;
-    if (heldCard) {
-      const ab = abilityOfCard(abilities, heldCard.cardId);
-      const cond = ab ? abilitySummary(ab, pve) : '';
-      return `${cond ? `条件：${cond} · ` : ''}点棋盘选目标，按右下角「打出」；Esc 放下`;
-    }
-    if (heldSkillRow) {
-      const ab = abilityOfSkill(abilities, heldSkillRow.sid);
-      const cond = ab ? abilitySummary(ab, pve) : '';
-      return `${cond ? `条件：${cond} · ` : ''}选好目标后按「释放」，再点一次技能圆也可以；Esc 放下`;
-    }
-    if (directionBreak) return '方向卡生效：本次移动可以选来路（粉色圈包含身后那格）';
-    if (quick.length) return '';
-    if (!liveGame?.roomId) return '还没进房间：在右侧「房间」卡片里点「去网关开房 / 加房」';
-    const a = myActions[0];
-    if (a && (a.name === 'MoveC2S' || a.name === 'ChoiceDirectionC2S')) {
-      return a.name === 'ChoiceDirectionC2S'
-        ? '点棋盘上粉色虚线圈的格子选方向'
-        : '点棋盘上粉色虚线圈的格子移动';
-    }
-    if (a) return `本步需要先完成「${a.name}」：在右侧「待处理」卡片里处理`;
-    const cur = Number(liveGame?.curPlayerId || 0);
-    const other = (liveGame?.players || []).find((p) => p.id === cur && !p.isSelf);
-    if (other) return `等待 ${other.heroName || other.nick || other.id} 行动…`;
-    return '等待服务器下发下一个动作…';
-  })();
-
-  // ------------------------------------------------------------ Esc 取消选中
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
-      const el = e.target as HTMLElement | null;
-      const tag = (el?.tagName || '').toLowerCase();
-      if (tag === 'input' || tag === 'textarea' || tag === 'select' || el?.isContentEditable) return;
-      clearSelection();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [clearSelection]);
+  const note = movePending && !moveCands.length
+    ? '尚未获取移动方向，请刷新后再试'
+    : directionBreak ? '方向卡生效，本次移动可选择来路' : '';
 
   // ------------------------------------------------------------ 快捷指令（本地解析，不走 AI ws）
   const [cmdInput, setCmdInput] = useState('');
@@ -1125,39 +1149,375 @@ export const PlayPage: React.FC = () => {
     ? '官方地格预览'
     : live.snapshot?.phase || `state=${liveGame?.state ?? 0}`;
   const mapSummary = isPreviewMode
-    ? `${board?.mapTitle || '森秋幻境'} · 演示模式`
+    ? `${board?.mapTitle || '异变图书馆'} · 演示模式`
     : `${liveGame?.mapName || '等待进入对局'}${liveGame?.modeName ? ` · ${liveGame.modeName}` : ''}`;
 
-  // 用牌 / 掷骰 / 移动 / 战斗出牌已由底部宽屏操作坞和棋盘原生承接，右侧不再弹出冗余提示框；
-  // 只有商店、遗物、选卡、弃牌、应战、事件等真正需要选项面板的待处理协议才在右侧置顶展开。
+  // 这些阶段由手牌和棋盘直接处理，其余选择弹出待处理面板。
   const DOCK_HANDLED_PROTOS = new Set([
     'UseEffectCardC2S',
     'ThrowDiceC2S',
     'MoveC2S',
     'ChoiceDirectionC2S',
     'BattleUseCardC2S',
+    'BattleThrowDiceC2S',
+    'AskBattleC2S',
+    'BattleChoiceC2S',
   ]);
   const modalActions = myActions.filter((a) => !DOCK_HANDLED_PROTOS.has(String(a.name || '')));
   const aimingBoard = Boolean(!isPreviewMode && (movePending || (activeAb && activeAb.use === 'normal' && nodeActionMap.size > 0)));
   const selectedNodeSet = useMemo(() => new Set(pickedNodes), [pickedNodes]);
   const selectedUnitSet = useMemo(() => new Set(pickedUnits), [pickedUnits]);
 
+  const arena = inMatch || isPreviewMode;
+  const [trial, setTrial] = useState('');
+  const [trialRound, setTrialRound] = useState(0);
+  const pendingKey = inMatch ? modalActions.map(a => `${a.name}-${a.sn}`).join(',') : '';
+  useEffect(() => {
+    setPanel(pendingKey ? 'pending' : null);
+  }, [pendingKey, arena, isPreviewMode, sessionKey]);
+
+  const demoCards: DockCard[] = (demoPlayers[0].hand || []).map(c => ({
+    uid: c.id ?? 0, cardId: c.cardId ?? 0, name: c.name || '手牌',
+    cardType: cardTypeOf(c.cardId), cost: manifest?.cardNames[String(c.cardId)]?.cost || 0,
+    description: cleanDesc(cardTable?.[String(c.cardId)]?.description || abilityOfCard(abilities, c.cardId)?.desc), temp: false,
+    reason: '试玩仅展示手牌，可点击右下角掷骰', playable: false, needsTarget: false,
+  }));
+
   // 键盘快捷键：Esc 放下当前举起卡牌/技能；Space 触发主行动
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const tag = (e.target as HTMLElement | null)?.tagName || '';
+      if (!arena || e.repeat || document.querySelector('.xs-modal-backdrop, .xs-shell-ai')) return;
+      if (panel) {
+        if (panel === 'menu' && e.key === 'Escape') setPanel(null);
+        return;
+      }
+      const tag = (e.target as HTMLElement | null)?.tagName?.toUpperCase() || '';
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
       if (e.key === 'Escape' && (heldCardUid || heldSkillId)) {
         e.preventDefault();
         clearSelection();
-      } else if (e.key === ' ' && main.ready && !busy) {
+      } else if (e.key === ' ' && tag !== 'BUTTON' && tag !== 'A' && main.ready && !busy) {
         e.preventDefault();
         main.run();
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [heldCardUid, heldSkillId, clearSelection, main, busy]);
+  }, [heldCardUid, heldSkillId, clearSelection, main, busy, arena, panel]);
+
+  const boardProps = {
+    board, players: displayPlayers, monsters: displayMonsters, manifest, isPreviewMode,
+    curPlayerId: isPreviewMode ? demoPlayers[demoStep % demoPlayers.length]?.id : liveGame?.curPlayerId,
+    myPlayerId: isPreviewMode ? demoPlayers[0].id : myId,
+    lastMove: isPreviewMode ? demoLastMove : liveGame?.lastMove,
+    actionableByNode: nodeActionMap, aiming: aimingBoard,
+    selectedNodeIds: isPreviewMode ? undefined : selectedNodeSet,
+    selectedUnitIds: isPreviewMode ? undefined : selectedUnitSet,
+  };
+
+  const mapView = (
+    <BoardCanvas
+      {...boardProps}
+      sceneOptions={sceneOptions}
+      selectedPreviewScene={previewScene}
+      onSelectPreviewScene={setPreviewScene}
+      onNodeClick={id => {
+        onNodeClick(id);
+        if (nodeActionMap.has(id)) setPanel(null);
+      }}
+      onTriggerNodeAction={(opt) => {
+        const m = /^@(?:move|aim):(\d+)$/.exec(opt.id);
+        if (m) {
+          onNodeClick(Number(m[1]));
+          setPanel(null);
+        }
+      }}
+    />
+  );
+
+  const controls = (
+    <section className="xs-card xs-status-compact">
+      <div className="xs-card-header" style={{ marginBottom: 6 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 7, minWidth: 0 }}>
+          <span className={`xs-badge ${hasLiveBoard ? 'ok' : ''}`}>{stageBadge}</span>
+          <strong style={{ fontSize: 13.5, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            {mapSummary}
+          </strong>
+        </div>
+        <span className="xs-badge neutral">第 {roundNum} 轮</span>
+      </div>
+
+      {notice ? <div className="xs-badge warn" style={{ marginBottom: 8 }}>{notice}</div> : null}
+      {!notice && lastError ? <div className="xs-badge warn" style={{ marginBottom: 8 }}>{lastError}</div> : null}
+
+      {arena && authToken() && <p className="xs-subtext">
+        {live.snapshot?.connected ? '账号在线' : '未登录游戏'} · {sseState === 'open' ? '实时同步中' : '等待实时连接'}
+      </p>}
+      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
+        {authToken() && (
+          <button type="button" className="xs-btn xs-btn-sm" onClick={refresh}>
+            <RefreshCw size={12} />刷新
+          </button>
+        )}
+        {isPreviewMode && (hasLiveBoard || inLiveRoom) ? (
+          <button type="button" className="xs-btn xs-btn-sm xs-btn-primary" onClick={() => setForcePreview(false)}>
+            <Play size={12} />
+            切回真实对局
+          </button>
+        ) : null}
+        {!isPreviewMode && (inMatch || hasLiveBoard) ? (
+          <button type="button" className="xs-btn xs-btn-sm" onClick={() => setForcePreview(true)}>
+            图鉴预览
+          </button>
+        ) : null}
+        {!inLiveRoom ? (
+          <a className="xs-btn xs-btn-sm xs-btn-primary" href={gateHref(sessionKey)}>
+            前往网关开房
+          </a>
+        ) : null}
+        {!isPreviewMode && (hasLiveBoard || inLiveRoom) ? (
+          <button
+            type="button"
+            className={`xs-btn xs-btn-sm ${debugOpen ? 'xs-btn-primary' : ''}`}
+            style={{ marginLeft: 'auto' }}
+            onClick={() => setDebugOpen((v) => !v)}
+            title="展开快捷指令与原始协议调试面板"
+          >
+            <Terminal size={12} />
+            {debugOpen ? '收起调试' : '指令/协议'}
+          </button>
+        ) : null}
+      </div>
+
+      {debugOpen && !isPreviewMode && (hasLiveBoard || inLiveRoom) ? (
+        <div style={{ marginTop: 10, paddingTop: 10, borderTop: '1px solid var(--at-border)' }}>
+          <form onSubmit={runCmd} style={{ display: 'flex', gap: 6 }}>
+            <input
+              className="xs-input"
+              placeholder="指令：roll / mv:15 / dir:8 / skip / end / room 或 JSON"
+              value={cmdInput}
+              onChange={(e) => setCmdInput(e.target.value)}
+            />
+            <button type="submit" className="xs-btn xs-btn-sm xs-btn-primary">
+              <Send size={12} />
+              发
+            </button>
+          </form>
+        </div>
+      ) : null}
+    </section>
+  );
+
+  const pendingView = (
+    <div id="xs-pending">
+      <PendingPanel
+        actions={debugOpen || !modalActions.length ? myActions : modalActions}
+        showProtocol={!arena || debugOpen}
+        game={liveGame}
+        me={mePlayer}
+        cardTable={cardTable}
+        chips={chips}
+        busy={busy}
+        onAct={act}
+        onSendRaw={sendRaw}
+        onToast={toast}
+      />
+    </div>
+  );
+
+  const playersView = (
+    <section className="xs-card">
+      <div className="xs-card-header" style={{ marginBottom: 8 }}>
+        <div className="xs-card-title">
+          <Users size={15} />
+          <span>{displayPlayers.length || 4} 位角色实时状态</span>
+        </div>
+        {displayMonsters.length > 0 && (
+          <span className="xs-badge warn">
+            <Swords size={12} />
+            怪物 {displayMonsters.length}
+          </span>
+        )}
+      </div>
+
+      <div className="xs-player-list">
+        {displayPlayers.map((p, idx) => {
+          const slotNum = typeof p.slot === 'number' ? p.slot + 1 : idx + 1;
+          const color = playerColor(slotNum);
+          const maxHp = Math.max(1, p.maxHp ?? 10);
+          const hp = Math.max(0, p.hp ?? maxHp);
+          const hpPct = Math.min(100, Math.round((hp / maxHp) * 100));
+          const avatar = heroAvatarUrl(manifest, p.heroId);
+          const name = heroTitle(manifest, p.heroId, p.heroName || p.nick);
+          const atk = p.attack ?? p.atk ?? 1;
+          const def = p.defense ?? p.def ?? 1;
+          const isTurn = boardProps.curPlayerId === p.id;
+          const isMine = boardProps.myPlayerId === p.id;
+          const hand = p.cards ?? p.hand ?? [];
+          const isUnitTargetable = Boolean(
+            !isPreviewMode &&
+              activeAb &&
+              activeAb.use === 'normal' &&
+              activeAb.units &&
+              activeAb.units.max !== 0 &&
+              legalUnitIds.has(p.id),
+          );
+          const isUnitPicked = pickedUnits.includes(p.id);
+
+          return (
+            <div
+              key={p.id || idx}
+              className={`xs-player-card ${isTurn ? 'active' : ''} ${isUnitTargetable ? 'targetable' : ''} ${isUnitPicked ? 'picked' : ''}`}
+              onClick={
+                isUnitTargetable
+                  ? () =>
+                      handlePickTargetCandidate({
+                        kind: 'unit',
+                        id: p.id,
+                        label: `P${slotNum} ${name}`,
+                        picked: isUnitPicked,
+                        tone: isMine ? 'self' : 'player',
+                      })
+                  : undefined
+              }
+              title={isUnitTargetable ? (quickCast && isSingleTargetAb ? `点击直接对 ${name} 使用` : `点击选中 ${name} 为目标`) : undefined}
+            >
+              <div className="xs-player-top">
+                <div className="xs-player-who">
+                  {avatar ? (
+                    <img src={avatar} alt={name} className="xs-avatar" />
+                  ) : (
+                    <div
+                      className="xs-avatar"
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        color: '#fff',
+                        background: color,
+                        fontWeight: 800,
+                        fontSize: 11,
+                      }}
+                    >
+                      P{slotNum}
+                    </div>
+                  )}
+                  <span className="xs-player-name" style={{ color }}>
+                    P{slotNum} {name}
+                  </span>
+                  {isMine && <span className="xs-badge" style={{ padding: '1px 6px', fontSize: 10 }}>我</span>}
+                  {isUnitTargetable && (
+                    <span className={`xs-badge ${isUnitPicked ? 'ok' : ''}`} style={{ padding: '1px 7px', fontSize: 10 }}>
+                      <Crosshair size={10} />
+                      {isUnitPicked ? '已选中' : quickCast && isSingleTargetAb ? '点此直出' : '可选目标'}
+                    </span>
+                  )}
+                </div>
+                <span className="xs-player-stats">
+                  #{p.nodeId ?? 0} · ★{p.star ?? 0} · {p.gold ?? 0}币 · ⚔{atk}/🛡{def}
+                </span>
+              </div>
+
+              <div className="xs-hp-row">
+                <div className="xs-hp-track">
+                  <div className="xs-hp-fill" style={{ width: `${hpPct}%` }} />
+                </div>
+                <span className="xs-hp-text">HP {hp}/{maxHp}</span>
+              </div>
+
+              {hand.length > 0 && (
+                <div className="xs-hand-row">
+                  {hand.map((card, cIdx) => {
+                    const cName = card.name
+                      || (card.cardId && manifest?.cardNames[String(card.cardId)]?.name)
+                      || `卡#${card.cardId ?? cIdx}`;
+                    // 出牌统一走上面的手牌区（多目标可选），这里只做信息展示
+                    return (
+                      <span key={`${cIdx}-${cName}`} className="xs-hand-tag">
+                        {cName}
+                      </span>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+
+  const logView = (
+    <section className="xs-card">
+      <div className="xs-card-header">
+        <div className="xs-card-title">
+          <Activity size={16} />
+          <span>关键事件轴</span>
+        </div>
+        <select
+          className="xs-input"
+          style={{ width: 'auto', padding: '4px 10px', fontSize: 12 }}
+          value={eventFilter}
+          onChange={(e) => setEventFilter(e.target.value)}
+          aria-label="筛选事件类型"
+        >
+          <option value="all">全部事件 ({displayLogs.length})</option>
+          <option value="move">移动 / 掷骰</option>
+          <option value="battle">战斗 / 伤害</option>
+          <option value="card">卡牌 / 商店</option>
+          <option value="sys">系统 / 异常</option>
+        </select>
+      </div>
+
+      <div className="xs-timeline">
+        {filteredLogs.length === 0 ? (
+          <div className="xs-subtext" style={{ padding: '10px 4px', textAlign: 'center' }}>
+            暂无匹配的事件记录
+          </div>
+        ) : (
+          filteredLogs.map((ev, i) => (
+            <div key={`${ev.seq ?? i}-${i}`} className="xs-event-row">
+              {ev.t ? (
+                <span className="xs-badge neutral" style={{ padding: '1px 6px', fontSize: 10.5 }}>
+                  {ev.t}
+                </span>
+              ) : null}
+              <span style={{ flex: 1, lineHeight: 1.45 }}>{ev.msg || ev.text || JSON.stringify(ev)}</span>
+            </div>
+          ))
+        )}
+      </div>
+    </section>
+  );
+
+  const trialView = isPreviewMode && trial ? (
+    <MarketPanel key={trial + trialRound} name={trial} me={demoPlayers[0]} others={demoPlayers.slice(1)}
+      data={{ relics: trialRound % 2 ? [50006, 50027, 50001] : [50001, 50008, 50011],
+        cards: demoCards.slice(0, 5).map(c => c.cardId), gold: 4, alreadys: [false,false,true],
+        talentSkillFreeCard: [true] }}
+      chips={chips} cardTable={Object.fromEntries(demoCards.map(c => [c.cardId, c]))} busy={false}
+      onAct={body => {
+        if (body.action === 'pveChipReroll') { setTrialRound(v => v + 1); return; }
+        setPanel(null);
+        toast('试玩完成，未消耗星币或筹码');
+      }} />
+  ) : null;
+  const panelContent = panel === 'map' ? (
+    <>
+      {mapView}
+      <p className="xs-subtext">拖动场景浏览地格，点击定位按钮回到行动角色。粉色圈表示可移动或可选择的目标。</p>
+    </>
+  ) : panel === 'players' ? playersView : panel === 'logs' ? logView :
+    panel === 'pending' ? (trialView ?? pendingView) : (
+      <>
+        {isPreviewMode && <div className="mk-trial">
+          {Object.entries({SelectRelicC2S:'筹码选择',ShopBuyC2S:'卡牌商店',PVEShopBuyC2S:'合作商店'}).map(([key,label]) =>
+            <button key={key} type="button" className="xs-btn" onClick={() => { setTrial(key); setPanel('pending'); }}>{label}</button>)}
+        </div>}
+        {controls}
+        {debugOpen && !isPreviewMode && myActions.length > 0 && pendingView}
+      </>
+    );
 
   return (
     <TopNavShell
@@ -1169,136 +1529,55 @@ export const PlayPage: React.FC = () => {
       connectedNick={live.snapshot?.nick}
       connectedOnline={live.snapshot?.connected}
     >
-      <div className="xs-play-grid">
-        {/* 左主舞台：官方地格棋盘 + 紧贴下方的宽屏一体化手牌/目标/主行动坞 */}
-        <div className="xs-stack">
-          <BoardCanvas
-            board={board}
-            players={displayPlayers}
-            monsters={displayMonsters}
-            curPlayerId={isPreviewMode ? demoPlayers[demoStep % demoPlayers.length]?.id : liveGame?.curPlayerId}
-            myPlayerId={isPreviewMode ? demoPlayers[0].id : liveGame?.myPlayerId}
-            lastMove={isPreviewMode ? demoLastMove : liveGame?.lastMove}
-            actionableByNode={nodeActionMap}
-            aiming={aimingBoard}
-            selectedNodeIds={selectedNodeSet}
-            selectedUnitIds={selectedUnitSet}
-            manifest={manifest}
-            sceneOptions={sceneOptions}
-            selectedPreviewScene={previewScene}
-            onSelectPreviewScene={setPreviewScene}
-            onNodeClick={onNodeClick}
-            onTriggerNodeAction={(opt) => {
-              const m = /^@(?:move|aim):(\d+)$/.exec(opt.id);
-              if (m) onNodeClick(Number(m[1]));
-            }}
-            isPreviewMode={isPreviewMode}
+      {arena ? (
+        <ReducedMotion.Provider value={motion.reduced}>
+        <MatchArena motion={motion}
+          key={isPreviewMode ? 'preview' : liveGame?.roomId}
+          {...boardProps}
+          round={roundNum}
+          dice={isPreviewMode ? demoDice : liveGame?.lastDice}
+          message={notice || (!isPreviewMode ? lastError : '')}
+          onNodeClick={onNodeClick}
+          targets={isPreviewMode ? [] : targetCandidates}
+          onTarget={handlePickTargetCandidate}
+          panel={panel}
+          onPanel={setPanel}
+          panelContent={panelContent}
+          hasPending={Boolean(pendingKey)}
+        >
+          <CardDock
+            preview={isPreviewMode}
+            cards={isPreviewMode ? demoCards : dockCards}
+            skills={isPreviewMode ? [] : dockSkills}
+            held={isPreviewMode ? null : held}
+            targetCandidates={isPreviewMode ? [] : targetCandidates}
+            quickCast={quickCast}
+            onToggleQuickCast={toggleQuickCast}
+            onPickTargetCandidate={handlePickTargetCandidate}
+            mainAction={main}
+            quickActions={quick.filter(q => q.label !== main.label)}
+            phaseNote={note}
+            castOpen={!isPreviewMode && castOpen}
+            noSkill={noSkill}
+            battle={!isPreviewMode && battleView}
+            battleHint={battleHintText}
+            battlePointLeft={pve ? battlePointLeft : null}
+            battlePointLimit={pve ? battlePointLimit : null}
+            handLimit={isPreviewMode ? 0 : handLimit}
+            busy={busy}
+            onPickCard={pickCard}
+            onPickSkill={pickSkill}
+            onRelease={() => releaseSelected()}
+            onCancelHeld={clearSelection}
+            onClearTargets={clearTargets}
           />
-
-          {/* 宽屏一体化手牌 / 技能 / 选目标 / 主行动坞（紧贴棋盘下方，一屏直达） */}
-          {(inMatch || isPreviewMode) && (
-            <section className="xs-card xs-dock-card">
-              <CardDock
-                cards={isPreviewMode ? [] : dockCards}
-                skills={isPreviewMode ? [] : dockSkills}
-                held={isPreviewMode ? null : held}
-                targetCandidates={isPreviewMode ? [] : targetCandidates}
-                quickCast={quickCast}
-                onToggleQuickCast={toggleQuickCast}
-                onPickTargetCandidate={handlePickTargetCandidate}
-                mainAction={main}
-                quickActions={isPreviewMode ? [] : quick}
-                phaseNote={note}
-                castOpen={!isPreviewMode && castOpen}
-                noSkill={noSkill}
-                battle={!isPreviewMode && battleView}
-                battleHint={battleHintText}
-                battlePointLeft={pve ? battlePointLeft : null}
-                battlePointLimit={pve ? battlePointLimit : null}
-                handLimit={handLimit}
-                busy={busy}
-                onPickCard={pickCard}
-                onPickSkill={pickSkill}
-                onRelease={() => releaseSelected()}
-                onCancelHeld={clearSelection}
-                onClearTargets={clearTargets}
-                onSkip={() => act({ action: 'useEffectCard', cardId: 0 })}
-                onFinishBattle={finishBattleCards}
-              />
-            </section>
-          )}
-        </div>
-
-        {/* 右侧紧凑战术栏：状态顶条 + 交互式待处理（商店/遗物/选将）+ 可直选角色的4人状态栏 + 事件轴 */}
-        <div className="xs-stack">
-          <section className="xs-card xs-status-compact">
-            <div className="xs-card-header" style={{ marginBottom: 6 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 7, minWidth: 0 }}>
-                <span className={`xs-badge ${hasLiveBoard ? 'ok' : ''}`}>{stageBadge}</span>
-                <strong style={{ fontSize: 13.5, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                  {mapSummary}
-                </strong>
-              </div>
-              <span className="xs-badge neutral">第 {roundNum} 轮</span>
-            </div>
-
-            {notice ? <div className="xs-badge warn" style={{ marginBottom: 8 }}>{notice}</div> : null}
-            {!notice && lastError ? <div className="xs-badge warn" style={{ marginBottom: 8 }}>{lastError}</div> : null}
-
-            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
-              <button type="button" className="xs-btn xs-btn-sm" onClick={refresh}>
-                <RefreshCw size={12} />
-                刷新
-              </button>
-              {isPreviewMode && inLiveRoom ? (
-                <button type="button" className="xs-btn xs-btn-sm xs-btn-primary" onClick={() => setForcePreview(false)}>
-                  <Play size={12} />
-                  切回真实对局
-                </button>
-              ) : null}
-              {!isPreviewMode && hasLiveBoard ? (
-                <button type="button" className="xs-btn xs-btn-sm" onClick={() => setForcePreview(true)}>
-                  图鉴预览
-                </button>
-              ) : null}
-              {!inLiveRoom ? (
-                <a className="xs-btn xs-btn-sm xs-btn-primary" href={gateHref(sessionKey)}>
-                  前往网关开房
-                </a>
-              ) : null}
-              {!isPreviewMode && inLiveRoom ? (
-                <button
-                  type="button"
-                  className={`xs-btn xs-btn-sm ${debugOpen ? 'xs-btn-primary' : ''}`}
-                  style={{ marginLeft: 'auto' }}
-                  onClick={() => setDebugOpen((v) => !v)}
-                  title="展开快捷指令与原始协议调试面板"
-                >
-                  <Terminal size={12} />
-                  {debugOpen ? '收起调试' : '指令/协议'}
-                </button>
-              ) : null}
-            </div>
-
-            {debugOpen && !isPreviewMode && inLiveRoom ? (
-              <div style={{ marginTop: 10, paddingTop: 10, borderTop: '1px solid var(--at-border)' }}>
-                <form onSubmit={runCmd} style={{ display: 'flex', gap: 6 }}>
-                  <input
-                    className="xs-input"
-                    placeholder="指令：roll / mv:15 / dir:8 / skip / end / room 或 JSON"
-                    value={cmdInput}
-                    onChange={(e) => setCmdInput(e.target.value)}
-                  />
-                  <button type="submit" className="xs-btn xs-btn-sm xs-btn-primary">
-                    <Send size={12} />
-                    发
-                  </button>
-                </form>
-              </div>
-            ) : null}
-          </section>
-
-          {!isPreviewMode ? (
+        </MatchArena>
+        </ReducedMotion.Provider>
+      ) : (
+        <div className="xs-play-grid">
+          {mapView}
+          <div className="xs-stack">
+            {controls}
             <RoomPhasePanel
               game={liveGame}
               me={mePlayer}
@@ -1309,188 +1588,12 @@ export const PlayPage: React.FC = () => {
               onAct={act}
               onToast={toast}
             />
-          ) : null}
-
-          {!isPreviewMode && (modalActions.length > 0 || (debugOpen && myActions.length > 0)) ? (
-            <div id="xs-pending">
-              <PendingPanel
-                actions={debugOpen ? myActions : modalActions}
-                game={liveGame}
-                me={mePlayer}
-                cardTable={cardTable}
-                chips={chips}
-                busy={busy}
-                onAct={act}
-                onSendRaw={sendRaw}
-                onToast={toast}
-              />
-            </div>
-          ) : null}
-
-          {/* 四个角色实时状态与手牌（举起指人牌时直接点角色卡即可施放/选中） */}
-          <section className="xs-card">
-            <div className="xs-card-header" style={{ marginBottom: 8 }}>
-              <div className="xs-card-title">
-                <Users size={15} />
-                <span>{displayPlayers.length || 4} 位角色实时状态</span>
-              </div>
-              {displayMonsters.length > 0 && (
-                <span className="xs-badge warn">
-                  <Swords size={12} />
-                  怪物 {displayMonsters.length}
-                </span>
-              )}
-            </div>
-
-            <div className="xs-player-list">
-              {displayPlayers.map((p, idx) => {
-                const slotNum = typeof p.slot === 'number' ? p.slot + 1 : idx + 1;
-                const color = playerColor(slotNum);
-                const maxHp = Math.max(1, p.maxHp ?? 10);
-                const hp = Math.max(0, p.hp ?? maxHp);
-                const hpPct = Math.min(100, Math.round((hp / maxHp) * 100));
-                const avatar = heroAvatarUrl(manifest, p.heroId);
-                const name = heroTitle(manifest, p.heroId, p.heroName || p.nick);
-                const atk = p.attack ?? p.atk ?? 1;
-                const def = p.defense ?? p.def ?? 1;
-                const isTurn = (isPreviewMode ? demoPlayers[demoStep % demoPlayers.length]?.id : liveGame?.curPlayerId) === p.id;
-                const isMine = !isPreviewMode && liveGame?.myPlayerId === p.id;
-                const hand = p.cards ?? p.hand ?? [];
-                const isUnitTargetable = Boolean(
-                  !isPreviewMode &&
-                    activeAb &&
-                    activeAb.use === 'normal' &&
-                    activeAb.units &&
-                    activeAb.units.max !== 0 &&
-                    legalUnitIds.has(p.id),
-                );
-                const isUnitPicked = pickedUnits.includes(p.id);
-
-                return (
-                  <div
-                    key={p.id || idx}
-                    className={`xs-player-card ${isTurn ? 'active' : ''} ${isUnitTargetable ? 'targetable' : ''} ${isUnitPicked ? 'picked' : ''}`}
-                    onClick={
-                      isUnitTargetable
-                        ? () =>
-                            handlePickTargetCandidate({
-                              kind: 'unit',
-                              id: p.id,
-                              label: `P${slotNum} ${name}`,
-                              picked: isUnitPicked,
-                              tone: isMine ? 'self' : 'player',
-                            })
-                        : undefined
-                    }
-                    title={isUnitTargetable ? (quickCast && isSingleTargetAb ? `点击直接对 ${name} 使用` : `点击选中 ${name} 为目标`) : undefined}
-                  >
-                    <div className="xs-player-top">
-                      <div className="xs-player-who">
-                        {avatar ? (
-                          <img src={avatar} alt={name} className="xs-avatar" />
-                        ) : (
-                          <div
-                            className="xs-avatar"
-                            style={{
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              color: '#fff',
-                              background: color,
-                              fontWeight: 800,
-                              fontSize: 11,
-                            }}
-                          >
-                            P{slotNum}
-                          </div>
-                        )}
-                        <span className="xs-player-name" style={{ color }}>
-                          P{slotNum} {name}
-                        </span>
-                        {isMine && <span className="xs-badge" style={{ padding: '1px 6px', fontSize: 10 }}>我</span>}
-                        {isUnitTargetable && (
-                          <span className={`xs-badge ${isUnitPicked ? 'ok' : ''}`} style={{ padding: '1px 7px', fontSize: 10 }}>
-                            <Crosshair size={10} />
-                            {isUnitPicked ? '已选中' : quickCast && isSingleTargetAb ? '点此直出' : '可选目标'}
-                          </span>
-                        )}
-                      </div>
-                      <span className="xs-player-stats">
-                        #{p.nodeId ?? 0} · ★{p.star ?? 0} · {p.gold ?? 0}币 · ⚔{atk}/🛡{def}
-                      </span>
-                    </div>
-
-                    <div className="xs-hp-row">
-                      <div className="xs-hp-track">
-                        <div className="xs-hp-fill" style={{ width: `${hpPct}%` }} />
-                      </div>
-                      <span className="xs-hp-text">HP {hp}/{maxHp}</span>
-                    </div>
-
-                    {hand.length > 0 && (
-                      <div className="xs-hand-row">
-                        {hand.map((card, cIdx) => {
-                          const cName = card.name
-                            || (card.cardId && manifest?.cardNames[String(card.cardId)]?.name)
-                            || `卡#${card.cardId ?? cIdx}`;
-                          // 出牌统一走上面的手牌区（多目标可选），这里只做信息展示
-                          return (
-                            <span key={`${cIdx}-${cName}`} className="xs-hand-tag">
-                              {cName}
-                            </span>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-
-          {/* 关键事件轴 */}
-          <section className="xs-card">
-            <div className="xs-card-header">
-              <div className="xs-card-title">
-                <Activity size={16} />
-                <span>关键事件轴</span>
-              </div>
-              <select
-                className="xs-input"
-                style={{ width: 'auto', padding: '4px 10px', fontSize: 12 }}
-                value={eventFilter}
-                onChange={(e) => setEventFilter(e.target.value)}
-                aria-label="筛选事件类型"
-              >
-                <option value="all">全部事件 ({displayLogs.length})</option>
-                <option value="move">移动 / 掷骰</option>
-                <option value="battle">战斗 / 伤害</option>
-                <option value="card">卡牌 / 商店</option>
-                <option value="sys">系统 / 异常</option>
-              </select>
-            </div>
-
-            <div className="xs-timeline">
-              {filteredLogs.length === 0 ? (
-                <div className="xs-subtext" style={{ padding: '10px 4px', textAlign: 'center' }}>
-                  暂无匹配的事件记录
-                </div>
-              ) : (
-                filteredLogs.map((ev, i) => (
-                  <div key={`${ev.seq ?? i}-${i}`} className="xs-event-row">
-                    {ev.t ? (
-                      <span className="xs-badge neutral" style={{ padding: '1px 6px', fontSize: 10.5 }}>
-                        {ev.t}
-                      </span>
-                    ) : null}
-                    <span style={{ flex: 1, lineHeight: 1.45 }}>{ev.msg || ev.text || JSON.stringify(ev)}</span>
-                  </div>
-                ))
-              )}
-            </div>
-          </section>
+            {(modalActions.length > 0 || (debugOpen && myActions.length > 0)) && pendingView}
+            {playersView}
+            {logView}
+          </div>
         </div>
-      </div>
+      )}
     </TopNavShell>
   );
 };

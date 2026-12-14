@@ -238,7 +238,7 @@ export interface GameSnapshot {
   lands: GameLandSnapshot[];
   pending: PendingAction[];
   lastDice: { playerId?: number; vals?: number[]; point?: number; movePoint?: number } | null;
-  lastMove: { playerId?: number; from?: number; to?: number; path?: number[] } | null;
+  lastMove: { playerId?: number; from?: number; to?: number; nodeIds?: number[]; path?: number[] } | null;
   battle: GameBattleSnapshot | null;
   logs: GameLogEntry[];
   lastError: { code?: number; err?: number; msg?: string; proto?: string; t?: string } | null;

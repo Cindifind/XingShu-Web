@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Check, Crosshair, Layers, Sparkles, Swords, X, Zap } from 'lucide-react';
+import { Check, Crosshair, Dices, Layers, X, Zap } from 'lucide-react';
+import { CardMotion } from './ArenaEffects';
 import { assetUrl } from '../shared/config';
 import type { MainAction, QuickAction } from './TurnActions';
 
@@ -67,7 +68,8 @@ export interface CardDockProps {
   onToggleQuickCast: () => void;
   onPickTargetCandidate: (cand: TargetCandidateChip) => void;
   /** 主阶段行动与快捷辅助按钮（整合进宽屏操作坞右端，告别重复卡片与滚动找按钮） */
-  mainAction?: MainAction | null;
+  mainAction: MainAction;
+  preview: boolean;
   quickActions?: QuickAction[];
   phaseNote?: string;
   /** 用牌窗口（UseEffectCardC2S 且 cardId=0） */
@@ -84,8 +86,6 @@ export interface CardDockProps {
   onRelease: () => void;
   onCancelHeld: () => void;
   onClearTargets: () => void;
-  onSkip: () => void;
-  onFinishBattle: () => void;
 }
 
 function cardTypeLabel(cardType: number): string {
@@ -110,6 +110,7 @@ export const CardDock: React.FC<CardDockProps> = ({
   onToggleQuickCast,
   onPickTargetCandidate,
   mainAction,
+  preview,
   quickActions = [],
   phaseNote,
   castOpen,
@@ -125,65 +126,61 @@ export const CardDock: React.FC<CardDockProps> = ({
   onRelease,
   onCancelHeld,
   onClearTargets,
-  onSkip,
-  onFinishBattle,
 }) => {
   const [failedArt, setFailedArt] = useState<Record<number, boolean>>({});
-  const [hoveredDesc, setHoveredDesc] = useState<{ title: string; desc: string } | null>(null);
-
-  const activeSkills = skills.filter((s) => s.max > 0 || s.active);
-  const passiveSkills = skills.filter((s) => s.max === 0 && !s.active);
-  const playableCount = cards.filter((c) => c.playable).length;
-  const usableSkills = activeSkills.filter((s) => s.usable).length;
-
-  const headNote = battle
-    ? `战斗出牌${battlePointLeft != null && battlePointLimit != null ? ` · 剩 ${battlePointLeft}/${battlePointLimit} 点` : ''}`
-    : castOpen
-      ? `手牌 ${cards.length}${handLimit > 0 ? `/${handLimit}` : ''} · ${playableCount > 0 ? `可出 ${playableCount} 张` : '暂无可出牌'}`
-      : `手牌 ${cards.length}${handLimit > 0 ? `/${handLimit}` : ''} · ${phaseNote || '等待出牌窗口'}`;
-
+  const [detailId, setDetailId] = useState<number | null>(null);
+  const detail = cards.find(c => c.uid === detailId);
+  const [expanded, setExpanded] = useState(false);
+  React.useEffect(() => {
+    if (!expanded) return;
+    const close = (e: KeyboardEvent) => { if (e.key === 'Escape') setExpanded(false); };
+    window.addEventListener('keydown', close);
+    return () => window.removeEventListener('keydown', close);
+  }, [expanded]);
+  const active = skills.filter(s => s.active || s.max > 0);
+  const points = battle && battlePointLeft != null ? ` · ${battlePointLeft}/${battlePointLimit} 点` : '';
+  const hint = battle ? battleHint : phaseNote;
+  const spread = Math.min(1, 5 / Math.max(1, cards.length - 1));
   return (
-    <div className="xs-dock-wide">
-      {/* 顶栏：手牌计数 + 被动技能紧凑徽章 + 一键直出开关 */}
-      <div className="xs-dock-topbar">
-        <div className="xs-dock-title-group">
-          <span className="xs-dock-heading">
-            {battle ? <Swords size={14} /> : <Layers size={14} />}
-            {battle ? '战斗出牌' : '手牌与行动坞'}
-          </span>
-          <span className="xs-badge neutral">{headNote}</span>
-          {passiveSkills.length > 0 && (
-            <div className="xs-passive-strip" aria-label="被动技能">
-              {passiveSkills.map((ps) => (
-                <span
-                  key={ps.sid}
-                  className="xs-passive-pill"
-                  title={[`${ps.name}（被动）`, ps.description || ps.why].filter(Boolean).join('\n')}
-                  onMouseEnter={() =>
-                    setHoveredDesc({ title: `${ps.name}（被动）`, desc: ps.description || ps.why || '角色被动效果' })
-                  }
-                  onMouseLeave={() => setHoveredDesc(null)}
-                >
-                  {ps.name}
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
-
-        <div className="xs-dock-controls">
-          <button
-            type="button"
-            className={`xs-toggle-chip ${quickCast ? 'on' : ''}`}
-            onClick={onToggleQuickCast}
-            title="开启后：单目标手牌/技能选定目标瞬间自动打出，省去再点「打出」"
-          >
-            <Sparkles size={12} />
-            <span>单目标一键直出：{quickCast ? '开' : '关'}</span>
-          </button>
-        </div>
+    <div className="arena-dock">
+      <div className="arena-options">
+        <button type="button" className="arena-skill-toggle" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+          <Zap size={16} fill="currentColor" />{preview ? '查看手牌' : '发动技能'}
+        </button>
+        <strong><Layers size={16} />{battle ? '战斗' : '手牌'} {cards.length}{handLimit && !battle ? '/' + handLimit : ''}{points}</strong>
       </div>
-
+      {expanded && (
+        <div className="arena-inventory xs-card">
+          <div className="xs-card-header">
+            <strong>{preview ? '试玩手牌' : '技能与手牌'}</strong>
+            <button className="xs-btn xs-btn-sm" type="button" onClick={() => setExpanded(false)} aria-label="收起"><X size={16} /></button>
+          </div>
+          {!preview && (
+            <>
+              <button type="button" className="xs-toggle-chip" aria-pressed={quickCast} onClick={onToggleQuickCast}>
+                单目标一键直出 · {quickCast ? '开' : '关'}
+              </button>
+              {noSkill && <p>本回合无法使用技能</p>}
+              {!active.length && <p>当前没有主动技能</p>}
+              {skills.map(s => (
+                <button className="arena-inventory-row" key={s.sid} disabled={!s.usable || busy} type="button"
+                  onClick={() => { onPickSkill(s.sid); setExpanded(false); }}>
+                  <strong>{s.name} · {!active.includes(s) ? '被动' : s.left ? '冷却 ' + s.left : s.usable ? '可发动' : '不可用'}</strong>
+                  <small>{s.description || s.why}</small>
+                </button>
+              ))}
+            </>
+          )}
+          {cards.map(c => (
+            <button type="button" className="arena-inventory-row" key={c.uid} disabled={!c.playable || busy}
+              onClick={() => { onPickCard(c.uid); setExpanded(false); }}>
+              <strong>{c.name} · {cardTypeLabel(c.cardType)} {c.cost} 点</strong>
+              <small>{c.description}</small>
+              {!c.playable && <small>{c.reason}</small>}
+            </button>
+          ))}
+        </div>
+      )}
       {/* 举牌选目标 & 快捷目标栏（只要举牌就紧贴手牌上方弹出，零视线跳动） */}
       {held && (
         <div className="xs-target-banner">
@@ -219,7 +216,7 @@ export const CardDock: React.FC<CardDockProps> = ({
           {targetCandidates.length > 0 ? (
             <div className="xs-target-chips">
               <span className="xs-target-chips-label">
-                {held.singleTarget && quickCast ? '点击即打出：' : '快捷点选（或点棋盘/右侧角色）：'}
+                {held.singleTarget && quickCast ? '点击即打出：' : '选择目标（也可点棋盘或左侧角色）'}
               </span>
               {targetCandidates.map((cand) => (
                 <button
@@ -278,165 +275,48 @@ export const CardDock: React.FC<CardDockProps> = ({
         </div>
       )}
 
-      {/* 主操作区：左侧宽屏手牌 + 主动技能球 + 右侧固定主行动 CTA */}
-      <div className="xs-dock-main">
-        {/* 手牌排 */}
-        <div className="xs-dock-cards">
-          {cards.length === 0 ? (
-            <div className="xs-dock-empty">
-              {battle ? '当前没有匹配的战斗牌，可直接点右侧「出牌完毕」' : '当前手牌为空'}
-            </div>
-          ) : (
-            cards.map((card) => {
-              const selected = held?.kind === 'card' && held.ref === card.uid;
-              const tag = cardTypeLabel(card.cardType);
-              const showArt = card.cardId > 0 && !failedArt[card.cardId];
-              const classes = [
-                'xs-v2-card',
-                card.playable ? 'playable' : 'locked',
-                selected ? 'armed' : '',
-                `type-${card.cardType || 0}`,
-              ]
-                .filter(Boolean)
-                .join(' ');
-              return (
-                <button
-                  key={card.uid || `${card.cardId}-${card.name}-${card.cost}`}
-                  type="button"
-                  className={classes}
-                  disabled={!card.playable || busy}
-                  title={[
-                    `${card.name}（费 ${card.cost}${tag ? ` · ${tag}` : ''}）`,
-                    card.description,
-                    card.playable
-                      ? card.needsTarget
-                        ? '点一下举起选目标'
-                        : '点一下举起，再点一下直接打出'
-                      : card.reason,
-                  ]
-                    .filter(Boolean)
-                    .join('\n')}
-                  onMouseEnter={() =>
-                    setHoveredDesc({
-                      title: `${card.name} · 费 ${card.cost}${tag ? ` · ${tag}` : ''}`,
-                      desc: card.description || card.reason || '',
-                    })
-                  }
-                  onMouseLeave={() => setHoveredDesc(null)}
-                  onClick={() => onPickCard(card.uid)}
-                >
-                  <span className="xs-v2-cost">{card.cost}</span>
-                  {card.needsTarget ? <span className="xs-v2-aim">选目标</span> : null}
-                  {showArt ? (
-                    <div className="xs-v2-art">
-                      <img
-                        src={assetUrl(`art/cards/${card.cardId}.webp`)}
-                        alt={card.name}
-                        loading="lazy"
-                        onError={() =>
-                          setFailedArt((prev) => (prev[card.cardId] ? prev : { ...prev, [card.cardId]: true }))
-                        }
-                      />
-                    </div>
-                  ) : (
-                    <div className="xs-v2-art-fallback">{tag || '牌'}</div>
-                  )}
-                  <div className="xs-v2-card-foot">
-                    <span className="xs-v2-name">{card.name}</span>
-                  </div>
-                </button>
-              );
-            })
-          )}
-        </div>
-
-        {/* 主动技能球 + 主行动大按钮 */}
-        <div className="xs-dock-right">
-          {activeSkills.map((skill) => {
-            const selected = held?.kind === 'skill' && held.ref === skill.sid;
-            const cdText =
-              skill.left > 0 ? `CD ${skill.left}/${skill.max}` : `就绪`;
-            return (
-              <button
-                key={skill.sid}
-                type="button"
-                className={`xs-v2-skill ${skill.usable ? 'playable' : 'locked'} ${selected ? 'armed' : ''}`}
-                disabled={!skill.usable || busy}
-                title={[`${skill.name} · ${cdText}`, skill.description || skill.why].filter(Boolean).join('\n')}
-                onMouseEnter={() =>
-                  setHoveredDesc({
-                    title: `主动技 · ${skill.name}（${cdText}）`,
-                    desc: skill.description || skill.why || '',
-                  })
-                }
-                onMouseLeave={() => setHoveredDesc(null)}
-                onClick={() => onPickSkill(skill.sid)}
-              >
-                <Zap size={16} />
-                <span className="xs-v2-skill-name">{skill.name}</span>
-                <span className={`xs-v2-skill-cd ${skill.left === 0 && skill.usable ? 'ready' : ''}`}>
-                  {cdText}
-                </span>
-              </button>
-            );
-          })}
-
-          {/* 固定主行动大按钮 */}
-          {mainAction ? (
-            <button
-              type="button"
-              className={`xs-v2-cta ${mainAction.ready ? 'tone-main' : 'tone-ghost disabled'}`}
-              disabled={!mainAction.ready || busy}
-              title={mainAction.note || mainAction.sub || mainAction.label}
-              onClick={mainAction.run}
-            >
-              <span className="xs-v2-cta-label">{mainAction.label}</span>
-              {mainAction.sub ? <span className="xs-v2-cta-sub">{mainAction.sub}</span> : null}
+      <div className="arena-fan">
+        {cards.map((card, i) => {
+          const offset = (i - (cards.length - 1) / 2) * spread;
+          const armed = held?.kind === 'card' && held.ref === card.uid;
+          const tag = cardTypeLabel(card.cardType) || '手牌';
+          return (
+            <button type="button" key={card.uid} disabled={busy}
+              style={{ '--offset': offset, '--drop': offset ** 2 } as React.CSSProperties}
+              className={`arena-card type-${card.cardType}${armed ? ' armed' : ''}${card.playable ? ' playable' : castOpen || battle ? ' unavailable' : ''}`}
+              aria-label={card.name} aria-pressed={armed}
+              onMouseEnter={() => setDetailId(card.uid)} onMouseLeave={() => setDetailId(null)}
+              onFocus={() => setDetailId(card.uid)} onBlur={() => setDetailId(null)}
+              onClick={() => {
+                if (card.playable) { setDetailId(null); onPickCard(card.uid); }
+                else setDetailId(card.uid);
+              }}>
+              {card.cardId > 0 && !failedArt[card.cardId] ?
+                <img src={assetUrl(`art/cards/${card.cardId}.webp`)} alt="" draggable={false}
+                  onError={() => setFailedArt(prev => ({ ...prev, [card.cardId]: true }))} /> :
+                <span className="arena-blank">{tag}</span>}
+              {(armed || detailId === card.uid) && <CardMotion id={card.cardId} />}
+              <b>{card.cost}</b>
+              <strong>{card.name}</strong>
+              <small>{card.needsTarget ? '选择目标' : tag}</small>
             </button>
-          ) : battle ? (
-            <button
-              type="button"
-              className="xs-v2-cta tone-main"
-              disabled={busy}
-              onClick={onFinishBattle}
-            >
-              <span className="xs-v2-cta-label">出牌完毕</span>
-              <span className="xs-v2-cta-sub">推进战斗</span>
-            </button>
-          ) : castOpen ? (
-            <button
-              type="button"
-              className="xs-v2-cta tone-ghost"
-              disabled={busy}
-              onClick={onSkip}
-            >
-              <span className="xs-v2-cta-label">结束用牌</span>
-              <span className="xs-v2-cta-sub">跳过进入移动</span>
-            </button>
-          ) : null}
-        </div>
+          );
+        })}
       </div>
-
-      {/* 底部单行详情预览条（悬浮卡牌/技能时显示完整效果文本，不撑高页面） */}
-      <div className="xs-dock-footnote">
-        {hoveredDesc ? (
-          <span>
-            <strong>{hoveredDesc.title}：</strong>
-            {hoveredDesc.desc || '无额外说明'}
-          </span>
-        ) : battle ? (
-          <span>{battleHint || '点击高亮的战斗牌直接打出，完成后点右侧「出牌完毕」'}</span>
-        ) : !castOpen && activeSkills.length > 0 && usableSkills === 0 && noSkill ? (
-          <span>本回合禁放技能（notUseSkill），仍可使用手牌</span>
-        ) : (
-          <span>
-            {phaseNote ||
-              (castOpen
-                ? '悬浮卡牌看详情 · 点卡举起后可点快捷胶囊、棋盘高亮格或右侧角色卡选目标'
-                : '等待当前回合阶段推进；快捷键 Space 执行主行动，Esc 取消选牌')}
-          </span>
-        )}
-      </div>
+      {detail && !held ? (
+        <div className="arena-card-info">
+          <strong>{detail.name} · {detail.cost} 点</strong>
+          <span>{detail.description}</span>
+          <span>{!detail.playable ? detail.reason : '点击选中，再次点击打出'}</span>
+        </div>
+      ) : !held && hint && (battle || castOpen || mainAction.label === '点棋盘') && !quickActions.length ?
+        <div className="arena-card-info">{hint}</div> : null}
+      <button type="button" className="arena-action" disabled={!mainAction.ready || busy}
+        title={mainAction.note || mainAction.label} onClick={() => mainAction.run()}>
+        <Dices />
+        <b>{busy ? '处理中' : mainAction.label}</b>
+        <small>{mainAction.sub}</small>
+      </button>
     </div>
   );
 };

@@ -1,3 +1,4 @@
+import { MarketPanel } from './MarketPanel';
 import React, { useEffect, useMemo, useState } from 'react';
 import { ChevronDown, ChevronUp, ListChecks } from 'lucide-react';
 
@@ -63,6 +64,7 @@ const PROTO_TITLE: Record<string, string> = {
 
 export interface PendingPanelProps {
   actions: PendingAction[];
+  showProtocol?: boolean;
   game: GameSnapshot | null;
   me: GamePlayerSnapshot | null;
   cardTable: Record<string, CardCatalogEntry> | null;
@@ -81,6 +83,7 @@ function cleanDesc(text?: string): string {
 
 export const PendingPanel: React.FC<PendingPanelProps> = ({
   actions,
+  showProtocol = true,
   game,
   me,
   cardTable,
@@ -94,8 +97,6 @@ export const PendingPanel: React.FC<PendingPanelProps> = ({
   const [open, setOpen] = useState(true);
   const [rawOpen, setRawOpen] = useState(false);
   const [rawText, setRawText] = useState('{}');
-  const [shopPick, setShopPick] = useState<number[]>([]);
-  const [pveShopPick, setPveShopPick] = useState<number[]>([]);
   const [abandonPick, setAbandonPick] = useState<number[]>([]);
   const [talentId, setTalentId] = useState('');
 
@@ -112,8 +113,6 @@ export const PendingPanel: React.FC<PendingPanelProps> = ({
   // 换了一批待处理：所有勾选与输入归零，原始协议按新模板重填
   useEffect(() => {
     setIdx(0);
-    setShopPick([]);
-    setPveShopPick([]);
     setAbandonPick([]);
     setTalentId('');
     setRawOpen(false);
@@ -162,7 +161,6 @@ export const PendingPanel: React.FC<PendingPanelProps> = ({
   const talentList = Array.isArray(talentUp.talents) && talentUp.talents.length
     ? talentUp.talents.map(Number)
     : Array.isArray(d.talents) ? d.talents.map(Number) : [];
-  const relics = (Array.isArray(d.relics) ? d.relics : []).map(Number);
   const others = (game?.players || []).filter((p) => !p.isSelf && p.id !== game?.myPlayerId);
 
   if (!a) return null;
@@ -279,33 +277,11 @@ export const PendingPanel: React.FC<PendingPanelProps> = ({
             ))}
           </div>
         );
-      case 'ShopBuyC2S': {
-        const cards = (Array.isArray(d.cards) ? d.cards : []).map(Number);
-        return (
-          <>
-            {cards.length ? (
-              <div className="xs-act-picks">
-                {cards.map((cid, i) => (
-                  <label key={`${cid}-${i}`} className="xs-act-pick">
-                    <input
-                      type="checkbox"
-                      checked={shopPick.includes(cid)}
-                      onChange={() => toggle(shopPick, cid, setShopPick)}
-                    />
-                    {cardLabel(cid)}
-                  </label>
-                ))}
-              </div>
-            ) : <p className="xs-act-hint">商店没有可买的卡。</p>}
-            <div className="xs-act-row">
-              <button type="button" className="xs-btn xs-btn-sm xs-btn-primary" disabled={busy} onClick={() => onAct({ action: 'shopBuy', cards: shopPick })}>
-                购买选中（{shopPick.length}）
-              </button>
-              <button type="button" className="xs-btn xs-btn-sm" disabled={busy} onClick={() => onAct({ action: 'shopBuy', cards: [] })}>不买了</button>
-            </div>
-          </>
-        );
-      }
+      case 'ShopBuyC2S':
+      case 'PVEShopBuyC2S':
+      case 'SelectRelicC2S':
+        return <MarketPanel key={sig + ':' + safeIdx} name={name} data={d} me={me} others={others}
+          cardTable={cardTable} chips={chips} busy={busy} onAct={onAct} />;
       case 'AbandonCardC2S':
         return (
           <>
@@ -347,71 +323,6 @@ export const PendingPanel: React.FC<PendingPanelProps> = ({
               >
                 弃置选中（{abandonPick.length}）
               </button>
-            </div>
-          </>
-        );
-      case 'PVEShopBuyC2S': {
-        const cards = (Array.isArray(d.cards) ? d.cards : []).map(Number);
-        const alreadys = (Array.isArray(d.alreadys) ? d.alreadys : []).map(Boolean);
-        return (
-          <>
-            <p className="xs-act-hint">PVE 商店：你有 {me?.gold ?? 0} 金币。勾选要买的卡（传商店序号），或直接关店。</p>
-            <div className="xs-act-picks">
-              {cards.map((cid, i) => (
-                <label key={`${cid}-${i}`} className="xs-act-pick">
-                  <input
-                    type="checkbox"
-                    disabled={!!alreadys[i]}
-                    checked={pveShopPick.includes(i)}
-                    onChange={() => toggle(pveShopPick, i, setPveShopPick)}
-                  />
-                  [{i}] {cardLabel(cid)}{alreadys[i] ? '（已买）' : ''}
-                </label>
-              ))}
-            </div>
-            <div className="xs-act-row">
-              <button type="button" className="xs-btn xs-btn-sm xs-btn-primary" disabled={busy} onClick={() => onAct({ action: 'pveShopBuy', buyCards: pveShopPick })}>
-                买下选中（{pveShopPick.length}）
-              </button>
-              <button type="button" className="xs-btn xs-btn-sm" disabled={busy} onClick={() => onAct({ action: 'pveShopClose' })}>直接关店</button>
-            </div>
-            {others.length ? (
-              <div className="xs-act-row">
-                {others.map((p) => (
-                  <button key={p.id} type="button" className="xs-btn xs-btn-sm" disabled={busy} onClick={() => onAct({ action: 'pveShopTransfer', assistPlayer: p.id })}>
-                    转账给 {p.nick || p.heroName || `#${p.id}`}
-                  </button>
-                ))}
-              </div>
-            ) : null}
-          </>
-        );
-      }
-      case 'SelectRelicC2S':
-        return (
-          <>
-            <p className="xs-act-hint">
-              选一件筹码（候选 {relics.length} 件，点整块即选，idx 从 0 起）
-              {d.lv != null || d.supLv != null ? `，lv=${Number(d.lv || 0)} supLv=${Number(d.supLv || 0)}` : ''}。
-            </p>
-            <div className="xs-act-picks">
-              {relics.map((rid, i) => (
-                <button
-                  key={`${rid}-${i}`}
-                  type="button"
-                  className="xs-act-opt"
-                  disabled={busy}
-                  onClick={() => onAct({ action: 'pveChip', relics, idx: i, lv: d.lv, supLv: d.supLv })}
-                >
-                  <span className="ot">{i + 1}. {chipLabel(rid)}</span>
-                  {chipDesc(rid) ? <span className="od">{chipDesc(rid)}</span> : null}
-                </button>
-              ))}
-              {relics.length === 0 ? <p className="xs-act-hint">服务端没给候选（relics 为空）。</p> : null}
-            </div>
-            <div className="xs-act-row">
-              <button type="button" className="xs-btn xs-btn-sm" disabled={busy} onClick={() => onAct({ action: 'pveChip', relics: [], idx: 0, lv: d.lv, supLv: d.supLv })}>不选</button>
-              <button type="button" className="xs-btn xs-btn-sm" disabled={busy} onClick={() => onAct({ action: 'pveChipReroll' })}>刷新候选</button>
             </div>
           </>
         );
@@ -616,7 +527,7 @@ export const PendingPanel: React.FC<PendingPanelProps> = ({
   })();
 
   return (
-    <section className="xs-card">
+    <section className="xs-card" data-single={!showProtocol && actions.length === 1}>
       <div className="xs-card-header" style={{ marginBottom: 6 }}>
         <div className="xs-card-title">
           <ListChecks size={16} />
@@ -649,11 +560,11 @@ export const PendingPanel: React.FC<PendingPanelProps> = ({
           ) : null}
 
           <div className="xs-act-body">
-            <div className="xs-act-proto">{name}{a.sn != null ? ` · sn=${a.sn}` : ''}{a.isMine === false ? '（别人的待处理）' : ''}</div>
+            {showProtocol && <div className="xs-act-proto">{name}{a.sn != null ? ` · sn=${a.sn}` : ''}{a.isMine === false ? '（别人的待处理）' : ''}</div>}
             {body}
           </div>
 
-          <div className="xs-act-raw">
+          {showProtocol && <div className="xs-act-raw">
             <button type="button" className="xs-btn xs-btn-sm" onClick={() => setRawOpen((v) => !v)}>
               {rawOpen ? '收起原始协议' : '原始协议（/api/send）'}
             </button>
@@ -687,7 +598,7 @@ export const PendingPanel: React.FC<PendingPanelProps> = ({
                 </div>
               </>
             ) : null}
-          </div>
+          </div>}
         </>
       ) : null}
     </section>

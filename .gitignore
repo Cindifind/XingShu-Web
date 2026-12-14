@@ -24,3 +24,9 @@ app/
 *.njsproj
 *.sln
 *.sw?
+
+# 本地素材源及导出中间文件，保留 public/art/motion 下的网页资源
+/art-source/
+/Art-export/
+*.bundle
+*.unity3d

@@ -18,7 +18,7 @@ export interface BoardCanvasProps {
   monsters: GameMonsterSnapshot[];
   curPlayerId?: number;
   myPlayerId?: number;
-  lastMove?: { playerId?: number; from?: number; to?: number } | null;
+  lastMove?: { playerId?: number; from?: number; to?: number; nodeIds?: number[]; path?: number[] } | null;
   actionableByNode?: Map<number, ActionOption>;
   /** 是否正处于选目标 / 选移动方向瞄准状态（非候选格轻微压暗、候选格/单位脉冲高亮） */
   aiming?: boolean;
