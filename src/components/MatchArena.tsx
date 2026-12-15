@@ -1,8 +1,9 @@
+import photos from '../shared/hudPhotos.json';
 import { BuffStrip } from './Buffs';
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  BookOpen, CircleHelp, Coins, Crown, Expand, LocateFixed, MapPin, Menu, MessageSquareText,
-  Minimize, Shield, Skull, Smile, Star, Sword, X, ZoomIn, ZoomOut,
+  CircleHelp, Crown, Expand, Ellipsis,
+  Minimize, Skull, X, ZoomIn, ZoomOut,
 } from 'lucide-react';
 import type { useArenaMotion } from '../shared/arenaMotion';
 import { BoardHero, canCheer } from './BoardHero';
@@ -14,11 +15,34 @@ import { LAND_ICON_BY_TYPE, type ResolvedBoardNode } from '../shared/boardEngine
 import { heroTitle, type BoardCanvasProps } from './BoardCanvas';
 import type { TargetCandidateChip } from './CardDock';
 
+import { frameRates, useArenaFrames, useBoardPan, useFrameRate } from '../shared/arenaFrames';
+
+// Merge paths reaching the same directed edge at the same depth.
+function previewRoute(graph: GameSnapshot['mapGraph'], start: number, choices: number[], steps: number) {
+  const edges = new Map<string, [number, number]>();
+  const ends = new Set<number>();
+  let layer = choices.map(to => [start, to]);
+  for (let i = 1; i <= Math.min(steps, 32) && layer.length; i++) {
+    const next = new Map<string, number[]>();
+    for (const [from, to] of layer) {
+      edges.set(from + '/' + to, [from, to]);
+      const options = (graph[to] ?? []).filter(id => id !== from && id !== to);
+      if (i === steps || !options.length) ends.add(to);
+      else for (const id of options) next.set(to + '/' + id, [to, id]);
+    }
+    layer = [...next.values()];
+  }
+  return { edges: [...edges.values()], ends };
+}
+
+const hud = (id: string) => assetUrl('art/hud/' + id + '.webp');
+
 export type ArenaPanel = 'map' | 'players' | 'logs' | 'menu' | 'pending';
 
 interface ArenaProps extends BoardCanvasProps {
   motion: ReturnType<typeof useArenaMotion>;
   round: number;
+  movement?: GameSnapshot;
   dice?: GameSnapshot['lastDice'];
   panel: ArenaPanel | null;
   onPanel: (panel: ArenaPanel | null) => void;
@@ -29,6 +53,13 @@ interface ArenaProps extends BoardCanvasProps {
   onTarget: (candidate: TargetCandidateChip) => void;
   message: string;
   children: React.ReactNode;
+}
+
+const profilePhotos: Record<string, string> = photos;
+function playerPortrait(p: GamePlayerSnapshot) {
+  const skin = String(p.useAdorn);
+  const id = Number(p.heroId);
+  return Number(skin.slice(3,6)) === id && profilePhotos[skin] || profilePhotos[id];
 }
 
 const colors = ['#ff4b50', '#aff337', '#4ca7ff', '#ffbf2d'];
@@ -71,16 +102,18 @@ function Sheet({ title, close, children }: { title: string; close: () => void; c
 const titles = { players: '角色详情', logs: '对局记录', map: '地图说明', pending: '回合选择' };
 
 export function MatchArena({
-  board, players, monsters, lastMove, dice, curPlayerId: turnId, myPlayerId, manifest, round, isPreviewMode,
+  board, players, monsters, lastMove, dice, movement, curPlayerId: turnId, myPlayerId, manifest, round, isPreviewMode,
   actionableByNode, aiming, selectedNodeIds, selectedUnitIds, onNodeClick, targets, onTarget,
   motion, panel, onPanel, onPlayer, panelContent, hasPending, message, children,
 }: ArenaProps) {
   const [wide, setWide] = useState(false);
   const [full, setFull] = useState(Boolean(document.fullscreenElement));
-  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const { fps, changeFps } = useFrameRate();
+  const arena = useArenaFrames(fps);
+  const { plane, pan, move, reset } = useBoardPan(fps);
   const [inspected, setInspected] = useState<number | null>(null);
   const drag = useRef<{ x: number; y: number; unit: number; moved: boolean } | null>(null);
-  const { step, roll, spent } = useMotion(players, lastMove ?? null, dice ?? null, board?.sceneKey, myPlayerId);
+  const { step, roll, spent } = useMotion(players, lastMove ?? null, dice ?? null, board ? board.sceneKey + '/' + movement?.roomId : undefined, myPlayerId, movement?.motionEvents);
   const curPlayerId = step?.id ?? turnId;
   const [emote, setEmote] = useState(0);
   const emoteIndex = useRef(0);
@@ -88,6 +121,11 @@ export function MatchArena({
   const me = players.find(p => p.id === myPlayerId);
   const hasEmote = me?.heroId && [101,102,103,104,105,106,107,108,109,110,112,113,114,115,116,117,119,120,124].includes(me.heroId);
   const nodes = board?.nodes ?? [];
+  const directions = [...(actionableByNode ?? [])].filter(([, a]) => a.id.startsWith('@move:')).map(([id]) => id);
+  const steps = me && movement?.moveRemain?.[me.id];
+  const preview = !step && me?.nodeId != null && directions.length
+    ? previewRoute(movement?.mapGraph ?? {}, me.nodeId, directions, steps ?? 1)
+    : null;
   const focus = nodes.find(n => n.id === (step?.to ?? (aiming || emote ? me?.nodeId : actor?.nodeId))) ?? nodes[0];
   const start = step && nodes.find(n => n.id === step.from);
   const jump = step && start && focus && step.from !== step.to ? {
@@ -106,7 +144,7 @@ export function MatchArena({
 
   function center() {
     drag.current = null;
-    setPan({ x: 0, y: 0 });
+    reset();
     setInspected(null);
   }
 
@@ -123,20 +161,20 @@ export function MatchArena({
   }, []);
 
   return (
-    <div className={`arena ${motion.reduced ? "motion-off" : "motion-on"}${menu ? ' menu-open' : ''}`}>
+    <div ref={arena} data-fps={fps} className={`arena ${motion.reduced ? "motion-off" : "motion-on"}${menu ? ' menu-open' : ''}`}>
       {sceneUrl && <div className="arena-edge" style={{ backgroundImage: 'url("' + sceneUrl + '")' }} />}
       <div style={{ '--stride': step ? step.duration + 'ms' : undefined } as React.CSSProperties} className={`arena-stage${step ? ' moving' : ''}${wide ? ' wide' : ''}${aiming ? ' aiming' : ''}`}
         onPointerDown={e => {
           if (e.button !== 0 || !e.isPrimary || !nodes.length) return;
           const unit = e.currentTarget.querySelector('.arena-plane')?.getBoundingClientRect().width;
-          if (unit) drag.current = { x: e.clientX - pan.x * unit, y: e.clientY - pan.y * unit, unit, moved: false };
+          if (unit) drag.current = { x: e.clientX - pan.current.x * unit, y: e.clientY - pan.current.y * unit, unit, moved: false };
         }}
         onPointerMove={e => {
           const start = drag.current;
           if (!start || !e.isPrimary || !e.buttons) return;
           const x = e.clientX - start.x;
           const y = e.clientY - start.y;
-          if (!start.moved && Math.hypot(x - pan.x * start.unit, y - pan.y * start.unit) < 6) return;
+          if (!start.moved && Math.hypot(x - pan.current.x * start.unit, y - pan.current.y * start.unit) < 6) return;
           e.currentTarget.setPointerCapture(e.pointerId);
           start.moved = true;
           const points = nodes.map(project);
@@ -145,7 +183,7 @@ export function MatchArena({
             return Math.max(origin[axis] - Math.max(...coords),
               Math.min(origin[axis] - Math.min(...coords), delta / start.unit));
           };
-          setPan({ x: clamp('x', x), y: clamp('y', y) });
+          move(clamp('x', x), clamp('y', y));
         }}
         onPointerUp={() => {
           if (drag.current && !drag.current.moved) drag.current = null;
@@ -156,14 +194,23 @@ export function MatchArena({
           else if (e.target === e.currentTarget) setInspected(null);
           drag.current = null;
         }}>
-        <div className="arena-plane" style={{ transform: `translate(${pan.x * 100}%, ${pan.y * 100}%)` }}>
+        <div className="arena-plane" ref={plane}>
+          {preview && <svg className="arena-route" viewBox="0 0 1 1" aria-hidden="true">
+            {preview.edges.map(([a, b]) => {
+              const from = nodes.find(n => n.id === a), to = nodes.find(n => n.id === b);
+              if (!from || !to) return null;
+              const p = project(from), q = project(to);
+              return <line key={a + '/' + b} x1={p.x - origin.x} y1={p.y - origin.y}
+                x2={q.x - origin.x} y2={q.y - origin.y} />;
+            })}
+          </svg>}
           {layer && <img className="arena-scenery" alt="" draggable={false} src={sceneUrl}
             style={{ left: (layer.x - origin.x) * 100 + '%', top: (layer.y - origin.y) * 100 + '%',
               width: layer.w * 100 + '%', height: layer.h * 100 + '%' }} />}
           {nodes.map(node => {
             const pos = project(node);
             const people = players.filter(p => (step?.id === p.id ? step.to : p.nodeId) === node.id);
-            const enemy = monsters.find(m => m.nodeId === node.id && (m.hp ?? 1) > 0);
+            const enemy = monsters.find(m => (step?.id === m.id ? step.to : m.nodeId) === node.id && (m.hp ?? 1) > 0);
             const action = actionableByNode?.get(node.id);
             const picked = selectedNodeIds?.has(node.id) || people.some(p => selectedUnitIds?.has(p.id)) || (enemy && selectedUnitIds?.has(enemy.id));
             const icon = node.icon || LAND_ICON_BY_TYPE[node.type];
@@ -180,18 +227,22 @@ export function MatchArena({
                 <span className="arena-disc">
                   {icon ? <img src={assetUrl(`platform-tiles/${icon}.webp`)} alt="" draggable={false} /> : node.label}
                 </span>
+                {preview?.ends.has(node.id) && <span className="arena-end">预计落点</span>}
+                {preview && directions.includes(node.id) && <span className="arena-arrow">▼</span>}
                 {people.map((p, i) => (
                   <span key={p.id} className={`arena-piece${jump && step?.id === p.id ? ' jumping' : ''}${p.id === curPlayerId ? ' current' : ''}`}
                     style={{ ...seatColor(p.slot ?? players.indexOf(p)), ...(step?.id === p.id ? jump : {}), left: `${50 + (i - (people.length - 1) / 2) * 41}%` }}>
                     <BoardHero player={p} moving={step?.id === p.id} cheering={!hasEmote && emote > 0 && p.id === me?.id}>
                       <Hero player={p} />
                     </BoardHero>
+                    {step?.id === p.id && step.remaining != null ? <span className="arena-left">剩 {step.remaining} 步</span>
+                      : preview && me?.id === p.id && steps != null && <span className="arena-left">剩 {steps} 步</span>}
                     {!motion.reduced && hasEmote && emote > 0 && p.id === me?.id && <img key={emote} className="arena-emote" src={assetUrl(`art/emotes/${p.heroId === 124 && emote % 2 === 0 ? '124-13' : p.heroId}.webp`)} alt="角色表情" />}
                   </span>
                 ))}
                 {enemy?.heroId && !people.length && (
                   <span className="arena-creature">
-                    <BoardHero player={enemy} moving={false} cheering={false}>{null}</BoardHero>
+                    <BoardHero player={enemy} moving={step?.id === enemy.id} cheering={false}>{null}</BoardHero>
                   </span>
                 )}
                 {enemy && <span className="arena-enemy"><Skull size={17} />{enemy.hp}</span>}
@@ -203,8 +254,8 @@ export function MatchArena({
       </div>
 
       <div className="arena-controls">
-        <button className="arena-menu" type="button" aria-label="对局菜单" onClick={() => onPanel('menu')}><Menu /></button>
-        <button className="arena-round" type="button" onClick={() => onPanel('logs')}><b>{String(round).padStart(2, '0')}</b> 轮</button>
+        <button className="arena-menu" type="button" aria-label="对局菜单" onClick={() => onPanel('menu')}><img src={hud('menu')} alt=""/></button>
+        <button className="arena-round" type="button" onClick={() => onPanel('logs')}><b>{String(round).padStart(2, '0')}</b> 轮 <Ellipsis /></button>
         <button className="arena-help" type="button" onClick={() => onPanel('map')}>地图说明 <CircleHelp /></button>
       </div>
       <div className="arena-turn" aria-live="polite">
@@ -213,10 +264,10 @@ export function MatchArena({
             <span key={n} className={n === round ? 'now' : n < round ? 'past' : ''}>{n === round ? <Crown size={19} /> : n}</span>
           ))}
         </div>
-        <strong><MapPin size={14} />{banner}</strong>
+        <strong><img src={hud('turn')} alt=""/>{banner}</strong>
       </div>
       <button className="arena-location" type="button" onClick={() => onPanel('map')}>
-        <BookOpen /> <span>{board?.mapTitle.split(' (')[0] || '地图加载中'}{isPreviewMode && <small>试玩</small>}</span>
+        <img src={hud('map')} alt=""/> <span>{board?.mapTitle.split(' (')[0] || '地图加载中'}{isPreviewMode && <small>试玩</small>}</span>
       </button>
 
       <div className="arena-party">
@@ -225,23 +276,30 @@ export function MatchArena({
           const target = targets.find(t => t.kind === 'unit' && t.id === p.id);
           const name = label(p);
           const star = p.star ?? 0;
+          const photo = playerPortrait(p);
           return (
             <button type="button" key={p.id} style={seatColor(seat)}
               className={`arena-person${p.id === curPlayerId ? ' current' : ''}${target ? ' legal' : ''}${target?.picked ? ' picked' : ''}`}
               title={target ? '选择目标 · ' + name : name + ' · 查看角色详情'}
               onClick={() => target ? onTarget(target) : onPlayer(p.id)}>
-              <span className="arena-face"><Hero player={p} /></span>
+              <span className="arena-face">
+                {photo ? <img className="arena-profile-photo" src={hud(photo)} alt="" draggable={false}/> : <Hero player={p}/>}
+              </span>
               <StatBurst player={p} />
               <BuffStrip unit={p} />
               <span className="arena-seat">P{seat + 1}</span>
               <span className="arena-hp"><b>{p.hp ?? '?'}</b>/{p.maxHp ?? '?'}</span>
-              <span className="arena-name">{p.id === myPlayerId ? '我 · ' : ''}{name}</span>
-              <span className="arena-money">
-                <Coins /><b>{p.gold ?? 0}</b>
+              <span className="arena-name" style={{backgroundImage:`url(${hud('name')})`}}>{name}</span>
+              <span className="arena-money" style={{borderImageSource:`url(${hud('bar')})`}}>
+                <i className="arena-bar-fill" style={{maskImage:`url(${hud('dots-0')})`}}/>
+                <i className="arena-bar-edge" style={{borderImageSource:`url(${hud('bar-edge')})`}}/>
+                <img src={assetUrl('art/market/coin.webp')} alt="星币"/><b>{p.gold ?? 0}</b>
                 <span aria-label={`${star} 颗星`}>
-                  {star > 3 ? <><Star fill="#ffe24a" />×{star}</> : [1, 2, 3].map(k => <Star key={k} fill={k <= star ? '#ffe24a' : '#686165'} />)}
+                  {[1, 2, 3].map(k => <img key={k} src={hud(k <= star ? 'star-'+(seat%4) : 'star-empty')} alt=""/>)}
+                  {star > 3 && <b>×{star}</b>}
                 </span>
               </span>
+              {target && <img className="arena-select" src={hud('select')} alt=""/>}
             </button>
           );
         })}
@@ -251,12 +309,12 @@ export function MatchArena({
       {spent && <img className="arena-spent" src={assetUrl(`art/cards/${spent}.webp`)} alt="" />}
       <div className="arena-tools">
         {!motion.reduced && me?.heroId && (hasEmote || canCheer(me.heroId)) &&
-          <button type="button" aria-label="本地表情" title="播放角色表情（仅自己可见）" onClick={() => { center(); setEmote(++emoteIndex.current); }}><Smile /></button>}
-        <button type="button" aria-label="对局记录" title="对局记录" onClick={() => onPanel('logs')}><MessageSquareText /></button>
+          <button type="button" aria-label="本地表情" title="播放角色表情（仅自己可见）" onClick={() => { center(); setEmote(++emoteIndex.current); }}><img src={hud('emote')} alt=""/></button>}
+        <button type="button" aria-label="对局记录" title="对局记录" onClick={() => onPanel('logs')}><img src={hud('log')} alt=""/></button>
         <button type="button" aria-label={wide ? '放大' : '缩小'} title={wide ? '放大' : '缩小'} onClick={() => { center(); setWide(!wide); }}>
           {wide ? <ZoomIn /> : <ZoomOut />}
         </button>
-        <button type="button" aria-label="定位行动角色" title="定位行动角色" onClick={center}><LocateFixed /></button>
+        <button type="button" aria-label="定位行动角色" title="定位行动角色" onClick={center}><img src={hud('locate')} alt=""/></button>
         {document.fullscreenEnabled && <button type="button" aria-label={full ? '退出全屏' : '全屏'} title={full ? '退出全屏' : '全屏'}
           onClick={() => full ? document.exitFullscreen() : document.documentElement.requestFullscreen()}>
           {full ? <Minimize /> : <Expand />}
@@ -264,14 +322,14 @@ export function MatchArena({
       </div>
 
       {me && <div className="arena-hero">
-        <div className="arena-portrait"><Hero player={me} /></div>
-        <div className="arena-stats"><span><Sword />{me.attack ?? me.atk ?? '?'}</span><span><Shield />{me.defense ?? me.def ?? '?'}</span></div>
-        <button type="button" onClick={() => onPlayer(me.id)}><Star fill="#ffd13c" />角色详情</button>
+        <img className="arena-base" src={hud('base')} alt=""/><div className="arena-portrait"><Hero player={me} /></div>
+        <div className="arena-stats" style={{backgroundImage:`url(${hud('stats')})`}}><span><img src={assetUrl('art/player/attack.webp')} alt="攻击"/>{me.attack ?? me.atk ?? '?'}</span><span><img src={assetUrl('art/player/defense.webp')} alt="防御"/>{me.defense ?? me.def ?? '?'}</span></div>
+        <button type="button" onClick={() => onPlayer(me.id)}><img src={hud('medal')} alt=""/>角色详情</button>
       </div>}
       {children}
 
       {hasPending && <button type="button" className="arena-pending" onClick={() => onPanel('pending')}>待处理</button>}
-      {board && round > 0 && <div key={`${board.sceneKey}-${round}`} className="arena-announce" role="status">第 {round} 轮 开始！</div>}
+      {board && round > 0 && <div key={`${board.sceneKey}-${round}`} className="arena-announce" style={{backgroundImage:`url(${hud('banner')})`}} role="status">第 {round} 轮 开始！</div>}
       {message ? <div className="arena-message" role="status">{message}</div> : info && (
         <button type="button" className="arena-message" onClick={() => setInspected(null)}>
           #{info.id} · {info.label}　{info.description}
@@ -289,10 +347,16 @@ export function MatchArena({
               <option value="off">关闭</option>
             </select>
           </label>
+          <fieldset className="arena-fps">
+            <legend>界面帧率上限</legend>
+            <div>{frameRates.map(rate => <button type="button" key={rate}
+              aria-pressed={fps === rate} onClick={() => changeFps(rate)}>{rate} FPS</button>)}</div>
+            <small>控制地图拖动和界面动效。实际帧率受设备和屏幕刷新率限制。</small>
+          </fieldset>
           {panelContent}
         </div>
       </div>}
-      {panel && panel !== 'menu' && <Sheet title={titles[panel]} close={() => onPanel(null)}>{panelContent}</Sheet>}
+      {panel && panel !== 'menu' && !(panel === 'pending' && (step || roll)) && <Sheet title={titles[panel]} close={() => onPanel(null)}>{panelContent}</Sheet>}
     </div>
   );
 }

@@ -147,6 +147,8 @@ export interface GamePlayerSnapshot extends StatusSnapshot {
   lastSkillId?: number;
   lv?: number;
   useAdorn?: number;
+  useCardNum?: number;
+  useCardMaxNum?: number;
   hand?: Array<{
     id?: number;
     cardId?: number;
@@ -262,8 +264,10 @@ export interface GameSnapshot {
   monsters: GameMonsterSnapshot[];
   lands: GameLandSnapshot[];
   pending: PendingAction[];
-  lastDice: { playerId?: number; vals?: number[]; point?: number; movePoint?: number } | null;
-  lastMove: { playerId?: number; from?: number; to?: number; nodeIds?: number[]; path?: number[] } | null;
+  motionEvents?: { seq: number; dice?: GameSnapshot['lastDice']; move?: GameSnapshot['lastMove'] }[];
+  moveRemain?: Record<string, number>;
+  lastDice: { seq?: number; forceDir?: boolean; isControlMovePoint?: boolean; playerId?: number; vals?: number[]; point?: number; movePoint?: number } | null;
+  lastMove: { seq?: number; remaining?: number; end?: boolean; playerId?: number; from?: number; to?: number; nodeIds?: number[]; path?: number[] } | null;
   battle: GameBattleSnapshot | null;
   logs: GameLogEntry[];
   lastError: { code?: number; err?: number; msg?: string; proto?: string; t?: string } | null;

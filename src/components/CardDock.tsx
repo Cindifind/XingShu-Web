@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check, Crosshair, Dices, Layers, X, Zap } from 'lucide-react';
+import { Check, Crosshair, X } from 'lucide-react';
 import { CardMotion } from './ArenaEffects';
 import { assetUrl } from '../shared/config';
 import type { MainAction, QuickAction } from './TurnActions';
@@ -80,6 +80,8 @@ export interface CardDockProps {
   battlePointLeft: number | null;
   battlePointLimit: number | null;
   handLimit: number;
+  cardUses?: number;
+  cardMax?: number;
   busy: boolean;
   onPickCard: (uid: number) => void;
   onPickSkill: (sid: number) => void;
@@ -119,7 +121,7 @@ export const CardDock: React.FC<CardDockProps> = ({
   battleHint,
   battlePointLeft,
   battlePointLimit,
-  handLimit,
+  handLimit, cardUses, cardMax,
   busy,
   onPickCard,
   onPickSkill,
@@ -140,37 +142,48 @@ export const CardDock: React.FC<CardDockProps> = ({
   const active = skills.filter(s => s.active || s.max > 0);
   const points = battle && battlePointLeft != null ? ` · ${battlePointLeft}/${battlePointLimit} 点` : '';
   const hint = battle ? battleHint : phaseNote;
+  const primary = skills.find(s => s.active) ?? active[0];
+  const ready = !busy && !noSkill && active.some(s => s.usable);
+  const cooldown = !ready && primary && primary.left > 0 ? primary.left : 0;
+  const move = mainAction.sub === 'GO GO GO' && !battle && mainAction.label !== '战斗掷骰';
+  const hud = (name: string) => assetUrl('art/hud/' + name + '.webp');
+  const count = battle ? '战斗 ' + cards.length + points
+    : cardMax != null && cardUses != null ? '出牌 ' + cardUses + '/' + cardMax
+    : '手牌 ' + cards.length + (handLimit ? '/' + handLimit : '');
   const spread = Math.min(1, 5 / Math.max(1, cards.length - 1));
   return (
     <div className="arena-dock">
       <div className="arena-options">
-        <button type="button" className="arena-skill-toggle" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
-          <Zap size={16} fill="currentColor" />{preview ? '查看手牌' : '发动技能'}
+        <button type="button" className="arena-skill-toggle" aria-expanded={expanded}
+          data-ready={ready} title={primary?.name || '查看手牌'} onClick={() => setExpanded(!expanded)}>
+          <img className="arena-skill-tip" src={hud('skill-tip')} alt=""/>
+          <img className="arena-skill-hover" src={hud('skill-hover')} alt=""/>
+          <span>{battle ? '查看手牌' : '发动技能'}</span>
+          {!!cooldown && <b aria-label={`冷却 ${cooldown} 回合`}>{cooldown}</b>}
         </button>
-        <strong><Layers size={16} />{battle ? '战斗' : '手牌'} {cards.length}{handLimit && !battle ? '/' + handLimit : ''}{points}</strong>
+        <strong>{count}</strong>
       </div>
       {expanded && (
-        <div className="arena-inventory xs-card">
+        <div className="arena-inventory xs-card" style={{backgroundImage:`url(${assetUrl('art/player/paper.webp')})`}}>
           <div className="xs-card-header">
-            <strong>{preview ? '试玩手牌' : '技能与手牌'}</strong>
+            <strong>{battle ? '战斗手牌' : '角色技能'}{preview && ' · 试玩'}</strong>
             <button className="xs-btn xs-btn-sm" type="button" onClick={() => setExpanded(false)} aria-label="收起"><X size={16} /></button>
           </div>
-          {!preview && (
-            <>
-              <button type="button" className="xs-toggle-chip" aria-pressed={quickCast} onClick={onToggleQuickCast}>
-                单目标一键直出 · {quickCast ? '开' : '关'}
-              </button>
-              {noSkill && <p>本回合无法使用技能</p>}
-              {!active.length && <p>当前没有主动技能</p>}
-              {skills.map(s => (
-                <button className="arena-inventory-row" key={s.sid} disabled={!s.usable || busy} type="button"
-                  onClick={() => { onPickSkill(s.sid); setExpanded(false); }}>
-                  <strong>{s.name} · {!active.includes(s) ? '被动' : s.left ? '冷却 ' + s.left : s.usable ? '可发动' : '不可用'}</strong>
-                  <small>{s.description || s.why}</small>
-                </button>
-              ))}
-            </>
-          )}
+          {!preview && !battle && <button type="button" className="xs-toggle-chip" aria-pressed={quickCast} onClick={onToggleQuickCast}>
+            单目标一键直出 · {quickCast ? '开' : '关'}
+          </button>}
+          {!battle && noSkill && <p>本回合无法使用技能</p>}
+          {!battle && !active.length && <p>当前没有主动技能</p>}
+          {skills.map(s => (
+            <button className="arena-inventory-row arena-skill-row" key={s.sid} disabled={preview || !s.usable || busy} type="button"
+              onClick={() => { onPickSkill(s.sid); setExpanded(false); }}>
+              <strong><em>{active.includes(s) ? '主动' : '被动'}</em>{s.name}
+                <span>{!active.includes(s) ? '' : s.usable ? '可发动' : s.left ? '冷却 '+s.left : preview ? '冷却 '+s.max+' 回合' : '不可用'}</span>
+              </strong>
+              <small>{s.description || s.why}</small>
+            </button>
+          ))}
+          {!battle && <h4>手牌 ×{cards.length}</h4>}
           {cards.map(c => (
             <button type="button" className="arena-inventory-row" key={c.uid} disabled={!c.playable || busy}
               onClick={() => { onPickCard(c.uid); setExpanded(false); }}>
@@ -313,8 +326,10 @@ export const CardDock: React.FC<CardDockProps> = ({
         <div className="arena-card-info">{hint}</div> : null}
       <button type="button" className="arena-action" disabled={!mainAction.ready || busy}
         title={mainAction.note || mainAction.label} onClick={() => mainAction.run()}>
-        <Dices />
-        <b>{busy ? '处理中' : mainAction.label}</b>
+        <img className="arena-action-up" src={hud('move')} alt="" />
+        <img className="arena-action-down" src={hud('move-down')} alt="" />
+        {move && <img className="arena-action-die" src={hud('die')} alt=""/>}
+        <b>{busy ? '处理中' : move ? '移动!' : mainAction.label}</b>
         <small>{mainAction.sub}</small>
       </button>
     </div>

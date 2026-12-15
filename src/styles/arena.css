@@ -464,3 +464,12 @@ video.arena-spine { width: calc(100% - .7em); height: 66%; object-fit: cover; }
 }
 .arena-motion-setting small { margin-left:6px; font-weight:500; }
 .arena-motion-setting select { padding:6px 10px; font:inherit; border:2px solid; border-radius:8px; color:inherit; background:white; }
+
+.arena-route { position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none;
+  stroke:#fff5a8; stroke-width:.055; stroke-dasharray:.06 .09; stroke-linecap:round; filter:drop-shadow(0 2px 1px #681426); }
+.arena-arrow,.arena-end,.arena-left { position:absolute; left:50%; transform:translateX(-50%); white-space:nowrap;
+  font-weight:1000; color:#ffed79; pointer-events:none; z-index:5; }
+.arena-arrow { bottom:77%; font-size:3.6em; line-height:1; -webkit-text-stroke:2px #381922; filter:drop-shadow(0 2px 0 white); }
+.arena-left,.arena-end { padding:.15em .6em; border:2px solid #fff; background:#291725ef; border-radius:1em; font-size:max(13px,1.2em); }
+.arena-end { top:99%; }
+.arena-left { bottom:100%; }

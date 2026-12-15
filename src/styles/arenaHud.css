@@ -1,0 +1,108 @@
+.arena .arena-controls .arena-menu { border:0; box-shadow:none; background:none; }
+.arena-menu img { width:100%; }
+.arena-controls .arena-round svg,.arena-controls .arena-help svg { color:white; background:#3a3435; border-radius:.2em; padding:.08em; }
+.arena-controls .arena-round svg { width:1.8em; height:1.8em; }
+.arena-controls .arena-help { color:white; -webkit-text-stroke: .22em #161215; paint-order:stroke fill; font-weight:1000; }
+.arena button.arena-location { border:0; outline:none; background:none; box-shadow:none; padding:0; min-width:16em; height:4.7em; transform:none; }
+.arena-location img { width:100%; height:100%; position:absolute; inset:0; }
+.arena-location span { position:relative; padding:0 .85em 0 5.1em; font-size:1.18em; }
+.arena-turn strong { background:repeating-linear-gradient(120deg,#19191c 0 10px,#222226 10px 18px); padding:.22em 2.1em .32em; max-width:100%; }
+.arena-turn strong img { width:1em; height:1.5em; object-fit:cover; }
+.arena-party { isolation:isolate; }
+.arena .arena-menu-overlay { z-index:15; }
+.arena-tools { top:2em; right:.15em; gap:.1em; }
+.arena .arena-tools button { border-color:#938e8c; color:#bfbabb; background:#242326; box-shadow:none; }
+.arena .arena-tools button:has(img) { background:none; border:none; }
+.arena .arena-tools button:has(img[src$="emote.webp"]) { height:5.15em; }
+.arena-tools img { width:100%; height:100%; }
+.arena-announce { background-color:transparent; background-size:100% 100%; padding:.55em 0; }
+.arena-person .arena-face:has(.arena-profile-photo) { border:0; outline:0; background:none; box-shadow:none; overflow:visible; }
+.arena-face img.arena-profile-photo { inset:-23% auto auto 51%; width:151%; height:151%; object-fit:contain; }
+.arena-person.current .arena-face:has(.arena-profile-photo) { filter:drop-shadow(0 0 .35em #ffde36); }
+.arena-person.legal .arena-face:has(.arena-profile-photo) { outline:3px dashed #ff4284; }
+.arena-person.picked .arena-face:has(.arena-profile-photo) { outline:3px solid #12f5a3; }
+.arena-select { position:absolute; top:3em; right:0; width:1.5em; z-index:3; }
+.arena-name { z-index:1; top:1.14em; left:5.3em; max-width:9em; padding:0 1em 0 .85em; background-color:transparent; background-size:100% 100%; border-radius:0; }
+.arena-money { z-index:0; left:2em; width:10.4em; height:1.77em; padding:0 .45em 0 4.5em; gap:.18em; border:0; background:none; box-shadow:none; border-image-slice:25 fill; border-image-width:.89em; }
+.arena-bar-fill,.arena-bar-edge { position:absolute; inset:0; pointer-events:none; }
+.arena-bar-fill { right:17%; background-color:var(--seat); mask-size:100% 100%; border-radius:1em 0 0 1em; }
+.arena-bar-edge { border-image-slice:25 fill; border-image-width:.89em; }
+.arena-money>img { width:1.4em; height:1.4em; object-fit:contain; position:absolute; left:3.2em; z-index:1; }
+.arena-money b { position:relative; -webkit-text-stroke:.16em #130f14; }
+.arena-money span { position:relative; }
+.arena-money span img { width:1.2em; height:1.2em; margin-left:-.12em; }
+.arena-money span:has(b) img:not(:first-child) { display:none; }
+.arena-money span b { color:white; font-size:1em; }
+.arena-base { position:absolute; width:44%; left:-3%; bottom:-5%; }
+.arena-hero::before { inset:10% -7% -37% 21%; border-radius:4% 16% 12% 9%; transform:rotate(9deg) skew(12deg); border-color:#2b221d; box-shadow:inset 0 0 0 .55em #d9b76b,inset 0 0 0 .78em #201516; }
+.arena-stats { left:0; bottom:0; padding:.55em 3.2em .6em .8em; background-size:100% 100%; }
+.arena-stats img { height:1.15em; width:1.15em; object-fit:contain; }
+.arena-hero button { padding:.15em .7em .15em .05em; background:#100c11; }
+.arena-hero button img { width:1.9em; height:1.9em; }
+.arena-fps { margin:0; padding:11px 14px 12px; border:2px solid #211621; border-radius:12px; background:#fff8e8; color:#291821; min-width:0; }
+.arena-fps legend { padding:.25em .9em; background:#29212b; border-radius:1em; color:#fff; font-weight:900; }
+.arena-fps div { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:8px; }
+.arena-fps button { font:inherit; font-weight:900; padding:9px 0; color:#392b37; background:#fff; border:2px solid #211621; border-radius:9px; box-shadow:0 2px #211621; }
+.arena-fps button[aria-pressed=true] { background:#ffd236; color:#171018; }
+.arena-fps small { display:block; color:#65505c; }
+@media(max-aspect-ratio:4/5) {
+  .arena-tools { top:9em; }
+  .arena .arena-location { right:.5em; min-width:14em; }
+  .arena-location span { font-size:1.05em; }
+  .arena-hero .arena-stats { left:2em; padding:0 1.6em .1em .3em; }
+  .arena-hero button { left:5.6em; bottom:.25em; }
+  .arena-fps button { font-size:12px; }
+}
+@media(min-aspect-ratio: 1/1) {
+  .arena-action { right:4.5em; width:10.3em; }
+  .arena-options { right:16em; }
+
+  .arena-portrait img { height:195%; }
+}
+
+/* HandCardPanel uses a 210-square move button and a 150 x 62 skill switch. */
+.arena-dock .arena-action,.arena-dock:has(.arena-card.armed) .arena-action:not(:disabled) {
+  color:#070307; background:none; border:0; box-shadow:none; animation:none;
+  transform:none; padding:0; gap:0; isolation:isolate;
+}
+.arena-dock .arena-action:disabled { filter:grayscale(1) brightness(.41); }
+.arena-action img { position:absolute; width:109%; height:109%; pointer-events:none; z-index:-2; }
+.arena-action .arena-action-down,.arena-action:enabled:active .arena-action-up { display:none; }
+.arena-action:enabled:active .arena-action-down { display:block; }
+.arena-action img.arena-action-die { width:49%; height:46%; top:22%; left:10%; z-index:-1; }
+.arena-action b,.arena-action small { transform:rotate(-15deg); font-family:'Microsoft YaHei',sans-serif; font-weight:1000; }
+.arena-action b { font-size:1.95em; line-height:1.05; -webkit-text-stroke:.065em; }
+.arena-action small { font-size:1.18em; margin:.3em 0 0 .85em; }
+.arena-action:has(.arena-action-die) b { position:absolute; top:50%; left:51%; transform:translate(-50%,-50%) rotate(-15deg); font-size:2.6em; white-space:nowrap; line-height:.85; -webkit-text-stroke:.11em white; paint-order:stroke fill; }
+.arena-action:has(.arena-action-die) small { position:absolute; top:71%; left:57%; margin:0; transform:translate(-50%,-50%) rotate(-15deg); white-space:nowrap; }
+.arena-options { z-index:4; justify-items:center; gap:.22em; }
+.arena .arena-skill-toggle {
+  position:relative; width:4.84em; height:2em; min-height:0; padding:0; border:.19em solid #080408;
+  color:white; background:#ff2489; font-weight:1000; font-size:1.6em; box-shadow:none;
+}
+.arena-skill-toggle span { -webkit-text-stroke:.2em #080408; paint-order:stroke fill; white-space:nowrap; }
+.arena-skill-toggle img { position:absolute; width:124%; height:167%; pointer-events:none; display:none; }
+.arena-skill-toggle[data-ready=true] .arena-skill-tip { display:block; }
+.arena-skill-toggle:is(:hover,[aria-expanded=true]) .arena-skill-hover { display:block; }
+.arena .arena-skill-toggle:is(:active,[aria-expanded=true]) { background-color:#66ff00; }
+.arena-skill-toggle[data-ready=false]:not([aria-expanded=true]) span { opacity:.45; }
+.arena .arena-skill-toggle[data-ready=false]:not([aria-expanded=true]) { background:#333; }
+.arena-skill-toggle b { position:absolute; inset:-.085em -.1em; border-radius:1em; font:bold 1.72em/1 Arial; background:#333d; -webkit-text-stroke:.12em black; paint-order:stroke fill; }
+.arena-options strong { font-size:1.55em; white-space:nowrap; }
+.arena .arena-inventory { background-color:#fff9ea; background-size:78px; border:3px solid #241823; color:#211520; border-radius:16px; }
+.arena-inventory .arena-skill-row { background:#fff9; border:2px solid #2d212a; border-radius:12px; padding:0; overflow:hidden; opacity:1; }
+.arena-skill-row strong { background:#30252f; padding:7px 10px; color:white; display:flex; gap:8px; align-items:center; }
+.arena-skill-row strong span { margin-left:auto; color:#ffdf51; }
+.arena-skill-row em { color:#251421; background:#ffd238; padding:1px 7px; font-size:12px; border-radius:6px; font-style:normal; }
+.arena-skill-row small { padding:5px 10px 10px; color:#34282c; font-weight:650; }
+.arena-skill-row:enabled strong { background:#9a144d; }
+.arena-inventory h4 { margin:10px 0 0; }
+@media (min-aspect-ratio: 6/5) {
+  .arena-dock .arena-fan { left:49%; }
+  .arena-dock .arena-action { width:10.94em; right:4.95em; bottom:1.62em; }
+  .arena-dock .arena-options { right:16.2em; bottom:5.5em; font-size:1em; }
+}
+@media (max-aspect-ratio:4/5) {
+  .arena-options { right:13.4em; font-size:1.25em; bottom:15em; }
+  .arena .arena-skill-toggle { min-height:32px; }
+}

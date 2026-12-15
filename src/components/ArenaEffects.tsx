@@ -50,41 +50,91 @@ export function CardMotion({ id }: { id: number }) {
 
 type Move = GameSnapshot['lastMove'];
 type Dice = GameSnapshot['lastDice'];
-type Step = { id: number; from: number; to: number; duration: number };
+type Step = { id: number; from: number; to: number; remaining?: number; duration: number };
 
 // A snapshot may be delivered repeatedly. Animate changes only, never replay the initial state.
-export function useMotion(players: GamePlayerSnapshot[], move: Move, dice: Dice, scene?: string, myId?: number) {
+export function useMotion(players: GamePlayerSnapshot[], move: Move, dice: Dice, scene?: string, myId?: number, history?: GameSnapshot['motionEvents']) {
   const reduced = React.useContext(ReducedMotion);
   const [step, setStep] = useState<Step | null>(null);
   const [roll, setRoll] = useState<Dice>(null);
   const [spent, setSpent] = useState<number>();
-  const previous = useRef({ players, move, dice, scene });
-  const timers = useRef<number[]>([]);
-  const diceTimer = useRef<number | undefined>(undefined);
+  const seq = history?.at(-1)?.seq ?? 0;
+  const previous = useRef({ players, move, dice, scene, seq });
+  const timers = useRef(new Set<number>());
+  const until = useRef(0);
+  const movingUntil = useRef(0);
+  function schedule(delay: number, fn: () => void) {
+    const id = window.setTimeout(() => {
+      timers.current.delete(id);
+      fn();
+    }, delay);
+    timers.current.add(id);
+  }
+
   const cardTimer = useRef<number | undefined>(undefined);
-  const clearSteps = () => timers.current.splice(0).forEach(id => window.clearTimeout(id));
+  const clearSteps = () => {
+    timers.current.forEach(id => window.clearTimeout(id));
+    timers.current.clear();
+    until.current = movingUntil.current = 0;
+  };
   useEffect(() => () => {
     clearSteps();
-    clearTimeout(diceTimer.current);
     clearTimeout(cardTimer.current);
   }, []);
 
   useLayoutEffect(() => {
     const prev = previous.current;
-    previous.current = { players, move, dice, scene };
-    if (prev.scene !== scene || !scene || reduced) {
+    previous.current = { players, move, dice, scene, seq };
+    if (prev.scene !== scene || !scene || reduced || seq < prev.seq) {
       clearSteps();
       setStep(null);
       setRoll(null);
       setSpent(undefined);
       return;
     }
-    const newRoll = dice && JSON.stringify(prev.dice) !== JSON.stringify(dice);
-    if (newRoll) {
-      clearTimeout(diceTimer.current);
-      setRoll(dice);
-      diceTimer.current = window.setTimeout(() => setRoll(null), 1230);
+    // Online snapshots may contain several segments, including a loop back to the start.
+    const events = history ? history.filter(e => e.seq > prev.seq) : [{
+      dice: JSON.stringify(prev.dice) !== JSON.stringify(dice) ? dice : null,
+      move: prev.move !== move && JSON.stringify(prev.move) !== JSON.stringify(move) ? move : null,
+    }];
+    const now = performance.now();
+    let cursor = Math.max(now, until.current);
+    let anchor = now >= movingUntil.current;
+    for (const event of events) {
+      const face = event.dice;
+      if (face) {
+        schedule(cursor - now, () => {
+          setRoll(face);
+          setStep(current => current && current.id === face.playerId
+            ? { ...current, from: current.to, remaining: face.movePoint ?? face.point }
+            : null);
+        });
+        schedule(cursor - now + 1150, () => setRoll(current => current === face ? null : current));
+        cursor += 740;
+      }
+      const segment = event.move;
+      const route = segment?.nodeIds ?? segment?.path;
+      if (!route?.length || segment?.playerId == null) continue;
+      const id = segment.playerId;
+      let from = segment.from ?? prev.players.find(p => p.id === id)?.nodeId;
+      if (from == null) continue;
+      const duration = Math.max(95, Math.min(230, Math.floor(1550 / route.length)));
+      const remaining = segment.remaining;
+      if (anchor) {
+        setStep({ id, from, to: from, duration, remaining: remaining == null ? undefined : remaining + route.length });
+      }
+      anchor = false;
+      for (const [i, to] of route.entries()) {
+        const frame = { id, from, to, duration, remaining: remaining == null ? undefined : remaining + route.length - i - 1 };
+        schedule(cursor - now, () => setStep(frame));
+        cursor += duration;
+        from = to;
+      }
+      const finish = cursor;
+      movingUntil.current = finish;
+      schedule(finish - now, () => { if (movingUntil.current === finish) setStep(null); });
     }
+    until.current = cursor;
     for (const p of players) {
       const before = prev.players.find(old => old.id === p.id);
       if (!before) continue;
@@ -97,23 +147,8 @@ export function useMotion(players: GamePlayerSnapshot[], move: Move, dice: Dice,
           cardTimer.current = window.setTimeout(() => setSpent(undefined), 780);
         }
       }
-      if (p.nodeId == null || before.nodeId == null || p.nodeId === before.nodeId || move?.playerId !== p.id) continue;
-      const path = move.nodeIds || move.path || [];
-      const freshPath = JSON.stringify(prev.move) !== JSON.stringify(move);
-      const route = freshPath && path.at(-1) === p.nodeId ? path : [p.nodeId];
-      const duration = Math.max(85, Math.min(240, Math.floor(1500 / route.length)));
-      const delay = newRoll ? 710 : 0;
-      clearSteps();
-      let from = before.nodeId;
-      setStep({ id: p.id, from, to: from, duration });
-      route.forEach((to, index) => {
-        const frame = { id: p.id, from, to, duration };
-        timers.current.push(window.setTimeout(() => setStep(frame), delay + index * duration));
-        from = to;
-      });
-      timers.current.push(window.setTimeout(() => setStep(null), delay + duration * route.length + 140));
     }
-  }, [players, move, dice, scene, myId, reduced]);
+  }, [players, move, dice, scene, myId, reduced, history, seq]);
   return { step, roll, spent };
 }
 
@@ -132,7 +167,7 @@ export function DiceThrow({ dice }: { dice: NonNullable<Dice> }) {
         </div>
       </div>
     ))}
-    <b>{dice.point || values.reduce((sum, n) => sum + n, 0)} 点</b>
+    <b>{dice.point || values.reduce((sum, n) => sum + n, 0)} 点{dice.movePoint != null && dice.movePoint !== dice.point && ` · 移动 ${dice.movePoint} 步`}</b>
   </div>;
 }
 

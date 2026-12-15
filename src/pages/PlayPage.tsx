@@ -344,9 +344,9 @@ export const PlayPage: React.FC = () => {
     const nextNode = board.nodes.find(n => n.id === current);
     if (!nextNode || !nodeIds.length) return;
     setRolling(true);
-    setDemoDice({ playerId: actor.id, point: roll, vals: [roll] });
+    setDemoDice({ seq: demoStep + 1, playerId: actor.id, point: roll, vals: [roll] });
     setDemoPlayers(prev => prev.map((p,i) => i === actorIdx ? { ...p, nodeId: current, backNodeId: previous } : p));
-    setDemoLastMove({ playerId: actor.id, from: fromId, to: current, nodeIds });
+    setDemoLastMove({ seq: demoStep + 1, remaining: 0, playerId: actor.id, from: fromId, to: current, nodeIds });
     demoTimer.current = window.setTimeout(() => {
       toast(`${actor.heroName} 掷出 ${roll} 点，抵达${nextNode.label}`);
       setDemoStep(s => s + 1);
@@ -469,7 +469,7 @@ export const PlayPage: React.FC = () => {
   const [heldSkillId, setHeldSkillId] = useState(0);
   const [pick, setPick] = useState<AbilitySelection>({ targets: [], targetNodes: [] });
   const [directionBreak, setDirectionBreak] = useState(false);
-  const [moveArmed, setMoveArmed] = useState(-1);
+  const submittedMove = useRef<string>("");
   const [detailId, setDetailId] = useState<number>();
   const [panel, setPanel] = useState<ArenaPanel | null>(null);
   const [debugOpen, setDebugOpen] = useState(false);
@@ -531,6 +531,14 @@ export const PlayPage: React.FC = () => {
 
   // 技能球：PVE / PVP 两套 id（拿错会被服务端回 11065）
   const dockSkills: DockSkill[] = (() => {
+    if (isPreviewMode) {
+      const hero = profiles[String(demoPlayers[0].heroId) as keyof typeof profiles];
+      const list = params.get('pve') === '1' && hero?.pveSkills?.length ? hero.pveSkills : hero?.skills;
+      return (list || []).map((s, i) => ({
+        sid: s.id, name: s.name, description: cleanDesc(s.description), max: s.cooldown || 0,
+        left: 0, active: i === 0, usable: false, why: '试玩仅展示技能',
+      }));
+    }
     const set = skillSetOf(heroes, liveGame, mePlayer?.heroId, pve, mePlayer);
     const activeId = Number(mePlayer?.activeSkillId || 0) || set.activeSkillId;
     return set.skills
@@ -582,17 +590,32 @@ export const PlayPage: React.FC = () => {
 
   // ------------------------------------------------------------ 移动窗口
   const movePending = myActions.find((a) => a.name === 'MoveC2S' || a.name === 'ChoiceDirectionC2S') || null;
-  const moveData = (movePending?.data || {}) as { direction?: number | null };
-  const srvDirection = moveData.direction == null ? null : Number(moveData.direction);
+  const moveData = movePending?.data as { direction?: number; forceDir?: boolean } | undefined;
+  const walking = movePending?.name === 'MoveC2S';
+  const allowBack = walking ? Boolean(moveData?.forceDir) : directionBreak;
+  const preset = walking ? null : moveData?.direction;
   const moveCands = useMemo(
-    () => (movePending && liveGame ? moveCandidates(liveGame, mePlayer, srvDirection, directionBreak) : []),
-    [movePending, liveGame, mePlayer, srvDirection, directionBreak],
+    () => movePending && liveGame ? moveCandidates(liveGame, mePlayer, preset, allowBack) : [],
+    [movePending, liveGame, mePlayer, preset, allowBack],
   );
+  useEffect(() => {
+    if (!inMatch || busy || battleView || rejectionCode === 11023 || !walking || !movePending?.sn || !liveGame ||
+        !myId || !(movePending.isMine ?? movePending.playerId === myId) || mePlayer?.nodeId == null ||
+        moveCands.length !== 1) return;
+    const node = mePlayer.nodeId;
+    const direction = moveCands[0];
+    const graph = liveGame.mapGraph;
+    if (!graph?.[node]?.includes(direction) && !graph?.[direction]?.includes(node)) return;
+    const key = [liveGame.roomId, myId, movePending.sn].join('/');
+    if (submittedMove.current === key) return;
+    submittedMove.current = key;
+    act({ action: 'move', direction, expectedSn: movePending.sn });
+  }, [inMatch, busy, battleView, rejectionCode, walking, movePending, liveGame, myId, mePlayer, moveCands, act]);
   const hasMoveWindow = Boolean(movePending);
   useEffect(() => {
     if (!hasMoveWindow) {
       setDirectionBreak(false);
-      setMoveArmed(-1);
+      submittedMove.current = "";
     }
   }, [hasMoveWindow]);
 
@@ -620,15 +643,8 @@ export const PlayPage: React.FC = () => {
     if (movePending) {
       const isCand = moveCands.includes(node);
       if (isCand) {
-        // 这一格上站着活单位时，第一下只选中单位，再点一次才移动（否则点怪物就瞬移）
-        if (units.length && moveArmed !== node) {
-          setMoveArmed(node);
-          toggleNodeTargets(node, units.map((u) => u.id));
-          toast('已选中这一格上的单位；要移动过去请再点一次这一格');
-          return;
-        }
         act({
-          action: movePending.name === 'ChoiceDirectionC2S' ? 'choiceDirection' : 'move',
+          expectedSn: movePending.sn, action: movePending.name === 'ChoiceDirectionC2S' ? 'choiceDirection' : 'move',
           direction: node,
         });
         return;
@@ -1031,7 +1047,7 @@ export const PlayPage: React.FC = () => {
       return { label: '掷骰子', sub: 'GO GO GO', note: '掷骰决定步数', ready: true, run: () => act({ action: 'throwDice' }) };
     }
     if (has('UseEffectCardC2S')) {
-      return { label: '结束用牌', sub: '服务器掷骰', note: castSub, ready: true, run: () => act({ action: 'useEffectCard', cardId: 0 }) };
+      return { label: '移动!', sub: 'GO GO GO', note: '结束用牌 · ' + castSub, ready: true, run: () => act({ action: 'useEffectCard', cardId: 0 }) };
     }
     if (movePending && !moveCands.length) {
       return { label: '刷新方向', sub: '未获取到路径', note: '重新同步对局', ready: true, run: refresh };
@@ -1040,7 +1056,7 @@ export const PlayPage: React.FC = () => {
       return { label: '点棋盘', sub: '粉圈格 = 选方向', note: '点击粉圈选择方向', ready: false, run: () => {} };
     }
     if (has('MoveC2S')) {
-      return { label: '点棋盘', sub: '粉圈格 = 移动', note: '点击粉圈移动', ready: false, run: () => {} };
+      return { label: '点棋盘', sub: '选择方向', note: '点击箭头选择移动方向', ready: false, run: () => {} };
     }
     if (myActions.length) {
       return {
@@ -1096,7 +1112,7 @@ export const PlayPage: React.FC = () => {
           sub: `前往 #${nid}`,
           run: () =>
             act({
-              action: movePending.name === 'ChoiceDirectionC2S' ? 'choiceDirection' : 'move',
+              expectedSn: movePending.sn, action: movePending.name === 'ChoiceDirectionC2S' ? 'choiceDirection' : 'move',
               direction: nid,
             }),
         });
@@ -1113,7 +1129,7 @@ export const PlayPage: React.FC = () => {
 
   const note = movePending && !moveCands.length
     ? '尚未获取移动方向，请刷新后再试'
-    : directionBreak ? '方向卡生效，本次移动可选择来路' : '';
+    : allowBack ? '方向卡生效，本次移动可选择来路' : '';
 
   // ------------------------------------------------------------ 快捷指令（本地解析，不走 AI ws）
   const [cmdInput, setCmdInput] = useState('');
@@ -1444,6 +1460,7 @@ export const PlayPage: React.FC = () => {
           key={isPreviewMode ? 'preview' : liveGame?.roomId}
           {...boardProps}
           round={roundNum}
+          movement={isPreviewMode ? undefined : liveGame ?? undefined}
           dice={isPreviewMode ? demoDice : liveGame?.lastDice}
           message={notice || (!isPreviewMode ? lastError : '')}
           onNodeClick={onNodeClick}
@@ -1464,7 +1481,9 @@ export const PlayPage: React.FC = () => {
           <CardDock
             preview={isPreviewMode}
             cards={isPreviewMode ? demoCards : dockCards}
-            skills={isPreviewMode || fighting ? [] : dockSkills}
+            skills={fighting ? [] : dockSkills}
+            cardUses={isPreviewMode ? 0 : mePlayer?.useCardNum}
+            cardMax={isPreviewMode ? 1 : mePlayer?.useCardMaxNum}
             held={isPreviewMode ? null : held}
             targetCandidates={isPreviewMode ? [] : targetCandidates}
             quickCast={quickCast}

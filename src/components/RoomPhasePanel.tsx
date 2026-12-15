@@ -165,7 +165,7 @@ export const RoomPhasePanel: React.FC<RoomPhasePanelProps> = ({
           >
             确认皮肤
           </button>
-          <button type="button" className="xs-btn xs-btn-sm" disabled={busy} onClick={() => onAct({ action: 'loadProgress', progress: 100 })}>
+          <button type="button" className="xs-btn xs-btn-sm" disabled={busy || state !== 20} onClick={() => onAct({ action: 'loadProgress', progress: 100 })}>
             上报加载 100%
           </button>
           <button type="button" className="xs-btn xs-btn-sm" disabled={busy} onClick={() => onAct({ action: 'exitRoom', exitType: 3 })}>退出房间</button>

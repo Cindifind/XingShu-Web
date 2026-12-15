@@ -498,20 +498,7 @@ export function abilitySummary(ab: AbilityCondition, pve: boolean): string {
   return parts.join(' · ');
 }
 
-/**
- * 这一步可以走到哪些格（从旧 Vue 版 domain/board.ts 移植）。
- *
- * <p>来源优先级：
- * <ol>
- *   <li>{@code srvDirection} —— 待处理 MoveC2S / ChoiceDirectionC2S 模板的 data.direction
- *       （掷骰事件给的权威下一格，0 号出生点也合法）；</li>
- *   <li>{@code me.frontNodeIds} —— 它是「下一个岔路口的候选」，**不是相邻格**：
- *       只有确实在当前节点邻接表里、且不是来路时才能当可走方向（否则必回 11023）；</li>
- *   <li>后续步服务端不给（正常）：邻接表 − 来路 − 脚下。</li>
- * </ol>
- * <p>方向类卡牌（20011 方向抉择 / 20026 定向加速）生效期间传 allowBack=true：
- * 这两张牌写的是「自由选择移动方向」，可以原路返回。
- */
+/** MoveC2S selects a neighbor. Preset direction is reserved for ChoiceDirectionC2S. */
 export function moveCandidates(
   game: GameSnapshot,
   me: GamePlayerSnapshot | null | undefined,
@@ -525,7 +512,7 @@ export function moveCandidates(
   }
   if (!me) return [];
   const out: number[] = [];
-  const back = Number(me.backNodeId ?? 0);
+  const back = Number(me.backNodeId ?? -1);
   const here = Number(me.nodeId ?? 0);
   const push = (raw: unknown) => {
     if (raw == null || raw === '') return;
@@ -546,9 +533,11 @@ export function moveCandidates(
   }
   const front = (me.frontNodeIds || []).map(Number);
   if (graphNexts.length) {
-    // frontNodeIds 是「下一个岔路口的候选」，不是相邻格：只有过邻接表校验才能发
-    front.filter((n) => graphNexts.includes(n)).forEach(push);
-    if (out.length) return out;
+    // Spawn tiles can be one-way. Ignore hints about distant junctions.
+    if (!allowBack) {
+      front.filter(n => graphNexts.includes(n)).forEach(push);
+      if (out.length) return out;
+    }
     graphNexts.forEach(push);
     return out;
   }
