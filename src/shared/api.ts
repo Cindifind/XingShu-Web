@@ -281,6 +281,7 @@ export interface GameSnapshot {
 
 /** GET /api/game 的响应体：快照 + 连接信息 */
 export interface GameViewResponse {
+  changeSeq?: number;
   ok: boolean;
   connected: boolean;
   phase: string;
@@ -443,7 +444,7 @@ export const api = {
   getCards: () =>
     reqJson<{ ok: boolean; count: number; cards: Record<string, CardCatalogEntry> }>('/api/cards'),
   getChips: () => reqJson<ChipsResponse>('/api/chips'),
-  getGame: (key: string) => reqJson<GameViewResponse>(`${sessionPrefix(key)}/game`),
+  getGame: (key: string, signal?: AbortSignal) => reqJson<GameViewResponse>(`${sessionPrefix(key)}/game`, { signal }),
   getAbilities: () => reqJson<AbilitiesResponse>('/api/abilities'),
   getHeroes: () => reqJson<HeroesResponse>('/api/heroes'),
   /** 原始协议：values 必须自带 info.sn（/api/send 不像 /api/act 那样自动补） */
@@ -518,17 +519,7 @@ export interface GameLive {
   refresh: () => void;
 }
 
-/**
- * 人的对局链路：SSE 通知 + HTTP 拉快照 + POST 发动作。
- *
- * <p>和 AI 专用（/api/web/ws）的区别：那边推的是网关已经算好的选项 id，
- * 这里是原始协议 + 完整快照，卡片 / 技能 / 目标全部由页面自己拼
- * （和旧 Vue 版 PlayView 完全一致）。
- *
- * <p>SSE 只告诉「状态变了」（changed 带 changeSeq），真正的数据靠
- * {@code GET /api/game}；SSE 没通（或 30 秒没消息）时退回 1.2s 轮询，
- * 保证断线也不会卡死。
- */
+/** SSE v2 首次连接和重连均发送完整快照；v1 及断线时使用 HTTP。 */
 export function useGameLive(sessionKey: string): GameLive {
   const [snapshot, setSnapshot] = useState<GameViewResponse | null>(null);
   const [logs, setLogs] = useState<GameLogEntry[]>([]);
@@ -537,153 +528,167 @@ export function useGameLive(sessionKey: string): GameLive {
   const [busy, setBusy] = useState(false);
 
   const keyRef = useRef(sessionKey);
-  const aliveRef = useRef(true);
   const busyRef = useRef(false);
-  /** SSE 是否处于可用状态（hello/ping 置真，error 置假） */
-  const liveOkRef = useRef(false);
-  /** 最后一次收到 SSE 消息的时间（ping 也算） */
-  const lastAtRef = useRef(0);
-  const debounceRef = useRef<number | undefined>(undefined);
-  /** changed 触发拉取的最小间隔：一回合里 S2C 帧可能连着来，每帧拉一次全量快照太重 */
-  const lastPullRef = useRef(0);
-  /** 被节流推迟的那一次拉取（尾随补拉，保证最后一帧不丢） */
-  const trailingRef = useRef<number | undefined>(undefined);
-  /** 已处理过的 changeSeq：服务端重复推同一条时不再白拉一次快照 */
-  const lastChangeSeqRef = useRef(0);
-
-  const refresh = useCallback(async () => {
-    if (!authToken()) return;
-    try {
-      const res = await api.getGame(keyRef.current);
-      if (!aliveRef.current) return;
-      if (res && res.ok) {
-        setSnapshot(res);
-        setLastError('');
-        setLogs((prev) => mergeLogs(prev, res.game?.logs || []));
-      } else {
-        setLastError((res as { error?: string })?.error || '网关无响应：/api/game 没有返回 ok');
-      }
-    } catch (e) {
-      if (!aliveRef.current) return;
-      setLastError(`拉取对局快照失败：${(e as Error)?.message || e}`);
-    }
-  }, []);
-
-  /**
-   * changed 触发的拉取：最小间隔 500ms。
-   *
-   * <p>服务端每帧 S2C 都会通知一次变更，移动 / 属性 / 战斗常常一回合连推十几帧；
-   * 每帧都拉一遍整份快照（几十 KB）会把网关和带宽打满。节流期间来的变更不丢，
-   * 到点后再补拉一次。
-   */
-  const pullThrottled = useCallback(() => {
-    const MIN_GAP = 500;
-    const now = Date.now();
-    const gap = now - lastPullRef.current;
-    if (gap >= MIN_GAP) {
-      lastPullRef.current = now;
-      void refresh();
-      return;
-    }
-    if (trailingRef.current) return;
-    trailingRef.current = window.setTimeout(() => {
-      trailingRef.current = undefined;
-      lastPullRef.current = Date.now();
-      void refresh();
-    }, MIN_GAP - gap);
-  }, [refresh]);
+  const pull = useRef<() => void>(() => {});
+  const afterAction = useRef<() => void>(() => {});
+  const refresh = useCallback(() => pull.current(), []);
 
   useEffect(() => {
     keyRef.current = sessionKey;
-    aliveRef.current = true;
-    liveOkRef.current = false;
-    lastAtRef.current = 0;
-    lastChangeSeqRef.current = 0;
-
+    setSnapshot(null);
+    setLogs([]);
     if (!authToken()) {
       setSseState('closed');
       setLastError('未绑定 AuthToken：点右上角「登录」填写');
-      return () => {
-        aliveRef.current = false;
+      return;
+    }
+
+    let source: EventSource | undefined;
+    let mode: 'connecting' | 'legacy' | 'snapshot' | 'offline' = 'connecting';
+    let lastSignal = Date.now();
+    let revision = -1;
+    let lastPull = 0;
+    let pending: number | undefined;
+    let request: AbortController | undefined;
+    let again = false;
+
+    function cancelPull() {
+      clearTimeout(pending);
+      pending = undefined;
+      again = false;
+      request?.abort();
+      request = undefined;
+    }
+
+    function apply(view: GameViewResponse) {
+      if (!view.ok || !view.game) throw new Error('对局快照无效');
+      if (mode === 'snapshot' && view.changeSeq != null) {
+        if (view.changeSeq < revision) return;
+        revision = view.changeSeq;
+      }
+      setSnapshot(view);
+      setLogs(prev => mergeLogs(prev, view.game.logs || []));
+      setLastError('');
+    }
+
+    async function fetchGame() {
+      if (request) {
+        again = true;
+        return;
+      }
+      const current = new AbortController();
+      request = current;
+      lastPull = Date.now();
+      try {
+        const view = await api.getGame(sessionKey, current.signal);
+        if (!current.signal.aborted) apply(view);
+      } catch (e) {
+        if (!current.signal.aborted) setLastError('拉取对局快照失败：' + (e as Error).message);
+      } finally {
+        if (request === current) {
+          request = undefined;
+          if (again) {
+            again = false;
+            queuePull();
+          }
+        }
+      }
+    }
+
+    // 仅旧网关和离线兜底使用。合并动作回包与 changed 通知。
+    function queuePull() {
+      if (pending != null || mode === 'snapshot') return;
+      pending = window.setTimeout(() => {
+        pending = undefined;
+        void fetchGame();
+      }, Math.max(120, lastPull + 500 - Date.now()));
+    }
+    pull.current = fetchGame;
+    afterAction.current = queuePull;
+
+    function offline() {
+      mode = 'offline';
+      setSseState('closed');
+    }
+
+    function connect() {
+      if (typeof EventSource === 'undefined') {
+        offline();
+        return;
+      }
+      const stream = new EventSource(withAuthQuery(apiUrl(sessionPrefix(sessionKey) + '/sse?snapshot=1')));
+      source = stream;
+      lastSignal = Date.now();
+      stream.addEventListener('hello', ev => {
+        if (source !== stream) return;
+        cancelPull();
+        lastSignal = Date.now();
+        revision = -1;
+        let proto = '';
+        try { proto = JSON.parse(ev.data).proto; } catch { /* 兼容旧网关 */ }
+        mode = proto === 'xingshu-sse/2' ? 'connecting' : 'legacy';
+        if (mode === 'legacy') {
+          setSseState('open');
+          void fetchGame();
+        }
+      });
+      stream.addEventListener('snapshot', ev => {
+        if (source !== stream) return;
+        try {
+          const view: GameViewResponse = JSON.parse(ev.data);
+          if (!Number.isSafeInteger(view.changeSeq)) throw new Error('快照序号缺失');
+          cancelPull();
+          mode = 'snapshot';
+          apply(view);
+          lastSignal = Date.now();
+          setSseState('open');
+        } catch {
+          offline();
+          queuePull();
+        }
+      });
+      stream.addEventListener('changed', ev => {
+        if (source !== stream || mode === 'snapshot') return;
+        mode = 'legacy';
+        lastSignal = Date.now();
+        setSseState('open');
+        const seq = readChangeSeq(ev);
+        if (seq > 0 && seq <= revision) return;
+        revision = seq;
+        queuePull();
+      });
+      stream.addEventListener('ping', () => {
+        if (source === stream && (mode === 'snapshot' || mode === 'legacy')) lastSignal = Date.now();
+      });
+      stream.onerror = () => {
+        if (source === stream) offline();
       };
     }
 
     setSseState('connecting');
-    refresh();
-
-    let source: EventSource | null = null;
-
-    const open = () => {
-      if (!aliveRef.current || typeof EventSource === 'undefined') return;
-      // EventSource 不能带自定义头，AuthToken 只能挂 query
-      source = new EventSource(withAuthQuery(apiUrl(`${sessionPrefix(sessionKey)}/sse`)));
-      source.addEventListener('hello', () => {
-        if (!aliveRef.current) return;
-        liveOkRef.current = true;
-        lastAtRef.current = Date.now();
-        setSseState('open');
-      });
-      source.addEventListener('changed', (ev) => {
-        if (!aliveRef.current) return;
-        liveOkRef.current = true;
-        lastAtRef.current = Date.now();
-        setSseState('open');
-        // changeSeq 没变 = 服务端把同一条变更又推了一遍（去抖合并 / 代理重连），
-        // 不用再拉快照。
-        const changeSeq = readChangeSeq(ev);
-        if (changeSeq > 0) {
-          if (changeSeq === lastChangeSeqRef.current) return;
-          lastChangeSeqRef.current = changeSeq;
-        }
-        // changed 只带变更计数：去抖后拉一次完整快照（连续帧不重复打网关）
-        if (debounceRef.current) window.clearTimeout(debounceRef.current);
-        debounceRef.current = window.setTimeout(() => {
-          debounceRef.current = undefined;
-          pullThrottled();
-        }, 120);
-      });
-      source.addEventListener('ping', () => {
-        if (!aliveRef.current) return;
-        liveOkRef.current = true;
-        lastAtRef.current = Date.now();
-      });
-      source.onerror = () => {
-        if (!aliveRef.current) return;
-        // 浏览器会自己重连；这里只把状态标成 closed，让下面的轮询兜底
-        liveOkRef.current = false;
-        setSseState('closed');
-      };
-    };
-
-    open();
-
-    let lastPoll = 0;
-    const poll = window.setInterval(() => {
-      if (!aliveRef.current || busyRef.current) return;
-      // SSE 活着就不轮询（服务端 20 秒一个 ping，30 秒没动静当断了）
-      if (liveOkRef.current && Date.now() - lastAtRef.current < 30_000) return;
-      if (Date.now() - lastPoll < 1200) return;
-      lastPoll = Date.now();
-      refresh();
-    }, 400);
+    connect();
+    // EventSource 自行重连。连接无响应或永久关闭时主动重建，等待期间低频补拉。
+    const watchdog = window.setInterval(() => {
+      const now = Date.now();
+      const silent = now - lastSignal;
+      if (mode === 'connecting' && silent < 3000) return;
+      if ((mode === 'snapshot' || mode === 'legacy') && silent < 30000) return;
+      offline();
+      if (source && (silent >= 30000 || (source.readyState === EventSource.CLOSED && silent >= 5000))) {
+        source.close();
+        connect();
+      }
+      if (!request && !busyRef.current && now - lastPull >= 2500) void fetchGame();
+    }, 500);
 
     return () => {
-      aliveRef.current = false;
-      window.clearInterval(poll);
-      if (debounceRef.current) {
-        window.clearTimeout(debounceRef.current);
-        debounceRef.current = undefined;
-      }
-      if (trailingRef.current) {
-        window.clearTimeout(trailingRef.current);
-        trailingRef.current = undefined;
-      }
-      if (source) {
-        source.close();
-        source = null;
-      }
+      window.clearInterval(watchdog);
+      source?.close();
+      source = undefined;
+      cancelPull();
+      pull.current = afterAction.current = () => {};
     };
-  }, [sessionKey, refresh, pullThrottled]);
+  }, [sessionKey]);
 
   const act = useCallback(
     async (body: Record<string, unknown>) => {
@@ -707,13 +712,10 @@ export function useGameLive(sessionKey: string): GameLive {
       } finally {
         busyRef.current = false;
         setBusy(false);
-        // 回包后状态会变，但 changed 可能还没到：补拉一次
-        window.setTimeout(() => {
-          if (aliveRef.current) refresh();
-        }, 90);
+        afterAction.current();
       }
     },
-    [refresh],
+    [],
   );
 
   const sendRaw = useCallback(
@@ -737,12 +739,10 @@ export function useGameLive(sessionKey: string): GameLive {
       } finally {
         busyRef.current = false;
         setBusy(false);
-        window.setTimeout(() => {
-          if (aliveRef.current) refresh();
-        }, 90);
+        afterAction.current();
       }
     },
-    [refresh],
+    [],
   );
 
   return {
