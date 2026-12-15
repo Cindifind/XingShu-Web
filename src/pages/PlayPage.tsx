@@ -1,3 +1,4 @@
+import profiles from '../shared/playerProfiles.json';
 import { PlayerInfo } from '../components/PlayerInfo';
 import { FightStage, useFightVisible } from '../components/FightStage';
 import { MarketPanel } from '../components/MarketPanel';
@@ -179,6 +180,8 @@ function battleCostOfCard(c: HandCardSnapshot): number {
 export const PlayPage: React.FC = () => {
   const motion = useArenaMotion();
   const params = new URLSearchParams(window.location.search);
+  const previewHero = params.get('hero');
+  const previewId = previewHero === '130-max' ? '130' : previewHero;
   const [sessionKey, setSessionKey] = useState<string>(() => params.get('key') || '');
   const [forcePreview, setForcePreview] = useState<boolean>(() => params.get('mode') === 'preview');
   const [previewScene, setPreviewScene] = useState<string>(() => params.get('scene') || 'Map_023');
@@ -299,6 +302,10 @@ export const PlayPage: React.FC = () => {
     setDemoPlayers(
       DEMO_PLAYERS.map((p, idx) => ({
         ...p,
+        ...(idx === 0 && previewId && Object.hasOwn(profiles, previewId)
+          ? { heroId: Number(previewId), heroName: profiles[previewId as keyof typeof profiles].name,
+              useAdorn: previewHero === '130-max' ? 100130002 : undefined }
+          : {}),
         nodeId: spawns[idx] ?? nodeIds[Math.min(idx * 8, nodeIds.length - 1)] ?? 0,
       })),
     );
@@ -308,7 +315,7 @@ export const PlayPage: React.FC = () => {
     setDemoLastMove(null);
     setDemoStep(0);
     setDemoLogs([{ seq: 1, t: 'init', msg: `已加载官方地图：${board.mapTitle}（${board.nodes.length} 格）` }]);
-  }, [isPreviewMode, board?.sceneKey]);
+  }, [isPreviewMode, board?.sceneKey, previewHero, previewId]);
 
   const sceneOptions = useMemo(() => {
     if (!catalog) return [];

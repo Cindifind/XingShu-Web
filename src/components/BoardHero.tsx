@@ -1,4 +1,4 @@
-import { ReducedMotion } from '../shared/arenaMotion';
+import { motionKey, ReducedMotion } from '../shared/arenaMotion';
 import { useContext, useEffect, useRef, useState } from 'react';
 import type { GamePlayerSnapshot } from '../shared/api';
 import { assetUrl } from '../shared/config';
@@ -10,14 +10,15 @@ const heroes: Record<string, Record<string, Motion>> = library;
 export const canCheer = (hero: number) => Boolean(heroes[hero]?.cheer);
 
 export function BoardHero({ player, moving, cheering, children }: {
-  player: Pick<GamePlayerSnapshot, 'heroId' | 'hp' | 'star'>;
+  player: Pick<GamePlayerSnapshot, 'heroId' | 'hp' | 'star' | 'useAdorn'>;
   moving: boolean;
   cheering: boolean;
   children: React.ReactNode;
 }) {
   const reduced = useContext(ReducedMotion);
   const { heroId, hp, star } = player;
-  const clips = heroes[String(heroId)];
+  const key = motionKey(heroId, player.useAdorn);
+  const clips = heroes[key];
   const previous = useRef({ heroId, hp, star });
   const [reaction, setReaction] = useState<string>();
   const [broken, setBroken] = useState<string>();
@@ -44,7 +45,11 @@ export function BoardHero({ player, moving, cheering, children }: {
   const action = hp != null && hp <= 0 ? 'die' : moving ? 'walk-back'
     : reaction ?? (cheering ? 'cheer' : 'idle');
   const clip = clips?.[action] ?? clips?.idle;
-  if (reduced || !clip || broken === clip.file) return <>{children}</>;
+  if (reduced || !clip || broken === clip.file) {
+    if (heroId === 130) return <img className="arena-motion" data-hero={heroId} data-action="still"
+      src={assetUrl('art/motion/' + key + '-still.webp')} alt="" draggable={false} />;
+    return <>{children}</>;
+  }
   return <img className="arena-motion" data-hero={heroId} data-action={action}
     src={assetUrl('art/motion/' + clip.file)} alt="" draggable={false}
     onError={() => setBroken(clip.file)} />;

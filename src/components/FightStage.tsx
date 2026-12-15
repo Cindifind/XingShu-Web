@@ -1,7 +1,7 @@
 import { FightBuffs } from './Buffs';
 import { useContext, useEffect, useRef, useState } from 'react';
 import type { GameBattleRole, GameBattleSnapshot, GamePlayerSnapshot, GameMonsterSnapshot, PendingAction } from '../shared/api';
-import { ReducedMotion } from '../shared/arenaMotion';
+import { motionKey, ReducedMotion } from '../shared/arenaMotion';
 import { assetUrl } from '../shared/config';
 import motions from '../shared/fightMotion.json';
 import board from '../shared/boardMotion.json';
@@ -48,7 +48,8 @@ function Fighter({ unit, role, attack, action, roll, used }: {
   const reduced = useContext(ReducedMotion);
   const id = role?.heroId || unit?.heroId;
   const side = attack ? 'attack' : 'defense';
-  const files = anim[String(id)];
+  const key = motionKey(id, unit?.useAdorn);
+  const files = anim[key];
   const hp = unit?.hp ?? role?.hp;
   const [startHp,setStartHp] = useState(hp);
   useEffect(() => {
@@ -56,8 +57,8 @@ function Fighter({ unit, role, attack, action, roll, used }: {
   }, [hp,startHp]);
   const damage = hp == null || startHp == null ? 0 : Math.max(0,startHp-hp);
   const motion = files?.[damage ? 'hit' : action] ?? files?.['idle-' + side];
-  const fallback = idle[String(id)]?.idle;
-  const portrait = id && assetUrl('art/heroes/' + id + '.webp');
+  const fallback = idle[key]?.idle;
+  const portrait = id && assetUrl(id === 130 ? 'art/motion/' + key + '-still.webp' : 'art/heroes/' + id + '.webp');
   const src = !reduced && motion ? art(motion) : !reduced && fallback ? assetUrl('art/motion/' + fallback.file) : portrait;
   const value = attack ? role?.atk ?? unit?.attack ?? unit?.atk : role?.def ?? unit?.defense ?? unit?.def;
   const low = attack ? role?.minAtk : role?.minDef;

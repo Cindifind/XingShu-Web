@@ -3,7 +3,8 @@
     "idle-attack": "306-idle-attack.webp",
     "idle-defense": "306-idle-defense.webp",
     "hit": "306-hit.webp",
-    "dodge": "306-dodge.webp"
+    "dodge": "306-dodge.webp",
+    "attack": "306-attack.webp"
   },
   "301": {
     "attack": "301-attack.webp",
@@ -466,5 +467,45 @@
   },
   "1021": {
     "attack": "1021-attack.webp"
+  },
+  "307": {
+    "hit": "307-hit.webp",
+    "attack": "307-attack.webp",
+    "idle-attack": "307-idle-attack.webp",
+    "idle-defense": "307-idle-defense.webp",
+    "dodge": "307-dodge.webp"
+  },
+  "308": {
+    "hit": "308-hit.webp",
+    "idle-defense": "308-idle-defense.webp",
+    "attack": "308-attack.webp",
+    "dodge": "308-dodge.webp",
+    "idle-attack": "308-idle-attack.webp"
+  },
+  "1075": {
+    "attack": "1075-attack.webp"
+  },
+  "1076": {
+    "attack": "1076-attack.webp"
+  },
+  "1077": {
+    "attack": "1077-attack.webp"
+  },
+  "1078": {
+    "attack": "1078-attack.webp"
+  },
+  "130": {
+    "idle-defense": "130-idle-defense.webp",
+    "idle-attack": "130-idle-attack.webp",
+    "hit": "130-hit.webp",
+    "dodge": "130-dodge.webp",
+    "attack": "130-attack.webp"
+  },
+  "130-max": {
+    "idle-defense": "130-max-idle-defense.webp",
+    "dodge": "130-max-dodge.webp",
+    "attack": "130-max-attack.webp",
+    "idle-attack": "130-max-idle-attack.webp",
+    "hit": "130-max-hit.webp"
   }
 }

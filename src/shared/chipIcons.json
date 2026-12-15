@@ -634,69 +634,69 @@
     "desc": "\u4f7f\u7528\u5efa\u7b51\u724c\u540e\uff0c\u83b7\u5f97[color=#91e1ff]1[/color]\u5f20\u968f\u673a\u5361\u724c\u4e0e[color=#91e1ff]3[/color]\u661f\u5e01\u3002",
     "quality": 1,
     "qualityName": "\u84dd\u8272",
-    "icon": null
+    "icon": "UT_Relic_50094"
   },
   "50095": {
     "name": "\u5996\u7cbe\u4e4b\u7ffc",
     "desc": "\u573a\u4e0a\u6bcf\u5b58\u57282\u4e2a\u690d\u7269\u7c7b\u5efa\u7b51\uff0c\u79fb\u52a8\u901f\u5ea6[color=#94FF46]+1[/color]\uff08\u6700\u591a[color=#94FF46]+4[/color]\uff09\u3002",
     "quality": 2,
     "qualityName": "\u7d2b\u8272",
-    "icon": null
+    "icon": "UT_Relic_50095"
   },
   "50096": {
     "name": "\u5b8c\u7f8e\u7684\u6811\u679d",
     "desc": "\u56de\u5408\u5f00\u59cb\u65f6\uff0c\u83b7\u5f97[color=#91e1ff]1[/color]\u5c42\u3010\u8d85\u5f3a\u7cbe\u529b\u3011\uff08\u6bcf\u5c42\u4f7f\u81ea\u8eab\u653b\u51fb\u529b[color=#94FF46]+2[/color]\uff0c\u88ab\u6311\u6218\u540e\u5931\u53bb[color=#91e1ff]1[/color]\u5c42\uff09\u3002",
     "quality": 3,
     "qualityName": "\u91d1\u8272",
-    "icon": null
+    "icon": "UT_Relic_50096"
   },
   "50097": {
     "name": "\u672a\u89e3\u7684\u5f62\u6001",
     "desc": "\u79fb\u52a8\u901f\u5ea6[color=#94FF46]+1[/color]\u3002\u8f6e\u6b21\u7ed3\u675f\u65f6\uff0c\u5982\u679c\u5df2\u6536\u96c63\u4e2a\u7ebf\u7d22\uff0c\u4e0e\u53cb\u65b9\u7ade\u4e89\u9009\u62e9\u6b64\u7b79\u7801\u8f6c\u53d8\u65b9\u5411\u3002",
     "quality": 1,
     "qualityName": "\u84dd\u8272",
-    "icon": null
+    "icon": "UT_Relic_50097"
   },
   "50098": {
     "name": "\u9b54\u6cd5\u626b\u5e1a",
     "desc": "\u79fb\u52a8\u901f\u5ea6[color=#94FF46]+2[/color]\u3002\u6bcf\u7d2f\u8ba1\u8f6c\u8d262\u6b21\uff0c\u79fb\u52a8\u901f\u5ea6\u989d\u5916[color=#94FF46]+1[/color]\u3002",
     "quality": 3,
     "qualityName": "\u91d1\u8272",
-    "icon": null
+    "icon": "UT_Relic_50098"
   },
   "50099": {
     "name": "\u5c0f\u767d\u9e1f",
     "desc": "\u6bcf\u6b21\u81ea\u8eab\u53d1\u8d77\u7684\u6311\u6218\u7ed3\u675f\u540e\uff0c\u653b\u51fb\u529b\u6c38\u4e45[color=#94FF46]+1[/color]\u3002",
     "quality": 3,
     "qualityName": "\u91d1\u8272",
-    "icon": null
+    "icon": "UT_Relic_50099"
   },
   "50100": {
     "name": "\u4eea\u793c\u5251",
     "desc": "\u9020\u6210\u4f24\u5bb3[color=#94FF46]+1[/color]\u3002\u88ab\u51fb\u5012\u540e\u9020\u6210\u4f24\u5bb3\u989d\u5916\u6c38\u4e45[color=#94FF46]+1[/color]\u3002",
     "quality": 3,
     "qualityName": "\u91d1\u8272",
-    "icon": null
+    "icon": "UT_Relic_50100"
   },
   "50101": {
     "name": "\u82b1\u578b\u5934\u9970",
     "desc": "\u51fa\u724c\u6570[color=#94FF46]+1[/color]\u3002\u56de\u5408\u5f00\u59cb\u65f6\uff0c\u4f7f\u624b\u724c\u6570\u6700\u5c11\u7684\u6240\u6709\u53cb\u65b9\u89d2\u8272\u83b7\u5f97[color=#91e1ff]1[/color]\u5f20\u968f\u673a\u5361\u724c\u3002",
     "quality": 3,
     "qualityName": "\u91d1\u8272",
-    "icon": null
+    "icon": "UT_Relic_50101"
   },
   "50102": {
     "name": "\u751c\u70b9\u65d7\u5e1c",
     "desc": "\u56de\u5408\u5f00\u59cb\u83b7\u5f97[color=#91e1ff]1[/color]\u5f20\u5de7\u514b\u529b\u86cb\u7cd5\u3002\n\u4f7f\u7528\u5de7\u514b\u529b\u86cb\u7cd5\u540e\uff0c\u672c\u56de\u5408\u51fa\u724c\u6570[color=#94FF46]+2[/color]\u3001\u9020\u6210\u4f24\u5bb3[color=#94FF46]+1[/color]\u3002",
     "quality": 3,
     "qualityName": "\u91d1\u8272",
-    "icon": null
+    "icon": "UT_Relic_50102"
   },
   "50103": {
     "name": "\u5251\u76fe\u6302\u5760",
     "desc": "\u6bcf\u8f6e\u7b2c\u4e00\u6b21\u88ab\u6311\u6218\u540e\uff0c\u7acb\u5373\u53cd\u51fb\u5bf9\u65b9\n\u653b\u51fb\u529b[color=#94FF46]+1[/color]\uff0c\u9632\u5fa1\u529b[color=#94FF46]+1[/color]",
     "quality": 2,
     "qualityName": "\u7d2b\u8272",
-    "icon": null
+    "icon": "UT_Relic_50103"
   }
 }

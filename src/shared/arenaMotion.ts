@@ -1,6 +1,9 @@
 import { createContext, useEffect, useState } from 'react';
 
 export const ReducedMotion = createContext(false);
+export function motionKey(heroId?: number, useAdorn?: number) {
+  return heroId === 130 && Number(useAdorn) === 100130002 ? '130-max' : String(heroId);
+}
 const key = 'xingshu.arena.motion';
 const query = matchMedia('(prefers-reduced-motion: reduce)');
 
