@@ -1,0 +1,1290 @@
+{
+  "101": {
+    "title": "商业之主",
+    "name": "帕露南",
+    "skills": [
+      {
+        "id": 10101,
+        "name": "网络购物",
+        "description": "远程打开商店，购买卡牌。",
+        "cooldown": 2
+      },
+      {
+        "id": 10111,
+        "name": "传奇商人",
+        "description": "商店可购买的战斗牌数量[color=#94FF46]+1[/color]，每次进入商店可获得[color=#91e1ff]1[/color]星币。",
+        "cooldown": 0
+      }
+    ],
+    "pveSkills": [
+      {
+        "id": 10101,
+        "name": "网络购物",
+        "description": "远程打开商店，购买卡牌。",
+        "cooldown": 2
+      },
+      {
+        "id": 10111,
+        "name": "传奇商人",
+        "description": "商店可购买的战斗牌数量[color=#94FF46]+1[/color]，每次进入商店可获得[color=#91e1ff]1[/color]星币。",
+        "cooldown": 0
+      }
+    ]
+  },
+  "102": {
+    "title": "古怪神探",
+    "name": "芬妮",
+    "skills": [
+      {
+        "id": 10201,
+        "name": "麻烦制造者",
+        "description": "本回合停留后，额外触发[color=#91e1ff]1[/color]次事件。",
+        "cooldown": 3
+      },
+      {
+        "id": 10211,
+        "name": "华点发现！",
+        "description": "芬妮触发事件后，获得[color=#91e1ff]3[/color]星币。",
+        "cooldown": 0
+      }
+    ],
+    "pveSkills": [
+      {
+        "id": 10201,
+        "name": "麻烦制造者",
+        "description": "本回合停留后，额外触发[color=#91e1ff]1[/color]次事件。",
+        "cooldown": 3
+      },
+      {
+        "id": 10211,
+        "name": "华点发现！",
+        "description": "芬妮触发事件后，获得[color=#91e1ff]3[/color]星币。",
+        "cooldown": 0
+      }
+    ]
+  },
+  "103": {
+    "title": "社恐修女",
+    "name": "阿兰娜",
+    "skills": [
+      {
+        "id": 10301,
+        "name": "铁处女",
+        "description": "使用主动技能后，无法被挑战并免疫陷阱，持续[color=#91e1ff]1[/color]轮。自身没有触发被动时，额外获得被动效果。",
+        "cooldown": 3
+      },
+      {
+        "id": 10311,
+        "name": "鼓起勇气！",
+        "description": "如果上个回合没有受到伤害，则攻击力[color=#94FF46]+3[/color]（不叠加，受伤后清除）。",
+        "cooldown": 0
+      }
+    ],
+    "pveSkills": [
+      {
+        "id": 10301,
+        "name": "铁处女",
+        "description": "使用主动技能后，无法被挑战并免疫陷阱，持续[color=#91e1ff]1[/color]轮。自身没有触发被动时，额外获得被动效果。",
+        "cooldown": 3
+      },
+      {
+        "id": 10311,
+        "name": "鼓起勇气！",
+        "description": "如果上个回合没有受到伤害，则攻击力[color=#94FF46]+3[/color]（不叠加，受伤后清除）。",
+        "cooldown": 0
+      }
+    ]
+  },
+  "104": {
+    "title": "暗影忍者",
+    "name": "小町",
+    "skills": [
+      {
+        "id": 10401,
+        "name": "忍术连击",
+        "description": "本回合出牌数[color=#94FF46]+1[/color]。",
+        "cooldown": 3
+      },
+      {
+        "id": 10411,
+        "name": "复制忍者",
+        "description": "每使用3张效果牌，复制最后使用的那张效果牌并加入手牌。",
+        "cooldown": 0
+      }
+    ],
+    "pveSkills": [
+      {
+        "id": 10401,
+        "name": "忍术连击",
+        "description": "本回合出牌数[color=#94FF46]+1[/color]。",
+        "cooldown": 3
+      },
+      {
+        "id": 10411,
+        "name": "复制忍者",
+        "description": "每使用3张效果牌，复制最后使用的那张效果牌并加入手牌。",
+        "cooldown": 0
+      }
+    ]
+  },
+  "105": {
+    "title": "社员叔叔",
+    "name": "派德曼",
+    "skills": [
+      {
+        "id": 10501,
+        "name": "真的生气了",
+        "description": "被动技能全取最大值增加，持续[color=#91e1ff]1[/color]轮。",
+        "cooldown": 3
+      },
+      {
+        "id": 10511,
+        "name": "毫无主见",
+        "description": "在原有的基础上每个回合浮动增加或减少属性；攻击力[color=#FF4646]-2[/color]~[color=#94FF46]+2[/color]，防御力[color=#FF4646]-2[/color]~[color=#94FF46]+2[/color]，移动速度[color=#FF4646]-2[/color]~[color=#94FF46]+2[/color]。",
+        "cooldown": 0
+      }
+    ],
+    "pveSkills": [
+      {
+        "id": 10501,
+        "name": "真的生气了",
+        "description": "被动技能全取最大值增加，持续[color=#91e1ff]1[/color]轮。",
+        "cooldown": 3
+      },
+      {
+        "id": 10511,
+        "name": "毫无主见",
+        "description": "在原有的基础上每个回合浮动增加或减少属性；攻击力[color=#FF4646]-2[/color]~[color=#94FF46]+2[/color]，防御力[color=#FF4646]-2[/color]~[color=#94FF46]+2[/color]，移动速度[color=#FF4646]-2[/color]~[color=#94FF46]+2[/color]。",
+        "cooldown": 0
+      }
+    ]
+  },
+  "106": {
+    "title": "猩红辣妹",
+    "name": "帕帕拉",
+    "skills": [
+      {
+        "id": 10601,
+        "name": "嘬你一口",
+        "description": "使用主动技能时，如果当前生命值超过生命值上限的50%则受到[color=#91e1ff]3[/color]点伤害。战斗造成伤害后，回复[color=#91e1ff]伤害量50%[/color]的生命值，持续[color=#91e1ff]1[/color]轮。",
+        "cooldown": 3
+      },
+      {
+        "id": 10611,
+        "name": "可爱即正义",
+        "description": "当前生命值不超过生命值上限的50%时，攻击力[color=#94FF46]+3[/color]。",
+        "cooldown": 0
+      }
+    ],
+    "pveSkills": [
+      {
+        "id": 10601,
+        "name": "嘬你一口",
+        "description": "使用主动技能时，如果当前生命值超过生命值上限的50%则受到[color=#91e1ff]3[/color]点伤害。战斗造成伤害后，回复[color=#91e1ff]伤害量50%[/color]的生命值，持续[color=#91e1ff]1[/color]轮。",
+        "cooldown": 3
+      },
+      {
+        "id": 10611,
+        "name": "可爱即正义",
+        "description": "当前生命值不超过生命值上限的50%时，攻击力[color=#94FF46]+3[/color]。",
+        "cooldown": 0
+      }
+    ]
+  },
+  "107": {
+    "title": "游戏大师",
+    "name": "恋",
+    "skills": [
+      {
+        "id": 10701,
+        "name": "熊孩子特权",
+        "description": "指定8格内的一个敌方角色，夺取随机[color=#91e1ff]1[/color]张卡牌。如果这张卡牌是效果牌则获得鼠鼠护盾。",
+        "cooldown": 3
+      },
+      {
+        "id": 10711,
+        "name": "鼠鼠救我！",
+        "description": "鼠鼠帮你抵抗伤害，下次受到伤害[color=#94FF46]-3[/color]。",
+        "cooldown": 0
+      }
+    ],
+    "pveSkills": [
+      {
+        "id": 10702,
+        "name": "熊孩子特权",
+        "description": "指定一名角色获取[color=#91e1ff]1[/color]张卡牌并获得鼠鼠护盾。鼠鼠护盾会使目标下次受到伤害[color=#94FF46]-99[/color]。",
+        "cooldown": 3
+      },
+      {
+        "id": 10712,
+        "name": "鼠鼠救我！",
+        "description": "对友方角色使用主动技能时，如果目标生命值不超过生命值上限的50%，则自身获得鼠鼠护盾并获得[color=#91e1ff]1[/color]张卡牌。",
+        "cooldown": 0
+      }
+    ]
+  },
+  "108": {
+    "title": "看板娘",
+    "name": "米米",
+    "skills": [
+      {
+        "id": 10801,
+        "name": "商品补货",
+        "description": "丢弃全部手牌，随后获得[color=#91e1ff]原手牌数量+1[/color]张卡牌。",
+        "cooldown": 3
+      },
+      {
+        "id": 10811,
+        "name": "过期回收",
+        "description": "每丢弃[color=#91e1ff]1[/color]张战斗牌，获得[color=#91e1ff]1[/color]星币。",
+        "cooldown": 0
+      }
+    ],
+    "pveSkills": [
+      {
+        "id": 10801,
+        "name": "商品补货",
+        "description": "丢弃全部手牌，随后获得[color=#91e1ff]原手牌数量+1[/color]张卡牌。",
+        "cooldown": 3
+      },
+      {
+        "id": 10811,
+        "name": "过期回收",
+        "description": "每丢弃[color=#91e1ff]1[/color]张战斗牌，获得[color=#91e1ff]1[/color]星币。",
+        "cooldown": 0
+      }
+    ]
+  },
+  "109": {
+    "title": "垃圾箱",
+    "name": "Z3000",
+    "skills": [
+      {
+        "id": 10901,
+        "name": "过来吧你",
+        "description": "拉取7格内的一个敌方角色到自身所在格，造成[color=#91e1ff]1[/color]点伤害，并使其移动速度[color=#FF4646]-2[/color]，持续[color=#91e1ff]1[/color]次移动。",
+        "cooldown": 3
+      },
+      {
+        "id": 10911,
+        "name": "垃圾分类",
+        "description": "使用[Astral=Card:20019][/Astral]、[Astral=Card:20014][/Astral]、[Astral=Card:20002][/Astral]、[Astral=Card:20006][/Astral]时，在所在的地块放置【谜之物体】。",
+        "cooldown": 0
+      }
+    ],
+    "pveSkills": [
+      {
+        "id": 10902,
+        "name": "过来吧你",
+        "description": "拉取7格内的一个怪物到自身所在格，造成[color=#91e1ff]5[/color]点伤害。",
+        "cooldown": 4
+      },
+      {
+        "id": 10912,
+        "name": "回收利用",
+        "description": "击倒怪物后，主动技能冷却时间[color=#94FF46]-2[/color]。",
+        "cooldown": 0
+      }
+    ]
+  },
+  "110": {
+    "title": "肉弹战车",
+    "name": "潘大猛",
+    "skills": [
+      {
+        "id": 11001,
+        "name": "搞事情",
+        "description": "获得[Astral=Card:20009][/Astral]或[Astral=Card:20015][/Astral]中的随机[color=#91e1ff]1[/color]张。",
+        "cooldown": 4
+      },
+      {
+        "id": 11011,
+        "name": "有好有坏",
+        "description": "所有回血效果[color=#94FF46]+2[/color]，但是受到伤害也会[color=#FF4646]+1[/color] 。",
+        "cooldown": 0
+      }
+    ],
+    "pveSkills": [
+      {
+        "id": 11002,
+        "name": "大吃特吃",
+        "description": "获得[Astral=Card:20002][/Astral]或[Astral=Card:20014][/Astral]中的随机[color=#91e1ff]1[/color]张。",
+        "cooldown": 3
+      },
+      {
+        "id": 11012,
+        "name": "有好有坏",
+        "description": "使用[Astral=Card:20014][/Astral]、[Astral=Card:20002][/Astral]后，恢复[color=#91e1ff]5[/color]格内所有友方角色[color=#91e1ff]2[/color]点生命值。",
+        "cooldown": 0
+      }
+    ]
+  },
+  "111": {
+    "title": "小猎手",
+    "name": "墨影",
+    "skills": [
+      {
+        "id": 11101,
+        "name": "暗影融合",
+        "description": "吸收所有影子，每吸收一个影子使自身攻击力[color=#94FF46]+1[/color]，防御力[color=#94FF46]+1[/color]，持续[color=#91e1ff]1[/color]回合。",
+        "cooldown": 3
+      },
+      {
+        "id": 11111,
+        "name": "双生之影",
+        "description": "回合开始和攻击命中时，在墨影所在的地块放置一个【影子】，持续[color=#91e1ff]2[/color]回合。敌方角色与怪物停留在影子上时受到[color=#91e1ff]1[/color]点伤害。",
+        "cooldown": 0
+      }
+    ],
+    "pveSkills": [
+      {
+        "id": 11102,
+        "name": "暗影融合",
+        "description": "选择一个影子进行传送，随后吸收所有影子。每吸收一个影子使自身攻击力[color=#94FF46]+1[/color]，持续[color=#91e1ff]1[/color]回合。",
+        "cooldown": 3
+      },
+      {
+        "id": 11111,
+        "name": "双生之影",
+        "description": "回合开始和攻击命中时，在墨影所在的地块放置一个【影子】，持续[color=#91e1ff]2[/color]回合。敌方角色与怪物停留在影子上时受到[color=#91e1ff]1[/color]点伤害。",
+        "cooldown": 0
+      }
+    ]
+  },
+  "112": {
+    "title": "史莱姆",
+    "name": "璐璐",
+    "skills": [
+      {
+        "id": 11201,
+        "name": "附着粘液",
+        "description": "指定10格内的一个敌方角色，使其移动速度[color=#FF4646]-3[/color]，持续[color=#91e1ff]2[/color]回合。",
+        "cooldown": 4
+      },
+      {
+        "id": 11211,
+        "name": "细胞分裂",
+        "description": "受到伤害后，主动技能冷却时间[color=#94FF46]-1[/color]。",
+        "cooldown": 0
+      }
+    ],
+    "pveSkills": [
+      {
+        "id": 11202,
+        "name": "治愈粘液",
+        "description": "指定10格内的一个角色，该角色获得[color=#91e1ff]3[/color]层治愈。",
+        "cooldown": 3
+      },
+      {
+        "id": 11212,
+        "name": "细胞分裂",
+        "description": "受到伤害后，获得[color=#91e1ff]1[/color]层治愈，主动技能冷却时间[color=#94FF46]-1[/color]。",
+        "cooldown": 0
+      }
+    ]
+  },
+  "113": {
+    "title": "旗袍娘",
+    "name": "姬梦枫",
+    "skills": [
+      {
+        "id": 11301,
+        "name": "运功",
+        "description": "回复[color=#91e1ff]2[/color]点生命值。如果拥有[Astral=Buff:1131201][/Astral]，则本回合攻击力[color=#94FF46]+3[/color]。",
+        "cooldown": 3
+      },
+      {
+        "id": 11312,
+        "name": "养精蓄锐",
+        "description": "本回合未挑战别人，则在回合结束时获得[color=#91e1ff]1[/color]层[Astral=Buff:1131201][/Astral]，最多拥有[color=#91e1ff]1[/color]层。自身挑战发起的战斗结束后，移除[color=#91e1ff]1[/color]层[Astral=Buff:1131201][/Astral]。",
+        "cooldown": 0
+      }
+    ],
+    "pveSkills": [
+      {
+        "id": 11302,
+        "name": "运功",
+        "description": "回复[color=#91e1ff]2[/color]点生命值。如果拥有[Astral=Buff:1131201][/Astral]，则本回合攻击力[color=#94FF46]+4[/color]。",
+        "cooldown": 3
+      },
+      {
+        "id": 11312,
+        "name": "养精蓄锐",
+        "description": "本回合未挑战别人，则在回合结束时获得[color=#91e1ff]1[/color]层[Astral=Buff:1131201][/Astral]，最多拥有[color=#91e1ff]1[/color]层。自身挑战发起的战斗结束后，移除[color=#91e1ff]1[/color]层[Astral=Buff:1131201][/Astral]。",
+        "cooldown": 0
+      },
+      {
+        "id": 11313,
+        "name": "心意相连",
+        "description": "使用主动技能时，姬梦朝获得[color=#91e1ff]1[/color]张[Astral=Card:20027][/Astral]。",
+        "cooldown": 0
+      }
+    ]
+  },
+  "114": {
+    "title": "命运少女",
+    "name": "蓝海晴",
+    "skills": [
+      {
+        "id": 11401,
+        "name": "宿命回响",
+        "description": "指定一个角色，使其受到伤害[color=#FF4646]+1[/color]，持续[color=#91e1ff]2[/color]回合。\n如果目标在持续期间被击倒，则蓝海晴获得[color=#91e1ff]4[/color]星币。如果持续期间内未被击倒，则目标回复[color=#91e1ff]4[/color]点生命。",
+        "cooldown": 3
+      },
+      {
+        "id": 11411,
+        "name": "幸运点",
+        "description": "自身移动的最终点数为6时，获得[color=#91e1ff]6[/color]星币。",
+        "cooldown": 0
+      }
+    ],
+    "pveSkills": [
+      {
+        "id": 11402,
+        "name": "虚弱印记",
+        "description": "指定一个怪物，使其受到伤害[color=#FF4646]+1[/color]，击倒该怪物使蓝海晴获得[color=#91e1ff]3[/color]星币，持续[color=#91e1ff]2[/color]回合。",
+        "cooldown": 3
+      },
+      {
+        "id": 11411,
+        "name": "幸运点",
+        "description": "自身移动的最终点数为6时，获得[color=#91e1ff]6[/color]星币。",
+        "cooldown": 0
+      }
+    ]
+  },
+  "115": {
+    "title": "太刀使",
+    "name": "美咲",
+    "skills": [
+      {
+        "id": 11501,
+        "name": "樱花裂空斩",
+        "description": "指定4格内的一个敌方角色，造成[color=#91e1ff]2[/color]点伤害并获得[color=#91e1ff]1[/color]层[Astral=Buff:1150101][/Astral]。",
+        "cooldown": 3
+      },
+      {
+        "id": 11511,
+        "name": "剑气",
+        "description": "战斗时，如果自身攻击命中或闪避成功，获得[color=#91e1ff]1[/color]层[Astral=Buff:1150101][/Astral]，最多叠加[color=#91e1ff]3[/color]层。被击倒后，清除所有[Astral=Buff:1150101][/Astral]层数。",
+        "cooldown": 0
+      }
+    ],
+    "pveSkills": [
+      {
+        "id": 11502,
+        "name": "樱花裂空斩",
+        "description": "指定4格内的一个怪物，造成[color=#91e1ff]2[/color]点伤害并获得[color=#91e1ff]1[/color]层[Astral=Buff:1150101][/Astral]。",
+        "cooldown": 3
+      },
+      {
+        "id": 11511,
+        "name": "剑气",
+        "description": "战斗时，如果自身攻击命中或闪避成功，获得[color=#91e1ff]1[/color]层[Astral=Buff:1150101][/Astral]，最多叠加[color=#91e1ff]3[/color]层。被击倒后，清除所有[Astral=Buff:1150101][/Astral]层数。",
+        "cooldown": 0
+      }
+    ]
+  },
+  "116": {
+    "title": "绿洲女王",
+    "name": "娜蒂斯",
+    "skills": [
+      {
+        "id": 11601,
+        "name": "女王特权",
+        "description": "获得[color=#91e1ff]3[/color]张临时卡牌。临时卡牌会在回合结束时自动丢弃。",
+        "cooldown": 3
+      },
+      {
+        "id": 11611,
+        "name": "威压",
+        "description": "攻击时，每比敌方多一张手牌，攻击力[color=#94FF46]+1[/color]，最多[color=#94FF46]+3[/color]。",
+        "cooldown": 0
+      }
+    ],
+    "pveSkills": [
+      {
+        "id": 11601,
+        "name": "女王特权",
+        "description": "获得[color=#91e1ff]3[/color]张临时卡牌。临时卡牌会在回合结束时自动丢弃。",
+        "cooldown": 3
+      },
+      {
+        "id": 11611,
+        "name": "威压",
+        "description": "攻击时，每比敌方多一张手牌，攻击力[color=#94FF46]+1[/color]，最多[color=#94FF46]+3[/color]。",
+        "cooldown": 0
+      }
+    ]
+  },
+  "117": {
+    "title": "家政机器人",
+    "name": "茉莉",
+    "skills": [
+      {
+        "id": 11701,
+        "name": "能量过载",
+        "description": "使用主动技能后，防御力[color=#FF4646]-3[/color]，移动速度[color=#94FF46]+3[/color]，持续[color=#91e1ff]1[/color]轮。",
+        "cooldown": 4
+      },
+      {
+        "id": 11711,
+        "name": "移动充能",
+        "description": "每累计13点移动点数，交替使自身攻击力永久[color=#94FF46]+1[/color]、防御力永久[color=#94FF46]+1[/color]。",
+        "cooldown": 0
+      }
+    ],
+    "pveSkills": [
+      {
+        "id": 11701,
+        "name": "能量过载",
+        "description": "使用主动技能后，防御力[color=#FF4646]-3[/color]，移动速度[color=#94FF46]+3[/color]，持续[color=#91e1ff]1[/color]轮。",
+        "cooldown": 4
+      },
+      {
+        "id": 11711,
+        "name": "移动充能",
+        "description": "每累计13点移动点数，交替使自身攻击力永久[color=#94FF46]+1[/color]、防御力永久[color=#94FF46]+1[/color]。",
+        "cooldown": 0
+      }
+    ]
+  },
+  "118": {
+    "title": "暗区少主",
+    "name": "阿尔",
+    "skills": [
+      {
+        "id": 11801,
+        "name": "强者怜悯",
+        "description": "选择[color=#91e1ff]1-3[/color]张卡牌给予一个敌方角色，夺取目标[color=#91e1ff]给予牌数量*3[/color]的星币。",
+        "cooldown": 3
+      },
+      {
+        "id": 11811,
+        "name": "钞能力",
+        "description": "获得星币时，攻击力[color=#94FF46]+2[/color]，防御力[color=#94FF46]+1[/color]，持续[color=#91e1ff]1[/color]轮。",
+        "cooldown": 0
+      }
+    ],
+    "pveSkills": [
+      {
+        "id": 11802,
+        "name": "强者怜悯",
+        "description": "选择[color=#91e1ff]1-3[/color]张卡牌给予一个友方角色，获取[color=#91e1ff]给予牌数量[/color]的星币。",
+        "cooldown": 3
+      },
+      {
+        "id": 11812,
+        "name": "双赢",
+        "description": "使友方角色获得卡牌时，双方获得[color=#91e1ff]1[/color]层星光。自身每拥有6层星光，攻击力[color=#94FF46]+1[/color]，防御力[color=#94FF46]+1[/color]。",
+        "cooldown": 0
+      }
+    ]
+  },
+  "119": {
+    "title": "午夜闪光",
+    "name": "星魅琉华",
+    "skills": [
+      {
+        "id": 11901,
+        "name": "无可阻挡",
+        "description": "本回合移动骰点变为投[color=#91e1ff]2[/color]枚[color=#91e1ff]6[/color]面的骰子，移动时无法触发战斗，但会对经过的敌方角色和怪物造成[color=#91e1ff]移动步数50%[/color]的伤害。",
+        "cooldown": 3
+      },
+      {
+        "id": 11911,
+        "name": "蓄势待发",
+        "description": "1回合1次，经过【保障点】后，主动技能冷却时间[color=#94FF46]-2[/color]。",
+        "cooldown": 0
+      }
+    ],
+    "pveSkills": [
+      {
+        "id": 11902,
+        "name": "无可阻挡",
+        "description": "本回合移动骰点变为投[color=#91e1ff]2[/color]枚[color=#91e1ff]6[/color]面的骰子，移动时无法触发战斗，但会对经过的怪物造成[color=#91e1ff]2+自身攻击力[/color]的伤害。",
+        "cooldown": 3
+      },
+      {
+        "id": 11912,
+        "name": "蓄势待发",
+        "description": "1回合1次，经过【保障点】后，主动技能冷却时间[color=#94FF46]-2[/color]。",
+        "cooldown": 0
+      }
+    ]
+  },
+  "120": {
+    "title": "网络魅影",
+    "name": "南希露",
+    "skills": [
+      {
+        "id": 12001,
+        "name": "远程侵入",
+        "description": "远程挑战[color=#91e1ff]6[/color]格外的一个敌方角色，本次交战将不会触发被动技能的弃牌效果。",
+        "cooldown": 3
+      },
+      {
+        "id": 12011,
+        "name": "被动防火墙",
+        "description": "回合开始时，如果[color=#91e1ff]3[/color]格内没有其他敌方角色，则获得[color=#91e1ff]1[/color]张战斗牌，且自身攻击力[color=#94FF46]+1[/color]，防御力[color=#94FF46]+1[/color]，持续[color=#91e1ff]1[/color]轮。自身发起的战斗结束后，丢弃手牌中所有的战斗卡牌。",
+        "cooldown": 0
+      }
+    ],
+    "pveSkills": [
+      {
+        "id": 12002,
+        "name": "远程侵入",
+        "description": "远程挑战一个怪物，本次交战将不会触发被动技能的弃牌效果。如果目标距离南希露超过[color=#91e1ff]2[/color]格，则本次交战不会被反击。",
+        "cooldown": 3
+      },
+      {
+        "id": 12012,
+        "name": "被动防火墙",
+        "description": "回合开始时，如果[color=#91e1ff]2[/color]格内没有怪物，则获得[color=#91e1ff]1[/color]张战斗牌，并获得[Astral=Buff:1201202][/Astral]，持续[color=#91e1ff]1[/color]轮。自身挑战发起的战斗结束后，随机丢弃手牌中的[color=#91e1ff]1[/color]张战斗牌。",
+        "cooldown": 0
+      }
+    ]
+  },
+  "121": {
+    "title": "新人调查员",
+    "name": "凛",
+    "skills": [
+      {
+        "id": 12101,
+        "name": "活体书页",
+        "description": "获得[color=#91e1ff]1[/color]张[Astral=Card:20030][/Astral]；效果牌射程[color=#94FF46]+3[/color]，持续[color=#91e1ff]1[/color]回合。",
+        "cooldown": 3
+      },
+      {
+        "id": 12111,
+        "name": "调查发现",
+        "description": "事件触发后，获得[color=#91e1ff]1[/color]张[Astral=Card:20030][/Astral]。",
+        "cooldown": 0
+      }
+    ],
+    "pveSkills": [
+      {
+        "id": 12102,
+        "name": "活体书页",
+        "description": "获得[color=#91e1ff]1[/color]张[Astral=Card:20031][/Astral]；效果牌射程[color=#94FF46]+3[/color]，持续[color=#91e1ff]1[/color]回合。",
+        "cooldown": 3
+      },
+      {
+        "id": 12112,
+        "name": "调查发现",
+        "description": "事件触发后，获得[color=#91e1ff]1[/color]张[Astral=Card:20031][/Astral]。 每次使用[Astral=Card:20031][/Astral]后，[Astral=Card:20031][/Astral]伤害永久[color=#94FF46]+1[/color]。",
+        "cooldown": 0
+      }
+    ]
+  },
+  "122": {
+    "title": "机械超人",
+    "name": "梅加斯",
+    "skills": [
+      {
+        "id": 12201,
+        "name": "轨道轰炸",
+        "description": "丢弃所有手牌，每丢弃[color=#91e1ff]2[/color]张，对随机敌方角色造成[color=#91e1ff]1[/color]次[color=#91e1ff]2[/color]点伤害。",
+        "cooldown": 3
+      },
+      {
+        "id": 12211,
+        "name": "物资补充",
+        "description": "回合结束时，如果自身手牌少于6张，获得[color=#91e1ff]1[/color]张卡牌。",
+        "cooldown": 0
+      }
+    ],
+    "pveSkills": [
+      {
+        "id": 12202,
+        "name": "轨道轰炸",
+        "description": "丢弃所有卡牌，每丢弃2张，对6格内的随机怪物造成[color=#91e1ff]1[/color]次[color=#91e1ff]3[/color]点伤害的【轨道轰炸】。丢弃的卡牌中每有3点费用，【轨道轰炸】便会增加[color=#91e1ff]1[/color]点伤害。",
+        "cooldown": 3
+      },
+      {
+        "id": 12211,
+        "name": "物资补充",
+        "description": "回合结束时，如果自身手牌少于6张，获得[color=#91e1ff]1[/color]张卡牌。",
+        "cooldown": 0
+      }
+    ]
+  },
+  "123": {
+    "title": "风水师",
+    "name": "姬梦朝",
+    "skills": [
+      {
+        "id": 12301,
+        "name": "白泽赐福",
+        "description": "自身获得[color=#91e1ff]治疗溢出量[/color]的星币，持续[color=#91e1ff]1[/color]回合。获得[color=#91e1ff]1[/color]张[Astral=Card:20027][/Astral]并将手牌中所有的[Astral=Card:20028][/Astral]转化为[Astral=Card:20027][/Astral]。",
+        "cooldown": 3
+      },
+      {
+        "id": 12311,
+        "name": "福祸相倚",
+        "description": "骰点为1时，获得[color=#91e1ff]1[/color]张[Astral=Card:20028][/Astral]，骰点为6时，获得[color=#91e1ff]1[/color]张[Astral=Card:20027][/Astral]。",
+        "cooldown": 0
+      }
+    ],
+    "pveSkills": [
+      {
+        "id": 12302,
+        "name": "白泽赐福",
+        "description": "指定一个角色施加[Astral=Buff:1230201][/Astral]，目标增加[color=#91e1ff]治疗溢出量[/color]的攻击力，持续[color=#91e1ff]1[/color]回合。获得[color=#91e1ff]1[/color]张[Astral=Card:20027][/Astral]且将手牌中所有的[Astral=Card:20029][/Astral]转化为[Astral=Card:20027][/Astral]。",
+        "cooldown": 3
+      },
+      {
+        "id": 12312,
+        "name": "福祸相倚",
+        "description": "骰点为1时，获得[color=#91e1ff]1[/color]张[Astral=Card:20029][/Astral]，骰点为6时，获得[color=#91e1ff]1[/color]张[Astral=Card:20027][/Astral]。",
+        "cooldown": 0
+      },
+      {
+        "id": 12313,
+        "name": "完美帮手",
+        "description": "对姬梦枫使用[Astral=Card:20027][/Astral]时，目标获得[color=#91e1ff]1[/color]层[Astral=Buff:1131201][/Astral]。",
+        "cooldown": 0
+      }
+    ]
+  },
+  "124": {
+    "title": "三神御主",
+    "name": "照",
+    "skills": [
+      {
+        "id": 12401,
+        "name": "降神",
+        "description": "指定一个角色施加[Astral=Buff:1240102][/Astral]，本轮自身增加[Astral=Buff:1240102][/Astral]目标的攻击力与防御力。[Astral=Buff:1240102][/Astral]持续[color=#91e1ff]1[/color]回合。",
+        "cooldown": 3
+      },
+      {
+        "id": 12411,
+        "name": "狐火",
+        "description": "使用主动技能时，夺取目标[color=#91e1ff][Astral=Buff:1241101][/Astral]层数[/color]的星币。自身或拥有[Astral=Buff:1240102][/Astral]的目标使用费用2及以上的攻击牌时，自身获得[color=#91e1ff]1[/color]层[Astral=Buff:1241101][/Astral]。",
+        "cooldown": 0
+      }
+    ],
+    "pveSkills": [
+      {
+        "id": 12402,
+        "name": "降神",
+        "description": "指定一个角色施加[Astral=Buff:1240202][/Astral]，本轮自身增加[Astral=Buff:1240202][/Astral]目标[color=#91e1ff]50%[/color]的攻击力与防御力。[Astral=Buff:1240202][/Astral]目标攻击后，照会消耗[color=#91e1ff]1[/color]层[Astral=Buff:1241201][/Astral]并进行追击，[Astral=Buff:1240202][/Astral]持续[color=#91e1ff]1[/color]回合。",
+        "cooldown": 3
+      },
+      {
+        "id": 12412,
+        "name": "狐火",
+        "description": "自身或拥有[Astral=Buff:1240202][/Astral]的目标使用费用2及以上的攻击牌时，自身获得[color=#91e1ff]1[/color]层[Astral=Buff:1241201][/Astral]。",
+        "cooldown": 0
+      }
+    ]
+  },
+  "125": {
+    "title": "枪匠",
+    "name": "摩西",
+    "skills": [
+      {
+        "id": 12501,
+        "name": "弱点解析",
+        "description": "指定一个敌方角色施加[Astral=Buff:1250101][/Astral]。",
+        "cooldown": 2
+      },
+      {
+        "id": 12511,
+        "name": "精密技巧",
+        "description": "闪避成功后，下次攻击的攻击力[color=#94FF46]+4[/color]。",
+        "cooldown": 0
+      }
+    ],
+    "pveSkills": [
+      {
+        "id": 12502,
+        "name": "弱点反击",
+        "description": "指定一个怪物施加[Astral=Buff:1250201][/Astral]。\n如果拥有[Astral=Buff:1250201][/Astral]的怪物挑战摩西，则摩西将进行反击。",
+        "cooldown": 2
+      },
+      {
+        "id": 12512,
+        "name": "精密技巧",
+        "description": "闪避成功或反击后，获得[color=#91e1ff]1[/color]层[Astral=Buff:1251201][/Astral]，最高叠加[color=#91e1ff]3[/color]层。",
+        "cooldown": 0
+      }
+    ]
+  },
+  "126": {
+    "title": "沼之蛟龙",
+    "name": "真梦梓",
+    "skills": [
+      {
+        "id": 12601,
+        "name": "连锁反应",
+        "description": "丢弃4格内所有敌方角色的[color=#91e1ff]1[/color]张随机手牌。使用主动技能时，如果目标的手牌数少于4张，额外造成[color=#91e1ff]2[/color]点伤害。",
+        "cooldown": 3
+      },
+      {
+        "id": 12611,
+        "name": "湖沼之王",
+        "description": "受到伤害后，受到伤害[color=#94FF46]-1[/color]，攻击力[color=#94FF46]+1[/color]，持续至回合结束。",
+        "cooldown": 0
+      }
+    ],
+    "pveSkills": [
+      {
+        "id": 12602,
+        "name": "连锁反应",
+        "description": "自身获得[color=#91e1ff]1[/color]张[Astral=Card:10012][/Astral]，并使得5格内的所有友方角色获得[color=#91e1ff]1[/color]张卡牌，如果目标的手牌数量少于4张，则会额外获得[color=#91e1ff]1[/color]张卡牌。",
+        "cooldown": 3
+      },
+      {
+        "id": 12612,
+        "name": "湖沼之王",
+        "description": "使其他角色获得卡牌的时候，真梦梓获得[color=#91e1ff]1[/color]层[Astral=Buff:1261201][/Astral]。\n当[Astral=Buff:1261201][/Astral]达到[color=#91e1ff]8[/color]层时，真梦梓获得[Astral=Buff:1261204][/Astral]。\n拥有[Astral=Buff:1261204][/Astral]时，将手牌中及技能之后获得的[Astral=Card:10012][/Astral]转变为[Astral=Card:10013][/Astral]。",
+        "cooldown": 0
+      },
+      {
+        "id": 12613,
+        "name": "小心思",
+        "description": "真梦梓通过主动技能使天川苍鲤获得卡牌后，使天川苍鲤获得[color=#91e1ff]1[/color]层反击。",
+        "cooldown": 0
+      }
+    ]
+  },
+  "127": {
+    "title": "毒苹果",
+    "name": "邦妮",
+    "skills": [
+      {
+        "id": 12701,
+        "name": "隐匿行动",
+        "description": "指定一个敌方角色施加[Astral=Buff:1270101][/Astral]与[color=#91e1ff]2[/color]层[Astral=Buff:10006][/Astral]。\n拥有[Astral=Buff:1270101][/Astral]的角色被击倒后，获得[color=#91e1ff]5[/color]星币。",
+        "cooldown": 3
+      },
+      {
+        "id": 12711,
+        "name": "关键线索",
+        "description": "将[Astral=EventCards:12701]【隐匿调查】[/Astral]置入地图事件池 。\n攻击拥有[Astral=Buff:10006][/Astral]的角色时，攻击力[color=#94FF46]+3[/color]。击倒拥有[Astral=Buff:10006][/Astral]的角色时，获得[color=#91e1ff]1[/color]张战斗牌。",
+        "cooldown": 0
+      }
+    ],
+    "pveSkills": [
+      {
+        "id": 12702,
+        "name": "隐匿行动",
+        "description": "指定一个怪物施加[Astral=Buff:1270201][/Astral]与[color=#91e1ff]1[/color]层[Astral=Buff:10006][/Astral]，并获得[color=#91e1ff]目标标记层数*2[/color]的星币。",
+        "cooldown": 3
+      },
+      {
+        "id": 12712,
+        "name": "关键线索",
+        "description": "将[Astral=EventCards:12702|12703|12704|12705]【隐匿调查】[/Astral]置入地图事件池 。\n攻击拥有[Astral=Buff:10006][/Astral]的怪物时，攻击力[color=#94FF46]+3[/color]。击倒拥有[Astral=Buff:10006][/Astral]的怪物时，获得[color=#91e1ff]1[/color]张战斗牌。",
+        "cooldown": 0
+      }
+    ]
+  },
+  "128": {
+    "title": "怪力乱神",
+    "name": "玲玲",
+    "skills": [
+      {
+        "id": 12801,
+        "name": "阻拦冲撞",
+        "description": "下次移动改为冲锋移动。在1-5中选择一个数字，作为下次冲锋移动的最终点数。\n冲锋时挟持经过的所有敌方角色，使挟持的角色防御力[color=#FF4646]-3[/color]，持续[color=#91e1ff]1[/color]轮。停留后依次决定是否挑战他们。",
+        "cooldown": 3
+      },
+      {
+        "id": 12811,
+        "name": "拦截者",
+        "description": "轮次奖励额外获得[color=#91e1ff]1[/color]张[Astral=Card:20010][/Astral]。经过[Astral=Card:20010][/Astral]后，主动技能冷却时间[color=#94FF46]-2[/color]，下次移动速度[color=#94FF46]+2[/color]。",
+        "cooldown": 0
+      }
+    ],
+    "pveSkills": [
+      {
+        "id": 12802,
+        "name": "阻拦冲撞",
+        "description": "下次移动改为冲锋移动。在[color=#91e1ff]1-7[/color]中选择一个数字，作为下次冲锋移动的最终点数。\n冲锋时挟持起始地块和经过的所有怪物，停留后依次决定是否挑战它们。如果冲锋时经过了[Astral=Card:20033][/Astral]则使挟持的怪物防御力[color=#FF4646]-2[/color]，自身攻击力[color=#94FF46]+2[/color]，持续[color=#91e1ff]2[/color]轮。",
+        "cooldown": 3
+      },
+      {
+        "id": 12812,
+        "name": "拦截者",
+        "description": "自身的[Astral=Card:20010][/Astral]转变为[Astral=Card:20033][/Astral]，游戏开始时额外获得[color=#91e1ff]2[/color]张[Astral=Card:20033][/Astral]。\n经过[Astral=Card:20010][/Astral]后，获得[color=#91e1ff]1[/color]张[Astral=Card:20033][/Astral]。",
+        "cooldown": 0
+      }
+    ]
+  },
+  "129": {
+    "title": "魔渊幼体",
+    "name": "赛克斯",
+    "skills": [
+      {
+        "id": 12901,
+        "name": "魔域转化",
+        "description": "选定4格内的一个地块，生成[color=#91e1ff]1[/color]个魔渊触须，并将该地块[color=#91e1ff]1[/color]格内的所有地块临时转化为魔渊区域。随后，激活魔渊区域内的所有魔渊触须。\n魔渊区域：对以任何形式进入魔渊区域的敌方单位施加下次移动速度[color=#FF4646]-2[/color]；此外，一轮一次，使移动进入魔渊区域的敌方角色停止移动。魔渊区域在赛克斯回合开始时消失。",
+        "cooldown": 3
+      },
+      {
+        "id": 12911,
+        "name": "触须深渊",
+        "description": "游戏开始时，随机在地图上生成[color=#91e1ff]5[/color]个魔渊触须。回合结束时，赛克斯激活[color=#91e1ff]2[/color]格内所有的魔渊触须。\n激活魔渊触须：魔渊触须对[color=#91e1ff]1[/color]格内的所有敌方单位造成[color=#91e1ff]1[/color]点伤害。\n魔渊触须永久存在，一个地块最多存在一个魔渊触须。",
+        "cooldown": 0
+      }
+    ],
+    "pveSkills": [
+      {
+        "id": 12902,
+        "name": "魔域转化",
+        "description": "选定4格内的一个地块，生成[color=#91e1ff]1[/color]个魔渊触须，并将该地块[color=#91e1ff]2[/color]格内的所有地块临时转化为魔渊区域。随后，激活魔渊区域内的所有魔渊触须。\n魔渊区域：对以任何形式进入魔渊区域的怪物施加下次移动速度[color=#FF4646]-2[/color]。魔渊区域在赛克斯回合开始时消失。",
+        "cooldown": 3
+      },
+      {
+        "id": 12912,
+        "name": "触须深渊",
+        "description": "自身造成伤害时，对目标施加[color=#91e1ff]1[/color]层[Astral=Buff:1291202][/Astral]，持续[color=#91e1ff]1[/color]轮。\n回合结束时，在自身所在的地块生成[color=#91e1ff]1[/color]个魔渊触须。随后，激活[color=#91e1ff]3[/color]格内所有的魔渊触须。\n激活魔渊触须：魔渊触须对[color=#91e1ff]2[/color]格内的所有怪物造成[color=#91e1ff]1[/color]点伤害，随后对其中受减速效果影响的怪物施加[color=#91e1ff]1[/color]层[Astral=Buff:1291202][/Astral]，持续[color=#91e1ff]1[/color]轮。\n魔渊触须永久存在，一个地块最多存在一个魔渊触须。",
+        "cooldown": 0
+      }
+    ]
+  },
+  "130": {
+    "title": "金鳞御使",
+    "name": "苍鲤",
+    "skills": [
+      {
+        "id": 13001,
+        "name": "把酒言欢",
+        "description": "指定5格内的一个地块，放置一个葫芦饮，自身获得[color=#91e1ff]1[/color]层反击。\n葫芦饮：经过时停留，回复[color=#91e1ff]2[/color]点生命值。",
+        "cooldown": 3
+      },
+      {
+        "id": 13011,
+        "name": "不醉不归",
+        "description": "任意角色触发葫芦饮后，天川苍鲤获得[color=#91e1ff]1[/color]层反击。",
+        "cooldown": 0
+      }
+    ],
+    "pveSkills": [
+      {
+        "id": 13002,
+        "name": "把酒言欢",
+        "description": "指定10格内的一个地块，放置一个葫芦饮，自身获得[color=#91e1ff]1[/color]层反击。\n葫芦饮：经过时停留，恢复[color=#91e1ff]2[/color]点生命值。获得[Astral=Buff:1301205][/Astral]，持续[color=#91e1ff]2[/color]回合。",
+        "cooldown": 3
+      },
+      {
+        "id": 13012,
+        "name": "不醉不归",
+        "description": "反击时获得[color=#91e1ff]1[/color]层[Astral=Buff:1301202][/Astral]。\n任意角色触发葫芦饮或仙酿后，天川苍鲤获得[color=#91e1ff]1[/color]层反击。\n[Astral=Buff:1301202][/Astral]达到4层时，立即获得[Astral=Buff:1301203][/Astral]：每层[Astral=Buff:1301202][/Astral]额外使自身攻击力[color=#94FF46]+1[/color]，主动技能放置葫芦饮改为放置仙酿。\n仙酿：经过时停留，恢复[color=#91e1ff]3[/color]点生命。获得[Astral=Buff:1301207][/Astral]，持续[color=#91e1ff]2[/color]回合。停留结算后触发[color=#91e1ff]1[/color]次疾行（不可和疾行地块效果叠加）。",
+        "cooldown": 0
+      },
+      {
+        "id": 13013,
+        "name": "留给你的",
+        "description": "真梦梓触发葫芦饮或仙酿后，使真梦梓获得[color=#91e1ff]1[/color]层[Astral=Buff:1261201][/Astral]。",
+        "cooldown": 0
+      }
+    ]
+  },
+  "301": {
+    "title": "超天酱",
+    "name": "超绝最可爱天使酱",
+    "skills": [
+      {
+        "id": 30101,
+        "name": "网络天使",
+        "description": "获得[color=#91e1ff]2[/color]星币，每使得一个角色或怪物成为【粉丝】，额外获得[color=#91e1ff]1[/color]星币，一次技能最多获得[color=#91e1ff]7[/color]星币。如果【粉丝】数量大于等于3个，则额外回复[color=#91e1ff]3[/color]点生命值。",
+        "cooldown": 3
+      },
+      {
+        "id": 30111,
+        "name": "小天使请安",
+        "description": "攻击超天酱和被超天酱战斗攻击的角色和怪物会被施加【粉丝】状态。当角色拥有【粉丝】且攻击超天酱时，攻击力[color=#FF4646]-1[/color]。超天酱被击倒时，移除场上所有【粉丝】状态。",
+        "cooldown": 0
+      }
+    ],
+    "pveSkills": [
+      {
+        "id": 30102,
+        "name": "网络天使",
+        "description": "获得[color=#91e1ff]1[/color]星币，每使得一个怪物成为【粉丝】，额外获得[color=#91e1ff]1[/color]星币，一次技能最多获得[color=#91e1ff]7[/color]星币。如果【粉丝】数量大于等于3个，则额外回复[color=#91e1ff]3[/color]点生命值。",
+        "cooldown": 3
+      },
+      {
+        "id": 30112,
+        "name": "小天使请安",
+        "description": "攻击超天酱和被超天酱攻击的怪物会被施加【粉丝】状态。当怪物拥有【粉丝】且攻击超天酱时，攻击力[color=#FF4646]-1[/color]。",
+        "cooldown": 0
+      },
+      {
+        "id": 30113,
+        "name": "一心同体",
+        "description": "与糖糖组队的时候，会有神奇的事情发生。",
+        "cooldown": 0
+      }
+    ]
+  },
+  "302": {
+    "title": "糖糖",
+    "name": "主播女孩",
+    "skills": [
+      {
+        "id": 30201,
+        "name": "感情过量摄入",
+        "description": "回复当前[Astral=Buff:3021101][/Astral]层数的生命值，获得[Astral=Buff:3021101][/Astral]层数的移动速度，持续[color=#91e1ff]1[/color]回合。回合结束时扣除[color=#91e1ff]4[/color]层[Astral=Buff:3021101][/Astral]。",
+        "cooldown": 3
+      },
+      {
+        "id": 30211,
+        "name": "无法承受的爱",
+        "description": "受到伤害时，获得[color=#91e1ff]1[/color]层[Astral=Buff:3021101][/Astral]，最多叠加[color=#91e1ff]4[/color]层。游戏开始时，[Astral=Buff:3021101][/Astral]为[color=#91e1ff]2[/color]层。",
+        "cooldown": 0
+      }
+    ],
+    "pveSkills": [
+      {
+        "id": 30201,
+        "name": "感情过量摄入",
+        "description": "回复当前[Astral=Buff:3021101][/Astral]层数的生命值，获得[Astral=Buff:3021101][/Astral]层数的移动速度，持续[color=#91e1ff]1[/color]回合。回合结束时扣除[color=#91e1ff]4[/color]层[Astral=Buff:3021101][/Astral]。",
+        "cooldown": 3
+      },
+      {
+        "id": 30211,
+        "name": "无法承受的爱",
+        "description": "受到伤害时，获得[color=#91e1ff]1[/color]层[Astral=Buff:3021101][/Astral]，最多叠加[color=#91e1ff]4[/color]层。游戏开始时，[Astral=Buff:3021101][/Astral]为[color=#91e1ff]2[/color]层。",
+        "cooldown": 0
+      },
+      {
+        "id": 30213,
+        "name": "一心同体",
+        "description": "与超天酱组队的时候，会有神奇的事情发生。",
+        "cooldown": 0
+      }
+    ]
+  },
+  "303": {
+    "title": "吉尔",
+    "name": "吉尔·斯汀雷",
+    "skills": [
+      {
+        "id": 30301,
+        "name": "调制饮料",
+        "description": "选择3张手牌，根据所选手牌类型对自身依次发动效果：\n效果牌或诅咒牌：恢复[color=#91e1ff]1[/color]点生命值。\n攻击牌：攻击力[color=#94FF46]+1[/color]，持续[color=#91e1ff]1[/color]回合。\n防御牌：防御力[color=#94FF46]+1[/color]，持续[color=#91e1ff]1[/color]回合。\n随后丢弃这[color=#91e1ff]3[/color]张手牌并获得等量卡牌。",
+        "cooldown": 3
+      },
+      {
+        "id": 30311,
+        "name": "改变生活",
+        "description": "调制饮料时选择3种不同类型的卡牌时，吉尔获得[color=#91e1ff]3[/color]星币。\n调制饮料时选择3张同类型的卡牌时，使目标移动速度[color=#94FF46]+3[/color]，持续[color=#91e1ff]1[/color]回合。",
+        "cooldown": 0
+      }
+    ],
+    "pveSkills": [
+      {
+        "id": 30302,
+        "name": "调制饮料",
+        "description": "选择3张手牌，根据所选手牌类型对一个角色依次发动效果：\n效果牌或诅咒牌：恢复[color=#91e1ff]1[/color]点生命值。\n攻击牌：攻击力[color=#94FF46]+1[/color]，持续[color=#91e1ff]1[/color]回合。\n防御牌：防御力[color=#94FF46]+1[/color]，持续[color=#91e1ff]1[/color]回合。\n随后丢弃这[color=#91e1ff]3[/color]张手牌并获得等量卡牌。",
+        "cooldown": 3
+      },
+      {
+        "id": 30311,
+        "name": "改变生活",
+        "description": "调制饮料时选择3种不同类型的卡牌时，吉尔获得[color=#91e1ff]3[/color]星币。\n调制饮料时选择3张同类型的卡牌时，使目标移动速度[color=#94FF46]+3[/color]，持续[color=#91e1ff]1[/color]回合。",
+        "cooldown": 0
+      }
+    ]
+  },
+  "304": {
+    "title": "多萝西",
+    "name": "多萝西·海兹",
+    "skills": [
+      {
+        "id": 30401,
+        "name": "真正的我",
+        "description": "恢复[color=#91e1ff]1[/color]点生命值，下次移动时，可以自由选择移动方向，\n使用技能时，如果[Astral=Buff:3041101][/Astral]已达到5层，则本回合使自身增加[color=#91e1ff]当前防御力[/color]的攻击力，随后消耗所有[Astral=Buff:3041101][/Astral]。",
+        "cooldown": 3
+      },
+      {
+        "id": 30411,
+        "name": "交际花",
+        "description": "恢复生命时，获得[color=#91e1ff]1[/color]层[Astral=Buff:3041101][/Astral]，最多叠加[color=#91e1ff]5[/color]层。\n经过其他角色时，恢复双方[color=#91e1ff]1[/color]点生命值，并夺取目标[color=#91e1ff]1[/color]星币。",
+        "cooldown": 0
+      }
+    ],
+    "pveSkills": [
+      {
+        "id": 30402,
+        "name": "真正的我",
+        "description": "传送至一个友方角色的位置并为双方恢复[color=#91e1ff]1[/color]点生命值。本回合经过友方角色时，双方攻击力[color=#94FF46]+1[/color]（无法叠加）。\n使用技能时，如果[Astral=Buff:3041201][/Astral]已达到5层，消耗所有[Astral=Buff:3041201][/Astral]，本回合自身增加[color=#91e1ff]当前防御力[/color]的攻击力。",
+        "cooldown": 2
+      },
+      {
+        "id": 30412,
+        "name": "交际花",
+        "description": "恢复生命时，获得[color=#91e1ff]1[/color]层[Astral=Buff:3041201][/Astral]，最多叠加[color=#91e1ff]5[/color]层。\n经过其他角色时，恢复双方[color=#91e1ff]1[/color]点生命值。",
+        "cooldown": 0
+      }
+    ]
+  },
+  "305": {
+    "title": "汉娜",
+    "name": "远野汉娜",
+    "skills": [
+      {
+        "id": 30501,
+        "name": "飘浮魔法",
+        "description": "获得[Astral=Buff:3050101][/Astral]，持续[color=#91e1ff]1[/color]轮。",
+        "cooldown": 3
+      },
+      {
+        "id": 30511,
+        "name": "幻想千金",
+        "description": "移动的最终点数大于等于6时，获得[color=#91e1ff]1[/color]星币。",
+        "cooldown": 0
+      }
+    ],
+    "pveSkills": [
+      {
+        "id": 30502,
+        "name": "飘浮魔法",
+        "description": "获得[Astral=Buff:3050101][/Astral]，持续[color=#91e1ff]1[/color]轮。",
+        "cooldown": 3
+      },
+      {
+        "id": 30512,
+        "name": "幻想千金",
+        "description": "移动的最终点数大于等于6时，获得[color=#91e1ff]1[/color]星币。\n经过友方角色时，获得[color=#91e1ff]1[/color]星币和[color=#91e1ff]1[/color]层[Astral=Buff:3051201][/Astral]。如果此时拥有[Astral=Buff:3050101][/Astral]且自身星币足够，向该友方角色转账[color=#91e1ff]3[/color]星币。\n当[Astral=Buff:3051201][/Astral]达到[color=#91e1ff]7[/color]层时，远野汉娜获得[Astral=Buff:3051202][/Astral]：经过友方角色时，使该友方角色获得下次移动速度[color=#94FF46]+2[/color]。",
+        "cooldown": 0
+      },
+      {
+        "id": 30513,
+        "name": "挚友祝福",
+        "description": "经过橘雪莉时，使橘雪莉获得下次移动速度[color=#94FF46]+2[/color]和[color=#91e1ff]1[/color]层[Astral=Buff:3061201][/Astral]。",
+        "cooldown": 0
+      }
+    ]
+  },
+  "306": {
+    "title": "雪莉",
+    "name": "橘雪莉",
+    "skills": [
+      {
+        "id": 30601,
+        "name": "怪力投掷",
+        "description": "将2格内的所有敌对角色扔向5格内的一个地块，随后对该地块的所有敌对角色造成[color=#91e1ff]2[/color]点伤害。",
+        "cooldown": 2
+      },
+      {
+        "id": 30611,
+        "name": "侦探出击",
+        "description": "主动挑战敌方角色后，获得[color=#91e1ff]1[/color]层[Astral=Buff:3061101][/Astral]，最高叠加4层。",
+        "cooldown": 0
+      }
+    ],
+    "pveSkills": [
+      {
+        "id": 30602,
+        "name": "怪力投掷",
+        "description": "将3格内的所有怪物扔向7格内的一个地块，随后对该地块的所有怪物造成[color=#91e1ff]2[/color]点伤害。",
+        "cooldown": 2
+      },
+      {
+        "id": 30612,
+        "name": "侦探出击",
+        "description": "主动挑战怪物后，获得[color=#91e1ff]1[/color]层[Astral=Buff:3061201][/Astral]，最高叠加4层。",
+        "cooldown": 0
+      },
+      {
+        "id": 30613,
+        "name": "挚友守护",
+        "description": "如果远野汉娜在橘雪莉4格内，使远野汉娜获得受到伤害[color=#94FF46]-1[/color]。",
+        "cooldown": 0
+      }
+    ]
+  },
+  "307": {
+    "title": "希罗",
+    "name": "二阶堂希罗",
+    "skills": [
+      {
+        "id": 30701,
+        "name": "正义审判",
+        "description": "选择6格内一个角色造成[color=#91e1ff]2[/color]点伤害，如果击倒角色，获得[color=#91e1ff]1[/color]层[Astral=Buff:3071101][/Astral]。",
+        "cooldown": 4
+      },
+      {
+        "id": 30711,
+        "name": "从头开始",
+        "description": "游戏开始时拥有[color=#91e1ff]1[/color]层[Astral=Buff:3071101][/Astral]。\n回合开始时，如果处于被击倒状态且[Astral=Buff:3071101][/Astral]层数大于等于1，则移除[color=#91e1ff]1[/color]层[Astral=Buff:3071101][/Astral]发动以下效果：\n立即恢复行动，攻击力永久[color=#94FF46]+1[/color]，生命值上限永久[color=#94FF46]+1[/color]。",
+        "cooldown": 0
+      },
+      {
+        "id": 30712,
+        "name": "正义的执行者",
+        "description": "敌方角色击倒怪物或角色时，对该敌方角色施加[Astral=Buff:3071202][/Astral]。\n攻击拥有[Astral=Buff:3071202][/Astral]的角色时，攻击力[color=#94FF46]+3[/color]。",
+        "cooldown": 0
+      }
+    ],
+    "pveSkills": [
+      {
+        "id": 30702,
+        "name": "正义审判",
+        "description": "选择6格内一个怪物造成[color=#91e1ff]3[/color]次[color=#91e1ff]1[/color]点伤害，并获得[color=#91e1ff]1[/color]层[Astral=Buff:3071301][/Astral]。\n随后，如果目标拥有[Astral=Buff:3071402][/Astral]，则远程挑战该目标。",
+        "cooldown": 3
+      },
+      {
+        "id": 30713,
+        "name": "从头开始",
+        "description": "回合开始时，如果处于被击倒状态且[Astral=Buff:3071301][/Astral]层数大于等于1，则移除[color=#91e1ff]1[/color]层[Astral=Buff:3071301][/Astral]发动以下效果：\n立即恢复行动，攻击力永久[color=#94FF46]+1[/color]，生命值上限永久[color=#94FF46]+1[/color]，对所有怪物施加[Astral=Buff:3071402][/Astral]，并使游戏进度[color=#94FF46]-1[/color]。",
+        "cooldown": 0
+      },
+      {
+        "id": 30714,
+        "name": "正义的执行者",
+        "description": "怪物对角色造成伤害后，对该怪物施加[Astral=Buff:3071402][/Astral]（无法叠加）。\n攻击拥有[Astral=Buff:3071402][/Astral]的怪物时，攻击力[color=#94FF46]+2[/color]，自身无法放过拥有[Astral=Buff:3071402][/Astral]的怪物。",
+        "cooldown": 0
+      },
+      {
+        "id": 30715,
+        "name": "挚友的期许",
+        "description": "被击倒后，如果樱羽艾玛为友方角色，樱羽艾玛使二阶堂希罗获得[color=#91e1ff]1[/color]张随机卡牌。",
+        "cooldown": 0
+      }
+    ]
+  },
+  "308": {
+    "title": "艾玛",
+    "name": "樱羽艾玛",
+    "skills": [
+      {
+        "id": 30801,
+        "name": "可能性",
+        "description": "发现[color=#91e1ff]3[/color]张随机卡牌选择[color=#91e1ff]1[/color]张获得。",
+        "cooldown": 3
+      },
+      {
+        "id": 30811,
+        "name": "线索分享",
+        "description": "回合开始时手牌数大于5，本回合出牌数[color=#94FF46]+1[/color]。",
+        "cooldown": 0
+      }
+    ],
+    "pveSkills": [
+      {
+        "id": 30802,
+        "name": "可能性",
+        "description": "指定一名角色，发现[color=#91e1ff]3[/color]张随机卡牌选择[color=#91e1ff]1[/color]张给予该角色。随后，根据选择卡牌的类型，额外发动以下效果：\n战斗牌：使目标角色获得攻击力[color=#94FF46]+2[/color]，造成伤害[color=#94FF46]+1[/color]，持续[color=#91e1ff]1[/color]回合。\n效果牌：使目标角色回复[color=#91e1ff]2[/color]点生命值，下次移动速度[color=#94FF46]+2[/color]。",
+        "cooldown": 3
+      },
+      {
+        "id": 30812,
+        "name": "线索分享",
+        "description": "使其它角色获得卡牌后，自身获得该卡牌的复制。\n回合开始时，如果手牌数大于5，本回合出牌数[color=#94FF46]+1[/color]。",
+        "cooldown": 0
+      },
+      {
+        "id": 30813,
+        "name": "挚友的信任",
+        "description": "游戏开始时，如果二阶堂希罗为友方角色，使其获得[color=#91e1ff]1[/color]层[Astral=Buff:3071301][/Astral]。\n如果橘雪莉为友方角色，使其获得[color=#91e1ff]2[/color]层[Astral=Buff:3061101][/Astral]。\n如果远野汉娜为友方角色，使其获得[color=#91e1ff]1[/color]层[Astral=Buff:3051201][/Astral]。",
+        "cooldown": 0
+      }
+    ]
+  }
+}
