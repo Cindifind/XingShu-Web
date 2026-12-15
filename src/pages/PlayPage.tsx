@@ -1,8 +1,8 @@
-import { BuffDetails } from '../components/Buffs';
+import { PlayerInfo } from '../components/PlayerInfo';
 import { FightStage, useFightVisible } from '../components/FightStage';
 import { MarketPanel } from '../components/MarketPanel';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Activity, Crosshair, Play, RefreshCw, Send, Swords, Terminal, Users } from 'lucide-react';
+import { Activity, Play, RefreshCw, Send, Terminal } from 'lucide-react';
 import { BoardCanvas, heroTitle } from '../components/BoardCanvas';
 import { ReducedMotion, useArenaMotion } from '../shared/arenaMotion';
 import { MatchArena, type ArenaPanel } from '../components/MatchArena';
@@ -56,10 +56,8 @@ import {
   type TargetUnit,
 } from '../shared/abilities';
 import {
-  heroAvatarUrl,
   loadAssetManifest,
   loadBoardsCatalog,
-  playerColor,
   resolveBoardFromLiveOrPreview,
   sceneDisplayName,
   type AssetManifest,
@@ -465,6 +463,7 @@ export const PlayPage: React.FC = () => {
   const [pick, setPick] = useState<AbilitySelection>({ targets: [], targetNodes: [] });
   const [directionBreak, setDirectionBreak] = useState(false);
   const [moveArmed, setMoveArmed] = useState(-1);
+  const [detailId, setDetailId] = useState<number>();
   const [panel, setPanel] = useState<ArenaPanel | null>(null);
   const [debugOpen, setDebugOpen] = useState(false);
   const [quickCast, setQuickCast] = useState<boolean>(() => {
@@ -1335,128 +1334,18 @@ export const PlayPage: React.FC = () => {
     </div>
   );
 
-  const playersView = (
-    <section className="xs-card">
-      <div className="xs-card-header" style={{ marginBottom: 8 }}>
-        <div className="xs-card-title">
-          <Users size={15} />
-          <span>{displayPlayers.length || 4} 位角色实时状态</span>
-        </div>
-        {displayMonsters.length > 0 && (
-          <span className="xs-badge warn">
-            <Swords size={12} />
-            怪物 {displayMonsters.length}
-          </span>
-        )}
-      </div>
-
-      <div className="xs-player-list">
-        {displayPlayers.map((p, idx) => {
-          const slotNum = typeof p.slot === 'number' ? p.slot + 1 : idx + 1;
-          const color = playerColor(slotNum);
-          const maxHp = Math.max(1, p.maxHp ?? 10);
-          const hp = Math.max(0, p.hp ?? maxHp);
-          const hpPct = Math.min(100, Math.round((hp / maxHp) * 100));
-          const avatar = heroAvatarUrl(manifest, p.heroId);
-          const name = heroTitle(manifest, p.heroId, p.heroName || p.nick);
-          const atk = p.attack ?? p.atk ?? 1;
-          const def = p.defense ?? p.def ?? 1;
-          const isTurn = boardProps.curPlayerId === p.id;
-          const isMine = boardProps.myPlayerId === p.id;
-          const hand = p.cards ?? p.hand ?? [];
-          const isUnitTargetable = Boolean(
-            !isPreviewMode &&
-              activeAb &&
-              activeAb.use === 'normal' &&
-              activeAb.units &&
-              activeAb.units.max !== 0 &&
-              legalUnitIds.has(p.id),
-          );
-          const isUnitPicked = pickedUnits.includes(p.id);
-
-          return (
-            <div
-              key={p.id || idx}
-              data-player-id={p.id}
-              className={`xs-player-card ${isTurn ? 'active' : ''} ${isUnitTargetable ? 'targetable' : ''} ${isUnitPicked ? 'picked' : ''}`}
-              onClick={
-                isUnitTargetable
-                  ? () =>
-                      handlePickTargetCandidate({
-                        kind: 'unit',
-                        id: p.id,
-                        label: `P${slotNum} ${name}`,
-                        picked: isUnitPicked,
-                        tone: isMine ? 'self' : 'player',
-                      })
-                  : undefined
-              }
-              title={isUnitTargetable ? (quickCast && isSingleTargetAb ? `点击直接对 ${name} 使用` : `点击选中 ${name} 为目标`) : undefined}
-            >
-              <div className="xs-player-top">
-                <div className="xs-player-who">
-                  {avatar ? (
-                    <img src={avatar} alt={name} className="xs-avatar" />
-                  ) : (
-                    <div
-                      className="xs-avatar"
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        color: '#fff',
-                        background: color,
-                        fontWeight: 800,
-                        fontSize: 11,
-                      }}
-                    >
-                      P{slotNum}
-                    </div>
-                  )}
-                  <span className="xs-player-name" style={{ color }}>
-                    P{slotNum} {name}
-                  </span>
-                  {isMine && <span className="xs-badge" style={{ padding: '1px 6px', fontSize: 10 }}>我</span>}
-                  {isUnitTargetable && (
-                    <span className={`xs-badge ${isUnitPicked ? 'ok' : ''}`} style={{ padding: '1px 7px', fontSize: 10 }}>
-                      <Crosshair size={10} />
-                      {isUnitPicked ? '已选中' : quickCast && isSingleTargetAb ? '点此直出' : '可选目标'}
-                    </span>
-                  )}
-                </div>
-                <span className="xs-player-stats">
-                  #{p.nodeId ?? 0} · ★{p.star ?? 0} · {p.gold ?? 0}币 · ⚔{atk}/🛡{def}
-                </span>
-              </div>
-
-              <div className="xs-hp-row">
-                <div className="xs-hp-track">
-                  <div className="xs-hp-fill" style={{ width: `${hpPct}%` }} />
-                </div>
-                <span className="xs-hp-text">HP {hp}/{maxHp}</span>
-              </div>
-
-              <BuffDetails unit={p} />
-              {hand.length > 0 && (
-                <div className="xs-hand-row">
-                  {hand.map((card, cIdx) => {
-                    const cName = card.name
-                      || (card.cardId && manifest?.cardNames[String(card.cardId)]?.name)
-                      || `卡#${card.cardId ?? cIdx}`;
-                    // 出牌统一走上面的手牌区（多目标可选），这里只做信息展示
-                    return (
-                      <span key={`${cIdx}-${cName}`} className="xs-hand-tag">
-                        {cName}
-                      </span>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
-    </section>
+  const selected = displayPlayers.find(p => p.id === detailId) ?? displayPlayers[0];
+  const infoPve = isPreviewMode ? params.get('pve') === '1' : pve;
+  const selectedSkills = skillSetOf(heroes, !isPreviewMode && selected?.id === myId ? liveGame : null,
+    selected?.heroId, infoPve, selected);
+  const playersView = selected && (
+    <PlayerInfo player={selected} players={displayPlayers} myId={boardProps.myPlayerId}
+      onSelect={setDetailId} pve={infoPve} preview={isPreviewMode}
+      skills={selectedSkills.skills.map(s => ({...s, description: cleanDesc(abilityOfSkill(abilities, Number(s.id))?.desc)}))}
+      activeId={selectedSkills.activeSkillId} monsterCount={displayMonsters.length}
+      cardName={cardNameOf}
+      target={isPreviewMode ? undefined : targetCandidates.find(t => t.kind === 'unit' && t.id === selected.id)}
+      onTarget={target => { handlePickTargetCandidate(target); setPanel(null); }} />
   );
 
   const logView = (
@@ -1554,6 +1443,7 @@ export const PlayPage: React.FC = () => {
           targets={isPreviewMode ? [] : targetCandidates}
           onTarget={handlePickTargetCandidate}
           panel={panel}
+          onPlayer={id => { setDetailId(id); setPanel('players'); }}
           onPanel={setPanel}
           panelContent={panelContent}
           hasPending={Boolean(pendingKey)}

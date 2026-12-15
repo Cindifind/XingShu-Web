@@ -33,14 +33,14 @@ export function statuses(unit: StatusSnapshot) {
   return Array.from(groups.values());
 }
 
-function label(s: Status) {
+export function buffLabel(s: Status) {
   const rounds = [...new Set(s.rounds)].sort((a,b) => a-b);
   return s.name + (s.count > 1 ? ' ×' + s.count : '') +
     (rounds.length ? ' · 剩 ' + rounds.join('/') + ' 回合' : '');
 }
 
-function Icon({ status }: { status: Status }) {
-  return <span className="buff-icon" title={label(status) + '　' + status.desc} aria-label={label(status)}>
+export function BuffIcon({ status }: { status: Status }) {
+  return <span className="buff-icon" title={buffLabel(status) + '　' + status.desc} aria-label={buffLabel(status)}>
     {status.icon ? <img src={assetUrl('art/buffs/' + status.icon + '.webp')} alt="" draggable={false}/>
       : <strong>{status.name.slice(0, 2)}</strong>}
     {status.count > 1 && <b>{status.count}</b>}
@@ -52,7 +52,7 @@ export function BuffStrip({ unit, limit = 5 }: { unit: StatusSnapshot; limit?: n
   if (!items.length) return null;
   const visible = items.length > limit ? limit - 1 : limit;
   return <span className="buff-strip">
-    {items.slice(0,visible).map(s => <Icon key={s.id} status={s} />)}
+    {items.slice(0,visible).map(s => <BuffIcon key={s.id} status={s} />)}
     {items.length > limit && <span className="buff-more">+{items.length-visible}</span>}
   </span>;
 }
@@ -62,8 +62,8 @@ export function BuffDetails({ unit }: { unit: StatusSnapshot }) {
   if (!items.length) return null;
   return <div className="buff-list">
     {items.map(s => <div key={s.id}>
-      <Icon status={s} />
-      <div><strong>{label(s)}</strong><p>{s.desc}</p></div>
+      <BuffIcon status={s} />
+      <div><strong>{buffLabel(s)}</strong><p>{s.desc}</p></div>
     </div>)}
   </div>;
 }

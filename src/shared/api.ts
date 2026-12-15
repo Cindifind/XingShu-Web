@@ -111,6 +111,8 @@ export interface StatusSnapshot {
 }
 
 export interface GamePlayerSnapshot extends StatusSnapshot {
+  relics?: number[];
+  battleStats?: Record<string, number>;
   id: number;
   nick?: string;
   slot?: number;

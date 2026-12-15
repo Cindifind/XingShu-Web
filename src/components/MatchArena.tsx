@@ -22,6 +22,7 @@ interface ArenaProps extends BoardCanvasProps {
   dice?: GameSnapshot['lastDice'];
   panel: ArenaPanel | null;
   onPanel: (panel: ArenaPanel | null) => void;
+  onPlayer: (id: number) => void;
   panelContent: React.ReactNode;
   hasPending: boolean;
   targets: TargetCandidateChip[];
@@ -60,7 +61,7 @@ function Sheet({ title, close, children }: { title: string; close: () => void; c
     <dialog ref={ref} className="arena-sheet" aria-label={title} onCancel={close}
       onClick={event => { if (event.target === event.currentTarget) close(); }}>
       <div>
-        <header><strong>{title}</strong><button type="button" aria-label="关闭" onClick={close}><X /></button></header>
+        <header><strong>{title}</strong><button type="button" aria-label="关闭" onClick={close}>{title === titles.players ? <img alt="" src={assetUrl("art/player/quit.webp")} /> : <X />}</button></header>
         {children}
       </div>
     </dialog>
@@ -72,7 +73,7 @@ const titles = { players: '角色详情', logs: '对局记录', map: '地图说�
 export function MatchArena({
   board, players, monsters, lastMove, dice, curPlayerId: turnId, myPlayerId, manifest, round, isPreviewMode,
   actionableByNode, aiming, selectedNodeIds, selectedUnitIds, onNodeClick, targets, onTarget,
-  motion, panel, onPanel, panelContent, hasPending, message, children,
+  motion, panel, onPanel, onPlayer, panelContent, hasPending, message, children,
 }: ArenaProps) {
   const [wide, setWide] = useState(false);
   const [full, setFull] = useState(Boolean(document.fullscreenElement));
@@ -83,16 +84,6 @@ export function MatchArena({
   const curPlayerId = step?.id ?? turnId;
   const [emote, setEmote] = useState(0);
   const emoteIndex = useRef(0);
-  const detailId = useRef<number | undefined>(undefined);
-  function showPlayer(id: number) {
-    detailId.current = id;
-    onPanel('players');
-  }
-  useEffect(() => {
-    if (panel === 'players' && detailId.current != null) {
-      document.querySelector(`.arena-sheet [data-player-id="${detailId.current}"]`)?.scrollIntoView({ block: 'start' });
-    }
-  }, [panel]);
   const actor = players.find(p => p.id === curPlayerId);
   const me = players.find(p => p.id === myPlayerId);
   const hasEmote = me?.heroId && [101,102,103,104,105,106,107,108,109,110,112,113,114,115,116,117,119,120,124].includes(me.heroId);
@@ -238,7 +229,7 @@ export function MatchArena({
             <button type="button" key={p.id} style={seatColor(seat)}
               className={`arena-person${p.id === curPlayerId ? ' current' : ''}${target ? ' legal' : ''}${target?.picked ? ' picked' : ''}`}
               title={target ? '选择目标 · ' + name : name + ' · 查看角色详情'}
-              onClick={() => target ? onTarget(target) : showPlayer(p.id)}>
+              onClick={() => target ? onTarget(target) : onPlayer(p.id)}>
               <span className="arena-face"><Hero player={p} /></span>
               <StatBurst player={p} />
               <BuffStrip unit={p} />
@@ -275,7 +266,7 @@ export function MatchArena({
       {me && <div className="arena-hero">
         <div className="arena-portrait"><Hero player={me} /></div>
         <div className="arena-stats"><span><Sword />{me.attack ?? me.atk ?? '?'}</span><span><Shield />{me.defense ?? me.def ?? '?'}</span></div>
-        <button type="button" onClick={() => showPlayer(me.id)}><Star fill="#ffd13c" />角色详情</button>
+        <button type="button" onClick={() => onPlayer(me.id)}><Star fill="#ffd13c" />角色详情</button>
       </div>}
       {children}
 

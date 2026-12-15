@@ -23,5 +23,3 @@
   .fight-buffs { font-size:min(3.6vw,2.5dvh); margin-top:1em; }
   .fight-buffs > button { min-height:36px; }
 }
-.arena-sheet:has([data-player-id]) > div > header { position:sticky; top:0; z-index:2; }
-.arena-sheet [data-player-id] { scroll-margin-top:65px; }

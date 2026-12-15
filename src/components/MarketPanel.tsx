@@ -3,6 +3,7 @@ import { Check, RefreshCw, Ticket, CreditCard } from 'lucide-react';
 import type { CardCatalogEntry, ChipEntry, GamePlayerSnapshot } from '../shared/api';
 import { assetUrl } from '../shared/config';
 import tokens from '../shared/chipIcons.json';
+import { chipTone } from '../shared/chipQuality';
 import '../styles/market.css';
 
 interface Props {
@@ -58,7 +59,7 @@ export function MarketPanel({ name, data, me, others, cardTable, chips, busy, on
           const card = cardTable?.[id];
           const title = (relic ? chip?.name : card?.name) || '#' + id;
           const quality = Number(chip?.quality ?? icons[id]?.quality);
-          const color = quality === 3 ? 'gold' : quality === 2 ? 'purple' : 'blue';
+          const color = chipTone(quality);
           return <button type="button" key={i} disabled={busy || sold} aria-pressed={selected}
             className={'mk-item ' + (relic ? color : '')} onClick={() => select(i)}>
             {relic ? <>
