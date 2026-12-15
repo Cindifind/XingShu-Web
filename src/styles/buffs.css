@@ -1,0 +1,27 @@
+.buff-strip { display:flex; align-items:center; gap:.19em; }
+.arena-person .buff-strip { position:absolute; top:5.35em; left:8.55em; }
+.buff-icon,.buff-more {
+  position:relative; display:inline-grid; place-items:center; flex:none;
+  width:1.68em; height:1.68em; border-radius:28%; color:white; background:#241827;
+  box-shadow:0 1px 2px #11081899; text-shadow:none;
+}
+.buff-icon img { width:100%; height:100%; object-fit:contain; border-radius:inherit; }
+.buff-icon strong { font-size:.72em; white-space:nowrap; }
+.buff-icon b { position:absolute; right:-.1em; bottom:-.14em; font:bold .94em/1 Arial;
+  paint-order:stroke fill; -webkit-text-stroke:.21em #1c101e; }
+.buff-more { color:#ffe180; font-weight:900; }
+.buff-list { display:grid; gap:6px; margin-top:9px; text-align:left; text-shadow:none; }
+.buff-list > div { display:flex; align-items:center; gap:10px; padding:7px 9px; background:#231c3410; border-radius:10px; }
+.buff-list .buff-icon { font-size:22px; }
+.buff-list strong { font-weight:800; }
+.buff-list p { font-size:13px; font-weight:500; margin:2px 0 0; line-height:1.45; white-space:pre-line; }
+.fight-buffs { position:relative; z-index:1; font-size:min(1.55em,2.65vw); }
+.fight-buffs > button { background:#160b25a6; border:0; border-radius:.6em; padding:.22em; font:inherit; cursor:pointer; }
+.fight-buffs dialog { text-shadow:none; }
+.fight-buffs .arena-sheet > div > header button { width:auto; padding-inline:12px; }
+@media(max-aspect-ratio:1/1) {
+  .fight-buffs { font-size:min(3.6vw,2.5dvh); margin-top:1em; }
+  .fight-buffs > button { min-height:36px; }
+}
+.arena-sheet:has([data-player-id]) > div > header { position:sticky; top:0; z-index:2; }
+.arena-sheet [data-player-id] { scroll-margin-top:65px; }

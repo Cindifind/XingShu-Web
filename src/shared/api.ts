@@ -100,7 +100,17 @@ export interface CardCatalogEntry {
   description?: string;
 }
 
-export interface GamePlayerSnapshot {
+export interface StatusSnapshot {
+  buffs?: Record<string, { buffId: number; progress?: number; keepRound?: number }>;
+  cureNum?: number;
+  salaryNum?: number;
+  markNum?: number;
+  counterNum?: number;
+  modifyNum?: number;
+  energyNum?: number;
+}
+
+export interface GamePlayerSnapshot extends StatusSnapshot {
   id: number;
   nick?: string;
   slot?: number;
@@ -150,7 +160,7 @@ export interface GamePlayerSnapshot {
   }>;
 }
 
-export interface GameMonsterSnapshot {
+export interface GameMonsterSnapshot extends StatusSnapshot {
   id: number;
   name?: string;
   title?: string;
@@ -191,6 +201,13 @@ export interface PendingAction {
 
 /** 战斗一方（Battle.BattleRole）：cost 是剩余资源点数，不是已用点数。 */
 export interface GameBattleRole {
+  atk?: number;
+  def?: number;
+  minAtk?: number;
+  maxAtk?: number;
+  minDef?: number;
+  maxDef?: number;
+  dodge?: boolean;
   playerId?: number;
   heroId?: number;
   hp?: number;
@@ -202,6 +219,12 @@ export interface GameBattleRole {
 }
 
 export interface GameBattleSnapshot {
+  battleId?: number | string;
+  isEnd?: boolean;
+  isPursuit?: boolean;
+  fightBack?: boolean;
+  uiRolls?: Record<string, number>;
+  uiChoice?: {playerId: number; dodge: boolean; val: number};
   attacker?: GameBattleRole;
   defender?: GameBattleRole;
   /** playerId → 本场是否已出过牌（PVP 一场一张） */
@@ -270,7 +293,7 @@ export interface AbilityUnitRule {
   min: number;
   max: number | null;
   relation?: UnitRelation;
-  /** 目标需带这个 buff（快照看不到，只做提示，服务端校验） */
+  /** 目标所需状态，由服务端校验 */
   requiresBuff?: string;
 }
 

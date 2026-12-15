@@ -1,3 +1,5 @@
+import { BuffDetails } from '../components/Buffs';
+import { FightStage, useFightVisible } from '../components/FightStage';
 import { MarketPanel } from '../components/MarketPanel';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Activity, Crosshair, Play, RefreshCw, Send, Swords, Terminal, Users } from 'lucide-react';
@@ -80,6 +82,8 @@ import {
 const DEMO_PLAYERS: GamePlayerSnapshot[] = [
   {
     id: 1001,
+    cureNum: 3,
+    buffs: { a: { buffId: 201002, keepRound: 2 }, b: { buffId: 10002 } },
     slot: 0,
     heroId: 112,
     heroName: '璐璐',
@@ -101,6 +105,8 @@ const DEMO_PLAYERS: GamePlayerSnapshot[] = [
   },
   {
     id: 1002,
+    markNum: 2,
+    buffs: { a: { buffId: 1030101, keepRound: 1 } },
     slot: 1,
     heroId: 103,
     heroName: '阿兰娜',
@@ -120,6 +126,7 @@ const DEMO_PLAYERS: GamePlayerSnapshot[] = [
   },
   {
     id: 1003,
+    energyNum: 5,
     slot: 2,
     heroId: 108,
     heroName: '米米',
@@ -1171,6 +1178,9 @@ export const PlayPage: React.FC = () => {
   const arena = inMatch || isPreviewMode;
   const [trial, setTrial] = useState('');
   const [trialRound, setTrialRound] = useState(0);
+  const [demoFight,setDemoFight] = useState(() => params.get('battle') === '1' && params.get('mode') === 'preview');
+  const liveFight = useFightVisible(liveGame?.battle, myActions);
+  const fighting = isPreviewMode ? demoFight : inMatch && liveFight;
   const pendingKey = inMatch ? modalActions.map(a => `${a.name}-${a.sn}`).join(',') : '';
   useEffect(() => {
     setPanel(pendingKey ? 'pending' : null);
@@ -1186,7 +1196,7 @@ export const PlayPage: React.FC = () => {
   // 键盘快捷键：Esc 放下当前举起卡牌/技能；Space 触发主行动
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (!arena || e.repeat || document.querySelector('.xs-modal-backdrop, .xs-shell-ai')) return;
+      if ((fighting && !battleView) || !arena || e.repeat || document.querySelector('.xs-modal-backdrop, .xs-shell-ai')) return;
       if (panel) {
         if (panel === 'menu' && e.key === 'Escape') setPanel(null);
         return;
@@ -1203,7 +1213,7 @@ export const PlayPage: React.FC = () => {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [heldCardUid, heldSkillId, clearSelection, main, busy, arena, panel]);
+  }, [heldCardUid, heldSkillId, clearSelection, main, busy, arena, panel, fighting, battleView]);
 
   const boardProps = {
     board, players: displayPlayers, monsters: displayMonsters, manifest, isPreviewMode,
@@ -1367,6 +1377,7 @@ export const PlayPage: React.FC = () => {
           return (
             <div
               key={p.id || idx}
+              data-player-id={p.id}
               className={`xs-player-card ${isTurn ? 'active' : ''} ${isUnitTargetable ? 'targetable' : ''} ${isUnitPicked ? 'picked' : ''}`}
               onClick={
                 isUnitTargetable
@@ -1425,6 +1436,7 @@ export const PlayPage: React.FC = () => {
                 <span className="xs-hp-text">HP {hp}/{maxHp}</span>
               </div>
 
+              <BuffDetails unit={p} />
               {hand.length > 0 && (
                 <div className="xs-hand-row">
                   {hand.map((card, cIdx) => {
@@ -1511,6 +1523,7 @@ export const PlayPage: React.FC = () => {
     panel === 'pending' ? (trialView ?? pendingView) : (
       <>
         {isPreviewMode && <div className="mk-trial">
+          <button type="button" className="xs-btn" onClick={() => { setPanel(null); setDemoFight(true); }}>战斗试玩</button>
           {Object.entries({SelectRelicC2S:'筹码选择',ShopBuyC2S:'卡牌商店',PVEShopBuyC2S:'合作商店'}).map(([key,label]) =>
             <button key={key} type="button" className="xs-btn" onClick={() => { setTrial(key); setPanel('pending'); }}>{label}</button>)}
         </div>}
@@ -1545,10 +1558,16 @@ export const PlayPage: React.FC = () => {
           panelContent={panelContent}
           hasPending={Boolean(pendingKey)}
         >
+          {fighting && <FightStage
+            key={isPreviewMode ? 'demo' : String(liveGame?.battle?.battleId ?? 'ask')}
+            players={displayPlayers} monsters={displayMonsters}
+            myId={isPreviewMode ? demoPlayers[0].id : myId}
+            pending={isPreviewMode ? [] : myActions} battle={isPreviewMode ? null : liveGame?.battle}
+            demo={isPreviewMode} close={() => setDemoFight(false)} busy={!isPreviewMode && busy} act={act} />}
           <CardDock
             preview={isPreviewMode}
             cards={isPreviewMode ? demoCards : dockCards}
-            skills={isPreviewMode ? [] : dockSkills}
+            skills={isPreviewMode || fighting ? [] : dockSkills}
             held={isPreviewMode ? null : held}
             targetCandidates={isPreviewMode ? [] : targetCandidates}
             quickCast={quickCast}

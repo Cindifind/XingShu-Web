@@ -1,0 +1,470 @@
+{
+  "306": {
+    "idle-attack": "306-idle-attack.webp",
+    "idle-defense": "306-idle-defense.webp",
+    "hit": "306-hit.webp",
+    "dodge": "306-dodge.webp"
+  },
+  "301": {
+    "attack": "301-attack.webp",
+    "dodge": "301-dodge.webp",
+    "idle-defense": "301-idle-defense.webp",
+    "idle-attack": "301-idle-attack.webp",
+    "hit": "301-hit.webp"
+  },
+  "122": {
+    "idle-attack": "122-idle-attack.webp",
+    "attack": "122-attack.webp",
+    "hit": "122-hit.webp",
+    "dodge": "122-dodge.webp",
+    "idle-defense": "122-idle-defense.webp"
+  },
+  "102": {
+    "hit": "102-hit.webp",
+    "idle-defense": "102-idle-defense.webp",
+    "idle-attack": "102-idle-attack.webp",
+    "dodge": "102-dodge.webp",
+    "attack": "102-attack.webp"
+  },
+  "112": {
+    "idle-attack": "112-idle-attack.webp",
+    "hit": "112-hit.webp",
+    "idle-defense": "112-idle-defense.webp",
+    "dodge": "112-dodge.webp",
+    "attack": "112-attack.webp"
+  },
+  "115": {
+    "hit": "115-hit.webp",
+    "idle-defense": "115-idle-defense.webp",
+    "dodge": "115-dodge.webp",
+    "attack": "115-attack.webp",
+    "idle-attack": "115-idle-attack.webp"
+  },
+  "302": {
+    "idle-defense": "302-idle-defense.webp",
+    "idle-attack": "302-idle-attack.webp",
+    "attack": "302-attack.webp",
+    "dodge": "302-dodge.webp",
+    "hit": "302-hit.webp"
+  },
+  "128": {
+    "hit": "128-hit.webp",
+    "dodge": "128-dodge.webp",
+    "idle-defense": "128-idle-defense.webp",
+    "attack": "128-attack.webp",
+    "idle-attack": "128-idle-attack.webp"
+  },
+  "113": {
+    "hit": "113-hit.webp",
+    "idle-attack": "113-idle-attack.webp",
+    "attack": "113-attack.webp",
+    "dodge": "113-dodge.webp",
+    "idle-defense": "113-idle-defense.webp"
+  },
+  "124": {
+    "idle-attack": "124-idle-attack.webp",
+    "dodge": "124-dodge.webp",
+    "attack": "124-attack.webp",
+    "hit": "124-hit.webp",
+    "idle-defense": "124-idle-defense.webp"
+  },
+  "110": {
+    "idle-defense": "110-idle-defense.webp",
+    "hit": "110-hit.webp",
+    "attack": "110-attack.webp",
+    "idle-attack": "110-idle-attack.webp",
+    "dodge": "110-dodge.webp"
+  },
+  "305": {
+    "hit": "305-hit.webp",
+    "dodge": "305-dodge.webp",
+    "idle-attack": "305-idle-attack.webp",
+    "idle-defense": "305-idle-defense.webp",
+    "attack": "305-attack.webp"
+  },
+  "108": {
+    "idle-attack": "108-idle-attack.webp",
+    "attack": "108-attack.webp",
+    "idle-defense": "108-idle-defense.webp",
+    "hit": "108-hit.webp",
+    "dodge": "108-dodge.webp"
+  },
+  "127": {
+    "dodge": "127-dodge.webp",
+    "idle-defense": "127-idle-defense.webp",
+    "idle-attack": "127-idle-attack.webp",
+    "attack": "127-attack.webp",
+    "hit": "127-hit.webp"
+  },
+  "118": {
+    "idle-defense": "118-idle-defense.webp",
+    "hit": "118-hit.webp",
+    "attack": "118-attack.webp",
+    "idle-attack": "118-idle-attack.webp",
+    "dodge": "118-dodge.webp"
+  },
+  "129": {
+    "hit": "129-hit.webp",
+    "dodge": "129-dodge.webp",
+    "attack": "129-attack.webp",
+    "idle-defense": "129-idle-defense.webp",
+    "idle-attack": "129-idle-attack.webp"
+  },
+  "119": {
+    "idle-attack": "119-idle-attack.webp",
+    "hit": "119-hit.webp",
+    "dodge": "119-dodge.webp",
+    "attack": "119-attack.webp"
+  },
+  "303": {
+    "idle-attack": "303-idle-attack.webp",
+    "dodge": "303-dodge.webp",
+    "hit": "303-hit.webp",
+    "idle-defense": "303-idle-defense.webp",
+    "attack": "303-attack.webp"
+  },
+  "125": {
+    "attack": "125-attack.webp",
+    "hit": "125-hit.webp",
+    "idle-attack": "125-idle-attack.webp",
+    "dodge": "125-dodge.webp",
+    "idle-defense": "125-idle-defense.webp"
+  },
+  "116": {
+    "dodge": "116-dodge.webp",
+    "attack": "116-attack.webp",
+    "idle-attack": "116-idle-attack.webp",
+    "idle-defense": "116-idle-defense.webp",
+    "hit": "116-hit.webp"
+  },
+  "114": {
+    "idle-attack": "114-idle-attack.webp",
+    "idle-defense": "114-idle-defense.webp",
+    "dodge": "114-dodge.webp",
+    "attack": "114-attack.webp",
+    "hit": "114-hit.webp"
+  },
+  "126": {
+    "dodge": "126-dodge.webp",
+    "hit": "126-hit.webp",
+    "idle-defense": "126-idle-defense.webp",
+    "idle-attack": "126-idle-attack.webp",
+    "attack": "126-attack.webp"
+  },
+  "103": {
+    "dodge": "103-dodge.webp",
+    "attack": "103-attack.webp",
+    "hit": "103-hit.webp",
+    "idle-attack": "103-idle-attack.webp",
+    "idle-defense": "103-idle-defense.webp"
+  },
+  "107": {
+    "idle-defense": "107-idle-defense.webp",
+    "attack": "107-attack.webp",
+    "idle-attack": "107-idle-attack.webp",
+    "dodge": "107-dodge.webp",
+    "hit": "107-hit.webp"
+  },
+  "104": {
+    "idle-defense": "104-idle-defense.webp",
+    "hit": "104-hit.webp",
+    "idle-attack": "104-idle-attack.webp",
+    "dodge": "104-dodge.webp",
+    "attack": "104-attack.webp"
+  },
+  "109": {
+    "attack": "109-attack.webp",
+    "idle-defense": "109-idle-defense.webp",
+    "hit": "109-hit.webp",
+    "idle-attack": "109-idle-attack.webp",
+    "dodge": "109-dodge.webp"
+  },
+  "123": {
+    "idle-attack": "123-idle-attack.webp",
+    "hit": "123-hit.webp",
+    "attack": "123-attack.webp",
+    "idle-defense": "123-idle-defense.webp",
+    "dodge": "123-dodge.webp"
+  },
+  "111": {
+    "hit": "111-hit.webp",
+    "idle-attack": "111-idle-attack.webp",
+    "dodge": "111-dodge.webp",
+    "idle-defense": "111-idle-defense.webp",
+    "attack": "111-attack.webp"
+  },
+  "120": {
+    "attack": "120-attack.webp",
+    "dodge": "120-dodge.webp",
+    "hit": "120-hit.webp",
+    "idle-attack": "120-idle-attack.webp"
+  },
+  "117": {
+    "idle-attack": "117-idle-attack.webp",
+    "attack": "117-attack.webp",
+    "dodge": "117-dodge.webp",
+    "hit": "117-hit.webp"
+  },
+  "304": {
+    "idle-attack": "304-idle-attack.webp",
+    "attack": "304-attack.webp",
+    "hit": "304-hit.webp",
+    "dodge": "304-dodge.webp",
+    "idle-defense": "304-idle-defense.webp"
+  },
+  "106": {
+    "idle-defense": "106-idle-defense.webp",
+    "dodge": "106-dodge.webp",
+    "attack": "106-attack.webp",
+    "hit": "106-hit.webp",
+    "idle-attack": "106-idle-attack.webp"
+  },
+  "105": {
+    "idle-attack": "105-idle-attack.webp",
+    "attack": "105-attack.webp",
+    "dodge": "105-dodge.webp",
+    "hit": "105-hit.webp",
+    "idle-defense": "105-idle-defense.webp"
+  },
+  "121": {
+    "dodge": "121-dodge.webp",
+    "idle-defense": "121-idle-defense.webp",
+    "idle-attack": "121-idle-attack.webp",
+    "hit": "121-hit.webp",
+    "attack": "121-attack.webp"
+  },
+  "101": {
+    "idle-attack": "101-idle-attack.webp",
+    "hit": "101-hit.webp",
+    "idle-defense": "101-idle-defense.webp",
+    "dodge": "101-dodge.webp",
+    "attack": "101-attack.webp"
+  },
+  "1020": {
+    "attack": "1020-attack.webp"
+  },
+  "1010": {
+    "attack": "1010-attack.webp"
+  },
+  "1057": {
+    "attack": "1057-attack.webp"
+  },
+  "1038": {
+    "attack": "1038-attack.webp"
+  },
+  "1070": {
+    "attack": "1070-attack.webp"
+  },
+  "1039": {
+    "attack": "1039-attack.webp",
+    "idle-attack": "1039-idle-attack.webp",
+    "hit": "1039-hit.webp"
+  },
+  "1014": {},
+  "1023": {
+    "attack": "1023-attack.webp"
+  },
+  "1018": {
+    "hit": "1018-hit.webp",
+    "idle-defense": "1018-idle-defense.webp",
+    "attack": "1018-attack.webp",
+    "idle-attack": "1018-idle-attack.webp"
+  },
+  "1055": {
+    "attack": "1055-attack.webp",
+    "hit": "1055-hit.webp",
+    "idle-attack": "1055-idle-attack.webp"
+  },
+  "1030": {
+    "attack": "1030-attack.webp",
+    "dodge": "1030-dodge.webp"
+  },
+  "1061": {
+    "attack": "1061-attack.webp"
+  },
+  "1013": {
+    "attack": "1013-attack.webp",
+    "hit": "1013-hit.webp",
+    "idle-attack": "1013-idle-attack.webp"
+  },
+  "1056": {
+    "attack": "1056-attack.webp"
+  },
+  "1045": {
+    "attack": "1045-attack.webp"
+  },
+  "1005": {
+    "attack": "1005-attack.webp"
+  },
+  "1028": {
+    "attack": "1028-attack.webp"
+  },
+  "1007": {
+    "attack": "1007-attack.webp"
+  },
+  "1035": {
+    "attack": "1035-attack.webp"
+  },
+  "1033": {},
+  "1009": {
+    "attack": "1009-attack.webp"
+  },
+  "1062": {
+    "attack": "1062-attack.webp"
+  },
+  "1043": {
+    "idle-attack": "1043-idle-attack.webp",
+    "attack": "1043-attack.webp"
+  },
+  "1065": {
+    "attack": "1065-attack.webp"
+  },
+  "1069": {
+    "attack": "1069-attack.webp"
+  },
+  "1041": {
+    "attack": "1041-attack.webp",
+    "idle-attack": "1041-idle-attack.webp"
+  },
+  "1050": {},
+  "1032": {
+    "attack": "1032-attack.webp"
+  },
+  "1048": {
+    "attack": "1048-attack.webp",
+    "hit": "1048-hit.webp",
+    "idle-defense": "1048-idle-defense.webp",
+    "idle-attack": "1048-idle-attack.webp"
+  },
+  "1024": {
+    "attack": "1024-attack.webp"
+  },
+  "1073": {
+    "attack": "1073-attack.webp"
+  },
+  "1040": {
+    "dodge": "1040-dodge.webp",
+    "attack": "1040-attack.webp"
+  },
+  "1036": {
+    "attack": "1036-attack.webp"
+  },
+  "1034": {
+    "attack": "1034-attack.webp"
+  },
+  "1066": {
+    "attack": "1066-attack.webp"
+  },
+  "1003": {
+    "attack": "1003-attack.webp",
+    "hit": "1003-hit.webp",
+    "idle-defense": "1003-idle-defense.webp",
+    "idle-attack": "1003-idle-attack.webp"
+  },
+  "1068": {
+    "attack": "1068-attack.webp"
+  },
+  "1074": {
+    "attack": "1074-attack.webp"
+  },
+  "1025": {
+    "attack": "1025-attack.webp"
+  },
+  "1058": {},
+  "1011": {
+    "hit": "1011-hit.webp",
+    "idle-defense": "1011-idle-defense.webp",
+    "idle-attack": "1011-idle-attack.webp",
+    "attack": "1011-attack.webp"
+  },
+  "1042": {
+    "idle-attack": "1042-idle-attack.webp",
+    "attack": "1042-attack.webp"
+  },
+  "1031": {
+    "attack": "1031-attack.webp"
+  },
+  "1004": {
+    "hit": "1004-hit.webp",
+    "idle-attack": "1004-idle-attack.webp",
+    "attack": "1004-attack.webp",
+    "idle-defense": "1004-idle-defense.webp"
+  },
+  "1053": {
+    "hit": "1053-hit.webp",
+    "idle-attack": "1053-idle-attack.webp",
+    "idle-defense": "1053-idle-defense.webp",
+    "attack": "1053-attack.webp"
+  },
+  "1047": {
+    "attack": "1047-attack.webp"
+  },
+  "1029": {
+    "attack": "1029-attack.webp"
+  },
+  "1044": {
+    "attack": "1044-attack.webp"
+  },
+  "1008": {
+    "attack": "1008-attack.webp"
+  },
+  "1071": {
+    "attack": "1071-attack.webp",
+    "idle-attack": "1071-idle-attack.webp"
+  },
+  "1054": {},
+  "1026": {
+    "idle-attack": "1026-idle-attack.webp",
+    "idle-defense": "1026-idle-defense.webp",
+    "attack": "1026-attack.webp",
+    "hit": "1026-hit.webp"
+  },
+  "1019": {
+    "hit": "1019-hit.webp",
+    "attack": "1019-attack.webp",
+    "idle-defense": "1019-idle-defense.webp",
+    "idle-attack": "1019-idle-attack.webp"
+  },
+  "1016": {},
+  "1046": {
+    "attack": "1046-attack.webp",
+    "idle-attack": "1046-idle-attack.webp"
+  },
+  "1017": {},
+  "1001": {},
+  "1027": {
+    "hit": "1027-hit.webp",
+    "idle-defense": "1027-idle-defense.webp",
+    "attack": "1027-attack.webp",
+    "idle-attack": "1027-idle-attack.webp"
+  },
+  "1072": {
+    "attack": "1072-attack.webp"
+  },
+  "1015": {
+    "hit": "1015-hit.webp",
+    "attack": "1015-attack.webp"
+  },
+  "1064": {
+    "attack": "1064-attack.webp"
+  },
+  "1037": {
+    "attack": "1037-attack.webp"
+  },
+  "1002": {
+    "attack": "1002-attack.webp"
+  },
+  "1022": {
+    "attack": "1022-attack.webp"
+  },
+  "1059": {},
+  "1067": {
+    "attack": "1067-attack.webp"
+  },
+  "1063": {
+    "attack": "1063-attack.webp"
+  },
+  "1021": {
+    "attack": "1021-attack.webp"
+  }
+}

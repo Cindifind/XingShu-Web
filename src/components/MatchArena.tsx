@@ -1,3 +1,4 @@
+import { BuffStrip } from './Buffs';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   BookOpen, CircleHelp, Coins, Crown, Expand, LocateFixed, MapPin, Menu, MessageSquareText,
@@ -82,6 +83,16 @@ export function MatchArena({
   const curPlayerId = step?.id ?? turnId;
   const [emote, setEmote] = useState(0);
   const emoteIndex = useRef(0);
+  const detailId = useRef<number | undefined>(undefined);
+  function showPlayer(id: number) {
+    detailId.current = id;
+    onPanel('players');
+  }
+  useEffect(() => {
+    if (panel === 'players' && detailId.current != null) {
+      document.querySelector(`.arena-sheet [data-player-id="${detailId.current}"]`)?.scrollIntoView({ block: 'start' });
+    }
+  }, [panel]);
   const actor = players.find(p => p.id === curPlayerId);
   const me = players.find(p => p.id === myPlayerId);
   const hasEmote = me?.heroId && [101,102,103,104,105,106,107,108,109,110,112,113,114,115,116,117,119,120,124].includes(me.heroId);
@@ -227,9 +238,10 @@ export function MatchArena({
             <button type="button" key={p.id} style={seatColor(seat)}
               className={`arena-person${p.id === curPlayerId ? ' current' : ''}${target ? ' legal' : ''}${target?.picked ? ' picked' : ''}`}
               title={target ? '选择目标 · ' + name : name + ' · 查看角色详情'}
-              onClick={() => target ? onTarget(target) : onPanel('players')}>
+              onClick={() => target ? onTarget(target) : showPlayer(p.id)}>
               <span className="arena-face"><Hero player={p} /></span>
               <StatBurst player={p} />
+              <BuffStrip unit={p} />
               <span className="arena-seat">P{seat + 1}</span>
               <span className="arena-hp"><b>{p.hp ?? '?'}</b>/{p.maxHp ?? '?'}</span>
               <span className="arena-name">{p.id === myPlayerId ? '我 · ' : ''}{name}</span>
@@ -263,7 +275,7 @@ export function MatchArena({
       {me && <div className="arena-hero">
         <div className="arena-portrait"><Hero player={me} /></div>
         <div className="arena-stats"><span><Sword />{me.attack ?? me.atk ?? '?'}</span><span><Shield />{me.defense ?? me.def ?? '?'}</span></div>
-        <button type="button" onClick={() => onPanel('players')}><Star fill="#ffd13c" />角色详情</button>
+        <button type="button" onClick={() => showPlayer(me.id)}><Star fill="#ffd13c" />角色详情</button>
       </div>}
       {children}
 
