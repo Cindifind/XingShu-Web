@@ -742,13 +742,13 @@ export const PlayPage: React.FC = () => {
         return;
       }
     }
-    act({ action: 'battleCard', cardUid: Number(c.uniqueId || 0) });
+    act({ action: 'battleCard', expectedSn: battleWin?.sn, cardUid: Number(c.uniqueId || 0) });
     clearSelection();
   }
 
   function finishBattleCards() {
     if (!battleView) { toast('现在不是战斗出牌窗口'); return; }
-    act({ action: 'battleCard', cardUid: 0 });
+    act({ action: 'battleCard', expectedSn: battleWin?.sn, cardUid: 0 });
     clearSelection();
   }
 
@@ -1222,7 +1222,7 @@ export const PlayPage: React.FC = () => {
     setCmdInput('');
     if (cmd === 'roll' || cmd === 'dice') { act({ action: 'throwDice' }); return; }
     if (cmd === 'skip') { act({ action: 'useEffectCard', cardId: 0 }); return; }
-    if (cmd === 'end') { act({ action: 'battleCard', cardUid: 0 }); return; }
+    if (cmd === 'end') { act({ action: 'battleCard', expectedSn: battleWin?.sn, cardUid: 0 }); return; }
     if (cmd === 'room') { act({ action: 'syncRoom' }); return; }
     if (cmd === 'refresh') { refresh(); return; }
     const mv = /^(?:mv|move):(\d+)$/i.exec(cmd);
@@ -1556,7 +1556,7 @@ export const PlayPage: React.FC = () => {
         >
           {fighting && <FightStage
             key={isPreviewMode ? 'demo' : String(liveGame?.battle?.battleId ?? 'ask')}
-            players={displayPlayers} monsters={displayMonsters}
+            mode={liveGame?.mode} pve={pve} players={displayPlayers} monsters={displayMonsters}
             myId={isPreviewMode ? demoPlayers[0].id : myId}
             pending={isPreviewMode ? [] : myActions} battle={isPreviewMode ? null : liveGame?.battle}
             demo={isPreviewMode} close={() => setDemoFight(false)} busy={!isPreviewMode && busy} act={act} />}

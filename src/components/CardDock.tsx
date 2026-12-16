@@ -173,8 +173,9 @@ export const CardDock: React.FC<CardDockProps> = ({
           {!!cooldown && <b aria-label={`冷却 ${cooldown} 回合`}>{cooldown}</b>}
         </button>
         <button type="button" className="arena-count" aria-expanded={expanded}
+          style={battle ? { backgroundImage: `url(${assetUrl('art/fight/cost.webp')})` } : undefined}
           title={battle ? '查看战斗手牌' : '查看技能和手牌'} onClick={() => setExpanded(!expanded)}>
-          <strong>{count}</strong>
+          <strong>{battle && battlePointLeft != null ? `COST　${battlePointLeft}/${battlePointLimit}` : count}</strong>
         </button>
       </div>
       {expanded && (
@@ -345,7 +346,7 @@ export const CardDock: React.FC<CardDockProps> = ({
         <img className="arena-action-down" src={hud('move-down')} alt="" />
         {move && <img className="arena-action-die" src={hud('die')} alt=""/>}
         <b>{busy ? '处理中' : move ? '移动!' : mainAction.label}</b>
-        <small>{mainAction.sub}</small>
+        <small>{battle && !held ? 'READY!' : mainAction.sub}</small>
       </button>
     </div>
   );
