@@ -227,6 +227,9 @@ export function MatchArena({
                 <span className="arena-disc">
                   {icon ? <img src={assetUrl(`platform-tiles/${icon}.webp`)} alt="" draggable={false} /> : node.label}
                 </span>
+                {!!movement?.shadowTiles?.[node.id]?.length && <span className="arena-shadow-mark">
+                  影{movement.shadowTiles[node.id].length > 1 ? ' ×' + movement.shadowTiles[node.id].length : ''}
+                </span>}
                 {preview?.ends.has(node.id) && <span className="arena-end">预计落点</span>}
                 {preview && directions.includes(node.id) && <span className="arena-arrow">▼</span>}
                 {people.map((p, i) => (

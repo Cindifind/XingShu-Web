@@ -39,6 +39,7 @@ export interface DockSkill {
 /** 快捷目标选项（单位或地块），与棋盘点击 1:1 同步 */
 export interface TargetCandidateChip {
   kind: 'unit' | 'node';
+  shadowUid?: string;
   id: number;
   label: string;
   sub?: string;
@@ -243,11 +244,11 @@ export const CardDock: React.FC<CardDockProps> = ({
           {targetCandidates.length > 0 ? (
             <div className="xs-target-chips">
               <span className="xs-target-chips-label">
-                {held.singleTarget && quickCast ? '点击即打出：' : '选择目标（也可点棋盘或左侧角色）'}
+                {targetCandidates[0]?.shadowUid ? '选择传送影子' : held.singleTarget && quickCast ? '点击即打出：' : '选择目标（也可点棋盘或左侧角色）'}
               </span>
               {targetCandidates.map((cand) => (
                 <button
-                  key={`${cand.kind}-${cand.id}`}
+                  key={cand.shadowUid ?? `${cand.kind}-${cand.id}`}
                   type="button"
                   disabled={busy}
                   className={`xs-target-chip tone-${cand.tone || 'node'} ${cand.picked ? 'picked' : ''}`}

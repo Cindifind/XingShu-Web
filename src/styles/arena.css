@@ -473,3 +473,7 @@ video.arena-spine { width: calc(100% - .7em); height: 66%; object-fit: cover; }
 .arena-left,.arena-end { padding:.15em .6em; border:2px solid #fff; background:#291725ef; border-radius:1em; font-size:max(13px,1.2em); }
 .arena-end { top:99%; }
 .arena-left { bottom:100%; }
+
+.arena-shadow-mark { position:absolute; top:52%; left:78%; z-index:4; pointer-events:none;
+  background:#30174e; color:#f3dbff; border:2px solid #cf9aff; border-radius:2em; font-weight:900;
+  padding:.12em .38em; font-size:max(12px,1.12em); white-space:nowrap; box-shadow:0 2px 4px #170826; }

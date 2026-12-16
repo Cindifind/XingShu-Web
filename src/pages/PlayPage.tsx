@@ -495,8 +495,13 @@ export const PlayPage: React.FC = () => {
   const pickedUnits = pick.targets;
   const pickedNodes = pick.targetNodes;
 
+  const shadows = useMemo(() => Object.entries(liveGame?.shadowTiles ?? {}).flatMap(([node, rows]) =>
+    rows.map(row => ({ ...row, node: Number(node) }))), [liveGame?.shadowTiles]);
+  const [shadowUid, setShadowUid] = useState('');
+  const selectedShadow = shadows.find(row => row.uid === shadowUid);
   const [skillCards, setSkillCards] = useState<number[]>([]);
   const clearTargets = useCallback(() => {
+    setShadowUid('');
     setSkillCards([]);
     setPick({ targets: [], targetNodes: [] });
   }, []);
@@ -566,7 +571,7 @@ export const PlayPage: React.FC = () => {
         else if (sentSkillSn === castWin.sn) why = '技能已提交';
         else if (noSkill) why = '本回合无法发动技能';
         else if (abWhy) why = abWhy;
-        else if (sid === 11102) why = '暗影融合需要选择召唤物，当前快照未提供召唤物编号';
+        else if ((sid === 11101 || sid === 11102) && !shadows.length) why = '场上还没有影子';
         else if (ab?.cardSelect && handCards.length < ab.cardSelect.min) why = '发动技能所需的手牌不足';
         else if (ab?.presence && !presenceOk(ab.presence, liveGame, pve, myId)) why = '范围内缺少可用目标';
         else if (ab?.units && ab.units.min > unitCandidates(ab, liveGame, pve, myId).length) why = '可选角色不足';
@@ -684,6 +689,12 @@ export const PlayPage: React.FC = () => {
       return;
     }
 
+    if (heldSkillId === 11102) {
+      const matches = shadows.filter(shadow => shadow.node === node);
+      if (matches.length === 1) chooseShadow(matches[0].uid);
+      else toast(matches.length ? '此格有多个影子，请在下方选择编号' : '请选择带有影子的地块');
+      return;
+    }
     const ab = activeAb;
     if (ab && ab.use === 'normal') {
       const wantsNode = Boolean(ab.nodes);
@@ -773,8 +784,18 @@ export const PlayPage: React.FC = () => {
     if (heldSkillRow) castSkill(heldSkillRow, usePick);
   }
 
-  function castSkill(skill: DockSkill, selection: AbilitySelection) {
+  function chooseShadow(uid: string) {
+    if (!heldSkillRow || heldSkillRow.sid !== 11102 || busy) return;
+    if (quickCast) castSkill(heldSkillRow, { targets: [], targetNodes: [] }, uid);
+    else setShadowUid(current => current === uid ? '' : uid);
+  }
+
+  function castSkill(skill: DockSkill, selection: AbilitySelection, uid = shadowUid) {
     if (!liveGame || !skill.usable || busy || !castWin?.sn) return;
+    if (skill.sid === 11102 && !shadows.some(shadow => shadow.uid === uid)) {
+      toast('请选择一个仍在场的影子');
+      return;
+    }
     const ab = abilityOfSkill(abilities, skill.sid);
     const check = abilityCheck(ab, liveGame, pve, myId, selection);
     if (!check.ok) { toast(check.reason); return; }
@@ -787,6 +808,7 @@ export const PlayPage: React.FC = () => {
       action: 'useEffectCard', useSkill: true, skillId: skill.sid, expectedSn: sn,
       targetIds: targets.targetIds, targetNodeIds: targets.targetNodeIds,
       targetBuildingGuids: targets.targetBuildingGuids,
+      ...(skill.sid === 11102 ? { landBuffUniqueIds: [uid] } : {}),
       cardUniqueIds: skillCardRule && heldSkillRow ? skillCards : [],
     }).then(error => {
       if (!error) return;
@@ -839,7 +861,7 @@ export const PlayPage: React.FC = () => {
     if (!skill.usable) { toast(skill.why); return; }
     const ab = abilityOfSkill(abilities, sid);
     // 仅已知无需选择的技能直接发动。未知或特殊技能保留确认步骤。
-    const needsPicker = sid === 11903 && handCards.some(c => attackOrDefense(c.cardId));
+    const needsPicker = sid === 11102 || (sid === 11903 && handCards.some(c => attackOrDefense(c.cardId)));
     if (!needsPicker && ab?.use === 'normal' && !ab.extra && !ab.cardSelect &&
         (!ab.units || ab.units.max === 0) && (!ab.nodes || ab.nodes.max === 0)) {
       castSkill(skill, { targets: [], targetNodes: [] });
@@ -904,6 +926,12 @@ export const PlayPage: React.FC = () => {
 
   // 快捷目标与棋盘、左侧玩家栏共用同一批候选。
   const targetCandidates: TargetCandidateChip[] = useMemo(() => {
+    if (heldSkillId === 11102) return shadows.map((shadow, i) => ({
+      kind: 'node' as const, id: shadow.node, shadowUid: shadow.uid,
+      label: `影子 ${shadow.index || i + 1} · #${shadow.node}`,
+      sub: shadow.rounds > 0 ? `剩 ${shadow.rounds} 回合` : undefined,
+      picked: shadow.uid === shadowUid,
+    }));
     if (!activeAb || activeAb.use !== 'normal' || !liveGame) return [];
     const out: TargetCandidateChip[] = [];
     const wantsUnit = Boolean(activeAb.units) && activeAb.units!.max !== 0;
@@ -952,10 +980,11 @@ export const PlayPage: React.FC = () => {
       }
     }
     return out;
-  }, [activeAb, liveGame, legalUnitIds, legalNodeIds, pickedUnits, pickedNodes, manifest, myId, board]);
+  }, [heldSkillId, shadows, shadowUid, activeAb, liveGame, legalUnitIds, legalNodeIds, pickedUnits, pickedNodes, manifest, myId, board]);
 
   const handlePickTargetCandidate = (cand: TargetCandidateChip) => {
     if (busy) return;
+    if (cand.shadowUid) { chooseShadow(cand.shadowUid); return; }
     if (cand.kind === 'unit') {
       if (quickCast && isSingleTargetAb) {
         releaseSelected({ targets: [cand.id], targetNodes: [] });
@@ -1021,10 +1050,11 @@ export const PlayPage: React.FC = () => {
         kind: 'skill',
         ref: heldSkillRow.sid,
         label: heldSkillRow.name,
-        summary: skillCardRule ? `${heldSkillId === 11903 ? '可选攻击或防御牌' : '选择手牌'} · ${skillCards.length}/${skillCardRule.max ?? handCards.length}`
+        summary: heldSkillId === 11102 ? '选择一个影子传送，随后吸收全部影子'
+          : skillCardRule ? `${heldSkillId === 11903 ? '可选攻击或防御牌' : '选择手牌'} · ${skillCards.length}/${skillCardRule.max ?? handCards.length}`
           : ab ? abilitySummary(ab, pve) : '确认发动技能',
-        canRelease: chk.ok && heldSkillRow.usable && !skillCardError,
-        reason: heldSkillRow.why || skillCardError || chk.reason,
+        canRelease: chk.ok && heldSkillRow.usable && !skillCardError && (heldSkillId !== 11102 || !!selectedShadow),
+        reason: heldSkillRow.why || skillCardError || (heldSkillId === 11102 && !selectedShadow ? "请先选择影子" : chk.reason),
         targetNames: pickedUnits.map(unitNameOf),
         targetNodes: pickedNodes,
         singleTarget: isSingleTargetAb,
@@ -1042,11 +1072,15 @@ export const PlayPage: React.FC = () => {
       for (const n of moveCands) m.set(n, { id: `@move:${n}`, desc: `${label} → #${n}` });
       return m;
     }
+    if (heldSkillId === 11102) {
+      for (const { node } of shadows) m.set(node, { id: `@shadow:${node}`, desc: `传送至影子 #${node}` });
+      return m;
+    }
     if (activeAb) {
       for (const n of highlightNodes) m.set(n, { id: `@aim:${n}`, desc: `目标地块 #${n}` });
     }
     return m;
-  }, [isPreviewMode, movePending, moveCands, activeAb, highlightNodes]);
+  }, [isPreviewMode, movePending, moveCands, activeAb, highlightNodes, heldSkillId, shadows]);
 
   // ------------------------------------------------------------ 主圆钮 / 快捷动作 / 说明
   const castSub = (() => {
@@ -1242,7 +1276,7 @@ export const PlayPage: React.FC = () => {
   ]);
   const modalActions = myActions.filter((a) => !DOCK_HANDLED_PROTOS.has(String(a.name || '')));
   const aimingBoard = Boolean(!isPreviewMode && (movePending || (activeAb && activeAb.use === 'normal' && nodeActionMap.size > 0)));
-  const selectedNodeSet = useMemo(() => new Set(pickedNodes), [pickedNodes]);
+  const selectedNodeSet = useMemo(() => new Set(selectedShadow ? [selectedShadow.node] : pickedNodes), [pickedNodes, selectedShadow]);
   const selectedUnitSet = useMemo(() => new Set(pickedUnits), [pickedUnits]);
 
   const arena = inMatch || isPreviewMode;

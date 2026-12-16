@@ -264,6 +264,7 @@ export interface GameSnapshot {
   monsters: GameMonsterSnapshot[];
   lands: GameLandSnapshot[];
   pending: PendingAction[];
+  shadowTiles?: Record<string, { uid: string; index: number; rounds: number }[]>;
   motionEvents?: { seq: number; dice?: GameSnapshot['lastDice']; move?: GameSnapshot['lastMove'] }[];
   moveRemain?: Record<string, number>;
   lastDice: { seq?: number; forceDir?: boolean; isControlMovePoint?: boolean; playerId?: number; vals?: number[]; point?: number; movePoint?: number } | null;
