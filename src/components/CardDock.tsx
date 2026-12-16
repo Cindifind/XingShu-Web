@@ -6,6 +6,7 @@ import type { MainAction, QuickAction } from './TurnActions';
 
 /** 一张可出手牌（可出性已在上层算好，这里只负责渲染与交互） */
 export interface DockCard {
+  selectedForSkill?: boolean;
   uid: number;
   cardId: number;
   name: string;
@@ -139,12 +140,13 @@ export const CardDock: React.FC<CardDockProps> = ({
     window.addEventListener('keydown', close);
     return () => window.removeEventListener('keydown', close);
   }, [expanded]);
-  const active = skills.filter(s => s.active || s.max > 0);
+  const primary = skills.find(s => s.active);
   const points = battle && battlePointLeft != null ? ` · ${battlePointLeft}/${battlePointLimit} 点` : '';
   const hint = battle ? battleHint : phaseNote;
-  const primary = skills.find(s => s.active) ?? active[0];
-  const ready = !busy && !noSkill && active.some(s => s.usable);
-  const cooldown = !ready && primary && primary.left > 0 ? primary.left : 0;
+  const cooldown = battle ? 0 : Math.max(0, primary?.left ?? 0);
+  const ready = !battle && !busy && castOpen && !noSkill && !cooldown && !!primary?.usable;
+  const choosing = held?.kind === 'skill';
+  const skillHint = primary ? [primary.name, primary.description, !ready && primary.why].filter(Boolean).join(' · ') : '当前没有主动技能';
   const move = mainAction.sub === 'GO GO GO' && !battle && mainAction.label !== '战斗掷骰';
   const hud = (name: string) => assetUrl('art/hud/' + name + '.webp');
   const count = battle ? '战斗 ' + cards.length + points
@@ -154,14 +156,25 @@ export const CardDock: React.FC<CardDockProps> = ({
   return (
     <div className="arena-dock">
       <div className="arena-options">
-        <button type="button" className="arena-skill-toggle" aria-expanded={expanded}
-          data-ready={ready} title={primary?.name || '查看手牌'} onClick={() => setExpanded(!expanded)}>
+        <button type="button" className="arena-skill-toggle"
+          disabled={!battle && !ready} aria-pressed={battle ? undefined : choosing}
+          aria-expanded={battle ? expanded : undefined} data-ready={ready}
+          title={battle ? '查看手牌' : skillHint}
+          onClick={() => {
+            if (battle) { setExpanded(!expanded); return; }
+            setExpanded(false);
+            if (choosing) onCancelHeld();
+            else if (primary && ready) onPickSkill(primary.sid);
+          }}>
           <img className="arena-skill-tip" src={hud('skill-tip')} alt=""/>
           <img className="arena-skill-hover" src={hud('skill-hover')} alt=""/>
-          <span>{battle ? '查看手牌' : '发动技能'}</span>
+          <span>{battle ? '查看手牌' : choosing ? '取消技能' : '发动技能'}</span>
           {!!cooldown && <b aria-label={`冷却 ${cooldown} 回合`}>{cooldown}</b>}
         </button>
-        <strong>{count}</strong>
+        <button type="button" className="arena-count" aria-expanded={expanded}
+          title={battle ? '查看战斗手牌' : '查看技能和手牌'} onClick={() => setExpanded(!expanded)}>
+          <strong>{count}</strong>
+        </button>
       </div>
       {expanded && (
         <div className="arena-inventory xs-card" style={{backgroundImage:`url(${assetUrl('art/player/paper.webp')})`}}>
@@ -173,14 +186,15 @@ export const CardDock: React.FC<CardDockProps> = ({
             单目标一键直出 · {quickCast ? '开' : '关'}
           </button>}
           {!battle && noSkill && <p>本回合无法使用技能</p>}
-          {!battle && !active.length && <p>当前没有主动技能</p>}
+          {!battle && !primary && <p>当前没有主动技能</p>}
           {skills.map(s => (
-            <button className="arena-inventory-row arena-skill-row" key={s.sid} disabled={preview || !s.usable || busy} type="button"
+            <button className="arena-inventory-row arena-skill-row" key={s.sid} disabled={preview || battle || !s.active || !ready || busy} type="button"
               onClick={() => { onPickSkill(s.sid); setExpanded(false); }}>
-              <strong><em>{active.includes(s) ? '主动' : '被动'}</em>{s.name}
-                <span>{!active.includes(s) ? '' : s.usable ? '可发动' : s.left ? '冷却 '+s.left : preview ? '冷却 '+s.max+' 回合' : '不可用'}</span>
+              <strong><em>{s.active ? '主动' : '被动'}</em>{s.name}
+                <span>{!s.active ? '' : s.usable ? '可发动' : s.left ? '冷却 '+s.left : preview ? '冷却 '+s.max+' 回合' : '不可用'}</span>
               </strong>
               <small>{s.description || s.why}</small>
+              {!preview && s.active && !s.usable && s.description && <small>{s.why}</small>}
             </button>
           ))}
           {!battle && <h4>手牌 ×{cards.length}</h4>}
@@ -291,7 +305,7 @@ export const CardDock: React.FC<CardDockProps> = ({
       <div className="arena-fan">
         {cards.map((card, i) => {
           const offset = (i - (cards.length - 1) / 2) * spread;
-          const armed = held?.kind === 'card' && held.ref === card.uid;
+          const armed = !!card.selectedForSkill || (held?.kind === 'card' && held.ref === card.uid);
           const tag = cardTypeLabel(card.cardType) || '手牌';
           return (
             <button type="button" key={card.uid} disabled={busy}

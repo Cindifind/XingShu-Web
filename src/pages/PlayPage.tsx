@@ -495,12 +495,16 @@ export const PlayPage: React.FC = () => {
   const pickedUnits = pick.targets;
   const pickedNodes = pick.targetNodes;
 
-  const clearTargets = useCallback(() => setPick({ targets: [], targetNodes: [] }), []);
+  const [skillCards, setSkillCards] = useState<number[]>([]);
+  const clearTargets = useCallback(() => {
+    setSkillCards([]);
+    setPick({ targets: [], targetNodes: [] });
+  }, []);
   const clearSelection = useCallback(() => {
     setHeldCardUid(0);
     setHeldSkillId(0);
-    setPick({ targets: [], targetNodes: [] });
-  }, []);
+    clearTargets();
+  }, [clearTargets]);
 
   /** 点一格：地块 + 格上单位一起选；再点同一格整体取消（对齐旧 Vue store 的语义） */
   const toggleNodeTargets = useCallback((node: number, unitIds: number[] = [], withNode = true) => {
@@ -529,6 +533,12 @@ export const PlayPage: React.FC = () => {
 
   const heldCard = handCards.find((c) => Number(c.uniqueId) === heldCardUid) || null;
 
+  const [sentSkillSn, setSentSkillSn] = useState<number>();
+  useEffect(() => {
+    setSentSkillSn(undefined);
+    clearSelection();
+  }, [castWin?.sn, liveGame?.roomId, clearSelection]);
+
   // 技能球：PVE / PVP 两套 id（拿错会被服务端回 11065）
   const dockSkills: DockSkill[] = (() => {
     if (isPreviewMode) {
@@ -549,12 +559,18 @@ export const PlayPage: React.FC = () => {
         const left = skillLeftCd(mePlayer, sid);
         const ab = abilityOfSkill(abilities, sid);
         const abWhy = abilityUseError(ab, pve);
-        let why = '对已选目标释放（单位 targetIds + 地块 targetNodeIds）';
-        if (!max) why = '被动技能，不能主动释放';
-        else if (!castOpen) why = '现在不是技能窗口：等服务端下发 UseEffectCardC2S';
-        else if (noSkill) why = `服务端 notUseSkill=true：本回合禁放技能${left > 0 ? `（本地记录还剩 ${left} 回合）` : ''}`;
+        let why = '';
+        if (sid !== activeId) why = '被动技能，自动生效';
+        else if (left > 0) why = `冷却还剩 ${left} 回合`;
+        else if (!castOpen || !castWin?.sn || battleView || !liveGame || !inMatch) why = '等待自己的出牌阶段';
+        else if (sentSkillSn === castWin.sn) why = '技能已提交';
+        else if (noSkill) why = '本回合无法发动技能';
         else if (abWhy) why = abWhy;
-        else if (left > 0) why = `服务端说可以放（本地 CD 记录 ${left} 可能滞后）`;
+        else if (sid === 11102) why = '暗影融合需要选择召唤物，当前快照未提供召唤物编号';
+        else if (ab?.cardSelect && handCards.length < ab.cardSelect.min) why = '发动技能所需的手牌不足';
+        else if (ab?.presence && !presenceOk(ab.presence, liveGame, pve, myId)) why = '范围内缺少可用目标';
+        else if (ab?.units && ab.units.min > unitCandidates(ab, liveGame, pve, myId).length) why = '可选角色不足';
+        else if (ab?.nodes && ab.nodes.min > nodeCandidates(ab, liveGame, myId).length) why = '可选地块不足';
         return {
           sid,
           name: skillNameOf(sid) || `技能 #${sid}`,
@@ -562,12 +578,23 @@ export const PlayPage: React.FC = () => {
           max,
           left,
           active: activeId === sid,
-          usable: castOpen && !noSkill && max > 0 && !abWhy,
+          usable: !why,
           why,
         };
       });
   })();
   const heldSkillRow = dockSkills.find((s) => s.sid === heldSkillId) || null;
+
+  useEffect(() => {
+    if (heldSkillId && !heldSkillRow?.usable) clearSelection();
+  }, [heldSkillId, heldSkillRow?.usable, clearSelection]);
+
+  const attackOrDefense = (cardId?: number) => [1, 2].includes(cardTypeOf(cardId));
+  const skillCardRule = heldSkillRow?.sid === 11903 && handCards.some(c => attackOrDefense(c.cardId))
+    ? { min: 0, max: 1 }
+    : abilityOfSkill(abilities, heldSkillId)?.cardSelect;
+  const skillCardError = skillCardRule && skillCards.length < skillCardRule.min
+    ? `还需选择 ${skillCardRule.min - skillCards.length} 张手牌` : '';
 
   // 选中的卡 / 技能对应的释放条件（战斗里不按卡表条件拦）
   const activeAb: AbilityCondition | null = heldCard && !battleView
@@ -670,7 +697,7 @@ export const PlayPage: React.FC = () => {
       // 单目标一键直出：点中唯一合法单位或地块时直接发出，省去折返再点「打出」
       const isSingleUnit = wantsUnit && !wantsNode && ab.units!.min === 1 && ab.units!.max === 1 && allowed.length === 1;
       const isSingleNode = wantsNode && !wantsUnit && ab.nodes!.min === 1 && ab.nodes!.max === 1 && nodeOk;
-      if (quickCast && isSingleUnit) {
+      if (quickCast && !skillCardRule && isSingleUnit) {
         releaseSelected({ targets: [allowed[0].id], targetNodes: [] });
         return;
       }
@@ -743,25 +770,39 @@ export const PlayPage: React.FC = () => {
       clearSelection();
       return;
     }
-    if (heldSkillRow) {
-      const ab = abilityOfSkill(abilities, heldSkillRow.sid);
-      const chk = abilityCheck(ab, liveGame, pve, myId, usePick);
-      if (!chk.ok) { toast(chk.reason); return; }
-      const t = resolveTargets(ab, liveGame, pve, myId, usePick);
-      act({
-        action: 'useEffectCard',
-        skillId: heldSkillRow.sid,
-        useSkill: true,
-        targetIds: t.targetIds,
-        targetNodeIds: t.targetNodeIds,
-        targetBuildingGuids: t.targetBuildingGuids,
-      });
-      clearSelection();
-    }
+    if (heldSkillRow) castSkill(heldSkillRow, usePick);
+  }
+
+  function castSkill(skill: DockSkill, selection: AbilitySelection) {
+    if (!liveGame || !skill.usable || busy || !castWin?.sn) return;
+    const ab = abilityOfSkill(abilities, skill.sid);
+    const check = abilityCheck(ab, liveGame, pve, myId, selection);
+    if (!check.ok) { toast(check.reason); return; }
+    if (heldSkillRow && skillCardError) { toast(skillCardError); return; }
+    const targets = resolveTargets(ab, liveGame, pve, myId, selection);
+    const sn = castWin.sn;
+    setSentSkillSn(sn);
+    clearSelection();
+    void liveAct({
+      action: 'useEffectCard', useSkill: true, skillId: skill.sid, expectedSn: sn,
+      targetIds: targets.targetIds, targetNodeIds: targets.targetNodeIds,
+      targetBuildingGuids: targets.targetBuildingGuids,
+      cardUniqueIds: skillCardRule && heldSkillRow ? skillCards : [],
+    }).then(error => {
+      if (!error) return;
+      setSentSkillSn(current => current === sn ? undefined : current);
+      toast(error);
+    });
   }
 
   /** 点手牌：没选 → 举起；已选同一张 → 直接打出；已选别的 → 换这张 */
   function pickCard(uid: number) {
+    if (heldSkillRow && skillCardRule) {
+      setSkillCards(prev => prev.includes(uid) ? prev.filter(id => id !== uid)
+        : skillCardRule.max === 1 ? [uid]
+        : skillCardRule.max != null && prev.length >= skillCardRule.max ? prev : [...prev, uid]);
+      return;
+    }
     const c = handCards.find((x) => Number(x.uniqueId) === uid);
     if (!c) return;
     if (battleView) {
@@ -792,13 +833,18 @@ export const PlayPage: React.FC = () => {
     clearTargets();
   }
 
-  /** 点技能球：没选 → 举起；已选同一个 → 直接释放 */
   function pickSkill(sid: number) {
-    const s = dockSkills.find((x) => x.sid === sid);
-    if (!s) return;
-    if (!s.max) { toast(`${s.name} 是被动技能，不能主动释放`); return; }
-    if (!castOpen || noSkill || !s.usable) { toast(s.why); return; }
-    if (heldSkillId === sid) { releaseSelected(); return; }
+    const skill = dockSkills.find(s => s.sid === sid && s.active);
+    if (!skill || busy) return;
+    if (!skill.usable) { toast(skill.why); return; }
+    const ab = abilityOfSkill(abilities, sid);
+    // 仅已知无需选择的技能直接发动。未知或特殊技能保留确认步骤。
+    const needsPicker = sid === 11903 && handCards.some(c => attackOrDefense(c.cardId));
+    if (!needsPicker && ab?.use === 'normal' && !ab.extra && !ab.cardSelect &&
+        (!ab.units || ab.units.max === 0) && (!ab.nodes || ab.nodes.max === 0)) {
+      castSkill(skill, { targets: [], targetNodes: [] });
+      return;
+    }
     setHeldCardUid(0);
     setHeldSkillId(sid);
     clearTargets();
@@ -842,14 +888,15 @@ export const PlayPage: React.FC = () => {
           description: cleanDesc(c.description) || cleanDesc(cardTable?.[String(c.cardId || '')]?.description),
           cardType: cardTypeOf(c.cardId),
           temp: Boolean(c.temp),
-          playable: castOpen && !reason,
+          selectedForSkill: !!skillCardRule && skillCards.includes(uid),
+          playable: skillCardRule ? heldSkillId !== 11903 || attackOrDefense(c.cardId) : castOpen && !reason,
           reason,
           needsTarget: Boolean(ab && ((ab.units && ab.units.max !== 0) || ab.nodes)),
         };
       });
 
   const isSingleTargetAb = Boolean(
-    activeAb &&
+    activeAb && !skillCardRule &&
       activeAb.use === 'normal' &&
       ((activeAb.units && activeAb.units.min === 1 && activeAb.units.max === 1 && !activeAb.nodes) ||
         (activeAb.nodes && activeAb.nodes.min === 1 && activeAb.nodes.max === 1 && (!activeAb.units || activeAb.units.max === 0))),
@@ -974,9 +1021,10 @@ export const PlayPage: React.FC = () => {
         kind: 'skill',
         ref: heldSkillRow.sid,
         label: heldSkillRow.name,
-        summary: ab ? abilitySummary(ab, pve) : '没有条件表：直接按「释放」',
-        canRelease: chk.ok && !noSkill,
-        reason: noSkill ? '本回合禁放技能' : chk.reason,
+        summary: skillCardRule ? `${heldSkillId === 11903 ? '可选攻击或防御牌' : '选择手牌'} · ${skillCards.length}/${skillCardRule.max ?? handCards.length}`
+          : ab ? abilitySummary(ab, pve) : '确认发动技能',
+        canRelease: chk.ok && heldSkillRow.usable && !skillCardError,
+        reason: heldSkillRow.why || skillCardError || chk.reason,
         targetNames: pickedUnits.map(unitNameOf),
         targetNodes: pickedNodes,
         singleTarget: isSingleTargetAb,

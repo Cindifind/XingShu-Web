@@ -621,6 +621,11 @@ export function abilityOfCard(
   return abilities.cards?.[String(id)] || null;
 }
 
+const skillTargetRelations: Partial<Record<number, UnitRelation>> = {
+  11402: 'monster', 11403: 'monster', 12502: 'monster',
+  12302: 'player', 30302: 'player', 30402: 'ally',
+};
+
 /** 技能的释放条件；表未加载 / 没配条件时返回 null */
 export function abilityOfSkill(
   abilities: AbilitiesResponse | null | undefined,
@@ -628,7 +633,14 @@ export function abilityOfSkill(
 ): AbilityCondition | null {
   const id = Number(skillId) || 0;
   if (!abilities || id <= 0) return null;
-  return abilities.skills?.[String(id)] || null;
+  const skill = abilities.skills?.[String(id)];
+  if (!skill) return null;
+  // 客户端部分 PVE 技能重写了 SkillReleaseAction，条件表仍标为无目标。
+  const relation = skillTargetRelations[id];
+  if (relation && !skill.units?.max) {
+    return { ...skill, use: 'normal', units: { min: 1, max: 1, relation } };
+  }
+  return skill;
 }
 
 /**

@@ -83,11 +83,14 @@
 .arena-skill-toggle span { -webkit-text-stroke:.2em #080408; paint-order:stroke fill; white-space:nowrap; }
 .arena-skill-toggle img { position:absolute; width:124%; height:167%; pointer-events:none; display:none; }
 .arena-skill-toggle[data-ready=true] .arena-skill-tip { display:block; }
-.arena-skill-toggle:is(:hover,[aria-expanded=true]) .arena-skill-hover { display:block; }
-.arena .arena-skill-toggle:is(:active,[aria-expanded=true]) { background-color:#66ff00; }
+.arena-skill-toggle:enabled:is(:hover,[aria-pressed=true]) .arena-skill-hover { display:block; }
+.arena .arena-skill-toggle:enabled:is(:active,[aria-pressed=true]) { background-color:#66ff00; }
 .arena-skill-toggle[data-ready=false]:not([aria-expanded=true]) span { opacity:.45; }
 .arena .arena-skill-toggle[data-ready=false]:not([aria-expanded=true]) { background:#333; }
 .arena-skill-toggle b { position:absolute; inset:-.085em -.1em; border-radius:1em; font:bold 1.72em/1 Arial; background:#333d; -webkit-text-stroke:.12em black; paint-order:stroke fill; }
+.arena .arena-skill-toggle:disabled { cursor:default; opacity:1; }
+.arena .arena-count { background:none; border:0; padding:0; color:white; font:inherit; cursor:pointer; }
+.arena .arena-count:is(:hover,:focus-visible,[aria-expanded=true]) { color:#ffe865; }
 .arena-options strong { font-size:1.55em; white-space:nowrap; }
 .arena .arena-inventory { background-color:#fff9ea; background-size:78px; border:3px solid #241823; color:#211520; border-radius:16px; }
 .arena-inventory .arena-skill-row { background:#fff9; border:2px solid #2d212a; border-radius:12px; padding:0; overflow:hidden; opacity:1; }
