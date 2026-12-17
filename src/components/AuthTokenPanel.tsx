@@ -89,6 +89,7 @@ export const AuthTokenPanel: React.FC<AuthTokenPanelProps> = ({
     const changed = value !== current;
     setAuthToken(value);
     if (changed) {
+      // 换 token 等于换账号归属：旧会话、旧 WS、地址栏里的旧 key 都该丢掉
       stripCredentialQuery();
       window.location.reload();
       return;
@@ -137,19 +138,16 @@ export const AuthTokenPanel: React.FC<AuthTokenPanelProps> = ({
       setMsg('请输入游戏账号手机号');
       return;
     }
-    if (token !== current) {
-      setAuthToken(token);
-      stripAuthTokenFromUrl();
-    }
     setBusy(true);
     setMsg('');
     try {
       const res = await api.login('', {
         phone: phone.trim(),
         password: password || undefined,
-      });
+      }, token);
       if (res.ok) {
-        if (res.authToken) setAuthToken(String(res.authToken));
+        setAuthToken(String(res.authToken || token));
+        stripAuthTokenFromUrl();
         const actualKey = String(res.key || phone.trim());
         setPassword('');
         setMsg(`已登录 ${actualKey}`);
@@ -157,7 +155,18 @@ export const AuthTokenPanel: React.FC<AuthTokenPanelProps> = ({
         onSessionsChanged?.();
         onClose?.();
       } else {
-        setMsg(String(res.error || res.message || '登录失败'));
+        const reason = String(res.error || res.message || '登录失败');
+        if (res.code === 403) {
+          setPassword('');
+          if (token === current) {
+            clearAuthToken();
+            stripCredentialQuery();
+            window.alert(reason);
+            window.location.reload();
+            return;
+          }
+        }
+        setMsg(reason);
       }
     } catch (err) {
       setMsg(String(err));
@@ -179,6 +188,7 @@ export const AuthTokenPanel: React.FC<AuthTokenPanelProps> = ({
       stripCredentialQuery();
       onSessionChange('');
       setBusy(false);
+      // 页面上还留着上个账号的数据，重载一次最干净（页面本身依然可见）
       window.location.reload();
     }
   };
