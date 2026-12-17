@@ -20,6 +20,22 @@ export interface SessionSummary {
   error?: string;
 }
 
+export interface StateResponse {
+  ok?: boolean;
+  key?: string;
+  phase?: string;
+  connected?: boolean;
+  nick?: string;
+  accountId?: number;
+  platform?: string;
+  authMode?: string;
+  canExternalLogin?: boolean;
+  authUid?: number;
+  authNick?: string;
+  authPlatform?: string;
+  error?: string;
+}
+
 export interface SessionsResponse {
   ok: boolean;
   count: number;
@@ -406,6 +422,11 @@ export const api = {
       method: 'POST',
       body: JSON.stringify(payload),
     }),
+  loginAuth: (key: string = '') =>
+    reqJson<Record<string, unknown>>(`${sessionPrefix(key)}/login/auth`, {
+      method: 'POST',
+    }),
+  getState: (key: string = '') => reqJson<StateResponse>(`${sessionPrefix(key)}/state`),
   logout: (key: string) =>
     reqJson<Record<string, unknown>>(`${sessionPrefix(key)}/logout`, { method: 'POST' }),
   reconnect: (key: string) =>
