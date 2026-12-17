@@ -397,11 +397,13 @@ export interface ChipsResponse {
   modes?: Array<Record<string, unknown>>;
 }
 
-async function reqJson<T>(url: string, init?: RequestInit): Promise<T> {
+async function reqJson<T>(url: string, init?: RequestInit, loginToken?: string): Promise<T> {
   const res = await fetch(apiUrl(url), {
     ...init,
     // headers 必须放在 ...init 之后：否则调用方传的空 init.headers 会把 X-Auth-Token 盖掉
-    headers: withAuthHeaders({ 'Content-Type': 'application/json', ...((init?.headers as Record<string, string>) || {}) }),
+    headers: loginToken
+      ? { 'Content-Type': 'application/json', 'X-Auth-Token': loginToken }
+      : withAuthHeaders({ 'Content-Type': 'application/json', ...((init?.headers as Record<string, string>) || {}) }),
   });
   const text = await res.text();
   let data: unknown = {};
@@ -432,11 +434,11 @@ export const api = {
     reqJson<Record<string, unknown>>(`/api/sessions/${encodeURIComponent(key)}`, {
       method: 'DELETE',
     }),
-  login: (key: string, payload: { phone: string; password?: string; deviceId?: string }) =>
+  login: (key: string, payload: { phone: string; password?: string; deviceId?: string }, token: string) =>
     reqJson<Record<string, unknown>>(`${sessionPrefix(key)}/login`, {
       method: 'POST',
       body: JSON.stringify(payload),
-    }),
+    }, token),
   logout: (key: string) =>
     reqJson<Record<string, unknown>>(`${sessionPrefix(key)}/logout`, { method: 'POST' }),
   reconnect: (key: string) =>

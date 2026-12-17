@@ -77,20 +77,16 @@ export const AuthTokenPanel: React.FC<AuthTokenPanelProps> = ({
       setMsg('请输入游戏账号手机号');
       return;
     }
-    // 以用户这次填的为准：先落盘，紧接着的请求头才会带上它
-    if (token !== current) {
-      setAuthToken(token);
-      stripAuthTokenFromUrl();
-    }
     setBusy(true);
     setMsg('');
     try {
       const res = await api.login('', {
         phone: phone.trim(),
         password: password || undefined,
-      });
+      }, token);
       if (res.ok) {
-        if (res.authToken) setAuthToken(String(res.authToken));
+        setAuthToken(String(res.authToken || token));
+        stripAuthTokenFromUrl();
         const actualKey = String(res.key || phone.trim());
         setPassword('');
         setMsg(`已登录 ${actualKey}`);
@@ -98,7 +94,18 @@ export const AuthTokenPanel: React.FC<AuthTokenPanelProps> = ({
         onSessionsChanged?.();
         onClose?.();
       } else {
-        setMsg(String(res.error || res.message || '登录失败'));
+        const reason = String(res.error || res.message || '登录失败');
+        if (res.code === 403) {
+          setPassword('');
+          if (token === current) {
+            clearAuthToken();
+            stripCredentialQuery();
+            window.alert(reason);
+            window.location.reload();
+            return;
+          }
+        }
+        setMsg(reason);
       }
     } catch (err) {
       setMsg(String(err));
