@@ -9,7 +9,12 @@
  *  · ?apiBase=http://127.0.0.1:32112 —— 直接指定网关；
  *  · ?apiBase=same —— 回到当前页面所在主机（同源部署时用）。
  */
-const DEFAULT_API_BASE = 'https://astral.muqingxi.com:33221'
+const ENV_API_BASE = typeof import.meta.env?.VITE_API_BASE === 'string'
+  ? import.meta.env.VITE_API_BASE.trim()
+  : undefined
+const DEFAULT_API_BASE = ENV_API_BASE !== undefined
+  ? (ENV_API_BASE === 'same' ? '' : trimSlash(ENV_API_BASE))
+  : 'https://astral.muqingxi.com:33221'
 
 function trimSlash(base: string): string {
   return base.replace(/\/+$/, '')

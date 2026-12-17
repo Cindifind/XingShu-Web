@@ -6,30 +6,44 @@
  *  · 站点根目录（EdgeOne 等静态宿主）——对局页直接用真实的 play.html，避免 /play 被 404。
  */
 function appRoot(): string {
+  const base = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+  if (base && base !== '/') return base;
   const p = window.location.pathname;
   if (p === '/app' || p.startsWith('/app/')) return '/app';
   return '';
 }
 
-function withKey(path: string, key: string): string {
-  const k = key.trim();
-  return k ? `${path}?key=${encodeURIComponent(k)}` : path;
+function currentApiBaseParam(): string | null {
+  try {
+    return new URLSearchParams(window.location.search).get('apiBase');
+  } catch {
+    return null;
+  }
 }
 
-/** 网关开房页：/app/ 部署时是 /app/，根路径部署时是 / */
+function withParams(path: string, params: URLSearchParams): string {
+  const apiBase = currentApiBaseParam();
+  if (apiBase != null && !params.has('apiBase')) params.set('apiBase', apiBase);
+  const q = params.toString();
+  return q ? `${path}?${q}` : path;
+}
+
+/** 网关开房页：/app/ 部署时是 /app/，子路径部署时是 <base>/，根路径部署时是 / */
 export function gateHref(key = ''): string {
-  return withKey(`${appRoot()}/`, key);
+  const params = new URLSearchParams();
+  const k = key.trim();
+  if (k) params.set('key', k);
+  return withParams(`${appRoot()}/`, params);
 }
 
-/** 对局页：/app/ 部署时是 /app/play，根目录部署时是真实的 /play.html */
+/** 对局页：/app/ 部署时是 /app/play，其余静态部署是 <base>/play.html */
 export function playHref(key = '', opts?: { preview?: boolean; scene?: string }): string {
   const params = new URLSearchParams();
   if (opts?.preview) params.set('mode', 'preview');
   if (opts?.scene) params.set('scene', opts.scene);
   const k = key.trim();
   if (k) params.set('key', k);
-  const q = params.toString();
   const root = appRoot();
-  const path = root ? `${root}/play` : '/play.html';
-  return `${path}${q ? `?${q}` : ''}`;
+  const path = root === '/app' ? '/app/play' : `${root}/play.html`;
+  return withParams(path, params);
 }
