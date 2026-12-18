@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { LogOut, Save, Sparkles } from 'lucide-react';
 import { api, type StateResponse } from '../shared/api';
+import { apiBase } from '../shared/config';
 import {
   authToken,
   clearAuthToken,
@@ -103,7 +104,8 @@ export const AuthTokenPanel: React.FC<AuthTokenPanelProps> = ({
       setMsg('请先在星枢 QQ 机器人发送「趴网页」获取并粘贴 AuthToken');
       return;
     }
-    if (token !== current) {
+    const switchedToken = token !== current;
+    if (switchedToken) {
       setAuthToken(token);
       stripAuthTokenFromUrl();
     }
@@ -116,6 +118,11 @@ export const AuthTokenPanel: React.FC<AuthTokenPanelProps> = ({
         setMsg(`已通过星枢授权上线 ${actualKey}`);
         onSessionChange(actualKey);
         onSessionsChanged?.();
+        if (switchedToken) {
+          stripCredentialQuery();
+          window.location.reload();
+          return;
+        }
         onClose?.();
       } else {
         setMsg(String(res.error || res.message || res.msg || '星枢免密上线失败'));
@@ -221,6 +228,7 @@ export const AuthTokenPanel: React.FC<AuthTokenPanelProps> = ({
           {current
             ? `已绑定 ${maskToken(current)}${authSummary ? `（${authSummary}）` : '（存在本机 localStorage，刷新不丢）'}`
             : '未绑定：先在 QQ 发送「趴登录」授权，再发「趴网页」私聊领取专属入口或令牌'}
+          {apiBase() ? ` · 网关 ${apiBase().replace(/^https?:\/\//, '')}` : ''}
         </div>
       </div>
 
