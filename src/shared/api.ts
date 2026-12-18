@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { authToken, withAuthHeaders, withAuthQuery } from './auth';
-import { apiUrl } from './config';
+import { authToken, withAuthQuery } from './auth';
+import { sessionBase, resetRoutes } from './config';
 
 export interface SessionSummary {
   key: string;
@@ -414,12 +414,14 @@ export interface ChipsResponse {
 }
 
 async function reqJson<T>(url: string, init?: RequestInit, loginToken?: string): Promise<T> {
-  const res = await fetch(apiUrl(url), {
+  const token = loginToken || authToken();
+  const base = await sessionBase(token);
+  const res = await fetch(base + url, {
     ...init,
     // headers 必须放在 ...init 之后：否则调用方传的空 init.headers 会把 X-Auth-Token 盖掉
-    headers: loginToken
-      ? { 'Content-Type': 'application/json', 'X-Auth-Token': loginToken }
-      : withAuthHeaders({ 'Content-Type': 'application/json', ...((init?.headers as Record<string, string>) || {}) }),
+    headers: token
+      ? { 'Content-Type': 'application/json', 'X-Auth-Token': token }
+      : { 'Content-Type': 'application/json', ...init?.headers },
   });
   const text = await res.text();
   let data: unknown = {};
@@ -431,6 +433,7 @@ async function reqJson<T>(url: string, init?: RequestInit, loginToken?: string):
   if (!res.ok && typeof data === 'object' && data && !('ok' in data)) {
     return { ...(data as object), ok: false, error: `HTTP ${res.status}` } as T;
   }
+  if (res.ok && (url.endsWith('/logout') || init?.method === 'DELETE')) resetRoutes();
   return data as T;
 }
 
@@ -635,12 +638,27 @@ export function useGameLive(sessionKey: string): GameLive {
       setSseState('closed');
     }
 
-    function connect() {
+    let disposed = false;
+    let resolving = false;
+    async function connect() {
+      if (resolving) return;
+      resolving = true;
+      const token = authToken();
+      let base: string;
+      try {
+        base = await sessionBase(token);
+      } catch {
+        if (!disposed) offline();
+        return;
+      } finally {
+        resolving = false;
+      }
+      if (disposed || !token || token !== authToken()) return;
       if (typeof EventSource === 'undefined') {
         offline();
         return;
       }
-      const stream = new EventSource(withAuthQuery(apiUrl(sessionPrefix(sessionKey) + '/sse?snapshot=1')));
+      const stream = new EventSource(withAuthQuery(base + sessionPrefix(sessionKey) + '/sse?snapshot=1'));
       source = stream;
       lastSignal = Date.now();
       stream.addEventListener('hello', ev => {
@@ -698,6 +716,10 @@ export function useGameLive(sessionKey: string): GameLive {
       if (mode === 'connecting' && silent < 3000) return;
       if ((mode === 'snapshot' || mode === 'legacy') && silent < 30000) return;
       offline();
+      if (!source && !resolving && silent >= 5000) {
+        lastSignal = now;
+        void connect();
+      }
       if (source && (silent >= 30000 || (source.readyState === EventSource.CLOSED && silent >= 5000))) {
         source.close();
         connect();
@@ -706,6 +728,7 @@ export function useGameLive(sessionKey: string): GameLive {
     }, 500);
 
     return () => {
+      disposed = true;
       window.clearInterval(watchdog);
       source?.close();
       source = undefined;

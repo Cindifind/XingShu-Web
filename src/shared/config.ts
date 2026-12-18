@@ -1,52 +1,57 @@
-/**
- * 网关接口地址。
- *
- * <p>网页不再假设「页面和网关同源」：接口一律拼到公网网关
- * https://astral.muqingxi.com:33221 上。页面本身也由这个网关发出时
- * （/app/、/console），浏览器仍按同源处理，不会多一次 CORS 预检。
- *
- * <p>本地调试要改连本地网关时，打开页面加参数：
- *  · ?apiBase=http://127.0.0.1:32112 —— 直接指定网关；
- *  · ?apiBase=same —— 回到当前页面所在主机（同源部署时用）。
- */
-const ENV_API_BASE = typeof import.meta.env?.VITE_API_BASE === 'string'
-  ? import.meta.env.VITE_API_BASE.trim()
-  : undefined
-const DEFAULT_API_BASE = ENV_API_BASE !== undefined
-  ? (ENV_API_BASE === 'same' ? '' : trimSlash(ENV_API_BASE))
-  : 'https://astral.muqingxi.com:33221'
+import { authToken } from './auth'
 
-function trimSlash(base: string): string {
-  return base.replace(/\/+$/, '')
+const endpoint = 'https://muqingxi.com:2345/proxy/xingshuSession'
+const override = new URL(window.location.href).searchParams.get('apiBase')
+  ?? import.meta.env?.VITE_API_BASE?.trim()
+const fixed = override === 'same' ? '' : override?.replace(/\/+$/, '')
+const routes = new Map<string, Promise<string>>()
+let active: { token: string; base: string } | undefined
+
+async function discover(token: string): Promise<string> {
+  const res = await fetch(endpoint, {
+    headers: { 'x-auth-token': token },
+    cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(8000),
+  })
+  if (!res.ok) throw new Error('查询会话服务器失败 HTTP ' + res.status)
+  const data = await res.json()
+  const raw = typeof data?.url === 'string' ? data.url.trim() : ''
+  if (!raw || /[?#@\\\s]/.test(raw)) throw new Error('会话服务器地址无效')
+  const url = new URL(raw.includes('://') ? raw : 'https://' + raw)
+  if (url.protocol !== 'https:' && !(url.protocol === 'http:' && location.protocol === 'http:')) {
+    throw new Error('会话服务器协议无效')
+  }
+  return url.href.replace(/\/+$/, '')
 }
 
-/** 空字符串表示同源相对路径。 */
-export function apiBase(): string {
+export function resetRoutes() {
+  routes.clear()
+  active = undefined
+}
+
+export async function sessionBase(token: string): Promise<string> {
+  if (fixed !== undefined) return fixed
+  if (!token) return 'https://astral.muqingxi.com:33221'
+  let pending = routes.get(token)
+  if (!pending) {
+    pending = discover(token)
+    routes.set(token, pending)
+  }
   try {
-    const override = new URL(window.location.href).searchParams.get('apiBase')
-    // ?apiBase=same 回到当前页面所在主机；?apiBase=http://127.0.0.1:32112 指定其他网关
-    if (override != null) return override === 'same' ? '' : trimSlash(override)
-  } catch {
-    // 非浏览器环境：用默认地址
+    const base = await pending
+    if (routes.get(token) === pending && token === authToken()) active = { token, base }
+    return base
+  } catch (err) {
+    if (routes.get(token) === pending) routes.delete(token)
+    throw err
   }
-  return DEFAULT_API_BASE
 }
 
-/** HTTP：/api/... → 网关上的绝对地址；已经是绝对地址的原样返回。 */
-export function apiUrl(path: string): string {
-  if (!path.startsWith('/')) return path
-  const base = apiBase()
-  return base ? base + path : path
+export function apiBase(): string {
+  return fixed ?? (active?.token === authToken() ? active?.base ?? '' : '')
 }
 
-/** WebSocket：跨源时换成网关主机的 ws / wss；同源时沿用当前主机。 */
-export function wsUrl(path: string): string {
-  const base = apiBase()
-  if (!base) {
-    const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
-    return `${proto}//${window.location.host}${path}`
-  }
-  return base.replace(/^http/, 'ws') + path
+export function wsUrl(path: string, base: string): string {
+  return (base || window.location.origin).replace(/^http/, 'ws') + path
 }
 
 /**

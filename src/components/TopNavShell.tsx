@@ -15,7 +15,7 @@ import {
 import { api, type SessionSummary } from '../shared/api';
 import { AuthTokenPanel } from './AuthTokenPanel';
 import { authToken, maskToken } from '../shared/auth';
-import { apiBase, assetUrl, wsUrl } from '../shared/config';
+import { apiBase, assetUrl, wsUrl, sessionBase } from '../shared/config';
 import { gateHref, playHref } from '../shared/links';
 
 export type NavTab = 'gate' | 'play' | 'preview';
@@ -176,7 +176,7 @@ export const TopNavShell: React.FC<TopNavShellProps> = ({
    * 打开调试弹窗即连 /api/ai/ws：token 挂 query（浏览器 WebSocket 设不了自定义头），
    * 会话 key 可省略，由服务端按 token 归属解析。
    */
-  const connectAiWs = () => {
+  const connectAiWs = async () => {
     if (!aiModalOpenRef.current) return;
     const existing = aiWsRef.current;
     if (existing && (existing.readyState === WebSocket.CONNECTING || existing.readyState === WebSocket.OPEN)) {
@@ -194,7 +194,9 @@ export const TopNavShell: React.FC<TopNavShellProps> = ({
     params.set('authToken', token);
     let sock: WebSocket;
     try {
-      sock = new WebSocket(wsUrl(`/api/ai/ws?${params.toString()}`));
+      const base = await sessionBase(token);
+      if (!aiModalOpenRef.current || token !== authToken() || aiWsRef.current !== existing) return;
+      sock = new WebSocket(wsUrl(`/api/ai/ws?${params.toString()}`, base));
     } catch (err) {
       setAiWsState('closed');
       appendAiFrame('sys', 'error', `无法建立连接：${(err as Error)?.message || err}`);
