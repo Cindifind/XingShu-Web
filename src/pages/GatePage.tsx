@@ -61,6 +61,7 @@ export const GatePage: React.FC = () => {
   const game = live.game;
   const connected = Boolean(snapshot?.connected);
   const busy = live.busy;
+  const story = game?.pending?.find(p => p.name === 'NotifyStoryC2S' && p.isMine && p.sn);
 
   const [optionsData, setOptionsData] = useState<RoomOptionsResponse | null>(null);
   const [mode, setMode] = useState<number>(4);
@@ -72,7 +73,7 @@ export const GatePage: React.FC = () => {
   const [roomLabel, setRoomLabel] = useState<number>(0);
   const [password, setPassword] = useState<string>('');
   const [roomName, setRoomName] = useState<string>('');
-  const [skipStory, setSkipStory] = useState<boolean>(false);
+  const [skipStory, setSkipStory] = useState<boolean>(true);
 
   const [lobbyMode, setLobbyMode] = useState<number>(4);
   const [lobbyRooms, setLobbyRooms] = useState<LobbyRoomItem[]>([]);
@@ -544,6 +545,13 @@ export const GatePage: React.FC = () => {
                   </a>
                 </div>
 
+                {story && (
+                  <button type="button" className="xs-btn xs-btn-primary" disabled={busy}
+                    onClick={() => void live.act({ action: 'pveStory', index: 0, expectedSn: story.sn })
+                      .then(err => setFeedback(err || '已请求跳过剧情，等待其他玩家'))}>
+                    跳过剧情
+                  </button>
+                )}
                 {/* 选英雄 / 选皮肤 / 局内出牌统一去对局页做，这里只同步进度 */}
                 {(game.pending?.length || 0) > 0 && (
                   <div>

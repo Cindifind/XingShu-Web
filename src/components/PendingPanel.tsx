@@ -503,7 +503,12 @@ export const PendingPanel: React.FC<PendingPanelProps> = ({
       case 'NotifyStoryC2S':
         return (
           <div className="xs-act-row">
-            <button type="button" className="xs-btn xs-btn-sm xs-btn-primary" disabled={busy} onClick={() => onAct({ action: 'pveStory', index: Number(d.index || 0) })}>继续剧情</button>
+            <button type="button" className="xs-btn xs-btn-primary" disabled={busy}
+              onClick={() => onAct({ action: 'pveStory', index: 0, expectedSn: a.sn })}>跳过剧情</button>
+            {Number(d.index) > 0 && (
+              <button type="button" className="xs-btn" disabled={busy}
+                onClick={() => onAct({ action: 'pveStory', index: Number(d.index), expectedSn: a.sn })}>继续剧情</button>
+            )}
           </div>
         );
       case 'UseQuickCardC2S':

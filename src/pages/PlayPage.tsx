@@ -1205,7 +1205,8 @@ export const PlayPage: React.FC = () => {
     }
     if (has('TriggerEventC2S')) out.push({ key: 'evt', label: '触发事件', icon: '事', tone: 'info', run: () => act({ action: 'triggerEvent' }) });
     if (has('TriggerDestinyC2S')) out.push({ key: 'dest', label: '触发命运', icon: '命', tone: 'info', run: () => act({ action: 'triggerDestiny' }) });
-    if (has('NotifyStoryC2S')) out.push({ key: 'story', label: '继续剧情', icon: '剧', tone: 'info', run: () => act({ action: 'pveStory', index: 0 }) });
+    const story = myActions.find(a => a.name === 'NotifyStoryC2S');
+    if (story) out.push({ key: 'story', label: '跳过剧情', icon: '剧', tone: 'info', run: () => act({ action: 'pveStory', index: 0, expectedSn: story.sn }) });
     return out;
   })();
 
