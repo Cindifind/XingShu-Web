@@ -17,6 +17,7 @@ import {
   type TargetCandidateChip,
 } from '../components/CardDock';
 import type { MainAction, QuickAction } from '../components/TurnActions';
+import { RelicContestPanel } from '../components/RelicContestPanel';
 import { PendingPanel } from '../components/PendingPanel';
 import { RoomPhasePanel } from '../components/RoomPhasePanel';
 import {
@@ -1274,6 +1275,7 @@ export const PlayPage: React.FC = () => {
     'BattleThrowDiceC2S',
     'AskBattleC2S',
     'BattleChoiceC2S',
+    'RelicContendC2S', 'RelicContendPkEndC2S',
   ]);
   const modalActions = myActions.filter((a) => !DOCK_HANDLED_PROTOS.has(String(a.name || '')));
   const aimingBoard = Boolean(!isPreviewMode && (movePending || (activeAb && activeAb.use === 'normal' && nodeActionMap.size > 0)));
@@ -1537,6 +1539,8 @@ export const PlayPage: React.FC = () => {
       connectedNick={live.snapshot?.nick}
       connectedOnline={live.snapshot?.connected}
     >
+      {inMatch && liveGame && <RelicContestPanel key={sessionKey + '-' + liveGame.roomId}
+        game={liveGame} busy={busy} onAct={act} />}
       {arena ? (
         <ReducedMotion.Provider value={motion.reduced}>
         <MatchArena motion={motion}

@@ -252,7 +252,19 @@ export interface GameBattleSnapshot {
   [k: string]: unknown;
 }
 
+export interface RelicContest {
+  stage: number;
+  sn?: number;
+  relicIds?: number[];
+  choices?: Record<string, { id?: number; locked?: boolean; point?: number }>;
+  rolls?: { relicId: number; round?: number; winner?: number; dicePoint: Record<string, number> }[];
+  assign?: Record<string, number>;
+}
+
 export interface GameSnapshot {
+  relicContend?: RelicContest;
+  clueNum?: number;
+  clues?: Record<string, { state?: number }>;
   roomId: number;
   state: number;
   round: number;
