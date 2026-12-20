@@ -1,3 +1,4 @@
+import { useGameAudio } from '../components/GameAudio';
 import profiles from '../shared/playerProfiles.json';
 import { PlayerInfo } from '../components/PlayerInfo';
 import { FightStage, useFightPresentation } from '../components/FightStage';
@@ -1285,6 +1286,7 @@ export const PlayPage: React.FC = () => {
   const selectedNodeSet = useMemo(() => new Set(selectedShadow ? [selectedShadow.node] : pickedNodes), [pickedNodes, selectedShadow]);
   const selectedUnitSet = useMemo(() => new Set(pickedUnits), [pickedUnits]);
 
+  useGameAudio(isPreviewMode ? null : liveGame, board?.sceneKey, isPreviewMode);
   const arena = inMatch || isPreviewMode;
   const [trial, setTrial] = useState('');
   const [trialRound, setTrialRound] = useState(0);

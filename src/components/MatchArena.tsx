@@ -1,3 +1,4 @@
+import { AudioSettings } from './GameAudio';
 import photos from '../shared/hudPhotos.json';
 import { BuffStrip } from './Buffs';
 import React, { useEffect, useRef, useState } from 'react';
@@ -350,6 +351,7 @@ export function MatchArena({
               <option value="off">关闭</option>
             </select>
           </label>
+          <AudioSettings />
           <fieldset className="arena-fps">
             <legend>界面帧率上限</legend>
             <div>{frameRates.map(rate => <button type="button" key={rate}

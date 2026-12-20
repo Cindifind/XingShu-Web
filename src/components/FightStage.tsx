@@ -1,3 +1,4 @@
+import { setBattle, playSound } from '../shared/audio';
 import { FightBuffs } from './Buffs';
 import { useContext, useEffect, useRef, useState } from 'react';
 import type { GameBattleRole, GameBattleSnapshot, GamePlayerSnapshot, GameMonsterSnapshot, PendingAction } from '../shared/api';
@@ -206,6 +207,25 @@ export function FightStage({players,monsters,myId,pending,battle,busy,act,demo,c
     return () => clearTimeout(timer);
   }, [ended, duration, reduced]);
   const impact = !!ended && (contact || reduced);
+  useEffect(() => {
+    if (ask) return;
+    // StrictMode 会立即重挂载，避免重复播放开战音效。
+    const timer = window.setTimeout(() => {
+      setBattle(true);
+      playSound(24);
+    }, 0);
+    return () => { window.clearTimeout(timer); setBattle(false); };
+  }, [ask]);
+  const rolled = demo ? step >= 3 : attackPoint > 0;
+  useEffect(() => {
+    if (rolled && !ask) playSound(attackPoint === 6 ? 510 : 509);
+  }, [rolled, ask, attackPoint]);
+  useEffect(() => {
+    if (ended) playSound(501);
+  }, [ended]);
+  useEffect(() => {
+    if (impact) playSound(evade ? 203 : attackPoint === 6 ? 503 : 504);
+  }, [impact, evade, attackPoint]);
   if (ask) return <Challenge foe={foe} pve={pve} pursuit={!!data.isPursuit} counter={!!data.fightBack}
     locked={locked} disabled={busy} choose={choose}/>;
   const pair = battle;

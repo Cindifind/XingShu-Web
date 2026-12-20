@@ -1,3 +1,4 @@
+import { useGameAudio, AudioSettings } from '../components/GameAudio';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
@@ -59,6 +60,7 @@ export const GatePage: React.FC = () => {
   const live = useGameLive(sessionKey);
   const snapshot = live.snapshot;
   const game = live.game;
+  useGameAudio(game);
   const connected = Boolean(snapshot?.connected);
   const busy = live.busy;
   const story = game?.pending?.find(p => p.name === 'NotifyStoryC2S' && p.isMine && p.sn);
@@ -287,6 +289,7 @@ export const GatePage: React.FC = () => {
           </a>
         </div>
       </section>
+      <AudioSettings />
 
       {/* 页面不需要登录也能看：登录入口支持星枢免密一键上线或弹窗登录 */}
       {!connected && (
