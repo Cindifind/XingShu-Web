@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { Check, Crosshair, X } from 'lucide-react';
+import type { GamePlayerSnapshot, GameMonsterSnapshot } from '../shared/api';
+import { TargetPicker } from './TargetPicker';
 import { CardMotion } from './ArenaEffects';
 import { assetUrl } from '../shared/config';
 import type { MainAction, QuickAction } from './TurnActions';
@@ -39,6 +41,7 @@ export interface DockSkill {
 /** 快捷目标选项（单位或地块），与棋盘点击 1:1 同步 */
 export interface TargetCandidateChip {
   kind: 'unit' | 'node';
+  unit?: GamePlayerSnapshot | GameMonsterSnapshot;
   shadowUid?: string;
   id: number;
   label: string;
@@ -59,6 +62,7 @@ export interface HeldCast {
   targetNodes: number[];
   /** 是否为单目标（min=1, max=1），用于「一键直出」 */
   singleTarget?: boolean;
+  maxUnits?: number;
 }
 
 export interface CardDockProps {
@@ -68,7 +72,7 @@ export interface CardDockProps {
   targetCandidates: TargetCandidateChip[];
   quickCast: boolean;
   onToggleQuickCast: () => void;
-  onPickTargetCandidate: (cand: TargetCandidateChip) => void;
+  onPickTargetCandidate: (cand: TargetCandidateChip, previewOnly?: boolean) => void;
   /** 主阶段行动与快捷辅助按钮（整合进宽屏操作坞右端，告别重复卡片与滚动找按钮） */
   mainAction: MainAction;
   preview: boolean;
@@ -211,7 +215,12 @@ export const CardDock: React.FC<CardDockProps> = ({
         </div>
       )}
       {/* 举牌选目标 & 快捷目标栏（只要举牌就紧贴手牌上方弹出，零视线跳动） */}
-      {held && (
+      {held?.kind === 'card' && !battle && targetCandidates.length > 0
+        && targetCandidates.every(c => c.kind === 'unit') ? (
+        <TargetPicker key={held.ref} held={held} candidates={targetCandidates} busy={busy}
+          onPick={candidate => onPickTargetCandidate(candidate, true)}
+          onClear={onClearTargets} onCancel={onCancelHeld} onConfirm={onRelease} />
+      ) : held && (
         <div className="xs-target-banner">
           <div className="xs-target-banner-top">
             <div className="xs-target-title">

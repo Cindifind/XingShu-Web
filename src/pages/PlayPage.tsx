@@ -945,6 +945,7 @@ export const PlayPage: React.FC = () => {
         const isSelf = p.id === myId;
         out.push({
           kind: 'unit',
+          unit: p,
           id: p.id,
           label: `P${slotNum} ${hName}${isSelf ? ' (我)' : ''}`,
           sub: `HP ${p.hp ?? '?'}/${p.maxHp ?? '?'} · #${p.nodeId ?? 0}`,
@@ -956,6 +957,7 @@ export const PlayPage: React.FC = () => {
         if (!legalUnitIds.has(m.id)) continue;
         out.push({
           kind: 'unit',
+          unit: m,
           id: m.id,
           label: `${m.name || '怪物'}`,
           sub: `HP ${m.hp ?? '?'}/${m.maxHp ?? '?'} · #${m.nodeId ?? 0}`,
@@ -983,11 +985,11 @@ export const PlayPage: React.FC = () => {
     return out;
   }, [heldSkillId, shadows, shadowUid, activeAb, liveGame, legalUnitIds, legalNodeIds, pickedUnits, pickedNodes, manifest, myId, board]);
 
-  const handlePickTargetCandidate = (cand: TargetCandidateChip) => {
+  const handlePickTargetCandidate = (cand: TargetCandidateChip, previewOnly = false) => {
     if (busy) return;
     if (cand.shadowUid) { chooseShadow(cand.shadowUid); return; }
     if (cand.kind === 'unit') {
-      if (quickCast && isSingleTargetAb) {
+      if (!previewOnly && quickCast && isSingleTargetAb) {
         releaseSelected({ targets: [cand.id], targetNodes: [] });
         return;
       }
@@ -995,7 +997,7 @@ export const PlayPage: React.FC = () => {
         ...prev,
         targets: prev.targets.includes(cand.id)
           ? prev.targets.filter((x) => x !== cand.id)
-          : [...prev.targets, cand.id],
+          : activeAb?.units?.max === 1 ? [cand.id] : [...prev.targets, cand.id],
       }));
     } else {
       if (quickCast && isSingleTargetAb) {
@@ -1024,6 +1026,7 @@ export const PlayPage: React.FC = () => {
         reason: chk.reason,
         targetNames: pickedUnits.map(unitNameOf),
         targetNodes: pickedNodes,
+        maxUnits: ab?.units?.max ?? undefined,
         singleTarget: isSingleTargetAb,
       };
     }
