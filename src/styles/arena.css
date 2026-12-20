@@ -477,3 +477,21 @@ video.arena-spine { width: calc(100% - .7em); height: 66%; object-fit: cover; }
 .arena-shadow-mark { position:absolute; top:52%; left:78%; z-index:4; pointer-events:none;
   background:#30174e; color:#f3dbff; border:2px solid #cf9aff; border-radius:2em; font-weight:900;
   padding:.12em .38em; font-size:max(12px,1.12em); white-space:nowrap; box-shadow:0 2px 4px #170826; }
+
+.arena-reaction {
+  pointer-events:none; position:absolute; z-index:4; top:0; left:50%; translate:-50% 0;
+  font-size:clamp(17px,2vw,32px); color:#ff636a; font-weight:1000;
+  paint-order:stroke fill; -webkit-text-stroke:.15em #26182c;
+  animation:arena-float .88s ease-out both;
+}
+.arena-reaction.fx-heal {color:#71ffa3}
+.arena-reaction.fx-star {color:#ffda45}
+.arena-reaction::before {
+  content:''; position:absolute; z-index:-1; width:2.8em; aspect-ratio:1;
+  left:50%; top:50%; translate:-50% -50%; background:currentColor;
+  clip-path:polygon(50% 0,59% 34%,86% 15%,66% 44%,100% 50%,65% 58%,84% 88%,55% 67%,50% 100%,42% 65%,12% 86%,35% 56%,0 50%,34% 43%,12% 12%,44% 34%);
+  animation:arena-spark .43s ease-out both;
+}
+.arena-reaction.fx-heal::before {clip-path:none; background:none; border-radius:50%; border:.1em solid currentColor; box-shadow:0 0 .45em currentColor}
+@keyframes arena-float {0%{scale:.35} 20%{scale:1.22} 65%{opacity:1} 100%{translate:-50% -135%;opacity:0}}
+@keyframes arena-spark {0%{scale:.15} 100%{scale:1.45;opacity:0}}

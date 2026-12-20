@@ -1,6 +1,6 @@
 import profiles from '../shared/playerProfiles.json';
 import { PlayerInfo } from '../components/PlayerInfo';
-import { FightStage, useFightVisible } from '../components/FightStage';
+import { FightStage, useFightPresentation } from '../components/FightStage';
 import { MarketPanel } from '../components/MarketPanel';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Activity, Play, RefreshCw, Send, Terminal } from 'lucide-react';
@@ -1286,8 +1286,8 @@ export const PlayPage: React.FC = () => {
   const [trial, setTrial] = useState('');
   const [trialRound, setTrialRound] = useState(0);
   const [demoFight,setDemoFight] = useState(() => params.get('battle') === '1' && params.get('mode') === 'preview');
-  const liveFight = useFightVisible(liveGame?.battle, myActions);
-  const fighting = isPreviewMode ? demoFight : inMatch && liveFight;
+  const liveFight = useFightPresentation(liveGame?.battle, myActions, liveGame?.roomId);
+  const fighting = isPreviewMode ? demoFight : inMatch && liveFight.visible;
   const pendingKey = inMatch ? modalActions.map(a => `${a.name}-${a.sn}`).join(',') : '';
   useEffect(() => {
     setPanel(pendingKey ? 'pending' : null);
@@ -1560,10 +1560,10 @@ export const PlayPage: React.FC = () => {
           hasPending={Boolean(pendingKey)}
         >
           {fighting && <FightStage
-            key={isPreviewMode ? 'demo' : String(liveGame?.battle?.battleId ?? 'ask')}
+            key={isPreviewMode ? 'demo' : String(liveFight.battle?.battleId ?? 'ask')}
             mode={liveGame?.mode} pve={pve} players={displayPlayers} monsters={displayMonsters}
             myId={isPreviewMode ? demoPlayers[0].id : myId}
-            pending={isPreviewMode ? [] : myActions} battle={isPreviewMode ? null : liveGame?.battle}
+            pending={isPreviewMode ? [] : myActions} battle={isPreviewMode ? null : liveFight.battle}
             demo={isPreviewMode} close={() => setDemoFight(false)} busy={!isPreviewMode && busy} act={act} />}
           <CardDock
             preview={isPreviewMode}

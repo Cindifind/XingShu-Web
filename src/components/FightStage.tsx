@@ -5,11 +5,12 @@ import { motionKey, ReducedMotion } from '../shared/arenaMotion';
 import { assetUrl } from '../shared/config';
 import busts from '../shared/fightBust.json';
 import motions from '../shared/fightMotion.json';
+import timings from '../shared/fightTiming.json';
 import board from '../shared/boardMotion.json';
 import '../styles/fight.css';
 
 const anim: Record<string, Record<string, string>> = motions;
-const idle: Record<string, {idle?: {file: string}}> = board;
+const idle: Record<string, Partial<Record<'idle' | 'hit', {file: string}>>> = board;
 const art = (file: string) => assetUrl('art/fight/' + file);
 const buttons = {
   '--pk-up': `url(${assetUrl('art/hud/move.webp')})`,
@@ -31,26 +32,43 @@ type Props = {
   close: () => void;
 };
 
-export function useFightVisible(battle: Props['battle'], pending: PendingAction[]) {
+// Keep the same actors mounted through the last frame, even if the room clears battle.
+export function useFightPresentation(battle: Props['battle'], pending: PendingAction[], roomId?: number) {
   const prompt = pending.some(a => steps.includes(a.name || ''));
   const active = !!(battle?.attacker && battle.defender && !battle.isEnd);
-  const id = String(battle?.battleId ?? '');
-  const last = useRef('');
-  const [ending, setEnding] = useState<string | null>(null);
+  const id = battle ? [roomId, battle.battleId ?? [battle.attacker?.playerId, battle.defender?.playerId].join('-')].join('/') : '';
+  const last = useRef<{id: string; battle: GameBattleSnapshot} | null>(null);
+  const [finish, setFinish] = useState<GameBattleSnapshot | null>(null);
+  const ending = !!battle?.isEnd && last.current?.id === id && !!id && !prompt;
+  const finalBattle = ending && battle ? {
+    ...battle, attacker: battle.attacker ?? last.current?.battle.attacker,
+    defender: battle.defender ?? last.current?.battle.defender,
+  } : null;
   useEffect(() => {
-    setEnding(null);
-    if (active) last.current = id;
-    else if (battle?.isEnd && last.current === id && id && !prompt) {
-      setEnding(id);
-      const timer = window.setTimeout(() => setEnding(null), 1500);
-      return () => clearTimeout(timer);
-    } else last.current = '';
-  }, [active,id,battle?.isEnd,prompt]);
-  return prompt || (!pending.length && (active || (id === ending && !!battle?.isEnd)));
+    if (active && battle) last.current = {id, battle};
+    if (active || prompt) setFinish(null);
+    else if (ending && battle) {
+      last.current = null;
+      setFinish(finalBattle);
+    }
+  }, [active, prompt, ending, battle, id, finalBattle]);
+  const nextAction = pending.length > 0;
+  useEffect(() => {
+    if (!finish) return;
+    const timer = window.setTimeout(() => setFinish(null), nextAction ? 950 : 2150);
+    return () => clearTimeout(timer);
+  }, [finish, nextAction]);
+  useEffect(() => {
+    setFinish(null);
+  }, [roomId]);
+  return {
+    visible: prompt || (!nextAction && active) || ending || !!finish,
+    battle: active || prompt ? battle : finalBattle ?? finish ?? battle,
+  };
 }
 
-function Fighter({ unit, role, attack, action, roll, used }: {
-  unit?: Unit; role?: GameBattleRole; attack: boolean; action: string; roll?: number; used?: boolean;
+function Fighter({ unit, role, attack, action, roll, used, impact }: {
+  unit?: Unit; role?: GameBattleRole; attack: boolean; action: string; impact: boolean; roll?: number; used?: boolean;
 }) {
   const reduced = useContext(ReducedMotion);
   const id = role?.heroId || unit?.heroId;
@@ -62,16 +80,25 @@ function Fighter({ unit, role, attack, action, roll, used }: {
   useEffect(() => {
     if (startHp == null && hp != null) setStartHp(hp);
   }, [hp,startHp]);
-  const damage = hp == null || startHp == null ? 0 : Math.max(0,startHp-hp);
+  const lost = Math.max(0, (startHp ?? 0) - (hp ?? startHp ?? 0), -Number(role?.incHp || 0));
+  const damage = impact ? lost : 0;
+  const reaction = damage ? 'hit' : action;
+  const striking = attack && action === 'attack' && !damage;
+  const fx = !reduced && striking && files
+    ? ['effect','effect-line','attack-effect','attack-hard-vfx','move-effect'].filter(k => files[k]) : [];
   const name = unit?.nick || unit?.name || unit?.heroName || (attack ? '进攻方' : '防守方');
-  const motion = files?.[damage ? 'hit' : action] ?? files?.['idle-' + side];
-  const fallback = idle[key]?.idle;
+  const clip = files?.[reaction];
+  const fallback = idle[key]?.[reaction === 'hit' ? 'hit' : 'idle'];
+  const standby = files?.['idle-' + side] || files?.['idle-' + (attack ? 'defense' : 'attack')];
   const portrait = id && assetUrl(id === 130 ? 'art/motion/' + key + '-still.webp' : 'art/heroes/' + id + '.webp');
-  const src = !reduced && motion ? art(motion) : !reduced && fallback ? assetUrl('art/motion/' + fallback.file) : portrait;
+  const candidates = reduced ? [portrait] : [clip && art(clip),
+    reaction === 'hit' && fallback && assetUrl('art/motion/' + fallback.file),
+    standby && art(standby), idle[key]?.idle && assetUrl('art/motion/' + idle[key]!.idle!.file), portrait];
+  const [failed,setFailed] = useState<string[]>([]);
+  const src = candidates.find((url): url is string => !!url && !failed.includes(url));
   const value = attack ? role?.atk ?? unit?.attack ?? unit?.atk : role?.def ?? unit?.defense ?? unit?.def;
   const low = attack ? role?.minAtk : role?.minDef;
   const high = attack ? role?.maxAtk : role?.maxDef;
-  const [failed,setFailed] = useState('');
   return <section className={'fight-unit fight-' + side}>
     <div className="fight-name">{name}</div>
     <div className="fight-stat" style={{backgroundImage:'url('+art(side+'.webp')+')'}}>
@@ -82,8 +109,13 @@ function Fighter({ unit, role, attack, action, roll, used }: {
       <i>♥</i>{hp ?? '—'}<small>/{unit?.maxHp ?? role?.maxHp ?? '—'}</small>
     </span>
     {unit && <FightBuffs unit={unit} />}
-    <div className="fight-actor">
-      {src && failed !== src ? <img key={action} src={src} alt="" draggable={false} onError={()=>setFailed(src)}/> : <strong>?</strong>}
+    <div className="fight-actor" data-motion={reaction}>
+      {src ? <img key={reaction} src={src} alt="" draggable={false} onError={()=>setFailed(prev=>[...prev,src])}/> : <strong>?</strong>}
+      {fx.map(k => <img className="fight-layer" key={k} src={art(files[k])} alt="" />)}
+      {!reduced && striking && <i className="fight-arc" aria-hidden="true"/>}
+      {impact && (!attack || damage > 0) && <span className={'fight-response response-' + reaction} aria-hidden="true">
+        {reaction === 'hit' ? '✦' : reaction === 'dodge' ? '闪避' : '防御'}
+      </span>}
       {roll != null && roll > 0 && <b key={roll} className="fight-roll"
         style={{backgroundImage:`url(${art('point'+(unit?.slot ?? 4)+'.webp')})`}}>{roll}</b>}
       {damage > 0 && <b className="fight-damage" style={{backgroundImage:`url(${art("burst.webp")})`}}>−{damage}</b>}
@@ -165,12 +197,21 @@ export function FightStage({players,monsters,myId,pending,battle,busy,act,demo,c
     else if (phase===steps[3]) act({action:'battleChoice',dodge:yes,expectedSn:request?.sn});
     else if (phase===steps[2]) act({action:'battleDice',expectedSn:request?.sn});
   }
+  const reduced = useContext(ReducedMotion);
+  const duration = (timings as Record<string,number>)[motionKey(battle?.attacker?.heroId || atk?.heroId, atk?.useAdorn)] ?? 900;
+  const [contact, setContact] = useState(false);
+  useEffect(() => {
+    if (!ended) { setContact(false); return; }
+    const timer = window.setTimeout(() => setContact(true), reduced ? 0 : Math.min(520, duration * .4));
+    return () => clearTimeout(timer);
+  }, [ended, duration, reduced]);
+  const impact = !!ended && (contact || reduced);
   if (ask) return <Challenge foe={foe} pve={pve} pursuit={!!data.isPursuit} counter={!!data.fightBack}
     locked={locked} disabled={busy} choose={choose}/>;
   const pair = battle;
   const demoDef = demo && ended && def && !dodge && def.hp != null
     ? {...def,hp:Math.max(0,def.hp-(played ? 3 : 1))} : def;
-  return <div className={'fight-stage'+(cardReady?' fight-cards':'')+(ended?' fight-impact':'')}
+  return <div className={'fight-stage'+(cardReady?' fight-cards':'')+(impact?' fight-impact':'')}
     style={{backgroundImage:'url('+art('back.webp')+')'}}>
     <img className="fight-edge edge-top" src={art('top.webp')} alt=""/>
     <img className="fight-edge edge-bottom" src={art('bottom.webp')} alt=""/>
@@ -180,11 +221,11 @@ export function FightStage({players,monsters,myId,pending,battle,busy,act,demo,c
       <strong style={{backgroundImage:`url(${art('blue.webp')})`}}>{def?.nick || def?.name || def?.heroName}　防守方</strong>
     </div>}
     <div className="fight-pair">
-      <Fighter attack unit={atk} role={pair?.attacker} action={ended?'attack':'idle-attack'}
+      <Fighter attack impact={impact} unit={atk} role={pair?.attacker} action={ended?'attack':'idle-attack'}
         roll={demo && step<3?undefined:attackPoint}
         used={played || !!pair?.cardUseState?.[String(atk?.id)]}/>
       <strong className="fight-vs">VS</strong>
-      <Fighter attack={false} unit={demoDef} role={pair?.defender} action={ended && evade?'dodge':'idle-defense'}
+      <Fighter attack={false} impact={impact} unit={impact ? demoDef : def} role={pair?.defender} action={impact ? evade ? 'dodge' : 'guard' : 'idle-defense'}
         roll={demo && ended?(dodge?6:4):pair?.uiRolls?.[String(pair.defender?.playerId ?? 0)] ?? Number(pair?.defender?.point)}
         used={!!pair?.cardUseState?.[String(def?.id)]}/>
     </div>

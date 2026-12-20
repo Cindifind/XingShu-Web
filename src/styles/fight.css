@@ -100,7 +100,7 @@
 .fight-cards .fight-health { bottom:0; }
 .motion-on .pk-bust { animation:pk-entry .33s ease-out; }
 .motion-on .fight-roll { animation:die-entry .38s ease-out; }
-.motion-on .fight-impact .fight-pair { animation:clash .34s ease-out; }
+.motion-on .fight-impact .fight-pair:has([data-motion="hit"]) { animation:clash .34s ease-out; }
 @keyframes pk-entry { from { opacity:0; translate:13% 0; } }
 @keyframes die-entry { from { scale:.35; rotate:-145deg; } }
 @keyframes clash { 40% { translate:1.3% -1%; } 70% { translate:-1% 0; } }
@@ -133,4 +133,54 @@
  .fight-values { display:none; }
  .fight-stage:not(.fight-cards) .fight-name { visibility:visible; }
  .fight-cards ~ .arena-dock .arena-options { right:2%; bottom:31%; }
+}
+
+.fight-actor > .fight-layer { pointer-events:none; filter:none; }
+.fight-response,.fight-arc { position:absolute; pointer-events:none; }
+.fight-response {
+  left:16%; top:28%; display:grid; place-items:center; width:3.8em; aspect-ratio:1;
+  color:white; font-size:max(15px,2em); font-weight:1000; text-shadow:0 .1em .15em #121736;
+  background:radial-gradient(ellipse,#319dfbc9 25%,#b1fcff 62%,#4f8bf7 67%,transparent 71%);
+}
+.fight-attack .fight-response { left:auto; right:16%; }
+.fight-response.response-hit { width:1.5em; font-size:6em; color:#fffecb;
+  background:radial-gradient(#fff 5%,#fff591 18%,#ff9816bd 35%,transparent 68%);
+  text-shadow:0 0 .2em #ff5012; }
+.fight-response.response-dodge { background:none; color:#a6ffed; text-shadow:0 .08em .15em #092832,0 0 .35em #15ffd9; }
+.fight-arc { left:69%; width:66%; height:72%; top:9%; border-radius:50%;
+  border-right:.65em solid #fffbd2; filter:drop-shadow(0 0 .65em #ff713b); opacity:0; }
+.motion-on .fight-arc { animation:fight-sweep .52s ease-out; }
+.motion-on .fight-actor[data-motion=attack] > img { animation:fight-lunge .78s ease-out; }
+.motion-on .fight-actor[data-motion=hit] > img { animation:fight-recoil .46s ease-out; }
+.motion-on .fight-actor[data-motion=dodge] > img { animation:fight-evade .64s ease-in-out; }
+.motion-on .fight-actor[data-motion=guard] > img { animation:fight-brace .54s ease-out; }
+.motion-on .fight-response { animation:fight-contact .82s ease-out both; }
+.fight-roll { position:absolute; }
+.fight-defense .fight-roll { right:auto; }
+@keyframes fight-sweep {
+  0% { rotate:-90deg; scale:.42; }
+  45% { opacity:1; }
+  100% { rotate:46deg; scale:1.24; opacity:0; }
+}
+@keyframes fight-lunge {
+  12% { translate:-5% 0; }
+  44% { translate:30% -4%; }
+  60% { translate:24% 0; }
+}
+@keyframes fight-recoil {
+  14% { translate:15% -6%; filter:brightness(2.1) drop-shadow(0 0 1em #ff7043); }
+  50% { translate:7% 0; }
+}
+@keyframes fight-evade {
+  35% { translate:23% -8%; filter:drop-shadow(-2em 0 .4em #87eaff88); }
+}
+@keyframes fight-brace { 22% { translate:5% 3%; filter:drop-shadow(0 0 1em #79e6ff); } }
+@keyframes fight-contact {
+  0% { scale:.35; opacity:0; }
+  18% { scale:1.28; opacity:1; }
+  57% { scale:1; opacity:1; }
+  100% { translate:0 -30%; opacity:0; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .motion-on .fight-actor[data-motion] > img,.motion-on .fight-arc,.motion-on .fight-response { animation:none; }
 }

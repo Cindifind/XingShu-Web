@@ -2,6 +2,8 @@
   "306": {
     "idle-attack": "306-idle-attack.webp",
     "idle-defense": "306-idle-defense.webp",
+    "effect": "306-effect.webp",
+    "effect-line": "306-effect-line.webp",
     "hit": "306-hit.webp",
     "dodge": "306-dodge.webp",
     "attack": "306-attack.webp"
@@ -46,6 +48,7 @@
     "idle-attack": "302-idle-attack.webp",
     "attack": "302-attack.webp",
     "dodge": "302-dodge.webp",
+    "effect": "302-effect.webp",
     "hit": "302-hit.webp"
   },
   "128": {
@@ -182,6 +185,7 @@
   },
   "123": {
     "idle-attack": "123-idle-attack.webp",
+    "effect": "123-effect.webp",
     "hit": "123-hit.webp",
     "attack": "123-attack.webp",
     "idle-defense": "123-idle-defense.webp",
@@ -197,6 +201,7 @@
   "120": {
     "attack": "120-attack.webp",
     "dodge": "120-dodge.webp",
+    "attack-effect": "120-attack-effect.webp",
     "hit": "120-hit.webp",
     "idle-attack": "120-idle-attack.webp"
   },
@@ -204,7 +209,10 @@
     "idle-attack": "117-idle-attack.webp",
     "attack": "117-attack.webp",
     "dodge": "117-dodge.webp",
-    "hit": "117-hit.webp"
+    "attack-hard-vfx": "117-attack-hard-vfx.webp",
+    "attack-effect": "117-attack-effect.webp",
+    "hit": "117-hit.webp",
+    "move-effect": "117-move-effect.webp"
   },
   "304": {
     "idle-attack": "304-idle-attack.webp",
@@ -281,6 +289,7 @@
     "dodge": "1030-dodge.webp"
   },
   "1061": {
+    "attack-effect": "1061-attack-effect.webp",
     "attack": "1061-attack.webp"
   },
   "1013": {
@@ -335,6 +344,7 @@
     "attack": "1048-attack.webp",
     "hit": "1048-hit.webp",
     "idle-defense": "1048-idle-defense.webp",
+    "attack-effect": "1048-attack-effect.webp",
     "idle-attack": "1048-idle-attack.webp"
   },
   "1024": {
@@ -435,6 +445,7 @@
   "1001": {},
   "1027": {
     "hit": "1027-hit.webp",
+    "effect": "1027-effect.webp",
     "idle-defense": "1027-idle-defense.webp",
     "attack": "1027-attack.webp",
     "idle-attack": "1027-idle-attack.webp"
@@ -456,7 +467,8 @@
     "attack": "1002-attack.webp"
   },
   "1022": {
-    "attack": "1022-attack.webp"
+    "attack": "1022-attack.webp",
+    "attack-effect": "1022-attack-effect.webp"
   },
   "1059": {},
   "1067": {

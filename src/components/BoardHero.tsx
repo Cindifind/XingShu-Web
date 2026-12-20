@@ -21,6 +21,7 @@ export function BoardHero({ player, moving, cheering, children }: {
   const clips = heroes[key];
   const previous = useRef({ heroId, hp, star });
   const [reaction, setReaction] = useState<string>();
+  const [burst, setBurst] = useState<{ kind: string; text: string; seq: number }>();
   const [broken, setBroken] = useState<string>();
   const timer = useRef<number | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -30,10 +31,17 @@ export function BoardHero({ player, moving, cheering, children }: {
     if (old.heroId !== heroId || reduced) {
       clearTimeout(timer.current);
       setReaction(undefined);
+      setBurst(undefined);
       return;
     }
-    const action = hp != null && old.hp != null && hp < old.hp ? 'hit'
-      : star != null && old.star != null && star > old.star ? 'cheer' : '';
+    const delta = hp != null && old.hp != null ? hp - old.hp : 0;
+    const gainedStar = star != null && old.star != null && star > old.star;
+    const action = delta < 0 ? 'hit' : gainedStar ? 'cheer' : '';
+    if (delta || gainedStar) {
+      const kind = delta < 0 ? 'hit' : delta > 0 ? 'heal' : 'star';
+      const text = delta ? (delta > 0 ? '+' : '') + delta : '★';
+      setBurst(prev => ({ kind, text, seq: (prev?.seq ?? 0) + 1 }));
+    }
     const clip = clips?.[action];
     if (clip) {
       clearTimeout(timer.current);
@@ -50,8 +58,11 @@ export function BoardHero({ player, moving, cheering, children }: {
       src={assetUrl('art/motion/' + key + '-still.webp')} alt="" draggable={false} />;
     return <>{children}</>;
   }
-  return <img className="arena-motion" data-hero={heroId} data-action={action}
+  return <><img className="arena-motion" data-hero={heroId} data-action={action}
     src={assetUrl('art/motion/' + clip.file)} alt="" draggable={false}
-    onError={() => setBroken(clip.file)} />;
+    onError={() => setBroken(clip.file)} />
+    {burst && <b key={burst.seq} className={'arena-reaction fx-' + burst.kind}
+      onAnimationEnd={e => { if (!e.pseudoElement) setBurst(undefined); }}>{burst.text}</b>}
+  </>;
 }
 
