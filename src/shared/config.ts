@@ -1,7 +1,6 @@
 import { authToken } from './auth'
 
 const endpoint = 'https://muqingxi.com:2345/proxy/xingshuSession'
-const XINGSHU_GATEWAY_BASE = 'https://astralparty-xingshu.lanxichaxu.cn/web-play'
 const override = new URL(window.location.href).searchParams.get('apiBase')
   ?? import.meta.env?.VITE_API_BASE?.trim()
 const fixed = override === 'same' ? '' : override?.replace(/\/+$/, '')
@@ -32,11 +31,6 @@ export function resetRoutes() {
 export async function sessionBase(token: string): Promise<string> {
   if (fixed !== undefined) return fixed
   if (!token) return 'https://astral.muqingxi.com:33221'
-  // 星枢 QQBot「趴网页」签发的 xsw_ 令牌直连星枢全渠道免密网关，避免调度池未配置星枢私钥时 401
-  if (token.startsWith('xsw_')) {
-    if (token === authToken()) active = { token, base: XINGSHU_GATEWAY_BASE }
-    return XINGSHU_GATEWAY_BASE
-  }
   let pending = routes.get(token)
   if (!pending) {
     pending = discover(token)
@@ -53,10 +47,7 @@ export async function sessionBase(token: string): Promise<string> {
 }
 
 export function apiBase(): string {
-  if (fixed !== undefined) return fixed
-  const cur = authToken()
-  if (cur.startsWith('xsw_')) return XINGSHU_GATEWAY_BASE
-  return active?.token === cur ? active?.base ?? '' : ''
+  return fixed ?? (active?.token === authToken() ? active?.base ?? '' : '')
 }
 
 export function wsUrl(path: string, base: string): string {
