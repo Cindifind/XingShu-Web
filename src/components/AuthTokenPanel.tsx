@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { LogOut, Save, Sparkles } from 'lucide-react';
 import { api, type StateResponse } from '../shared/api';
-import { apiBase } from '../shared/config';
+import { apiBase, resetRoutes } from '../shared/config';
 import {
   authToken,
   clearAuthToken,
@@ -106,6 +106,7 @@ export const AuthTokenPanel: React.FC<AuthTokenPanelProps> = ({
     }
     const switchedToken = token !== current;
     if (switchedToken) {
+      resetRoutes();
       setAuthToken(token);
       stripAuthTokenFromUrl();
     }
