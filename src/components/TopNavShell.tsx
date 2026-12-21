@@ -572,7 +572,7 @@ export const TopNavShell: React.FC<TopNavShellProps> = ({
             </div>
 
             <p className="xs-subtext" style={{ marginTop: 0 }}>
-              所有接口都以 AuthToken 判定账号归属；下面填的会存在本机，之后以它为准。
+              网页登录使用 AuthToken 确认账号归属。浏览器会保存 AuthToken，密码不会写入本地存储。
               同一账号已在 PC / 手机客户端在线时再次登录会互相顶号，建议用测试小号。
             </p>
 

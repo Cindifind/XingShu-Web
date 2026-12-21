@@ -443,7 +443,7 @@ async function reqJson<T>(url: string, init?: RequestInit, loginToken?: string):
     data = { ok: false, error: text || `HTTP ${res.status}` };
   }
   if (!res.ok && typeof data === 'object' && data && !('ok' in data)) {
-    return { ...(data as object), ok: false, error: `HTTP ${res.status}` } as T;
+    return { error: `HTTP ${res.status}`, ...(data as object), ok: false } as T;
   }
   if (res.ok && (url.endsWith('/logout') || init?.method === 'DELETE')) resetRoutes();
   return data as T;
@@ -470,10 +470,11 @@ export const api = {
       method: 'POST',
       body: JSON.stringify(payload),
     }, token),
-  loginAuth: (key: string = '') =>
-    reqJson<Record<string, unknown>>(`${sessionPrefix(key)}/login/auth`, {
-      method: 'POST',
-    }),
+  loginLink: (token: string, xswtoken: string) =>
+    reqJson<Record<string, unknown>>('/api/login', {
+      method: 'POST', redirect: 'error', cache: 'no-store',
+      body: JSON.stringify({ xswtoken }),
+    }, token),
   getState: (key: string = '') => reqJson<StateResponse>(`${sessionPrefix(key)}/state`),
   logout: (key: string) =>
     reqJson<Record<string, unknown>>(`${sessionPrefix(key)}/logout`, { method: 'POST' }),

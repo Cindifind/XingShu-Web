@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { LogOut, Save, Sparkles } from 'lucide-react';
+import { LogOut, Save } from 'lucide-react';
 import { api, type StateResponse } from '../shared/api';
 import { apiBase } from '../shared/config';
 import {
@@ -46,12 +46,7 @@ function stripCredentialQuery(): void {
   }
 }
 
-/**
- * 登录对话框的主体：
- * 1. 先绑定 AuthToken（在星枢 QQ 机器人私聊发送「趴网页」即可获取直连链接/令牌）；
- * 2. 若后端接入了星枢授权中心（xingshu-auth），可直接「一键免密全渠道上线」；
- * 3. 同时完整保留原版 Feimo 手机号 + 密码备用登录入口。
- */
+/** 网页登录保留原有手机号密码与已保存的游戏凭据续登。 */
 export const AuthTokenPanel: React.FC<AuthTokenPanelProps> = ({
   sessionKey,
   onSessionChange,
@@ -96,42 +91,6 @@ export const AuthTokenPanel: React.FC<AuthTokenPanelProps> = ({
       return;
     }
     setMsg('AuthToken 已保存（与当前一致）');
-  };
-
-  const loginWithAuth = async () => {
-    const token = tokenInput.trim();
-    if (!token) {
-      setMsg('请先在星枢 QQ 机器人发送「趴网页」获取并粘贴 AuthToken');
-      return;
-    }
-    const switchedToken = token !== current;
-    if (switchedToken) {
-      setAuthToken(token);
-      stripAuthTokenFromUrl();
-    }
-    setBusy(true);
-    setMsg('');
-    try {
-      const res = await api.loginAuth('');
-      if (res.ok) {
-        const actualKey = String(res.key || (res.uid ? `uid${res.uid}` : sessionKey));
-        setMsg(`已通过星枢授权上线 ${actualKey}`);
-        onSessionChange(actualKey);
-        onSessionsChanged?.();
-        if (switchedToken) {
-          stripCredentialQuery();
-          window.location.reload();
-          return;
-        }
-        onClose?.();
-      } else {
-        setMsg(String(res.error || res.message || res.msg || '星枢免密上线失败'));
-      }
-    } catch (err) {
-      setMsg(String(err));
-    } finally {
-      setBusy(false);
-    }
   };
 
   const login = async (e: React.FormEvent) => {
@@ -186,8 +145,7 @@ export const AuthTokenPanel: React.FC<AuthTokenPanelProps> = ({
     setBusy(true);
     setMsg('');
     try {
-      const key = sessionKey || phone.trim();
-      if (key) await api.logout(key);
+      if (current) await api.logout(sessionKey);
     } catch {
       // 服务端已经掉了也照样清本地
     } finally {
@@ -232,41 +190,9 @@ export const AuthTokenPanel: React.FC<AuthTokenPanelProps> = ({
         </div>
       </div>
 
-      <div
-        style={{
-          padding: '10px 12px',
-          borderRadius: 12,
-          border: '1px solid rgba(var(--xs-3-rgb), 0.28)',
-          background: 'rgba(var(--xs-3-rgb), 0.06)',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 8,
-        }}
-      >
-        <div className="xs-section-label" style={{ margin: 0 }}>
-          2. 星枢 QQ 授权一键上线（推荐 · 全渠道免密）
-        </div>
-        <div className="xs-subtext">
-          直接复用 QQ「趴登录」已授权的 Steam / TapTap / B站 / WeGame / 手机渠道凭证连接官服，无需输入手机号与密码。
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-          <button
-            type="button"
-            className="xs-btn xs-btn-primary"
-            onClick={loginWithAuth}
-            disabled={busy || !tokenInput.trim()}
-          >
-            <Sparkles size={14} />
-            {busy ? '正在换票连接...' : '星枢授权一键上线'}
-          </button>
-          {authState?.canExternalLogin && (
-            <span className="xs-badge ok">当前网关支持全渠道免密</span>
-          )}
-        </div>
-      </div>
-
+      <div className="xs-subtext">已收到免密链接？直接打开链接即可登录，无需填写手机号和密码。</div>
       <div>
-        <div className="xs-section-label">备用：Feimo 手机号密码登录</div>
+        <div className="xs-section-label">2. Feimo 手机号密码登录</div>
         <form
           onSubmit={login}
           style={{ display: 'grid', gridTemplateColumns: '1fr 1fr auto', gap: 8 }}

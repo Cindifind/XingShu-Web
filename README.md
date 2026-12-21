@@ -33,6 +33,8 @@
 - **推送与拉取**：`GET /api/sse` 只通知「数据变了」，前端去抖后拉 `GET /api/game` 获取完整对局快照（不再使用 AI 专用的 `/api/web/ws`）。
 - **动作发送**：高层动作走 `POST /api/act`（网关按 `pending` 自动补 `info.sn`）；兜底走 `POST /api/send` 发送原始协议。
 - **身份认证**：`AuthToken` 是账号归属的唯一凭据。HTTP 请求挂在 `X-Auth-Token` 请求头，SSE 挂在 `authToken` 查询参数；可通过 `?authToken=...` 或页面输入框写入 `localStorage`（键 `xingshu.authToken`）。
+- **免密链接** 用 `/app/?authtoken=<网页令牌>&xswtoken=<免密令牌>` 或 `/app/play?authtoken=<网页令牌>&xswtoken=<免密令牌>`。生成链接时对两个值分别做 URL 编码。页面会清除链接参数，只把网页令牌交给分流接口。网关验证网页令牌后，使用免密令牌按原有 `{"authToken":"<免密令牌>"}` 格式请求 `/gameTicket`。票据 UID 需与网页身份一致。
+- **密码登录** 在页面填写 AuthToken、手机号和密码，已有游戏凭据可按原规则续登。两条路径都请求 `POST /api/login`，不要在密码请求中附加 `xswtoken`。
 - **服务发现**：`src/shared/config.ts` 携带 token 向会话服务查询当前账号所在网关地址；可用 `?apiBase=<url>` 或 `VITE_API_BASE` 环境变量强制指定，`?apiBase=same` 表示同源。
 
 ## 目录结构

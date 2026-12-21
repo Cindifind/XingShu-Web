@@ -84,8 +84,6 @@ export const GatePage: React.FC = () => {
   const [joinPwdInput, setJoinPwdInput] = useState<string>('');
   const [feedback, setFeedback] = useState<string>('');
   const [creating, setCreating] = useState<boolean>(false);
-  const [authLoginBusy, setAuthLoginBusy] = useState<boolean>(false);
-  const [canExternalLogin, setCanExternalLogin] = useState<boolean>(false);
   const [authIdentityLabel, setAuthIdentityLabel] = useState<string>('');
 
   useEffect(() => {
@@ -96,7 +94,6 @@ export const GatePage: React.FC = () => {
     }).catch(() => {});
     api.getState(sessionKey).then((st) => {
       if (!st || st.error) return;
-      setCanExternalLogin(Boolean(st.canExternalLogin));
       if (st.authUid) {
         const parts = [st.authNick || '已授权账号', `UID ${st.authUid}`];
         if (st.authPlatform) parts.push(st.authPlatform);
@@ -104,26 +101,6 @@ export const GatePage: React.FC = () => {
       }
     }).catch(() => {});
   }, [sessionKey]);
-
-  const handleQuickAuthConnect = async () => {
-    setAuthLoginBusy(true);
-    setFeedback('');
-    try {
-      const res = await api.loginAuth('');
-      if (res.ok) {
-        const actualKey = String(res.key || (res.uid ? `uid${res.uid}` : sessionKey));
-        if (actualKey && actualKey !== sessionKey) setSessionKey(actualKey);
-        setFeedback('已通过星枢授权连接官方服，正在同步状态...');
-        window.setTimeout(() => live.refresh(), 800);
-      } else {
-        setFeedback(String(res.error || res.message || res.msg || '免密上线失败'));
-      }
-    } catch (err) {
-      setFeedback(String(err));
-    } finally {
-      setAuthLoginBusy(false);
-    }
-  };
 
   // 大厅列表只走 GET /api/.../rooms（点「刷新列表」拉取），不再依赖 WS 推送
 
@@ -299,28 +276,15 @@ export const GatePage: React.FC = () => {
               {authToken() ? '已绑定星枢授权，尚未连接官方服' : '未绑定 AuthToken'}
             </strong>
             <span className="xs-subtext">
-              {authToken()
-                ? canExternalLogin
-                  ? `${authIdentityLabel ? `${authIdentityLabel} · ` : ''}点击右侧按钮即可免密全渠道一键连接官方服。`
-                  : '点「登录官方服」使用星枢一键上线或手机号密码连接。'
-                : '在星枢 QQ 机器人私聊发送「趴网页」即可获取专属直连入口或 AuthToken。'}
+              {authIdentityLabel && authIdentityLabel + ' · '}
+              打开星枢免密链接可自动上线，也可使用 AuthToken 和手机号密码登录。
             </span>
-            {authToken() && canExternalLogin && (
-              <button
-                type="button"
-                className="xs-btn xs-btn-primary"
-                onClick={handleQuickAuthConnect}
-                disabled={authLoginBusy}
-              >
-                {authLoginBusy ? '正在连接...' : '星枢授权一键上线'}
-              </button>
-            )}
             <button
               type="button"
-              className={`xs-btn ${authToken() && canExternalLogin ? '' : 'xs-btn-primary'}`}
+              className="xs-btn xs-btn-primary"
               onClick={() => window.dispatchEvent(new Event('xingshu:open-login'))}
             >
-              {authToken() ? '切换令牌 / 备用登录' : '填写 AuthToken'}
+              密码登录 / 切换令牌
             </button>
           </div>
         </section>

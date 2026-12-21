@@ -4,31 +4,41 @@
  * <p>它是账号归属的唯一凭据：HTTP 走请求头 {@code X-Auth-Token}，
  * SSE / WebSocket 只能挂 query（浏览器既不给 EventSource 加头，也不给 WebSocket 加头）。
  *
- * <p>来源优先级：{@code ?authToken=...} 只在页面打开时采纳一次（落盘后从地址栏摘掉），
- * 之后一律以 localStorage 为准 —— 这样用户在登录对话框里手填的 token 才能覆盖它，
- * 否则 URL 那份会永远压过用户的选择。
+ * 免密链接的两枚凭据必须来自同一 URL。xswtoken 仅在本次页面启动时使用。
  */
 const STORAGE_KEY = 'xingshu.authToken'
+let memoryToken: string | undefined
+type LinkLogin = { token: string; xswtoken: string }
+const credentialNames = ['authToken', 'authtoken', 'xswtoken', 'xswToken']
 
-/** 首次打开时把 URL 上的凭据收进 localStorage，并把参数从地址栏摘掉。 */
-function adoptUrlToken(): void {
-  try {
-    const url = new URL(window.location.href)
-    const fromUrl = url.searchParams.get('authToken')
-    if (!fromUrl) return
-    localStorage.setItem(STORAGE_KEY, fromUrl)
-    url.searchParams.delete('authToken')
-    window.history.replaceState(null, '', url.pathname + url.search + url.hash)
-  } catch {
-    // 隐身模式 / 非浏览器环境：只能当没登录
+function adoptUrlToken(): LinkLogin | undefined {
+  const url = new URL(window.location.href)
+  const params = url.searchParams
+  if (!credentialNames.some(name => params.has(name))) return
+  const auth = [...params.getAll('authToken'), ...params.getAll('authtoken')]
+  const external = [...params.getAll('xswtoken'), ...params.getAll('xswToken')]
+  const token = auth.length === 1 ? auth[0].trim() : ''
+  credentialNames.forEach(name => params.delete(name))
+  if (external.length) {
+    params.delete('key')
+    // 外部免密链接不能指定接收凭据的任意网关。
+    if (params.get('apiBase') !== 'same') params.delete('apiBase')
   }
+  window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash)
+  if (external.length) return { token, xswtoken: external.length === 1 ? external[0].trim() : '' }
+  if (token) setAuthToken(token)
 }
 
-adoptUrlToken()
+let linkLogin = adoptUrlToken()
+export function takeLinkLogin(): LinkLogin | undefined {
+  const link = linkLogin
+  linkLogin = undefined
+  return link
+}
 
 export function authToken(): string {
   try {
-    return localStorage.getItem(STORAGE_KEY) || ''
+    return memoryToken ?? localStorage.getItem(STORAGE_KEY) ?? ''
   } catch {
     return ''
   }
@@ -38,8 +48,9 @@ export function setAuthToken(token?: string | null): void {
   try {
     if (token) localStorage.setItem(STORAGE_KEY, token)
     else localStorage.removeItem(STORAGE_KEY)
+    memoryToken = undefined
   } catch {
-    /* 存不了就算了，本次页面生命周期内仍可用 URL 参数传 */
+    memoryToken = token || ''
   }
 }
 
@@ -51,8 +62,8 @@ export function clearAuthToken(): void {
 export function stripAuthTokenFromUrl(): void {
   try {
     const url = new URL(window.location.href)
-    if (!url.searchParams.has('authToken')) return
-    url.searchParams.delete('authToken')
+    if (!credentialNames.some(name => url.searchParams.has(name))) return
+    credentialNames.forEach(name => url.searchParams.delete(name))
     window.history.replaceState(null, '', url.pathname + url.search + url.hash)
   } catch {
     /* ignore */
