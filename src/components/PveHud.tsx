@@ -36,9 +36,11 @@ function Objective({id, row, def}: {id: string; row: PveObjective; def?: Definit
 export function PveHud({game, banner}: {game: GameSnapshot; banner: string}) {
   const [open, setOpen] = useState<'tasks' | 'events' | null>(null);
   const [focus, setFocus] = useState<number>();
-  const schedule = schedules[game.mapId + '/' + game.difficulty];
+  const schedule = schedules[game.mapId + '/' + (game.difficulty ?? 0)];
   const progress = game.gameProgress ?? 0;
-  const max = game.gameMaxProgress || schedule?.limit || Math.max(9, progress);
+  // 原版按难度 ProgressLimit 建轨。gameMaxProgress 是本局已到达的最高进度，回退后仍保留。
+  const limit = schedule?.limit;
+  const max = limit || Math.max(9, progress, game.gameMaxProgress || 0);
   const start = Math.max(1, Math.min(progress - 3, max - 8));
   const delayed = game.delayProgressMapEvent || {};
   const recent = game.lastMapEvent;
@@ -63,14 +65,14 @@ export function PveHud({game, banner}: {game: GameSnapshot; banner: string}) {
     <div className="arena-turn">
       <div className="arena-track pve-track">
         {Array.from({length: Math.min(max, 9)}, (_,i) => start + i).map(n => {
-          const names = timeline.filter(e => e.at === n).map(e => events[e.id].title);
+          const names = n < (game.gameMaxProgress ?? progress) ? [] : timeline.filter(e => e.at === n).map(e => events[e.id].title);
           return <button type="button" key={n} className={n === progress ? 'now' : n < progress ? 'past' : ''}
             title={'进度 ' + n + ' ' + names.join('、')} aria-label={'进度 ' + n + ' ' + names.join('、')}
             onClick={() => showEvents(names.length ? n : undefined)}>
             {names.length ? <Flag size="1em" fill="currentColor" /> : n}</button>;
         })}
       </div>
-      <strong><img src={hud('turn')} alt=""/>{banner} · {progress}/{max}</strong>
+      <strong><img src={hud('turn')} alt=""/>{banner} · {limit ? progress + '/' + limit : '进度 ' + progress}</strong>
     </div>
     <button className="arena-location" type="button" aria-expanded={!!open} onClick={() => setOpen(open ? null : 'tasks')}>
       <img src={hud('map')} alt=""/><span>{hints.length ? '线索' : '任务'}　{rows.length ? done + '/' + rows.length : '与事件'}</span>
@@ -84,6 +86,11 @@ export function PveHud({game, banner}: {game: GameSnapshot; banner: string}) {
         <button aria-pressed={open === 'events'} onClick={() => showEvents()}>地图事件</button>
       </nav>
       <div className="pve-list">
+        <div className="pve-readout">
+          <span>轮次 <b>{game.round || '—'}</b></span>
+          <span>进度 <b>{game.gameProgress ?? '—'}{limit ? '/' + limit : ''}</b></span>
+          <span>最高 <b>{game.gameMaxProgress ?? '—'}</b></span>
+        </div>
         {open === 'tasks' ? <>
           {hints.length > 0 && <>
             <h4><Search size={16}/> 线索　{done}/{hints.length}</h4>

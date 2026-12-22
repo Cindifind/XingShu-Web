@@ -45,3 +45,5 @@
   .pve-sheet { right: 2vw; top: 14%; width: min(94vw,360px); }
   .arena .pve-recent { top: 12em; right: 6em; }
 }
+.pve-readout { display: flex; justify-content: space-between; gap: .4em; padding: .6em 0; border-bottom: 1px dashed #bd996e; font-variant-numeric: tabular-nums; }
+.pve-readout b { color: #14558c; }

@@ -30,3 +30,20 @@ test('园林分支事件只有收到延迟进度才进入时间轴', () => {
   assert.doesNotMatch(render(game), /无彩|孔雀之舞/)
   assert.match(render({...game,delayProgressMapEvent:{32085:6}}), /进度 6 无彩/)
 })
+
+test('开局最高进度为 1 时仍显示九格和后续事件，分母按难度取值', () => {
+  const game = {mapId:82016, gameProgress:1, gameMaxProgress:1}
+  const html = render(game)
+  assert.match(html, /1\/18/)
+  assert.equal(html.match(/aria-label="进度 /g).length, 9)
+  assert.match(html, /进度 4 异变茶壶/)
+  assert.match(render({...game, mapId:82015, difficulty:2}), /1\/17/)
+  assert.doesNotMatch(render({...game, mapId:0}), /1\/1/)
+})
+
+test('进度回退不重新点亮已越过的事件', () => {
+  const html = render({mapId:82016, gameProgress:3, gameMaxProgress:5})
+  assert.match(html, /3\/18/)
+  assert.doesNotMatch(html, /异变茶壶/)
+  assert.match(html, /恐怖监视/)
+})

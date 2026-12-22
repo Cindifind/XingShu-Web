@@ -273,6 +273,7 @@ export interface GameSnapshot {
   mapMissions?: Record<string, PveObjective>;
   gameProgress?: number;
   gameMaxProgress?: number;
+  playerTotalDie?: number;
   delayProgressMapEvent?: Record<string, number>;
   lastMapEvent?: number;
   votes?: Record<string, { selectId?: number; affirm?: boolean; point?: number }>;
