@@ -1,3 +1,4 @@
+import { PveHud } from './PveHud';
 import { AudioSettings } from './GameAudio';
 import photos from '../shared/hudPhotos.json';
 import { BuffStrip } from './Buffs';
@@ -41,6 +42,7 @@ const hud = (id: string) => assetUrl('art/hud/' + id + '.webp');
 export type ArenaPanel = 'map' | 'players' | 'logs' | 'menu' | 'pending';
 
 interface ArenaProps extends BoardCanvasProps {
+  pve?: boolean;
   motion: ReturnType<typeof useArenaMotion>;
   round: number;
   movement?: GameSnapshot;
@@ -103,7 +105,7 @@ function Sheet({ title, close, children }: { title: string; close: () => void; c
 const titles = { players: '角色详情', logs: '对局记录', map: '地图说明', pending: '回合选择' };
 
 export function MatchArena({
-  board, players, monsters, lastMove, dice, movement, curPlayerId: turnId, myPlayerId, manifest, round, isPreviewMode,
+  pve, board, players, monsters, lastMove, dice, movement, curPlayerId: turnId, myPlayerId, manifest, round, isPreviewMode,
   actionableByNode, aiming, selectedNodeIds, selectedUnitIds, onNodeClick, targets, onTarget,
   motion, panel, onPanel, onPlayer, panelContent, hasPending, message, children,
 }: ArenaProps) {
@@ -140,6 +142,8 @@ export function MatchArena({
   const label = (p: GamePlayerSnapshot) => p.nick || heroTitle(manifest, p.heroId, p.heroName);
   const banner = actor && actor.id === me?.id && !isPreviewMode
     ? '轮到你了' : actor ? label(actor) + '的回合' : '等待行动';
+  const showPve = pve || !!movement?.gameMaxProgress || Object.keys(movement?.clues || {}).length > 0
+    || Object.keys(movement?.mapMissions || {}).length > 0;
   const firstRound = Math.max(1, round - 4);
   const menu = panel === 'menu';
 
@@ -262,18 +266,21 @@ export function MatchArena({
         <button className="arena-round" type="button" onClick={() => onPanel('logs')}><b>{String(round).padStart(2, '0')}</b> 轮 <Ellipsis /></button>
         <button className="arena-help" type="button" onClick={() => onPanel('map')}>地图说明 <CircleHelp /></button>
       </div>
-      <div className="arena-turn" aria-live="polite">
-        <div className="arena-track" aria-hidden="true">
-          {Array.from({ length: 9 }, (_, i) => firstRound + i).map(n => (
-            <span key={n} className={n === round ? 'now' : n < round ? 'past' : ''}>{n === round ? <Crown size={19} /> : n}</span>
-          ))}
-        </div>
-        <strong><img src={hud('turn')} alt=""/>{banner}</strong>
-      </div>
-      <button className="arena-location" type="button" onClick={() => onPanel('map')}>
-        <img src={hud('map')} alt=""/> <span>{board?.mapTitle.split(' (')[0] || '地图加载中'}{isPreviewMode && <small>试玩</small>}</span>
-      </button>
+      {movement && showPve ?
+        <PveHud game={movement} banner={banner} /> : <>
+          <div className="arena-turn" aria-live="polite">
+            <div className="arena-track" aria-hidden="true">
+              {Array.from({ length: 9 }, (_, i) => firstRound + i).map(n => (
+                <span key={n} className={n === round ? 'now' : n < round ? 'past' : ''}>{n === round ? <Crown size={19} /> : n}</span>
+              ))}
+            </div>
+            <strong><img src={hud('turn')} alt=""/>{banner}</strong>
+          </div>
+          <button className="arena-location" type="button" onClick={() => onPanel('map')}>
+            <img src={hud('map')} alt=""/> <span>{board?.mapTitle.split(' (')[0] || '地图加载中'}{isPreviewMode && <small>试玩</small>}</span>
+          </button>
 
+      </>}
       <div className="arena-party">
         {players.map((p, i) => {
           const seat = p.slot ?? i;

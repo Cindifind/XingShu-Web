@@ -261,10 +261,28 @@ export interface RelicContest {
   assign?: Record<string, number>;
 }
 
+export interface PveObjective {
+  missionId?: number;
+  clueId?: number;
+  missionState?: number;
+  state?: number;
+  targets?: { targetNum?: number; targetId?: number[]; targetType?: number }[];
+}
+
 export interface GameSnapshot {
+  mapMissions?: Record<string, PveObjective>;
+  gameProgress?: number;
+  gameMaxProgress?: number;
+  delayProgressMapEvent?: Record<string, number>;
+  lastMapEvent?: number;
+  votes?: Record<string, { selectId?: number; affirm?: boolean; point?: number }>;
+  voteIds?: number[];
+  votePoints?: Record<string, number>;
+  voteSn?: number;
+  voteCamp?: number;
   relicContend?: RelicContest;
   clueNum?: number;
-  clues?: Record<string, { state?: number }>;
+  clues?: Record<string, PveObjective>;
   roomId: number;
   state: number;
   round: number;

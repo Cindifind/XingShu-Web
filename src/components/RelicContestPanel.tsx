@@ -20,11 +20,9 @@ export function RelicContestPanel({game, busy, onAct}: {
   const me = game.myPlayerId;
   const players = game.players || [];
   const nick = (id: number) => id === me ? '我' : players.find(p => p.id === id)?.nick || '玩家 ' + id;
-  const progress = Math.max(game.clueNum || 0, Object.values(game.clues || {}).filter(row => row.state === 2).length);
-  const waiting = players.find(p => p.id === me)?.relics?.includes(50097);
   const key = [c?.sn, c?.stage, c?.rolls?.length].join('-');
   if (!c?.stage || (c.stage === 3 && closed === key)) {
-    return waiting ? <span className="rc-pill">未解的形态 · 线索 {Math.min(progress, 3)}/3</span> : null;
+    return null;
   }
   const result = c.stage === 3;
   const rolling = c.stage === 2;

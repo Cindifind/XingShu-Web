@@ -1,0 +1,47 @@
+.pve-track button {
+  flex: 1; display: grid; place-items: center; height: 1.55em; padding: 0;
+  font: inherit; font-size: 1.4em; color: #fff; border: 0; border-left: 1px solid #181315;
+  background: repeating-linear-gradient(45deg,#595358 0 6px,#686267 6px 9px);
+}
+.pve-track button:hover { filter: brightness(1.4); }
+.pve-track button:not(.now) svg { color: #ffdd72; filter: drop-shadow(1px 1px #261621); }
+.arena .pve-recent {
+  position: absolute; top: 5.3em; right: 5.6em; background: #241c27e8; color: #ffe399;
+  font: inherit; font-weight: 800; padding: .35em 1em; border: 2px solid #20171d;
+  border-radius: 2em; display: flex; align-items: center; gap: .5em;
+}
+.pve-sheet {
+  position: absolute; top: 10%; right: 5.5em; z-index: 8; display: flex; flex-direction: column;
+  width: min(345px,42vw); max-height: 76%; color: #31202a; background: #fff4d9;
+  border: 3px solid #201723; border-radius: 1em; box-shadow: 0 .4em 0 #1d101999,0 1em 3em #13092166;
+  overflow: hidden; font-size: clamp(13px,1.1vw,17px); font-weight: 700; line-height: 1.45;
+}
+.pve-sheet button { font: inherit; background: none; color: inherit; border: none; padding: .4em; }
+.pve-sheet header, .pve-sheet article div, .pve-sheet nav, .pve-sheet h4 { display: flex; align-items: center; justify-content: space-between; gap: .4em; }
+.pve-sheet header { color: #fff; padding: .2em .65em .2em 1em; font-size: 1.12em; background: repeating-linear-gradient(125deg,#2a212b 0 10px,#332933 10px 18px); }
+.pve-sheet svg { vertical-align: middle; }
+.pve-sheet nav { padding: .55em; background: #eddbb8; }
+.pve-sheet nav button { flex: 1; border-radius: 2em; }
+.pve-sheet nav button[aria-pressed=true] { background: #ffcf48; box-shadow: inset 0 0 0 2px #2c1a25; }
+.pve-list { padding: .2em .9em .9em; overflow-y: auto; overscroll-behavior: contain; }
+.pve-sheet article { padding: .7em .15em; border-bottom: 1px dashed #bd996e; }
+.pve-sheet h4 { justify-content: start; margin: .7em 0 0; color: #793726; }
+.pve-sheet article em { white-space: nowrap; font-style: normal; color: #14558c; }
+.pve-sheet .state-2 :is(b,em) { color: #117454; }
+.pve-sheet progress { display: block; width: 100%; height: .55em; margin-top: .5em; accent-color: #12a980; }
+.pve-sheet p { color: #73482d; margin: .35em 0 0; white-space: pre-line; font-size: .95em; }
+.pve-sheet .pve-failure, .pve-sheet .state-4 em { color: #ad293d; }
+.pve-sheet details { margin-top: .75em; }
+.pve-sheet summary { cursor: pointer; }
+.pve-sheet .pve-link { margin-top: .6em; color: #165e89; }
+.pve-sheet .current { background: #ffe293; }
+.arena:has(.fight-stage,.pk-scene,.arena-sheet[open]) :is(.pve-sheet,.pve-recent) { display: none; }
+.pve-vote.rc-panel { width: min(720px,95vw); }
+.pve-options { display: flex; gap: .65em; margin: 1em 0; flex-wrap: wrap; }
+.pve-options button { flex: 1 1 9em; padding: 1.1em .3em; border: 3px solid #191322; border-radius: 1em; background: #fff3dc; color: #302036; font: inherit; cursor: pointer; }
+.pve-options button[aria-pressed=true] { background: #ffda61; box-shadow: 0 0 0 3px #fff; }
+.pve-options span { display: block; margin-top: .5em; }
+@media(max-aspect-ratio:4/5) {
+  .pve-sheet { right: 2vw; top: 14%; width: min(94vw,360px); }
+  .arena .pve-recent { top: 12em; right: 6em; }
+}
