@@ -21,6 +21,7 @@ import type { MainAction, QuickAction } from '../components/TurnActions';
 import { PveVote } from '../components/PveHud';
 import { RelicContestPanel } from '../components/RelicContestPanel';
 import { PendingPanel } from '../components/PendingPanel';
+import { HeroPick } from '../components/HeroPick';
 import { RoomPhasePanel } from '../components/RoomPhasePanel';
 import {
   api,
@@ -1535,6 +1536,13 @@ export const PlayPage: React.FC = () => {
       </>
     );
 
+  const pickPreview = forcePreview && params.get('panel') === 'heroes';
+  if (pickPreview || (!isPreviewMode && liveGame?.state === 10)) {
+    return <HeroPick key={pickPreview ? 'preview' : liveGame?.roomId}
+      game={pickPreview ? null : liveGame} heroes={heroes} pve={pickPreview ? params.get('pve') !== '0' : pve}
+      busy={!pickPreview && busy} act={liveAct} connectionError={pickPreview ? '' : lastError} />;
+  }
+
   return (
     <TopNavShell
       activeTab={isPreviewMode && !hasLiveBoard ? 'preview' : 'play'}
@@ -1610,7 +1618,6 @@ export const PlayPage: React.FC = () => {
             <RoomPhasePanel
               game={liveGame}
               me={mePlayer}
-              heroes={heroes}
               heroNames={heroNames}
               sessionKey={sessionKey}
               busy={busy}

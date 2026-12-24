@@ -148,6 +148,8 @@ export interface GamePlayerSnapshot extends StatusSnapshot {
   atk?: number;
   defense?: number;
   def?: number;
+  heroAffirmed?: boolean;
+  pveLevel?: number;
   ready?: boolean;
   roomReady?: boolean;
   isBot?: boolean;

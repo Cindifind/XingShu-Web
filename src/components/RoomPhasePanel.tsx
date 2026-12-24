@@ -1,7 +1,7 @@
 import React from 'react';
 import { DoorOpen, Play, Plus, Users } from 'lucide-react';
 
-import type { GamePlayerSnapshot, GameSnapshot, HeroCatalogEntry } from '../shared/api';
+import type { GamePlayerSnapshot, GameSnapshot } from '../shared/api';
 import { gateHref } from '../shared/links';
 
 /**
@@ -10,7 +10,7 @@ import { gateHref } from '../shared/links';
  * <p>对局之外的所有「点一下就能往下走」的状态机都在这里：
  *  · 没有房间 → 回网关建房 / 加房（GatePage 已经有完整表单，这里只给入口）；
  *  · state=1  → 准备 / 开局 / 退出；
- *  · state=10 → 选英雄（ChoiceHeroC2S2）→ 确定英雄（AffirmHeroC2S）；
+ *  · state=10 由独立的 HeroPick 选人界面处理；
  *  · state=15/20 → 确认皮肤 + 上报加载 100%；
  *  · state=30 → 结算后退出房间。
  *
@@ -19,7 +19,6 @@ import { gateHref } from '../shared/links';
 export interface RoomPhasePanelProps {
   game: GameSnapshot | null;
   me: GamePlayerSnapshot | null;
-  heroes: HeroCatalogEntry[] | null;
   heroNames: Record<string, string> | null;
   sessionKey: string;
   busy: boolean;
@@ -30,7 +29,6 @@ export interface RoomPhasePanelProps {
 export const RoomPhasePanel: React.FC<RoomPhasePanelProps> = ({
   game,
   me,
-  heroes,
   heroNames,
   sessionKey,
   busy,
@@ -40,17 +38,10 @@ export const RoomPhasePanel: React.FC<RoomPhasePanelProps> = ({
   const state = Number(game?.state || 0);
   const roomId = Number(game?.roomId || 0);
   const inMatch = state === 25;
-  if (inMatch) return null;
+  if (inMatch || state === 10) return null;
 
   const isReady = Boolean(me?.ready);
   const curHero = Number(me?.heroId || 0);
-  const taken = new Set(
-    (game?.players || [])
-      .filter((p) => p.id !== game?.myPlayerId && Number(p.heroId || 0) > 0)
-      .map((p) => Number(p.heroId)),
-  );
-  const heroLabel = (h: HeroCatalogEntry): string =>
-    h.name || heroNames?.[String(h.id)] || `英雄 #${h.id}`;
   const goCreate = () => {
     window.location.href = gateHref(sessionKey);
   };
@@ -109,41 +100,6 @@ export const RoomPhasePanel: React.FC<RoomPhasePanelProps> = ({
             退出房间
           </button>
         </div>
-      </>
-    );
-  } else if (state === 10) {
-    body = (
-      <>
-        <p className="xs-act-hint">点英雄卡片选人（立即生效），满意后点「确定英雄」。</p>
-        {heroes && heroes.length ? (
-          <div className="xs-act-heroes">
-            {heroes.map((h) => {
-              const sel = curHero === Number(h.id);
-              const used = taken.has(Number(h.id));
-              return (
-                <button
-                  key={h.id}
-                  type="button"
-                  className={`xs-act-hero${sel ? ' on' : ''}${used ? ' used' : ''}`}
-                  disabled={busy}
-                  title={used ? '这个英雄已被别人选中' : heroLabel(h)}
-                  onClick={() => onAct({ action: 'chooseHero', heroId: h.id })}
-                >
-                  <span className="hn">{heroLabel(h)}</span>
-                  <span className="hid">#{h.id}{used ? ' · 已选' : ''}</span>
-                </button>
-              );
-            })}
-          </div>
-        ) : (
-          <p className="xs-act-hint">英雄目录加载中（/api/heroes）…</p>
-        )}
-        <div className="xs-act-row">
-          <button type="button" className="xs-btn xs-btn-sm" disabled={busy} onClick={() => onAct({ action: 'affirmHero', auto: true })}>随机英雄</button>
-          <button type="button" className="xs-btn xs-btn-sm xs-btn-primary" disabled={busy} onClick={() => onAct({ action: 'affirmHero', auto: false })}>确定英雄</button>
-          <button type="button" className="xs-btn xs-btn-sm" disabled={busy} onClick={() => onAct({ action: 'exitRoom', exitType: 3 })}>退出房间</button>
-        </div>
-        <p className="xs-act-hint">当前英雄：{curHero ? heroNames?.[String(curHero)] || `#${curHero}` : '未分配'}</p>
       </>
     );
   } else if (state === 15 || state === 20) {
