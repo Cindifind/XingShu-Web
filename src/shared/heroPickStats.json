@@ -1,0 +1,230 @@
+{
+  "101": {
+    "hp": 10,
+    "atk": 1,
+    "defense": 2,
+    "color": "#ff92bd"
+  },
+  "102": {
+    "hp": 10,
+    "atk": 1,
+    "defense": 2,
+    "color": "#ffd693"
+  },
+  "103": {
+    "hp": 9,
+    "atk": 1,
+    "defense": 1,
+    "color": "#e499ff"
+  },
+  "104": {
+    "hp": 9,
+    "atk": 1,
+    "defense": 1,
+    "color": "#647cff"
+  },
+  "105": {
+    "hp": 9,
+    "atk": 2,
+    "defense": 2,
+    "color": "#818ca9"
+  },
+  "106": {
+    "hp": 10,
+    "atk": 2,
+    "defense": 1,
+    "color": "#e84046"
+  },
+  "107": {
+    "hp": 8,
+    "atk": 2,
+    "defense": 1,
+    "color": "#ff2599"
+  },
+  "108": {
+    "hp": 9,
+    "atk": 1,
+    "defense": 1,
+    "color": "#96c8ff"
+  },
+  "109": {
+    "hp": 10,
+    "atk": 1,
+    "defense": 2,
+    "color": "#ec255f"
+  },
+  "110": {
+    "hp": 14,
+    "atk": 1,
+    "defense": 0,
+    "color": "#8160f8"
+  },
+  "111": {
+    "hp": 10,
+    "atk": 2,
+    "defense": 1,
+    "color": "#f5d942"
+  },
+  "112": {
+    "hp": 9,
+    "atk": 2,
+    "defense": 2,
+    "color": "#aaf4e0"
+  },
+  "113": {
+    "hp": 10,
+    "atk": 1,
+    "defense": 0,
+    "color": "#fee2ae"
+  },
+  "114": {
+    "hp": 10,
+    "atk": 1,
+    "defense": 1,
+    "color": "#c1d9f6"
+  },
+  "115": {
+    "hp": 9,
+    "atk": 0,
+    "defense": 2,
+    "color": "#42abac"
+  },
+  "116": {
+    "hp": 9,
+    "atk": 1,
+    "defense": 1,
+    "color": "#af94e5"
+  },
+  "117": {
+    "hp": 9,
+    "atk": 1,
+    "defense": 0,
+    "color": "#b9e486"
+  },
+  "118": {
+    "hp": 9,
+    "atk": 1,
+    "defense": 1,
+    "color": "#fec325"
+  },
+  "119": {
+    "hp": 9,
+    "atk": 1,
+    "defense": 2,
+    "color": "#ff930e"
+  },
+  "120": {
+    "hp": 9,
+    "atk": 1,
+    "defense": 1,
+    "color": "#fa5791"
+  },
+  "121": {
+    "hp": 9,
+    "atk": 1,
+    "defense": 1,
+    "color": "#f0dbbd"
+  },
+  "122": {
+    "hp": 9,
+    "atk": 0,
+    "defense": 2,
+    "color": "#d8da3a"
+  },
+  "123": {
+    "hp": 10,
+    "atk": 1,
+    "defense": 1,
+    "color": "#7fb4ad"
+  },
+  "124": {
+    "hp": 9,
+    "atk": 2,
+    "defense": 1,
+    "color": "#fd7c7f"
+  },
+  "125": {
+    "hp": 11,
+    "atk": 1,
+    "defense": 1,
+    "color": "#b0d97b"
+  },
+  "126": {
+    "hp": 9,
+    "atk": 2,
+    "defense": 1,
+    "color": "#7621f5"
+  },
+  "127": {
+    "hp": 9,
+    "atk": 2,
+    "defense": 1,
+    "color": "#e15c9b"
+  },
+  "128": {
+    "hp": 10,
+    "atk": 2,
+    "defense": 2,
+    "color": "#fee88b"
+  },
+  "129": {
+    "hp": 9,
+    "atk": 0,
+    "defense": 2,
+    "color": "#5eced0"
+  },
+  "130": {
+    "hp": 9,
+    "atk": 1,
+    "defense": 1,
+    "color": "#5eced0"
+  },
+  "301": {
+    "hp": 9,
+    "atk": 0,
+    "defense": 1,
+    "color": "#ffe071"
+  },
+  "302": {
+    "hp": 9,
+    "atk": 1,
+    "defense": 4,
+    "color": "#ffe071"
+  },
+  "303": {
+    "hp": 10,
+    "atk": 1,
+    "defense": 1,
+    "color": "#ffe071"
+  },
+  "304": {
+    "hp": 8,
+    "atk": 1,
+    "defense": 0,
+    "color": "#ffe071"
+  },
+  "305": {
+    "hp": 9,
+    "atk": 1,
+    "defense": 2,
+    "color": "#ffe071"
+  },
+  "306": {
+    "hp": 10,
+    "atk": 2,
+    "defense": 1,
+    "color": "#ffe071"
+  },
+  "307": {
+    "hp": 7,
+    "atk": 1,
+    "defense": 0,
+    "color": "#ffe071"
+  },
+  "308": {
+    "hp": 9,
+    "atk": 1,
+    "defense": 1,
+    "color": "#ffe071"
+  }
+}
