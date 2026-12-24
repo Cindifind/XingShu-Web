@@ -165,6 +165,8 @@ export interface GamePlayerSnapshot extends StatusSnapshot {
   lastSkillId?: number;
   lv?: number;
   useAdorn?: number;
+  affirmedSkin?: boolean;
+  loadProgress?: number;
   useCardNum?: number;
   useCardMaxNum?: number;
   hand?: Array<{

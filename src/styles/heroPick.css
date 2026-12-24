@@ -103,3 +103,19 @@
  .hp-confirm span {font-size:4cqw}
 }
 @media(prefers-reduced-motion:reduce){.hero-pick *{animation:none!important;transition:none!important}}
+
+.hp-wardrobe,.hp-load {display:grid;justify-items:center;gap:.6cqw;width:82%;font-size:1.5cqw;color:#ffe971}
+.hp-wardrobe>div {display:flex;overflow-x:auto;max-width:100%;gap:1cqw;padding:.45cqw}
+.hp-wardrobe button,.hp-load button {color:white;background:#16162a;border:.22cqw solid #090912;border-radius:.7cqw;font-size:1.1cqw;padding:.2cqw .6cqw}
+.hp-wardrobe button[aria-pressed=true],.hp-load button {color:#131022;background:#ffe056;border-color:#fff}
+.hp-wardrobe img {display:block;height:7.3cqw;width:7.3cqw;object-fit:contain}
+.hp-wardrobe small {color:#cee1ea;font-size:1cqw}
+.hp-load {width:100%;color:white}
+.hp-load progress {width:62%;height:2cqw;accent-color:#a8ef58}
+@media (orientation:portrait) {
+ .hp-wardrobe,.hp-load {width:100%;font-size:4cqw;gap:2cqw}
+ .hp-wardrobe>div {max-width:94%;gap:2cqw}
+ .hp-wardrobe img {width:16cqw;height:16cqw}
+ .hp-wardrobe small,.hp-wardrobe button,.hp-load button {font-size:2.8cqw}
+ .hp-wardrobe small {justify-self:start;padding-left:4cqw}
+}

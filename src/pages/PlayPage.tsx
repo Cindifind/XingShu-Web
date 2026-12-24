@@ -208,7 +208,6 @@ export const PlayPage: React.FC = () => {
   const [chips, setChips] = useState<Record<string, ChipEntry> | null>(null);
   const [abilities, setAbilities] = useState<AbilitiesResponse | null>(null);
   const [heroes, setHeroes] = useState<HeroCatalogEntry[] | null>(null);
-  const [heroNames, setHeroNames] = useState<Record<string, string> | null>(null);
   const [skillTable, setSkillTable] = useState<Record<string, { name?: string; cooldown?: number; heroId?: number }> | null>(null);
   const [modes, setModes] = useState<RoomModeSpec[] | null>(null);
 
@@ -221,7 +220,6 @@ export const PlayPage: React.FC = () => {
     api.getHeroes().then((res) => {
       if (!res?.ok) return;
       setHeroes(res.heroes || []);
-      setHeroNames(res.names || {});
       setSkillTable(res.skillTable || {});
     }).catch(() => {});
     api.getRoomOptions().then((res) => { if (res?.ok) setModes(res.modes || []); }).catch(() => {});
@@ -1537,7 +1535,7 @@ export const PlayPage: React.FC = () => {
     );
 
   const pickPreview = forcePreview && params.get('panel') === 'heroes';
-  if (pickPreview || (!isPreviewMode && liveGame?.state === 10)) {
+  if (pickPreview || (!isPreviewMode && [10,15,20].includes(liveGame?.state ?? -1))) {
     return <HeroPick key={pickPreview ? 'preview' : liveGame?.roomId}
       game={pickPreview ? null : liveGame} heroes={heroes} pve={pickPreview ? params.get('pve') !== '0' : pve}
       busy={!pickPreview && busy} act={liveAct} connectionError={pickPreview ? '' : lastError} />;
@@ -1618,11 +1616,9 @@ export const PlayPage: React.FC = () => {
             <RoomPhasePanel
               game={liveGame}
               me={mePlayer}
-              heroNames={heroNames}
               sessionKey={sessionKey}
               busy={busy}
               onAct={act}
-              onToast={toast}
             />
             {(modalActions.length > 0 || (debugOpen && myActions.length > 0)) && pendingView}
             {playersView}

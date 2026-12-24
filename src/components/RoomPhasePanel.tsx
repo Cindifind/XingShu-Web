@@ -11,7 +11,6 @@ import { gateHref } from '../shared/links';
  *  · 没有房间 → 回网关建房 / 加房（GatePage 已经有完整表单，这里只给入口）；
  *  · state=1  → 准备 / 开局 / 退出；
  *  · state=10 由独立的 HeroPick 选人界面处理；
- *  · state=15/20 → 确认皮肤 + 上报加载 100%；
  *  · state=30 → 结算后退出房间。
  *
  * <p>所有这些动作都走 /api/act（网关自动补 info.sn），不依赖 AI 的 options。
@@ -19,21 +18,17 @@ import { gateHref } from '../shared/links';
 export interface RoomPhasePanelProps {
   game: GameSnapshot | null;
   me: GamePlayerSnapshot | null;
-  heroNames: Record<string, string> | null;
   sessionKey: string;
   busy: boolean;
   onAct: (body: Record<string, unknown>) => void;
-  onToast: (msg: string) => void;
 }
 
 export const RoomPhasePanel: React.FC<RoomPhasePanelProps> = ({
   game,
   me,
-  heroNames,
   sessionKey,
   busy,
   onAct,
-  onToast,
 }) => {
   const state = Number(game?.state || 0);
   const roomId = Number(game?.roomId || 0);
@@ -41,7 +36,6 @@ export const RoomPhasePanel: React.FC<RoomPhasePanelProps> = ({
   if (inMatch || state === 10) return null;
 
   const isReady = Boolean(me?.ready);
-  const curHero = Number(me?.heroId || 0);
   const goCreate = () => {
     window.location.href = gateHref(sessionKey);
   };
@@ -99,32 +93,6 @@ export const RoomPhasePanel: React.FC<RoomPhasePanelProps> = ({
           <button type="button" className="xs-btn xs-btn-sm" disabled={busy} onClick={() => onAct({ action: 'exitRoom', exitType: 3 })}>
             退出房间
           </button>
-        </div>
-      </>
-    );
-  } else if (state === 15 || state === 20) {
-    body = (
-      <>
-        <p className="xs-act-hint">
-          确认皮肤（当前英雄：{curHero ? heroNames?.[String(curHero)] || `#${curHero}` : '未分配'}），
-          然后上报加载进度 100% 即可进入棋盘。
-        </p>
-        <div className="xs-act-row">
-          <button
-            type="button"
-            className="xs-btn xs-btn-sm xs-btn-primary"
-            disabled={busy}
-            onClick={() => {
-              if (!curHero) { onToast('还没选英雄'); return; }
-              onAct({ action: 'chooseSkin', heroId: curHero, affirmed: true });
-            }}
-          >
-            确认皮肤
-          </button>
-          <button type="button" className="xs-btn xs-btn-sm" disabled={busy || state !== 20} onClick={() => onAct({ action: 'loadProgress', progress: 100 })}>
-            上报加载 100%
-          </button>
-          <button type="button" className="xs-btn xs-btn-sm" disabled={busy} onClick={() => onAct({ action: 'exitRoom', exitType: 3 })}>退出房间</button>
         </div>
       </>
     );
