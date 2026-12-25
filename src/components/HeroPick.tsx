@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { ChevronUp, ChevronDown, Dices, DoorOpen, Heart, Shield, Swords } from 'lucide-react';
 import type { GamePlayerSnapshot, GameSnapshot, HeroCatalogEntry } from '../shared/api';
 import { assetUrl } from '../shared/config';
+import { gateHref, playHref } from '../shared/links';
 import profiles from '../shared/playerProfiles.json';
 import stats from '../shared/heroPickStats.json';
 import photos from '../shared/hudPhotos.json';
@@ -92,8 +93,8 @@ function Preparation({game, me, busy, act, loading, advance}: Pick<Props,'game'|
   useEffect(() => {
     if (!rejection || rejection.t === previous.current) return;
     previous.current = rejection.t;
-    if (rejection.proto?.includes(loading ? 'RefreshRoomState' : 'ChooseSkin')) {
-      fail(loading ? '上报失败，请重试' : '皮肤未确认，请换用默认造型或重试');
+    if (!rejection.proto || rejection.proto.includes(loading ? 'RefreshRoomState' : 'ChooseSkin')) {
+      fail(rejection.msg || (loading ? '上报失败，请重试' : '皮肤未确认，请换用默认造型或重试'));
       submit(false);
     }
   }, [rejection, loading]);
@@ -136,7 +137,7 @@ function Preparation({game, me, busy, act, loading, advance}: Pick<Props,'game'|
           const file = photos[String(id || heroId) as keyof typeof photos];
           return <button key={id} aria-pressed={id===current} disabled={disabled} onClick={()=>{choose(id);fail('');}}>
             {file && <img src={assetUrl('art/hud/'+file+'.webp')} alt=""/>}
-            {id===0 ? '默认造型' : file.endsWith('_Max') ? 'MAX' : '皮肤 '+file.split('_').pop()}
+            {id===0 ? '默认造型' : file?.endsWith('_Max') ? 'MAX' : file ? '皮肤 '+file.split('_').pop() : '皮肤 '+id}
           </button>;
         })}</div>
         <small>皮肤使用权限以服务器确认为准</small>
@@ -228,8 +229,9 @@ export function HeroPick({game, heroes, pve, busy, act, connectionError}: Props)
         })}
       </div>
       <div className="hp-toolbar">
-        <button onClick={() => game ? void act({action:'exitRoom',exitType:3}).then(setError) : window.location.assign('?mode=preview')}
+        <button onClick={() => game ? void act({action:'exitRoom',exitType:3}).then(setError) : window.location.assign(playHref('', { preview: true }))}
           disabled={busy}><DoorOpen/>{game ? '退出房间' : '退出预览'}</button>
+        {game && (connectionError || error) && <button onClick={() => window.location.assign(gateHref())}>返回大厅</button>}
         <span className="hp-location">{game?.mapName || (game ? '房间 #'+game.roomId : '选人预览')} · {game?.modeName || (pve ? '合作挑战' : '经典对战')}</span>
         {phase !== 10 ? <>
           <strong role="status">{error || connectionError || (phase===15 ? game?.state === 10 ? '已锁定角色 · 可选择皮肤' : '选择皮肤' : '进入对局')}</strong>

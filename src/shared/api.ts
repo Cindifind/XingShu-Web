@@ -614,6 +614,7 @@ export function useGameLive(sessionKey: string): GameLive {
     let pending: number | undefined;
     let request: AbortController | undefined;
     let again = false;
+    let authBlocked = false;
 
     function cancelPull() {
       clearTimeout(pending);
@@ -624,7 +625,17 @@ export function useGameLive(sessionKey: string): GameLive {
     }
 
     function apply(view: GameViewResponse) {
-      if (!view.ok || !view.game) throw new Error('对局快照无效');
+      if (!view.ok || !view.game) {
+        const raw = view as unknown as { code?: number; error?: string; message?: string };
+        if (raw?.code === 401 || raw?.code === 403) {
+          authBlocked = true;
+          source?.close();
+          source = undefined;
+          offline();
+        }
+        throw new Error(raw?.error || raw?.message || '对局快照无效');
+      }
+      authBlocked = false;
       if (mode === 'snapshot' && view.changeSeq != null) {
         if (view.changeSeq < revision) return;
         revision = view.changeSeq;
@@ -747,6 +758,7 @@ export function useGameLive(sessionKey: string): GameLive {
     connect();
     // EventSource 自行重连。连接无响应或永久关闭时主动重建，等待期间低频补拉。
     const watchdog = window.setInterval(() => {
+      if (authBlocked) return;
       const now = Date.now();
       const silent = now - lastSignal;
       if (mode === 'connecting' && silent < 3000) return;
