@@ -69,6 +69,11 @@ import {
   type BoardsCatalog,
 } from '../shared/boardEngine';
 
+const windowActions: Record<string, string> = {
+  throwDice: 'ThrowDiceC2S', battleDice: 'BattleThrowDiceC2S', battleCard: 'BattleUseCardC2S',
+  battleChoice: 'BattleChoiceC2S', askBattle: 'AskBattleC2S',
+};
+
 /**
  * 对局页（纯 React / SSE）。
  *
@@ -238,9 +243,6 @@ export const PlayPage: React.FC = () => {
     if (noticeTimer.current) window.clearTimeout(noticeTimer.current);
   }, []);
 
-  const act = useCallback((body: Record<string, unknown>) => {
-    void liveAct(body).then((err) => { if (err) toast(err); });
-  }, [liveAct, toast]);
   const sendRaw = useCallback((proto: string, values: Record<string, unknown>) => {
     void liveSendRaw(proto, values).then((err) => { if (err) toast(err); });
   }, [liveSendRaw, toast]);
@@ -377,6 +379,30 @@ export const PlayPage: React.FC = () => {
     () => (liveGame?.pending || []).filter((a) => (a.isMine != null ? a.isMine : (!a.playerId || a.playerId === myId))),
     [liveGame, myId],
   );
+  // HTTP 返回成功时 SSE 可能仍在显示上一个操作窗口。用协议和 sn 绑定点击，
+  // 同一窗口避免重复发送，新一张战斗牌有新 sn，可以立即操作。
+  const lastSubmission = useRef<{key: string; at: number} | null>(null);
+  const act = useCallback((body: Record<string, unknown>) => {
+    const proto = windowActions[String(body.action)];
+    let submission: typeof lastSubmission.current = null;
+    if (proto) {
+      const sn = myActions.find(a => a.name === proto)?.sn;
+      if (!sn || (body.expectedSn != null && Number(body.expectedSn) !== Number(sn))) {
+        toast('操作阶段已变化，请按当前提示操作');
+        return;
+      }
+      const key = [liveGame?.roomId, myId, proto, sn].join(':');
+      const at = Date.now();
+      if (lastSubmission.current?.key === key && at - lastSubmission.current.at < 2500) return;
+      lastSubmission.current = submission = {key, at};
+      body = {...body, expectedSn:sn};
+    }
+    void liveAct(body).then(err => {
+      if (!err) return;
+      if (submission && lastSubmission.current === submission) lastSubmission.current = null;
+      toast(err);
+    });
+  }, [liveAct, toast, myActions, myId, liveGame?.roomId]);
   const has = useCallback((name: string) => myActions.some((a) => a.name === name), [myActions]);
 
   const handCards = useMemo(() => mePlayer?.cards || [], [mePlayer]);
@@ -1155,9 +1181,8 @@ export const PlayPage: React.FC = () => {
       };
     }
     const cur = Number(liveGame?.curPlayerId || 0);
-    // pending 空但轮到我：服务端要等用牌窗口处理完才下发掷骰，这里直接补上
     if (!cur || cur === myId) {
-      return { label: '掷骰子', sub: 'GO GO GO', note: '掷骰决定步数', ready: true, run: () => act({ action: 'throwDice' }) };
+      return { label: '等待', sub: '同步中', note: '等待服务器下发下一步操作', ready: false, run: () => {} };
     }
     return { label: '等待', sub: '对手行动中', note: `当前行动者 #${cur}`, ready: false, run: () => {} };
   })();
