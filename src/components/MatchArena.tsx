@@ -24,12 +24,12 @@ function previewRoute(graph: GameSnapshot['mapGraph'], start: number, choices: n
   const edges = new Map<string, [number, number]>();
   const ends = new Set<number>();
   let layer = choices.map(to => [start, to]);
-  for (let i = 1; i <= Math.min(steps, 32) && layer.length; i++) {
+  for (let i = 1; i <= steps && layer.length; i++) {
     const next = new Map<string, number[]>();
     for (const [from, to] of layer) {
       edges.set(from + '/' + to, [from, to]);
       const options = (graph[to] ?? []).filter(id => id !== from && id !== to);
-      if (i === steps || !options.length) ends.add(to);
+      if (i === steps) ends.add(to);
       else for (const id of options) next.set(to + '/' + id, [to, id]);
     }
     layer = [...next.values()];
@@ -125,9 +125,9 @@ export function MatchArena({
   const hasEmote = me?.heroId && [101,102,103,104,105,106,107,108,109,110,112,113,114,115,116,117,119,120,124].includes(me.heroId);
   const nodes = board?.nodes ?? [];
   const directions = [...(actionableByNode ?? [])].filter(([, a]) => a.id.startsWith('@move:')).map(([id]) => id);
-  const steps = me && movement?.moveRemain?.[me.id];
-  const preview = !step && me?.nodeId != null && directions.length
-    ? previewRoute(movement?.mapGraph ?? {}, me.nodeId, directions, steps ?? 1)
+  const steps = me && (me.moveRemain ?? movement?.moveRemain?.[me.id]);
+  const preview = !step && me?.nodeId != null && directions.length && steps != null && steps > 0
+    ? previewRoute(movement?.mapGraph ?? {}, me.nodeId, directions, steps)
     : null;
   const focus = nodes.find(n => n.id === (step?.to ?? (aiming || emote ? me?.nodeId : actor?.nodeId))) ?? nodes[0];
   const start = step && nodes.find(n => n.id === step.from);

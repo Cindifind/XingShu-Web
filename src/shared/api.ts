@@ -155,6 +155,10 @@ export interface GamePlayerSnapshot extends StatusSnapshot {
   isBot?: boolean;
   /** /api/game 会补上「是不是我」：前端不必自己比 myPlayerId */
   isSelf?: boolean;
+  moveRemain?: number;
+  movePoint?: number;
+  movedSteps?: number;
+  dicePoint?: number;
   /** 上一步从哪来（移动时排除来路，除非方向卡生效） */
   backNodeId?: number;
   /** 下一个岔路口的候选（不是相邻格，必须过邻接表校验） */
