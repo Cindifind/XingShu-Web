@@ -1,8 +1,11 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { ChevronUp, ChevronDown, Dices, DoorOpen, Heart, Shield, Swords } from 'lucide-react';
+import { useContext, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { LockKeyhole, Check, Eye, ChevronUp, ChevronDown, Dices, DoorOpen, Heart, Shield, Swords } from 'lucide-react';
 import type { GamePlayerSnapshot, GameSnapshot, HeroCatalogEntry } from '../shared/api';
 import { assetUrl } from '../shared/config';
 import { gateHref, playHref } from '../shared/links';
+import { ReducedMotion, motionKey } from '../shared/arenaMotion';
+import board from '../shared/boardMotion.json';
+import { readyArt, wardrobe, skinFor } from '../shared/wardrobe';
 import profiles from '../shared/playerProfiles.json';
 import stats from '../shared/heroPickStats.json';
 import photos from '../shared/hudPhotos.json';
@@ -16,6 +19,7 @@ type Props = {
   busy: boolean;
   act: (body: Record<string, unknown>) => Promise<string>;
   connectionError: string;
+  onPrivateSkin?: (hero:number,item:number) => void;
 };
 const art = (key: string) => assetUrl('art/pick/' + key + '.webp');
 const profile = (id: number) => profiles[String(id) as keyof typeof profiles];
@@ -43,6 +47,44 @@ function Details({id, pve}: {id: number; pve: boolean}) {
   </div>;
 }
 
+const poses:Record<string,{idle?:{file:string}}> = board;
+
+// Keep the current illustration visible until its replacement is decoded, even on fast taps.
+function ReadyPortrait({hero,item,name,confirmed}:{
+  hero:number;item?:number;name?:string;confirmed:boolean;
+}) {
+  const reduced = useContext(ReducedMotion);
+  const {paint,walk} = readyArt(hero,item);
+  const idle = skinFor(hero,item)?.clips?.idle ?? poses[motionKey(hero,item)]?.idle;
+  const fallback = poses[String(hero)]?.idle;
+  const pose = idle ?? fallback;
+  const actor = (confirmed && walk) || (pose && assetUrl('art/motion/'+pose.file)) || walk;
+  const [layers,setLayers] = useState([paint]);
+  useEffect(()=>{
+    let cancelled = false;
+    const image = new Image();
+    image.src = paint;
+    image.decode().then(()=>{
+      if (!cancelled) setLayers(old=>old.at(-1)===paint ? old : [old[old.length-1],paint]);
+    }).catch(()=>{ /* Retain the last successfully loaded portrait. */ });
+    return ()=>{cancelled=true;};
+  },[paint]);
+  useEffect(()=>{
+    if(layers.length<2) return;
+    const timer=window.setTimeout(()=>setLayers([layers[layers.length-1]]),reduced?0:300);
+    return ()=>window.clearTimeout(timer);
+  },[layers,reduced]);
+  return <>
+    <div className="hp-art">
+      {layers.map((src,i)=><img key={src} src={src} alt={i===layers.length-1 ? name : ''}
+        className={'hp-paint'+(i===0 && layers.length>1?' previous':'')}/>)}
+    </div>
+    {!reduced && actor && <div className="hp-actor" key={actor}>
+      <img src={actor} alt="" draggable={false}/>
+    </div>}
+  </>;
+}
+
 function Seat({player, index, mine, level, pve}: {
   player?: Player; index: number; mine: boolean; level?: number; pve: boolean;
 }) {
@@ -55,7 +97,7 @@ function Seat({player, index, mine, level, pve}: {
     style={{'--seat': colors[index % 4], backgroundImage: 'url(' + art('frame') + ')'} as CSSProperties}>
     <div className="hp-pane">
       <img className="hp-number" src={art('p' + (index % 4 + 1))} alt={'P' + (index + 1)} />
-      {id && hero ? <img className="hp-paint" src={art('card' + id)} alt={name}/> :
+      {id && hero ? <ReadyPortrait hero={id} item={player?.useAdorn} name={name} confirmed={!!player?.heroAffirmed}/> :
         <div className="hp-empty">{player ? '选择中…' : '等待加入'}</div>}
       {details && <Details id={id} pve={pve}/>}
       {hero && <button className="hp-info" aria-label={(details ? '返回立绘' : '查看技能') + ' · ' + name}
@@ -75,14 +117,24 @@ function Seat({player, index, mine, level, pve}: {
   </section>;
 }
 
-function Preparation({game, me, busy, act, loading, advance}: Pick<Props,'game'|'busy'|'act'> & {
+function Preparation({game, me, busy, act, loading, advance, choice, choose, onPrivateSkin}: Pick<Props,'game'|'busy'|'act'> & {
+  choice?:number; choose:(item:number)=>void; onPrivateSkin?:Props['onPrivateSkin'];
   me?: Player; loading: boolean; advance: (skin: number) => void;
 }) {
   const heroId = Number(me?.heroId);
-  const variants = Object.keys(photos).filter(k => k.length === 9 && Number(k.slice(3,6)) === heroId && !k.endsWith('001'));
-  const [choice, choose] = useState<number>();
-  const equipped = variants.includes(String(me?.useAdorn)) ? Number(me?.useAdorn) : 0;
-  const current = me?.affirmedSkin ? equipped : choice ?? equipped;
+  const variants = wardrobe(heroId,game?.ownedSkins);
+  const equipped = variants.find(s=>s.id===me?.useAdorn && s.owned) ?? variants.find(s=>s.default);
+  const selected = variants.find(s=>s.id===choice) ?? equipped;
+  const current = selected?.id ?? 0;
+  const local = !!selected && !selected.owned;
+  const strip = useRef<HTMLDivElement>(null);
+  const reduced = useContext(ReducedMotion);
+  useEffect(()=>{
+    strip.current?.querySelector('[aria-pressed=true]')?.scrollIntoView({
+      block:'nearest',inline:'nearest',behavior:reduced?'instant':'smooth',
+    });
+  },[current,reduced]);
+  const [waiting, waitFor] = useState<number>();
   const sent = useRef(false);
   const [attempt, retry] = useState(0);
   const [submitted, submit] = useState(false);
@@ -114,13 +166,24 @@ function Preparation({game, me, busy, act, loading, advance}: Pick<Props,'game'|
     }, 6000);
     return () => window.clearTimeout(timer);
   },[submitted, ready]);
+  // Client selects an owned item first, then confirms with useAdorn=0 after its echo.
+  useEffect(() => {
+    if (!waiting || busy || !submitted || ready || me?.useAdorn !== waiting) return;
+    waitFor(undefined);
+    void act({action:'chooseSkin',heroId,useAdorn:0,affirmed:true}).then(msg=>{
+      if (msg) { fail(msg); submit(false); }
+    });
+  },[waiting,busy,submitted,ready,me?.useAdorn,heroId,act]);
   const disabled = busy || !me || ready || submitted;
   async function confirm() {
     if (!game) return advance(current);
     if (disabled || !heroId) return;
     fail('');
     submit(true);
-    const msg = await act({action:'chooseSkin',heroId,useAdorn:current,affirmed:true});
+    onPrivateSkin?.(heroId,local ? current : 0);
+    const change = selected?.owned && selected.id !== equipped?.id;
+    waitFor(change ? current : undefined);
+    const msg = await act({action:'chooseSkin',heroId,useAdorn:change ? current : 0,affirmed:!change});
     if (msg) { fail(msg); submit(false); }
   }
   return <div className="hp-tray">
@@ -132,25 +195,33 @@ function Preparation({game, me, busy, act, loading, advance}: Pick<Props,'game'|
       }}>重新上报</button>}
     </div> : <>
       <div className="hp-wardrobe">
-        <strong role="status">{ready ? '皮肤已确认，等待其他玩家' : error || (submitted ? '正在确认…' : '选择皮肤 · '+(profile(heroId)?.name || me?.heroName || '等待角色信息'))}</strong>
-        <div>{[0,...variants.map(Number)].map(id => {
-          const file = photos[String(id || heroId) as keyof typeof photos];
-          return <button key={id} aria-pressed={id===current} disabled={disabled} onClick={()=>{choose(id);fail('');}}>
-            {file && <img src={assetUrl('art/hud/'+file+'.webp')} alt=""/>}
-            {id===0 ? '默认造型' : file?.endsWith('_Max') ? 'MAX' : file ? '皮肤 '+file.split('_').pop() : '皮肤 '+id}
-          </button>;
-        })}</div>
-        <small>皮肤使用权限以服务器确认为准</small>
+        <header><b>{profile(heroId)?.name || me?.heroName}　/　{selected?.name.split('-')[0]}</b>
+          <span>已拥有 {variants.filter(s=>s.owned).length} / {variants.length}</span>
+        </header>
+        <div className="hp-skins" ref={strip}>{variants.map(s =>
+          <button key={s.id} aria-pressed={s.id===current} disabled={disabled} title={s.name}
+            onClick={()=>{choose(s.id);fail('');}}>
+            <img src={assetUrl('art/hud/'+s.photo+'.webp')} alt=""/>
+            <span>{s.name.split('-')[0]}</span>
+            <i aria-label={s.owned?'已拥有':'未拥有'}>{s.owned ? <Check/> : <LockKeyhole/>}</i>
+          </button>)}</div>
+        <small role="status" className={local?'local':''}>
+          {local && <span><Eye/> 未拥有该皮肤，仅自己可见</span>}
+          {error || (ready ? '已确认，等待其他玩家' : submitted ? '正在确认…' :
+            !selected ? '等待角色信息' : selected.default ? '默认造型' :
+            !selected.clips && current!==100130002 ? '使用默认动作' : local ? '' : '已拥有，可在对局中展示')}
+        </small>
       </div>
       <button className="hp-confirm" disabled={disabled || !heroId} onClick={confirm}
         style={{'--normal':'url('+art('confirm')+')','--pressed':'url('+art('pressed')+')'} as CSSProperties}>
-        <span>{ready?'已确认':'确定'}</span>
+        <span>{ready?'已确认':local?'试穿':'确定'}</span>
       </button>
     </>}
   </div>;
 }
 
-export function HeroPick({game, heroes, pve, busy, act, connectionError}: Props) {
+export function HeroPick({game, heroes, pve, busy, act, connectionError, onPrivateSkin}: Props) {
+  const [choice, setChoice] = useState<number>();
   const [demoState, setDemoState] = useState(10);
   const [demo, setDemo] = useState(sample);
   const [page, setPage] = useState(0);
@@ -162,6 +233,7 @@ export function HeroPick({game, heroes, pve, busy, act, connectionError}: Props)
   const locked = Boolean(me?.heroAffirmed || me?.affirmedSkin);
   // 自己锁定即可选皮肤，房间可能仍在等待其他玩家选人。
   const phase = game?.state === 10 && selected && locked ? 15 : game?.state ?? demoState;
+  useEffect(()=>{if(phase===10) setChoice(undefined);},[phase,selected]);
   const roster = game && heroes?.length ? heroes.map(h => Number(h.id)) : fallback;
   const [portrait, setPortrait] = useState(() => window.matchMedia('(orientation: portrait)').matches);
   useEffect(() => {
@@ -217,14 +289,15 @@ export function HeroPick({game, heroes, pve, busy, act, connectionError}: Props)
     ? p.slot - offset : i;
   const seats = new Map(players.map((p,i) => [seatOf(p,i),p]));
   const count = Math.max(4,...Array.from(seats.keys(),n => n+1));
-  return <main className="hero-pick" style={{'--pattern':'url('+art('pattern')+')'} as CSSProperties}>
+  const reduced = useContext(ReducedMotion);
+  return <main className={'hero-pick'+(reduced?' reduced':'')} style={{'--pattern':'url('+art('pattern')+')'} as CSSProperties}>
     <div className="hp-stage">
       <div className="hp-seats" style={{'--count': count} as CSSProperties}>
         {Array.from({length:count},(_,i) => {
           const p = seats.get(i);
           const mine = !!p && p.id === me?.id;
           const level = p?.pveLevel ?? (mine && game?.pveRoles?.[String(p.heroId)]?.pveLevel);
-          return <Seat key={(p?.id ?? 'empty'+i)+'-'+p?.heroId} index={i} mine={mine} player={phase === 10 || !p ? p : {...p,heroAffirmed:phase === 15 ? !!p.affirmedSkin : p.loadProgress === 100}}
+          return <Seat key={(p?.id ?? 'empty'+i)+'-'+p?.heroId} index={i} mine={mine} player={phase === 10 || !p ? p : {...p,useAdorn:mine && skinFor(selected,choice) ? choice : p.useAdorn,heroAffirmed:phase === 15 ? !!p.affirmedSkin : p.loadProgress === 100}}
             level={level || undefined} pve={pve}/>;
         })}
       </div>
@@ -243,7 +316,7 @@ export function HeroPick({game, heroes, pve, busy, act, connectionError}: Props)
           <button disabled={disabled} onClick={() => pick(0,true)} title="随机选择并锁定"><Dices/>随机锁定</button>}
         </>}
       </div>
-      {phase !== 10 ? <Preparation key={phase+'-'+selected} me={me} game={game} busy={busy} act={act} loading={phase===20}
+      {phase !== 10 ? <Preparation choice={choice} choose={setChoice} onPrivateSkin={onPrivateSkin} key={phase+'-'+selected} me={me} game={game} busy={busy} act={act} loading={phase===20}
         advance={skin=>{setDemo(demo.map((p,i)=>({...p,useAdorn:i?p.useAdorn:skin,loadProgress:100})));setDemoState(20);}}/> :
       <div className="hp-tray">
         <div className="hp-pages">

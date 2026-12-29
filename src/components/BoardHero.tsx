@@ -2,6 +2,7 @@ import { motionKey, ReducedMotion } from '../shared/arenaMotion';
 import { useContext, useEffect, useRef, useState } from 'react';
 import type { GamePlayerSnapshot } from '../shared/api';
 import { assetUrl } from '../shared/config';
+import { readyArt, skinFor } from '../shared/wardrobe';
 import library from '../shared/boardMotion.json';
 
 type Motion = { file: string; ms: number };
@@ -9,16 +10,17 @@ const heroes: Record<string, Record<string, Motion>> = library;
 
 export const canCheer = (hero: number) => Boolean(heroes[hero]?.cheer);
 
-export function BoardHero({ player, moving, cheering, children }: {
+export function BoardHero({ player, moving, forward, cheering, children }: {
   player: Pick<GamePlayerSnapshot, 'heroId' | 'hp' | 'star' | 'useAdorn'>;
   moving: boolean;
+  forward?: boolean;
   cheering: boolean;
   children: React.ReactNode;
 }) {
   const reduced = useContext(ReducedMotion);
   const { heroId, hp, star } = player;
   const key = motionKey(heroId, player.useAdorn);
-  const clips = heroes[key];
+  const clips = skinFor(heroId, player.useAdorn)?.clips ?? heroes[key];
   const previous = useRef({ heroId, hp, star });
   const [reaction, setReaction] = useState<string>();
   const [burst, setBurst] = useState<{ kind: string; text: string; seq: number }>();
@@ -52,6 +54,7 @@ export function BoardHero({ player, moving, cheering, children }: {
 
   const action = hp != null && hp <= 0 ? 'die' : moving ? 'walk-back'
     : reaction ?? (cheering ? 'cheer' : 'idle');
+  const walk = moving && forward && heroId ? readyArt(heroId,player.useAdorn).walk : undefined;
   const clip = clips?.[action] ?? clips?.idle;
   if (reduced || !clip || broken === clip.file) {
     if (heroId === 130) return <img className="arena-motion" data-hero={heroId} data-action="still"
@@ -59,7 +62,7 @@ export function BoardHero({ player, moving, cheering, children }: {
     return <>{children}</>;
   }
   return <><img className="arena-motion" data-hero={heroId} data-action={action}
-    src={assetUrl('art/motion/' + clip.file)} alt="" draggable={false}
+    src={walk ?? assetUrl('art/motion/' + clip.file)} alt="" draggable={false}
     onError={() => setBroken(clip.file)} />
     {burst && <b key={burst.seq} className={'arena-reaction fx-' + burst.kind}
       onAnimationEnd={e => { if (!e.pseudoElement) setBurst(undefined); }}>{burst.text}</b>}

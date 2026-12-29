@@ -377,7 +377,9 @@ video.arena-spine { width: calc(100% - .7em); height: 66%; object-fit: cover; }
 .arena-piece.jumping { animation: hop var(--stride) linear both; }
 @keyframes hop {
   from { translate: calc(var(--dx) * var(--step)) calc(var(--dy) * var(--step)); }
-  50% { translate: calc(var(--dx) * var(--step) / 2) calc((var(--dy) / 2 - .4) * var(--step)); }
+  25% { translate: calc(var(--dx) * .75 * var(--step)) calc((var(--dy) * .75 - .18) * var(--step)); }
+  50% { translate: calc(var(--dx) * .5 * var(--step)) calc((var(--dy) * .5 - .24) * var(--step)); }
+  75% { translate: calc(var(--dx) * .25 * var(--step)) calc((var(--dy) * .25 - .18) * var(--step)); }
   to { translate: 0 0; }
 }
 .arena-piece.jumping::before { display: none; }

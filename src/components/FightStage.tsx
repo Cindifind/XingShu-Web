@@ -1,3 +1,4 @@
+import { skinFor, skinCard } from '../shared/wardrobe';
 import { setBattle, playSound } from '../shared/audio';
 import { FightBuffs } from './Buffs';
 import { useContext, useEffect, useRef, useState } from 'react';
@@ -75,7 +76,8 @@ function Fighter({ unit, role, attack, action, roll, used, impact }: {
   const id = role?.heroId || unit?.heroId;
   const side = attack ? 'attack' : 'defense';
   const key = motionKey(id, unit?.useAdorn);
-  const files = anim[key];
+  const skin = skinFor(id,unit?.useAdorn);
+  const files = skin?.fight ?? anim[key];
   const hp = unit?.hp ?? role?.hp;
   const [startHp,setStartHp] = useState(hp);
   useEffect(() => {
@@ -88,10 +90,11 @@ function Fighter({ unit, role, attack, action, roll, used, impact }: {
   const fx = !reduced && striking && files
     ? ['effect','effect-line','attack-effect','attack-hard-vfx','move-effect'].filter(k => files[k]) : [];
   const name = unit?.nick || unit?.name || unit?.heroName || (attack ? '进攻方' : '防守方');
-  const clip = files?.[reaction];
-  const fallback = idle[key]?.[reaction === 'hit' ? 'hit' : 'idle'];
+  const clip = files?.[reaction] ?? (reaction === 'attack'
+    ? files?.['attack-normal'] ?? files?.['attack-lite'] ?? files?.['attack-hard'] : undefined);
+  const fallback = (skin?.clips ?? idle[key])?.[reaction === 'hit' ? 'hit' : 'idle'];
   const standby = files?.['idle-' + side] || files?.['idle-' + (attack ? 'defense' : 'attack')];
-  const portrait = id && assetUrl(id === 130 ? 'art/motion/' + key + '-still.webp' : 'art/heroes/' + id + '.webp');
+  const portrait = skinCard(id,unit?.useAdorn) || id && assetUrl(id === 130 ? 'art/motion/' + key + '-still.webp' : 'art/heroes/' + id + '.webp');
   const candidates = reduced ? [portrait] : [clip && art(clip),
     reaction === 'hit' && fallback && assetUrl('art/motion/' + fallback.file),
     standby && art(standby), idle[key]?.idle && assetUrl('art/motion/' + idle[key]!.idle!.file), portrait];
@@ -199,7 +202,7 @@ export function FightStage({players,monsters,myId,pending,battle,busy,act,demo,c
     else if (phase===steps[2]) act({action:'battleDice',expectedSn:request?.sn});
   }
   const reduced = useContext(ReducedMotion);
-  const duration = (timings as Record<string,number>)[motionKey(battle?.attacker?.heroId || atk?.heroId, atk?.useAdorn)] ?? 900;
+  const duration = skinFor(battle?.attacker?.heroId || atk?.heroId,atk?.useAdorn)?.attackMs ?? (timings as Record<string,number>)[motionKey(battle?.attacker?.heroId || atk?.heroId, atk?.useAdorn)] ?? 900;
   const [contact, setContact] = useState(false);
   useEffect(() => {
     if (!ended) { setContact(false); return; }

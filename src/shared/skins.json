@@ -1,0 +1,4229 @@
+{
+  "100101001": {
+    "hero": 101,
+    "default": true,
+    "name": "默认造型",
+    "photo": "UT_Hero_ProfilePhoto_101"
+  },
+  "100101002": {
+    "hero": 101,
+    "default": false,
+    "name": "羁绊皮肤-帕露南",
+    "photo": "UT_Hero_ProfilePhoto_101_Max",
+    "card": true,
+    "fight": {
+      "dodge": "skin-100101002-dodge.webp",
+      "attack": "skin-100101002-attack.webp",
+      "hit": "skin-100101002-hit.webp",
+      "idle-defense": "skin-100101002-idle-defense.webp",
+      "idle-attack": "skin-100101002-idle-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "walk-back": {
+        "file": "e12cc67a56e96d3d/Walk-Back--9023655687038794311-0.webp",
+        "ms": 667
+      },
+      "cheer": {
+        "file": "e12cc67a56e96d3d/Cheer-1101974514460768260-0.webp",
+        "ms": 1000
+      },
+      "die": {
+        "file": "e12cc67a56e96d3d/Die-3111491516089631262-0.webp",
+        "ms": 767
+      },
+      "hit": {
+        "file": "e12cc67a56e96d3d/Hit-3713122464113672415-0.webp",
+        "ms": 1167
+      },
+      "idle": {
+        "file": "e12cc67a56e96d3d/Idle-8902385628968948759-0.webp",
+        "ms": 2033
+      }
+    }
+  },
+  "100101003": {
+    "hero": 101,
+    "default": false,
+    "name": "时尚达人-帕露南",
+    "photo": "UT_Hero_ProfilePhoto_101_01",
+    "card": true,
+    "fight": {
+      "dodge": "skin-100101003-dodge.webp",
+      "attack-hard-vfx": "skin-100101003-attack-hard-vfx.webp",
+      "attack-effect": "skin-100101003-attack-effect.webp",
+      "attack": "skin-100101003-attack.webp",
+      "idle-attack": "skin-100101003-idle-attack.webp",
+      "idle-defense": "skin-100101003-idle-defense.webp",
+      "hit": "skin-100101003-hit.webp",
+      "move-effect": "skin-100101003-move-effect.webp"
+    },
+    "attackMs": 1300,
+    "clips": {
+      "walk-back": {
+        "file": "11cf23325e83d9f8/Walk-Back--9220803025288453327-0.webp",
+        "ms": 667
+      },
+      "die": {
+        "file": "11cf23325e83d9f8/Die--2001306264401203791-0.webp",
+        "ms": 1333
+      },
+      "hit": {
+        "file": "11cf23325e83d9f8/Hit-254307041485624978-0.webp",
+        "ms": 1833
+      },
+      "idle": {
+        "file": "11cf23325e83d9f8/Idle-898806944163935748-0.webp",
+        "ms": 1333
+      },
+      "cheer": {
+        "file": "11cf23325e83d9f8/Cheer-2747038689304163616-0.webp",
+        "ms": 667
+      }
+    }
+  },
+  "100101004": {
+    "hero": 101,
+    "default": false,
+    "name": "善财天官-帕露南",
+    "photo": "UT_Hero_ProfilePhoto_101_02",
+    "card": true,
+    "fight": {
+      "hit": "skin-100101004-hit.webp",
+      "effect": "skin-100101004-effect.webp",
+      "move-start": "skin-100101004-move-start.webp",
+      "attack-bg": "skin-100101004-attack-bg.webp",
+      "attack": "skin-100101004-attack.webp",
+      "idle-attack": "skin-100101004-idle-attack.webp",
+      "idle-defense": "skin-100101004-idle-defense.webp",
+      "dodge": "skin-100101004-dodge.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "idle": {
+        "file": "0bd0ab23ad35195d/Idle--8871980665368394069-0.webp",
+        "ms": 1333
+      },
+      "hit": {
+        "file": "0bd0ab23ad35195d/Hit--6512953921003774690-0.webp",
+        "ms": 1000
+      },
+      "die": {
+        "file": "0bd0ab23ad35195d/Die--83098714759083089-0.webp",
+        "ms": 1500
+      },
+      "cheer": {
+        "file": "0bd0ab23ad35195d/Cheer-205845760679418599-0.webp",
+        "ms": 1000
+      },
+      "walk-back": {
+        "file": "0bd0ab23ad35195d/Walk-back-8280879932205210343-0.webp",
+        "ms": 800
+      }
+    }
+  },
+  "100102001": {
+    "hero": 102,
+    "default": true,
+    "name": "默认造型",
+    "photo": "UT_Hero_ProfilePhoto_102"
+  },
+  "100102002": {
+    "hero": 102,
+    "default": false,
+    "name": "羁绊皮肤-芬妮",
+    "photo": "UT_Hero_ProfilePhoto_102_Max",
+    "card": true,
+    "fight": {
+      "idle-defense": "skin-100102002-idle-defense.webp",
+      "attack": "skin-100102002-attack.webp",
+      "hit": "skin-100102002-hit.webp",
+      "dodge": "skin-100102002-dodge.webp",
+      "idle-attack": "skin-100102002-idle-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "die": {
+        "file": "b1dec1c875e78fad/Die--3753167167086720619-0.webp",
+        "ms": 1300
+      },
+      "hit": {
+        "file": "b1dec1c875e78fad/Hit--3050626784048758293-0.webp",
+        "ms": 1533
+      },
+      "walk-back": {
+        "file": "b1dec1c875e78fad/Walk-Back--749412931858184794-0.webp",
+        "ms": 700
+      },
+      "idle": {
+        "file": "b1dec1c875e78fad/Idle-7425440206834299548-0.webp",
+        "ms": 2000
+      },
+      "cheer": {
+        "file": "b1dec1c875e78fad/Cheer-7729591112738434860-0.webp",
+        "ms": 1533
+      }
+    }
+  },
+  "100102003": {
+    "hero": 102,
+    "default": false,
+    "name": "清凉盛夏-芬妮",
+    "photo": "UT_Hero_ProfilePhoto_102_01",
+    "card": true,
+    "fight": {
+      "effect": "skin-100102003-effect.webp",
+      "attack": "skin-100102003-attack.webp",
+      "hit": "skin-100102003-hit.webp",
+      "idle-defense": "skin-100102003-idle-defense.webp",
+      "idle-attack": "skin-100102003-idle-attack.webp",
+      "dodge": "skin-100102003-dodge.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "die": {
+        "file": "55047dac2f7b1ddf/Die--5315293628975244943-0.webp",
+        "ms": 1333
+      },
+      "hit": {
+        "file": "55047dac2f7b1ddf/Hit--1837260168782648195-0.webp",
+        "ms": 1333
+      },
+      "idle": {
+        "file": "55047dac2f7b1ddf/Idle--1448000256631119790-0.webp",
+        "ms": 667
+      },
+      "cheer": {
+        "file": "55047dac2f7b1ddf/Cheer-7607831706124752461-0.webp",
+        "ms": 1333
+      },
+      "walk-back": {
+        "file": "55047dac2f7b1ddf/Walk-Back-8463363636622388380-0.webp",
+        "ms": 667
+      }
+    }
+  },
+  "100102004": {
+    "hero": 102,
+    "default": false,
+    "name": "超然解析-芬妮",
+    "photo": "UT_Hero_ProfilePhoto_102_02",
+    "card": true,
+    "fight": {
+      "attack": "skin-100102004-attack.webp",
+      "dodge": "skin-100102004-dodge.webp",
+      "hit": "skin-100102004-hit.webp",
+      "idle-attack": "skin-100102004-idle-attack.webp",
+      "idle-defense": "skin-100102004-idle-defense.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "die": {
+        "file": "5b3060eb587735a9/Die--8964464716377180400-0.webp",
+        "ms": 1367
+      },
+      "idle": {
+        "file": "5b3060eb587735a9/Idle--7890454108976674378-0.webp",
+        "ms": 667
+      },
+      "walk-back": {
+        "file": "5b3060eb587735a9/Walk-back--3706419974938076160-0.webp",
+        "ms": 667
+      },
+      "cheer": {
+        "file": "5b3060eb587735a9/Cheer--3095087985862102100-0.webp",
+        "ms": 633
+      }
+    }
+  },
+  "100102005": {
+    "hero": 102,
+    "default": false,
+    "name": "科学怪探-芬妮",
+    "photo": "UT_Hero_ProfilePhoto_102_03",
+    "card": true,
+    "fight": {
+      "idle-attack": "skin-100102005-idle-attack.webp",
+      "attack": "skin-100102005-attack.webp",
+      "dodge": "skin-100102005-dodge.webp",
+      "move-start": "skin-100102005-move-start.webp",
+      "idle-defense": "skin-100102005-idle-defense.webp",
+      "hit": "skin-100102005-hit.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "idle": {
+        "file": "b61651a8164d33a2/Idle--123223143847220983-0.webp",
+        "ms": 1333
+      },
+      "hit": {
+        "file": "b61651a8164d33a2/Hit--63987639558947269-0.webp",
+        "ms": 1000
+      },
+      "cheer": {
+        "file": "b61651a8164d33a2/Cheer-1965726561443323265-0.webp",
+        "ms": 1000
+      },
+      "walk-back": {
+        "file": "b61651a8164d33a2/Walk-back-3614808076877235454-0.webp",
+        "ms": 533
+      },
+      "die": {
+        "file": "b61651a8164d33a2/Die-8570472464288862528-0.webp",
+        "ms": 1500
+      }
+    }
+  },
+  "100102006": {
+    "hero": 102,
+    "default": false,
+    "name": "悠闲假日-芬妮",
+    "photo": "UT_Hero_ProfilePhoto_102_04",
+    "card": true,
+    "fight": {
+      "attack": "skin-100102006-attack.webp",
+      "hit": "skin-100102006-hit.webp",
+      "dodge": "skin-100102006-dodge.webp",
+      "idle-defense": "skin-100102006-idle-defense.webp",
+      "idle-attack": "skin-100102006-idle-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "hit": {
+        "file": "f8246b7056e62102/Hit--8542072603351284218-0.webp",
+        "ms": 1000
+      },
+      "idle": {
+        "file": "f8246b7056e62102/Idle-3812465639028288536-0.webp",
+        "ms": 1333
+      },
+      "walk-back": {
+        "file": "f8246b7056e62102/Walk-back-5797685487906710933-0.webp",
+        "ms": 533
+      },
+      "cheer": {
+        "file": "f8246b7056e62102/Cheer-6034762254098551673-0.webp",
+        "ms": 833
+      },
+      "die": {
+        "file": "f8246b7056e62102/Die-8014456745729570023-0.webp",
+        "ms": 1500
+      }
+    }
+  },
+  "100103001": {
+    "hero": 103,
+    "default": true,
+    "name": "默认造型",
+    "photo": "UT_Hero_ProfilePhoto_103"
+  },
+  "100103002": {
+    "hero": 103,
+    "default": false,
+    "name": "羁绊皮肤-阿兰娜",
+    "photo": "UT_Hero_ProfilePhoto_103_Max",
+    "card": true,
+    "fight": {
+      "idle-defense": "skin-100103002-idle-defense.webp",
+      "hit": "skin-100103002-hit.webp",
+      "dodge": "skin-100103002-dodge.webp",
+      "idle-back": "skin-100103002-idle-back.webp",
+      "idle-attack": "skin-100103002-idle-attack.webp",
+      "attack": "skin-100103002-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "idle": {
+        "file": "302b675fb9faf4a3/Idle--1090784343992696589-0.webp",
+        "ms": 667
+      },
+      "hit": {
+        "file": "302b675fb9faf4a3/Hit-33667393740228046-0.webp",
+        "ms": 1700
+      },
+      "walk-back": {
+        "file": "302b675fb9faf4a3/Walk-Back-202804223136231415-0.webp",
+        "ms": 667
+      },
+      "cheer": {
+        "file": "302b675fb9faf4a3/Cheer-6220810683297213990-0.webp",
+        "ms": 667
+      },
+      "die": {
+        "file": "302b675fb9faf4a3/Die-6446290395819216813-0.webp",
+        "ms": 1833
+      }
+    }
+  },
+  "100103003": {
+    "hero": 103,
+    "default": false,
+    "name": "悸动沙滩-阿兰娜",
+    "photo": "UT_Hero_ProfilePhoto_103_01",
+    "card": true,
+    "fight": {
+      "attack": "skin-100103003-attack.webp",
+      "idle-defense": "skin-100103003-idle-defense.webp",
+      "dodge": "skin-100103003-dodge.webp",
+      "idle-attack-start": "skin-100103003-idle-attack-start.webp",
+      "idle-attack": "skin-100103003-idle-attack.webp",
+      "hit": "skin-100103003-hit.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "hit": {
+        "file": "145c77fae04098bc/Hit--6973330056464436515-0.webp",
+        "ms": 1500
+      },
+      "cheer": {
+        "file": "145c77fae04098bc/Cheer--1213248147308864019-0.webp",
+        "ms": 667
+      },
+      "idle": {
+        "file": "145c77fae04098bc/Idle-1300350657201067890-0.webp",
+        "ms": 667
+      },
+      "die": {
+        "file": "145c77fae04098bc/Die-3901455898841178979-0.webp",
+        "ms": 667
+      },
+      "walk-back": {
+        "file": "145c77fae04098bc/Walk-back-9197920804363067583-0.webp",
+        "ms": 667
+      }
+    }
+  },
+  "100103004": {
+    "hero": 103,
+    "default": false,
+    "name": "冒失少女-阿兰娜",
+    "photo": "UT_Hero_ProfilePhoto_103_02",
+    "card": true,
+    "fight": {
+      "hit": "skin-100103004-hit.webp",
+      "attack": "skin-100103004-attack.webp",
+      "fanfare-attack": "skin-100103004-fanfare-attack.webp",
+      "idle-defense": "skin-100103004-idle-defense.webp",
+      "dodge": "skin-100103004-dodge.webp",
+      "idle-attack": "skin-100103004-idle-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "walk-back": {
+        "file": "66c5d2bd589122fe/Walk-back--4242876201432065168-0.webp",
+        "ms": 533
+      },
+      "die": {
+        "file": "66c5d2bd589122fe/Die--1888479251971080355-0.webp",
+        "ms": 1333
+      },
+      "hit": {
+        "file": "66c5d2bd589122fe/Hit--1611045257591754402-0.webp",
+        "ms": 1000
+      },
+      "cheer": {
+        "file": "66c5d2bd589122fe/Cheer-1349194907778807663-0.webp",
+        "ms": 1000
+      },
+      "idle": {
+        "file": "66c5d2bd589122fe/Idle-8001583276250163669-0.webp",
+        "ms": 1333
+      }
+    }
+  },
+  "100103005": {
+    "hero": 103,
+    "default": false,
+    "name": "魔女兵器-阿兰娜",
+    "photo": "UT_Hero_ProfilePhoto_103_03",
+    "card": true,
+    "fight": {
+      "dodge": "skin-100103005-dodge.webp",
+      "idle-defense": "skin-100103005-idle-defense.webp",
+      "hit": "skin-100103005-hit.webp",
+      "attack": "skin-100103005-attack.webp",
+      "idle-attack": "skin-100103005-idle-attack.webp"
+    },
+    "attackMs": 1333,
+    "clips": {
+      "hit": {
+        "file": "5ffe3dbd26c790fe/Hit--8286668049786619368-0.webp",
+        "ms": 1367
+      },
+      "walk-back": {
+        "file": "5ffe3dbd26c790fe/Walk-back--8159054320966564697-0.webp",
+        "ms": 667
+      },
+      "cheer": {
+        "file": "5ffe3dbd26c790fe/Cheer--4167765746769211895-0.webp",
+        "ms": 667
+      },
+      "idle": {
+        "file": "5ffe3dbd26c790fe/Idle-879960035303460442-0.webp",
+        "ms": 667
+      },
+      "die": {
+        "file": "5ffe3dbd26c790fe/Die-9043569987688518413-0.webp",
+        "ms": 1200
+      }
+    }
+  },
+  "100104001": {
+    "hero": 104,
+    "default": true,
+    "name": "默认造型",
+    "photo": "UT_Hero_ProfilePhoto_104"
+  },
+  "100104002": {
+    "hero": 104,
+    "default": false,
+    "name": "羁绊皮肤-小町",
+    "photo": "UT_Hero_ProfilePhoto_104_Max",
+    "card": true,
+    "fight": {
+      "dodge": "skin-100104002-dodge.webp",
+      "hit": "skin-100104002-hit.webp",
+      "attack": "skin-100104002-attack.webp",
+      "idle-defense": "skin-100104002-idle-defense.webp",
+      "idle-attack": "skin-100104002-idle-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "idle": {
+        "file": "174747a359b4c318/Idle--8563127844782747863-0.webp",
+        "ms": 1000
+      },
+      "die": {
+        "file": "174747a359b4c318/Die--7374894776822627083-0.webp",
+        "ms": 1000
+      },
+      "cheer": {
+        "file": "174747a359b4c318/Cheer--6906311091928289005-0.webp",
+        "ms": 1333
+      },
+      "hit": {
+        "file": "174747a359b4c318/Hit--1715506339297373179-0.webp",
+        "ms": 1667
+      },
+      "walk-back": {
+        "file": "174747a359b4c318/Walk-back-5043479492738081604-0.webp",
+        "ms": 667
+      }
+    }
+  },
+  "100104003": {
+    "hero": 104,
+    "default": false,
+    "name": "忍者为何？-小町",
+    "photo": "UT_Hero_ProfilePhoto_104_01",
+    "card": true,
+    "fight": {
+      "idle-attack": "skin-100104003-idle-attack.webp",
+      "attack-effect": "skin-100104003-attack-effect.webp",
+      "attack": "skin-100104003-attack.webp",
+      "idle-defense": "skin-100104003-idle-defense.webp",
+      "fanfare-attack": "skin-100104003-fanfare-attack.webp",
+      "hit": "skin-100104003-hit.webp",
+      "dodge": "skin-100104003-dodge.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "idle": {
+        "file": "bd05c720b4acf9c0/Idle--3855831047621519908-0.webp",
+        "ms": 667
+      },
+      "cheer": {
+        "file": "bd05c720b4acf9c0/Cheer--2353081792236485421-0.webp",
+        "ms": 667
+      },
+      "die": {
+        "file": "bd05c720b4acf9c0/Die--267177749112652168-0.webp",
+        "ms": 1000
+      },
+      "hit": {
+        "file": "bd05c720b4acf9c0/Hit-544249131558978163-0.webp",
+        "ms": 1000
+      },
+      "walk-back": {
+        "file": "bd05c720b4acf9c0/Walk-back-561297982416156535-0.webp",
+        "ms": 667
+      }
+    }
+  },
+  "100104004": {
+    "hero": 104,
+    "default": false,
+    "name": "暗影狼灵-小町",
+    "photo": "UT_Hero_ProfilePhoto_104_02",
+    "card": true,
+    "fight": {
+      "idle-attack": "skin-100104004-idle-attack.webp",
+      "idle-defense": "skin-100104004-idle-defense.webp",
+      "dodge": "skin-100104004-dodge.webp",
+      "hit": "skin-100104004-hit.webp",
+      "move-start": "skin-100104004-move-start.webp",
+      "attack": "skin-100104004-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "idle": {
+        "file": "e33d3e76a77dd4ca/Idle--7385027331479999340-0.webp",
+        "ms": 1000
+      },
+      "cheer": {
+        "file": "e33d3e76a77dd4ca/Cheer--4719389560678750750-0.webp",
+        "ms": 667
+      },
+      "walk-back": {
+        "file": "e33d3e76a77dd4ca/Walk-back--3485960567413296322-0.webp",
+        "ms": 533
+      },
+      "hit": {
+        "file": "e33d3e76a77dd4ca/Hit-5957218218735172148-0.webp",
+        "ms": 1000
+      },
+      "die": {
+        "file": "e33d3e76a77dd4ca/Die-8445197934818343636-0.webp",
+        "ms": 1333
+      }
+    }
+  },
+  "100104005": {
+    "hero": 104,
+    "default": false,
+    "name": "秘密清扫-小町",
+    "photo": "UT_Hero_ProfilePhoto_104_03",
+    "card": true,
+    "fight": {
+      "idle-defense": "skin-100104005-idle-defense.webp",
+      "idle-attack": "skin-100104005-idle-attack.webp",
+      "dodge": "skin-100104005-dodge.webp",
+      "hit": "skin-100104005-hit.webp",
+      "attack": "skin-100104005-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "idle": {
+        "file": "45f07a06611d725f/Idle--9091796731671164066-0.webp",
+        "ms": 1333
+      },
+      "cheer": {
+        "file": "45f07a06611d725f/Cheer--8923524073541547054-0.webp",
+        "ms": 800
+      },
+      "die": {
+        "file": "45f07a06611d725f/Die--4785970451809791700-0.webp",
+        "ms": 1067
+      },
+      "walk-back": {
+        "file": "45f07a06611d725f/Walk-back--3393467560370586524-0.webp",
+        "ms": 667
+      },
+      "hit": {
+        "file": "45f07a06611d725f/Hit-436325146672501551-0.webp",
+        "ms": 1000
+      }
+    }
+  },
+  "100105001": {
+    "hero": 105,
+    "default": true,
+    "name": "默认造型",
+    "photo": "UT_Hero_ProfilePhoto_105"
+  },
+  "100105002": {
+    "hero": 105,
+    "default": false,
+    "name": "羁绊皮肤-派德曼",
+    "photo": "UT_Hero_ProfilePhoto_105_Max",
+    "card": true,
+    "fight": {
+      "idle-attack": "skin-100105002-idle-attack.webp",
+      "idle-defense": "skin-100105002-idle-defense.webp",
+      "dodge": "skin-100105002-dodge.webp",
+      "hit": "skin-100105002-hit.webp",
+      "attack": "skin-100105002-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "cheer": {
+        "file": "d9b2735f6e0f0599/Cheer--6728241066922946238-0.webp",
+        "ms": 1000
+      },
+      "walk-back": {
+        "file": "d9b2735f6e0f0599/Walk-back--6118936897550641002-0.webp",
+        "ms": 2000
+      },
+      "die": {
+        "file": "d9b2735f6e0f0599/Die--5079630998700355285-0.webp",
+        "ms": 1033
+      },
+      "hit": {
+        "file": "d9b2735f6e0f0599/Hit-1990456620179043875-0.webp",
+        "ms": 1533
+      },
+      "idle": {
+        "file": "d9b2735f6e0f0599/Idle-9092330973288532996-0.webp",
+        "ms": 1000
+      }
+    }
+  },
+  "100105003": {
+    "hero": 105,
+    "default": false,
+    "name": "酷暑难耐-派德曼",
+    "photo": "UT_Hero_ProfilePhoto_105_01",
+    "card": true,
+    "fight": {
+      "idle-attack": "skin-100105003-idle-attack.webp",
+      "idle-defense": "skin-100105003-idle-defense.webp",
+      "move-start": "skin-100105003-move-start.webp",
+      "dodge": "skin-100105003-dodge.webp",
+      "attack": "skin-100105003-attack.webp",
+      "hit": "skin-100105003-hit.webp"
+    },
+    "attackMs": 1467,
+    "clips": {
+      "hit": {
+        "file": "e9b4f6923d3fd312/Hit--4609975215416128141-0.webp",
+        "ms": 2667
+      },
+      "walk-back": {
+        "file": "e9b4f6923d3fd312/Walk-back-4302920500537146649-0.webp",
+        "ms": 667
+      },
+      "cheer": {
+        "file": "e9b4f6923d3fd312/Cheer-6504350953033191359-0.webp",
+        "ms": 1400
+      },
+      "die": {
+        "file": "e9b4f6923d3fd312/Die-7483348085023379492-0.webp",
+        "ms": 2000
+      },
+      "idle": {
+        "file": "e9b4f6923d3fd312/Idle-8097360519852912468-0.webp",
+        "ms": 1333
+      }
+    }
+  },
+  "100106001": {
+    "hero": 106,
+    "default": true,
+    "name": "默认造型",
+    "photo": "UT_Hero_ProfilePhoto_106"
+  },
+  "100106002": {
+    "hero": 106,
+    "default": false,
+    "name": "羁绊皮肤-帕帕拉",
+    "photo": "UT_Hero_ProfilePhoto_106_Max",
+    "card": true,
+    "fight": {
+      "hit": "skin-100106002-hit.webp",
+      "dodge": "skin-100106002-dodge.webp",
+      "attack": "skin-100106002-attack.webp",
+      "idle-attack": "skin-100106002-idle-attack.webp",
+      "idle-defense": "skin-100106002-idle-defense.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "die": {
+        "file": "ea13990e021dcaa6/Die--7993743738322521752-0.webp",
+        "ms": 600
+      },
+      "cheer": {
+        "file": "ea13990e021dcaa6/Cheer--4560982534175335182-0.webp",
+        "ms": 667
+      },
+      "hit": {
+        "file": "ea13990e021dcaa6/Hit--2578373825854126196-0.webp",
+        "ms": 1700
+      },
+      "walk-back": {
+        "file": "ea13990e021dcaa6/Walk-back-6627958489074549014-0.webp",
+        "ms": 667
+      },
+      "idle": {
+        "file": "ea13990e021dcaa6/Idle-6766939778255485809-0.webp",
+        "ms": 1333
+      }
+    }
+  },
+  "100106003": {
+    "hero": 106,
+    "default": false,
+    "name": "护卫队长-帕帕拉",
+    "photo": "UT_Hero_ProfilePhoto_106_01",
+    "card": true,
+    "fight": {
+      "hit": "skin-100106003-hit.webp",
+      "idle-attack": "skin-100106003-idle-attack.webp",
+      "fanfare-attack": "skin-100106003-fanfare-attack.webp",
+      "attack": "skin-100106003-attack.webp",
+      "dodge": "skin-100106003-dodge.webp",
+      "idle-defense": "skin-100106003-idle-defense.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "hit": {
+        "file": "08a59a50e3848b19/Hit--7154346023283373549-0.webp",
+        "ms": 667
+      },
+      "cheer": {
+        "file": "08a59a50e3848b19/Cheer--3035978404040561279-0.webp",
+        "ms": 800
+      },
+      "walk-back": {
+        "file": "08a59a50e3848b19/Walk-back-4723327456921322921-0.webp",
+        "ms": 667
+      },
+      "die": {
+        "file": "08a59a50e3848b19/Die-7801127396389488182-0.webp",
+        "ms": 1000
+      },
+      "idle": {
+        "file": "08a59a50e3848b19/Idle-8204057989596143227-0.webp",
+        "ms": 1000
+      }
+    }
+  },
+  "100106004": {
+    "hero": 106,
+    "default": false,
+    "name": "入夏露营-帕帕拉",
+    "photo": "UT_Hero_ProfilePhoto_106_02",
+    "card": true,
+    "fight": {
+      "idle-attack": "skin-100106004-idle-attack.webp",
+      "hit": "skin-100106004-hit.webp",
+      "idle-defense": "skin-100106004-idle-defense.webp",
+      "move-start": "skin-100106004-move-start.webp",
+      "dodge": "skin-100106004-dodge.webp",
+      "attack": "skin-100106004-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "idle": {
+        "file": "d9bef0b7d430a5a5/Idle--6692488910485161460-0.webp",
+        "ms": 1000
+      },
+      "die": {
+        "file": "d9bef0b7d430a5a5/Die--5056774068625103800-0.webp",
+        "ms": 1167
+      },
+      "hit": {
+        "file": "d9bef0b7d430a5a5/Hit-2949895815022922743-0.webp",
+        "ms": 1000
+      },
+      "cheer": {
+        "file": "d9bef0b7d430a5a5/Cheer-3303676331466449203-0.webp",
+        "ms": 500
+      },
+      "walk-back": {
+        "file": "d9bef0b7d430a5a5/Walk-back-6649938229080475106-0.webp",
+        "ms": 667
+      }
+    }
+  },
+  "100107001": {
+    "hero": 107,
+    "default": true,
+    "name": "默认造型",
+    "photo": "UT_Hero_ProfilePhoto_107"
+  },
+  "100107002": {
+    "hero": 107,
+    "default": false,
+    "name": "羁绊皮肤-恋",
+    "photo": "UT_Hero_ProfilePhoto_107_Max",
+    "card": true,
+    "fight": {
+      "hit": "skin-100107002-hit.webp",
+      "idle-defense": "skin-100107002-idle-defense.webp",
+      "dodge": "skin-100107002-dodge.webp",
+      "idle-attack": "skin-100107002-idle-attack.webp",
+      "attack": "skin-100107002-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "walk-back": {
+        "file": "d35bc1162025d604/Walk-back--5686613895973132271-0.webp",
+        "ms": 667
+      },
+      "cheer": {
+        "file": "d35bc1162025d604/Cheer--3538297057589102700-0.webp",
+        "ms": 667
+      },
+      "die": {
+        "file": "d35bc1162025d604/Die--3520253959065760263-0.webp",
+        "ms": 700
+      },
+      "idle": {
+        "file": "d35bc1162025d604/Idle--960380934886232090-0.webp",
+        "ms": 1333
+      },
+      "hit": {
+        "file": "d35bc1162025d604/Hit-3802301090767607137-0.webp",
+        "ms": 1200
+      }
+    }
+  },
+  "100107003": {
+    "hero": 107,
+    "default": false,
+    "name": "拉拉队-恋",
+    "photo": "UT_Hero_ProfilePhoto_107_01",
+    "card": true,
+    "fight": {
+      "dodge": "skin-100107003-dodge.webp",
+      "idle-defense": "skin-100107003-idle-defense.webp",
+      "idle-back": "skin-100107003-idle-back.webp",
+      "attack": "skin-100107003-attack.webp",
+      "move-start": "skin-100107003-move-start.webp",
+      "hit": "skin-100107003-hit.webp",
+      "idle-attack": "skin-100107003-idle-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "idle": {
+        "file": "16b59428818b6528/Idle-2286408194745337894-0.webp",
+        "ms": 1333
+      },
+      "die": {
+        "file": "16b59428818b6528/Die-5460277564079432651-0.webp",
+        "ms": 767
+      },
+      "cheer": {
+        "file": "16b59428818b6528/Cheer-5647245050503628338-0.webp",
+        "ms": 667
+      },
+      "walk-back": {
+        "file": "16b59428818b6528/Walk-back-6803549426838004932-0.webp",
+        "ms": 667
+      },
+      "hit": {
+        "file": "16b59428818b6528/Hit-8199689295221841261-0.webp",
+        "ms": 1067
+      }
+    }
+  },
+  "100107004": {
+    "hero": 107,
+    "default": false,
+    "name": "可爱船长-恋",
+    "photo": "UT_Hero_ProfilePhoto_107_02",
+    "card": true,
+    "fight": {
+      "dodge": "skin-100107004-dodge.webp",
+      "idle-defense": "skin-100107004-idle-defense.webp",
+      "idle-back": "skin-100107004-idle-back.webp",
+      "hit": "skin-100107004-hit.webp",
+      "idle-attack": "skin-100107004-idle-attack.webp",
+      "attack": "skin-100107004-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "walk-back": {
+        "file": "1757a7b3df187c18/Walk-back--7455873339888070424-0.webp",
+        "ms": 667
+      },
+      "idle": {
+        "file": "1757a7b3df187c18/Idle--6400451265313216811-0.webp",
+        "ms": 1000
+      },
+      "hit": {
+        "file": "1757a7b3df187c18/Hit--2583753077001131055-0.webp",
+        "ms": 2500
+      },
+      "cheer": {
+        "file": "1757a7b3df187c18/Cheer--39781898742036007-0.webp",
+        "ms": 1000
+      },
+      "die": {
+        "file": "1757a7b3df187c18/Die-4967935964353054440-0.webp",
+        "ms": 1667
+      }
+    }
+  },
+  "100107005": {
+    "hero": 107,
+    "default": false,
+    "name": "泳池派对-恋",
+    "photo": "UT_Hero_ProfilePhoto_107_03",
+    "card": true,
+    "fight": {
+      "dodge": "skin-100107005-dodge.webp",
+      "idle-back": "skin-100107005-idle-back.webp",
+      "idle-attack": "skin-100107005-idle-attack.webp",
+      "cheer": "skin-100107005-cheer.webp",
+      "hit": "skin-100107005-hit.webp",
+      "idle-defense": "skin-100107005-idle-defense.webp",
+      "attack": "skin-100107005-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "idle": {
+        "file": "86a91b400502f5d0/Idle--3051929658219759453-0.webp",
+        "ms": 1000
+      },
+      "cheer": {
+        "file": "86a91b400502f5d0/Cheer-2548027959077164288-0.webp",
+        "ms": 1000
+      },
+      "walk-back": {
+        "file": "86a91b400502f5d0/Walk-back-2850177399203240550-0.webp",
+        "ms": 533
+      },
+      "hit": {
+        "file": "86a91b400502f5d0/Hit-4376775532070630331-0.webp",
+        "ms": 1167
+      },
+      "die": {
+        "file": "86a91b400502f5d0/Die-8611255044486075839-0.webp",
+        "ms": 1333
+      }
+    }
+  },
+  "100107006": {
+    "hero": 107,
+    "default": false,
+    "name": "雪地精灵-恋",
+    "photo": "UT_Hero_ProfilePhoto_107_04",
+    "card": true,
+    "fight": {
+      "idle-back": "skin-100107006-idle-back.webp",
+      "hit": "skin-100107006-hit.webp",
+      "move-start": "skin-100107006-move-start.webp",
+      "idle-defense": "skin-100107006-idle-defense.webp",
+      "idle-attack": "skin-100107006-idle-attack.webp",
+      "cheer": "skin-100107006-cheer.webp",
+      "dodge": "skin-100107006-dodge.webp",
+      "attack": "skin-100107006-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "walk-back": {
+        "file": "80e6248f02fb95a2/Walk-back--8912265409180890369-0.webp",
+        "ms": 533
+      },
+      "idle": {
+        "file": "80e6248f02fb95a2/Idle--8905641127575139089-0.webp",
+        "ms": 1000
+      },
+      "hit": {
+        "file": "80e6248f02fb95a2/Hit--5772304728838906426-0.webp",
+        "ms": 1000
+      },
+      "die": {
+        "file": "80e6248f02fb95a2/Die--5399780342262021741-0.webp",
+        "ms": 1167
+      },
+      "cheer": {
+        "file": "80e6248f02fb95a2/Cheer-5940637699788116032-0.webp",
+        "ms": 1000
+      }
+    }
+  },
+  "100107007": {
+    "hero": 107,
+    "default": false,
+    "name": "卡牌魔术-恋",
+    "photo": "UT_Hero_ProfilePhoto_107_05",
+    "card": true,
+    "fight": {
+      "idle-attack": "skin-100107007-idle-attack.webp",
+      "hit": "skin-100107007-hit.webp",
+      "idle-defense": "skin-100107007-idle-defense.webp",
+      "fanfare": "skin-100107007-fanfare.webp",
+      "attack": "skin-100107007-attack.webp",
+      "dodge": "skin-100107007-dodge.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "hit": {
+        "file": "59fff4dc1e483ecb/Hit--2671699951211303181-0.webp",
+        "ms": 1000
+      },
+      "cheer": {
+        "file": "59fff4dc1e483ecb/Cheer--1881477113829556236-0.webp",
+        "ms": 667
+      },
+      "die": {
+        "file": "59fff4dc1e483ecb/Die--1367162479899246432-0.webp",
+        "ms": 1333
+      },
+      "walk-back": {
+        "file": "59fff4dc1e483ecb/Walk-back-4976588953057454464-0.webp",
+        "ms": 800
+      },
+      "idle": {
+        "file": "59fff4dc1e483ecb/Idle-6350402087687896584-0.webp",
+        "ms": 1000
+      }
+    }
+  },
+  "100108001": {
+    "hero": 108,
+    "default": true,
+    "name": "默认造型",
+    "photo": "UT_Hero_ProfilePhoto_108"
+  },
+  "100108002": {
+    "hero": 108,
+    "default": false,
+    "name": "羁绊皮肤-米米",
+    "photo": "UT_Hero_ProfilePhoto_108_Max",
+    "card": true,
+    "fight": {
+      "dodge": "skin-100108002-dodge.webp",
+      "attack": "skin-100108002-attack.webp",
+      "hit": "skin-100108002-hit.webp",
+      "idle-defense": "skin-100108002-idle-defense.webp",
+      "idle-attack": "skin-100108002-idle-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "walk-back": {
+        "file": "eaf501e5e371f7e1/Walk-back--7364430472785322458-0.webp",
+        "ms": 667
+      },
+      "idle": {
+        "file": "eaf501e5e371f7e1/Idle--7040574324662066217-0.webp",
+        "ms": 1033
+      },
+      "cheer": {
+        "file": "eaf501e5e371f7e1/Cheer--5350255560377189781-0.webp",
+        "ms": 667
+      },
+      "hit": {
+        "file": "eaf501e5e371f7e1/Hit--4156909245939019365-0.webp",
+        "ms": 1200
+      },
+      "die": {
+        "file": "eaf501e5e371f7e1/Die-5224532200845966100-0.webp",
+        "ms": 1033
+      }
+    }
+  },
+  "100108003": {
+    "hero": 108,
+    "default": false,
+    "name": "赛车女郎-米米",
+    "photo": "UT_Hero_ProfilePhoto_108_01",
+    "card": true,
+    "fight": {
+      "idle-defense": "skin-100108003-idle-defense.webp",
+      "move-start": "skin-100108003-move-start.webp",
+      "dodge": "skin-100108003-dodge.webp",
+      "idle-attack": "skin-100108003-idle-attack.webp",
+      "car-fast": "skin-100108003-car-fast.webp",
+      "hit": "skin-100108003-hit.webp",
+      "car": "skin-100108003-car.webp",
+      "attack": "skin-100108003-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "cheer": {
+        "file": "adfb4984b83c05e5/Cheer--3868477690365521358-0.webp",
+        "ms": 667
+      },
+      "walk-back": {
+        "file": "adfb4984b83c05e5/Walk-back--812966262031974128-0.webp",
+        "ms": 667
+      },
+      "die": {
+        "file": "adfb4984b83c05e5/Die-1980731094002104369-0.webp",
+        "ms": 600
+      },
+      "idle": {
+        "file": "adfb4984b83c05e5/Idle-3551117666489313414-0.webp",
+        "ms": 1000
+      },
+      "hit": {
+        "file": "adfb4984b83c05e5/Hit-6156913088339450560-0.webp",
+        "ms": 2567
+      }
+    }
+  },
+  "100108004": {
+    "hero": 108,
+    "default": false,
+    "name": "冰沙快递-米米",
+    "photo": "UT_Hero_ProfilePhoto_108_02",
+    "card": true,
+    "fight": {
+      "idle-attack": "skin-100108004-idle-attack.webp",
+      "dodge": "skin-100108004-dodge.webp",
+      "hit": "skin-100108004-hit.webp",
+      "idle-defense": "skin-100108004-idle-defense.webp",
+      "attack": "skin-100108004-attack.webp",
+      "idle-back": "skin-100108004-idle-back.webp",
+      "move-start": "skin-100108004-move-start.webp",
+      "fanfare-attack": "skin-100108004-fanfare-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "walk-back": {
+        "file": "7a8e527dc525d6b2/Walk-back--7910236783320172658-0.webp",
+        "ms": 667
+      },
+      "hit": {
+        "file": "7a8e527dc525d6b2/Hit--2995514558164146715-0.webp",
+        "ms": 1667
+      },
+      "idle": {
+        "file": "7a8e527dc525d6b2/Idle--714563380932641914-0.webp",
+        "ms": 2000
+      },
+      "cheer": {
+        "file": "7a8e527dc525d6b2/Cheer-954184000576059575-0.webp",
+        "ms": 667
+      },
+      "die": {
+        "file": "7a8e527dc525d6b2/Die-5956394785186882871-0.webp",
+        "ms": 500
+      }
+    }
+  },
+  "100108005": {
+    "hero": 108,
+    "default": false,
+    "name": "搬运魔法-米米",
+    "photo": "UT_Hero_ProfilePhoto_108_03",
+    "card": true,
+    "fight": {
+      "attack": "skin-100108005-attack.webp",
+      "idle-attack": "skin-100108005-idle-attack.webp",
+      "dodge": "skin-100108005-dodge.webp",
+      "idle-defense": "skin-100108005-idle-defense.webp",
+      "move-start": "skin-100108005-move-start.webp",
+      "hit": "skin-100108005-hit.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "cheer": {
+        "file": "54c7dadae13934ba/Cheer--2191344866391864979-0.webp",
+        "ms": 800
+      },
+      "idle": {
+        "file": "54c7dadae13934ba/Idle-30806974147625635-0.webp",
+        "ms": 1067
+      },
+      "hit": {
+        "file": "54c7dadae13934ba/Hit-456554364713189645-0.webp",
+        "ms": 667
+      },
+      "walk-back": {
+        "file": "54c7dadae13934ba/Walk-back-2225900753606356320-0.webp",
+        "ms": 667
+      },
+      "die": {
+        "file": "54c7dadae13934ba/Die-7021165528564438606-0.webp",
+        "ms": 1100
+      }
+    }
+  },
+  "100108006": {
+    "hero": 108,
+    "default": false,
+    "name": "球队经理-米米",
+    "photo": "UT_Hero_ProfilePhoto_108_04",
+    "card": true,
+    "fight": {
+      "effect": "skin-100108006-effect.webp",
+      "idle-defense": "skin-100108006-idle-defense.webp",
+      "dodge": "skin-100108006-dodge.webp",
+      "cheer": "skin-100108006-cheer.webp",
+      "attack": "skin-100108006-attack.webp",
+      "idle-attack": "skin-100108006-idle-attack.webp",
+      "hit": "skin-100108006-hit.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "walk-back": {
+        "file": "a83f9915d98493f6/Walk-back--7245960372634460392-0.webp",
+        "ms": 800
+      },
+      "hit": {
+        "file": "a83f9915d98493f6/Hit--4938112255491381079-0.webp",
+        "ms": 1000
+      },
+      "idle": {
+        "file": "a83f9915d98493f6/Idle--3894838412850199267-0.webp",
+        "ms": 1000
+      },
+      "cheer": {
+        "file": "a83f9915d98493f6/Cheer--2476260869303759212-0.webp",
+        "ms": 667
+      },
+      "die": {
+        "file": "a83f9915d98493f6/Die-9134159797426816513-0.webp",
+        "ms": 1167
+      }
+    }
+  },
+  "100109001": {
+    "hero": 109,
+    "default": true,
+    "name": "默认造型",
+    "photo": "UT_Hero_ProfilePhoto_109"
+  },
+  "100109002": {
+    "hero": 109,
+    "default": false,
+    "name": "羁绊皮肤-Z3000",
+    "photo": "UT_Hero_ProfilePhoto_109_Max",
+    "card": true,
+    "fight": {
+      "fanfare-attack": "skin-100109002-fanfare-attack.webp",
+      "dodge": "skin-100109002-dodge.webp",
+      "idle-back": "skin-100109002-idle-back.webp",
+      "attack-vfx": "skin-100109002-attack-vfx.webp",
+      "idle": "skin-100109002-idle.webp",
+      "attack": "skin-100109002-attack.webp",
+      "hit": "skin-100109002-hit.webp",
+      "move-start": "skin-100109002-move-start.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "cheer": {
+        "file": "ae0a17e3c14403d3/Cheer--3292063218897850733-0.webp",
+        "ms": 1300
+      },
+      "idle": {
+        "file": "ae0a17e3c14403d3/Idle--120116764100156078-0.webp",
+        "ms": 967
+      },
+      "hit": {
+        "file": "ae0a17e3c14403d3/Hit-3150507413103764745-0.webp",
+        "ms": 1633
+      },
+      "walk-back": {
+        "file": "ae0a17e3c14403d3/Walk-back-5756009365067578803-0.webp",
+        "ms": 633
+      }
+    }
+  },
+  "100109003": {
+    "hero": 109,
+    "default": false,
+    "name": "探天助手-Z3000",
+    "photo": "UT_Hero_ProfilePhoto_109_01",
+    "card": true,
+    "fight": {
+      "move-start": "skin-100109003-move-start.webp",
+      "idle-attack": "skin-100109003-idle-attack.webp",
+      "effect-line": "skin-100109003-effect-line.webp",
+      "fanfare-attack": "skin-100109003-fanfare-attack.webp",
+      "effect": "skin-100109003-effect.webp",
+      "hit": "skin-100109003-hit.webp",
+      "attack": "skin-100109003-attack.webp",
+      "dodge": "skin-100109003-dodge.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "die": {
+        "file": "71396f9f36e8dbee/Die--8411797955193003363-0.webp",
+        "ms": 667
+      },
+      "idle": {
+        "file": "71396f9f36e8dbee/Idle--5662325731911578279-0.webp",
+        "ms": 800
+      },
+      "cheer": {
+        "file": "71396f9f36e8dbee/Cheer--4229739305868118418-0.webp",
+        "ms": 800
+      },
+      "walk-back": {
+        "file": "71396f9f36e8dbee/Walk-back--2251201817644038118-0.webp",
+        "ms": 667
+      },
+      "hit": {
+        "file": "71396f9f36e8dbee/Hit--939973530699913438-0.webp",
+        "ms": 800
+      }
+    }
+  },
+  "100110001": {
+    "hero": 110,
+    "default": true,
+    "name": "默认造型",
+    "photo": "UT_Hero_ProfilePhoto_110"
+  },
+  "100110002": {
+    "hero": 110,
+    "default": false,
+    "name": "羁绊皮肤-潘大猛",
+    "photo": "UT_Hero_ProfilePhoto_110_Max",
+    "card": true,
+    "fight": {
+      "idle-defense": "skin-100110002-idle-defense.webp",
+      "attack": "skin-100110002-attack.webp",
+      "attack-vfx": "skin-100110002-attack-vfx.webp",
+      "hit": "skin-100110002-hit.webp",
+      "idle-attack": "skin-100110002-idle-attack.webp",
+      "dodge": "skin-100110002-dodge.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "cheer": {
+        "file": "d9ce29624892e30a/Cheer--5808180976255676624-0.webp",
+        "ms": 1000
+      },
+      "walk-back": {
+        "file": "d9ce29624892e30a/Walk-back--3847774643439416782-0.webp",
+        "ms": 667
+      },
+      "die": {
+        "file": "d9ce29624892e30a/Die--1898326714263057605-0.webp",
+        "ms": 567
+      },
+      "idle": {
+        "file": "d9ce29624892e30a/Idle-1279724745319974930-0.webp",
+        "ms": 2000
+      },
+      "hit": {
+        "file": "d9ce29624892e30a/Hit-2632672383032520476-0.webp",
+        "ms": 1167
+      }
+    }
+  },
+  "100111001": {
+    "hero": 111,
+    "default": true,
+    "name": "默认造型",
+    "photo": "UT_Hero_ProfilePhoto_111"
+  },
+  "100111002": {
+    "hero": 111,
+    "default": false,
+    "name": "羁绊皮肤-墨影",
+    "photo": "UT_Hero_ProfilePhoto_111_Max",
+    "card": true,
+    "fight": {
+      "idle-defense": "skin-100111002-idle-defense.webp",
+      "attack-effect": "skin-100111002-attack-effect.webp",
+      "idle-attack": "skin-100111002-idle-attack.webp",
+      "attack": "skin-100111002-attack.webp",
+      "dodge": "skin-100111002-dodge.webp",
+      "hit": "skin-100111002-hit.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "idle": {
+        "file": "765a24d6e8311c53/Idle--8128334054778671945-0.webp",
+        "ms": 1000
+      },
+      "die": {
+        "file": "765a24d6e8311c53/Die-1596183162769664469-0.webp",
+        "ms": 1333
+      },
+      "walk-back": {
+        "file": "765a24d6e8311c53/Walk-back-4234335239603012504-0.webp",
+        "ms": 333
+      },
+      "cheer": {
+        "file": "765a24d6e8311c53/Cheer-8481033935661928301-0.webp",
+        "ms": 667
+      },
+      "hit": {
+        "file": "765a24d6e8311c53/Hit-9149238861613087563-0.webp",
+        "ms": 1000
+      }
+    }
+  },
+  "100112001": {
+    "hero": 112,
+    "default": true,
+    "name": "默认造型",
+    "photo": "UT_Hero_ProfilePhoto_112"
+  },
+  "100112002": {
+    "hero": 112,
+    "default": false,
+    "name": "羁绊皮肤-璐璐",
+    "photo": "UT_Hero_ProfilePhoto_112_Max",
+    "card": true,
+    "fight": {
+      "idle-defense": "skin-100112002-idle-defense.webp",
+      "idle-attack": "skin-100112002-idle-attack.webp",
+      "hit": "skin-100112002-hit.webp",
+      "dodge": "skin-100112002-dodge.webp",
+      "attack": "skin-100112002-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "walk-back": {
+        "file": "3dadbae7f4c41a6e/Walk-back--8780752495383919686-0.webp",
+        "ms": 667
+      },
+      "cheer": {
+        "file": "3dadbae7f4c41a6e/Cheer--7855627955994577092-0.webp",
+        "ms": 667
+      },
+      "die": {
+        "file": "3dadbae7f4c41a6e/Die--6868623737401455386-0.webp",
+        "ms": 700
+      },
+      "idle": {
+        "file": "3dadbae7f4c41a6e/Idle-1305429436514303475-0.webp",
+        "ms": 1000
+      },
+      "hit": {
+        "file": "3dadbae7f4c41a6e/Hit-1657261817623339375-0.webp",
+        "ms": 1700
+      }
+    }
+  },
+  "100112003": {
+    "hero": 112,
+    "default": false,
+    "name": "宝箱怪-璐璐",
+    "photo": "UT_Hero_ProfilePhoto_112_01",
+    "card": true,
+    "fight": {
+      "attack": "skin-100112003-attack.webp",
+      "idle-defense": "skin-100112003-idle-defense.webp",
+      "dodge": "skin-100112003-dodge.webp",
+      "hit": "skin-100112003-hit.webp",
+      "idle-attack": "skin-100112003-idle-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "cheer": {
+        "file": "b54ae6feb64cd4fe/Cheer--8303301984759997141-0.webp",
+        "ms": 667
+      },
+      "walk-back": {
+        "file": "b54ae6feb64cd4fe/Walk-back--7998049204762761771-0.webp",
+        "ms": 667
+      },
+      "idle": {
+        "file": "b54ae6feb64cd4fe/Idle--6143795922359956144-0.webp",
+        "ms": 1000
+      },
+      "die": {
+        "file": "b54ae6feb64cd4fe/Die--5032090438241543664-0.webp",
+        "ms": 1000
+      },
+      "hit": {
+        "file": "b54ae6feb64cd4fe/Hit-7282793668682650341-0.webp",
+        "ms": 1333
+      }
+    }
+  },
+  "100112004": {
+    "hero": 112,
+    "default": false,
+    "name": "甜蜜陷阱-璐璐",
+    "photo": "UT_Hero_ProfilePhoto_112_02",
+    "card": true,
+    "fight": {
+      "dodge": "skin-100112004-dodge.webp",
+      "idle-attack": "skin-100112004-idle-attack.webp",
+      "attack": "skin-100112004-attack.webp",
+      "hit": "skin-100112004-hit.webp",
+      "idle-defense": "skin-100112004-idle-defense.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "idle": {
+        "file": "b136a1423964f2d0/Idle--6552006940134096409-0.webp",
+        "ms": 667
+      },
+      "walk-back": {
+        "file": "b136a1423964f2d0/Walk-back--2838260641642508825-0.webp",
+        "ms": 667
+      },
+      "hit": {
+        "file": "b136a1423964f2d0/Hit-94775974194231813-0.webp",
+        "ms": 1667
+      },
+      "cheer": {
+        "file": "b136a1423964f2d0/Cheer-5711155651486476267-0.webp",
+        "ms": 667
+      },
+      "die": {
+        "file": "b136a1423964f2d0/Die-7846458128876181794-0.webp",
+        "ms": 1367
+      }
+    }
+  },
+  "100112005": {
+    "hero": 112,
+    "default": false,
+    "name": "拉拉队员-璐璐",
+    "photo": "UT_Hero_ProfilePhoto_112_03",
+    "card": true,
+    "fight": {
+      "cheer": "skin-100112005-cheer.webp",
+      "idle-back": "skin-100112005-idle-back.webp",
+      "dodge": "skin-100112005-dodge.webp",
+      "attack-effect": "skin-100112005-attack-effect.webp",
+      "hit": "skin-100112005-hit.webp",
+      "attack": "skin-100112005-attack.webp",
+      "idle-attack": "skin-100112005-idle-attack.webp",
+      "idle-defense": "skin-100112005-idle-defense.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "cheer": {
+        "file": "4c52f15a630017ab/Cheer--5411605934559608957-0.webp",
+        "ms": 667
+      },
+      "die": {
+        "file": "4c52f15a630017ab/Die--3245511819174207215-0.webp",
+        "ms": 1333
+      },
+      "hit": {
+        "file": "4c52f15a630017ab/Hit-589883211135257331-0.webp",
+        "ms": 1000
+      },
+      "walk-back": {
+        "file": "4c52f15a630017ab/Walk-back-1836120973458572013-0.webp",
+        "ms": 667
+      },
+      "idle": {
+        "file": "4c52f15a630017ab/Idle-5733795393028221187-0.webp",
+        "ms": 1067
+      }
+    }
+  },
+  "100113001": {
+    "hero": 113,
+    "default": true,
+    "name": "默认造型",
+    "photo": "UT_Hero_ProfilePhoto_113"
+  },
+  "100113002": {
+    "hero": 113,
+    "default": false,
+    "name": "羁绊皮肤-枫",
+    "photo": "UT_Hero_ProfilePhoto_113_Max",
+    "card": true,
+    "fight": {
+      "idle-attack": "skin-100113002-idle-attack.webp",
+      "hit": "skin-100113002-hit.webp",
+      "idle-defense": "skin-100113002-idle-defense.webp",
+      "dodge": "skin-100113002-dodge.webp",
+      "attack": "skin-100113002-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "cheer": {
+        "file": "96006008473dc927/Cheer--5645971863059876069-0.webp",
+        "ms": 667
+      },
+      "walk-back": {
+        "file": "96006008473dc927/Walk-back--4449607615983767282-0.webp",
+        "ms": 667
+      },
+      "die": {
+        "file": "96006008473dc927/Die--557395933531509964-0.webp",
+        "ms": 2167
+      },
+      "idle": {
+        "file": "96006008473dc927/Idle-4428040016643773402-0.webp",
+        "ms": 1333
+      },
+      "hit": {
+        "file": "96006008473dc927/Hit-5608495611427163256-0.webp",
+        "ms": 2167
+      }
+    }
+  },
+  "100113003": {
+    "hero": 113,
+    "default": false,
+    "name": "战斗女仆-枫",
+    "photo": "UT_Hero_ProfilePhoto_113_01",
+    "card": true,
+    "fight": {
+      "idle-defense": "skin-100113003-idle-defense.webp",
+      "idle-attack": "skin-100113003-idle-attack.webp",
+      "hit": "skin-100113003-hit.webp",
+      "attack": "skin-100113003-attack.webp",
+      "idle-back": "skin-100113003-idle-back.webp",
+      "fanfare-attack": "skin-100113003-fanfare-attack.webp",
+      "dodge": "skin-100113003-dodge.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "cheer": {
+        "file": "646f6334e606da10/Cheer--6511205359721882603-0.webp",
+        "ms": 667
+      },
+      "hit": {
+        "file": "646f6334e606da10/Hit--802775217205893059-0.webp",
+        "ms": 2167
+      },
+      "walk-back": {
+        "file": "646f6334e606da10/Walk-back-605309465596209256-0.webp",
+        "ms": 667
+      },
+      "idle": {
+        "file": "646f6334e606da10/Idle-6727119297817161881-0.webp",
+        "ms": 1333
+      },
+      "die": {
+        "file": "646f6334e606da10/Die-7529696737463360348-0.webp",
+        "ms": 2167
+      }
+    }
+  },
+  "100113004": {
+    "hero": 113,
+    "default": false,
+    "name": "锦跃游龙-枫",
+    "photo": "UT_Hero_ProfilePhoto_113_02",
+    "card": true,
+    "fight": {
+      "dodge": "skin-100113004-dodge.webp",
+      "effect": "skin-100113004-effect.webp",
+      "idle-attack": "skin-100113004-idle-attack.webp",
+      "hit": "skin-100113004-hit.webp",
+      "idle-defense": "skin-100113004-idle-defense.webp",
+      "attack": "skin-100113004-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "cheer": {
+        "file": "e2e64c584939c284/Cheer--7184617031211964464-0.webp",
+        "ms": 667
+      },
+      "idle": {
+        "file": "e2e64c584939c284/Idle--5690311133302759014-0.webp",
+        "ms": 667
+      },
+      "walk-back": {
+        "file": "e2e64c584939c284/Walk-back--5572621194882434813-0.webp",
+        "ms": 667
+      },
+      "die": {
+        "file": "e2e64c584939c284/Die--5025435274585508486-0.webp",
+        "ms": 2667
+      },
+      "hit": {
+        "file": "e2e64c584939c284/Hit--4936371382830943423-0.webp",
+        "ms": 1867
+      }
+    }
+  },
+  "100113005": {
+    "hero": 113,
+    "default": false,
+    "name": "潮流公主-枫",
+    "photo": "UT_Hero_ProfilePhoto_113_03",
+    "card": true,
+    "fight": {
+      "idle-attack": "skin-100113005-idle-attack.webp",
+      "fanfare-attack": "skin-100113005-fanfare-attack.webp",
+      "idle-back": "skin-100113005-idle-back.webp",
+      "idle-defense": "skin-100113005-idle-defense.webp",
+      "cheer": "skin-100113005-cheer.webp",
+      "dodge": "skin-100113005-dodge.webp",
+      "attack": "skin-100113005-attack.webp",
+      "hit": "skin-100113005-hit.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "idle": {
+        "file": "082a48ad092fff65/Idle--8684213176250109065-0.webp",
+        "ms": 1000
+      },
+      "cheer": {
+        "file": "082a48ad092fff65/Cheer--7509416450554715492-0.webp",
+        "ms": 800
+      },
+      "die": {
+        "file": "082a48ad092fff65/Die--3118760500591244580-0.webp",
+        "ms": 1167
+      },
+      "hit": {
+        "file": "082a48ad092fff65/Hit-3923116929404182011-0.webp",
+        "ms": 1000
+      },
+      "walk-back": {
+        "file": "082a48ad092fff65/Walk-back-5586974245573531831-0.webp",
+        "ms": 800
+      }
+    }
+  },
+  "100113006": {
+    "hero": 113,
+    "default": false,
+    "name": "晨暑惊眠-枫",
+    "photo": "UT_Hero_ProfilePhoto_113_04",
+    "card": true,
+    "fight": {
+      "attack": "skin-100113006-attack.webp",
+      "cheer": "skin-100113006-cheer.webp",
+      "idle-back": "skin-100113006-idle-back.webp",
+      "hit": "skin-100113006-hit.webp",
+      "idle-defense": "skin-100113006-idle-defense.webp",
+      "idle-attack": "skin-100113006-idle-attack.webp",
+      "dodge": "skin-100113006-dodge.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "walk-back": {
+        "file": "cb1fe2cc0636974c/Walk-back--9062490639789317873-0.webp",
+        "ms": 667
+      },
+      "idle": {
+        "file": "cb1fe2cc0636974c/Idle--5024089907068444338-0.webp",
+        "ms": 1000
+      },
+      "die": {
+        "file": "cb1fe2cc0636974c/Die-634132959614970452-0.webp",
+        "ms": 1000
+      },
+      "hit": {
+        "file": "cb1fe2cc0636974c/Hit-3353500657114157314-0.webp",
+        "ms": 633
+      },
+      "cheer": {
+        "file": "cb1fe2cc0636974c/Cheer-7268541458545271882-0.webp",
+        "ms": 1167
+      }
+    }
+  },
+  "100114001": {
+    "hero": 114,
+    "default": true,
+    "name": "默认造型",
+    "photo": "UT_Hero_ProfilePhoto_114"
+  },
+  "100114002": {
+    "hero": 114,
+    "default": false,
+    "name": "羁绊皮肤-蓝海晴",
+    "photo": "UT_Hero_ProfilePhoto_114_Max",
+    "card": true,
+    "fight": {
+      "attack-lite": "skin-100114002-attack-lite.webp",
+      "idle-defense": "skin-100114002-idle-defense.webp",
+      "dodge": "skin-100114002-dodge.webp",
+      "attack-hard-vfx": "skin-100114002-attack-hard-vfx.webp",
+      "attack-hard": "skin-100114002-attack-hard.webp",
+      "fanfare": "skin-100114002-fanfare.webp",
+      "idle-attack": "skin-100114002-idle-attack.webp",
+      "hit": "skin-100114002-hit.webp",
+      "attack-hard-vfx-loop": "skin-100114002-attack-hard-vfx-loop.webp",
+      "attack-back": "skin-100114002-attack-back.webp",
+      "attack-normal": "skin-100114002-attack-normal.webp"
+    },
+    "clips": {
+      "hit": {
+        "file": "9e18d7396083d7b3/Hit--8193838527249630692-0.webp",
+        "ms": 2133
+      },
+      "cheer": {
+        "file": "9e18d7396083d7b3/Cheer--3950188047167544655-0.webp",
+        "ms": 1000
+      },
+      "idle": {
+        "file": "9e18d7396083d7b3/Idle--3592567231318818790-0.webp",
+        "ms": 1000
+      },
+      "walk-back": {
+        "file": "9e18d7396083d7b3/Walk-back--178292436089247808-0.webp",
+        "ms": 667
+      },
+      "die": {
+        "file": "9e18d7396083d7b3/Die-5397223462676582317-0.webp",
+        "ms": 667
+      }
+    }
+  },
+  "100114003": {
+    "hero": 114,
+    "default": false,
+    "name": "变装派对-蓝海晴",
+    "photo": "UT_Hero_ProfilePhoto_114_01",
+    "card": true,
+    "fight": {
+      "idle-attack": "skin-100114003-idle-attack.webp",
+      "effect": "skin-100114003-effect.webp",
+      "attack": "skin-100114003-attack.webp",
+      "idle-defense": "skin-100114003-idle-defense.webp",
+      "dodge": "skin-100114003-dodge.webp",
+      "move-start": "skin-100114003-move-start.webp",
+      "hit": "skin-100114003-hit.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "idle": {
+        "file": "cbdef0caf5fafd57/Idle--8017970285612378628-0.webp",
+        "ms": 667
+      },
+      "cheer": {
+        "file": "cbdef0caf5fafd57/Cheer--1865012386681118559-0.webp",
+        "ms": 1333
+      },
+      "walk-back": {
+        "file": "cbdef0caf5fafd57/Walk-back--624607266412416910-0.webp",
+        "ms": 667
+      },
+      "die": {
+        "file": "cbdef0caf5fafd57/Die-6042152244962583228-0.webp",
+        "ms": 1500
+      },
+      "hit": {
+        "file": "cbdef0caf5fafd57/Hit-6965558378632340953-0.webp",
+        "ms": 2000
+      }
+    }
+  },
+  "100114004": {
+    "hero": 114,
+    "default": false,
+    "name": "列车长-蓝海晴",
+    "photo": "UT_Hero_ProfilePhoto_114_02",
+    "card": true,
+    "fight": {
+      "attack-hard-vfx": "skin-100114004-attack-hard-vfx.webp",
+      "attack-hard": "skin-100114004-attack-hard.webp",
+      "attack-bg": "skin-100114004-attack-bg.webp",
+      "attack-lite": "skin-100114004-attack-lite.webp",
+      "dodge": "skin-100114004-dodge.webp",
+      "idle-attack": "skin-100114004-idle-attack.webp",
+      "hit": "skin-100114004-hit.webp",
+      "idle-defense": "skin-100114004-idle-defense.webp",
+      "effect": "skin-100114004-effect.webp"
+    },
+    "clips": {
+      "die": {
+        "file": "df3a75266f3d8726/Die--8551781441400158492-0.webp",
+        "ms": 1233
+      },
+      "idle": {
+        "file": "df3a75266f3d8726/Idle--2701166760353143931-0.webp",
+        "ms": 667
+      },
+      "walk-back": {
+        "file": "df3a75266f3d8726/Walk-back--1468650588200720787-0.webp",
+        "ms": 667
+      },
+      "cheer": {
+        "file": "df3a75266f3d8726/Cheer--602303408169672995-0.webp",
+        "ms": 667
+      }
+    }
+  },
+  "100114005": {
+    "hero": 114,
+    "default": false,
+    "name": "优雅身姿-蓝海晴",
+    "photo": "UT_Hero_ProfilePhoto_114_03",
+    "card": true,
+    "fight": {
+      "dodge": "skin-100114005-dodge.webp",
+      "idle-back": "skin-100114005-idle-back.webp",
+      "idle-attack": "skin-100114005-idle-attack.webp",
+      "idle-defense": "skin-100114005-idle-defense.webp",
+      "move-start": "skin-100114005-move-start.webp",
+      "attack": "skin-100114005-attack.webp",
+      "hit": "skin-100114005-hit.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "die": {
+        "file": "193550488ff2ce14/Die--6850281047604650871-0.webp",
+        "ms": 1000
+      },
+      "cheer": {
+        "file": "193550488ff2ce14/Cheer--5328786569116859831-0.webp",
+        "ms": 1000
+      },
+      "walk-back": {
+        "file": "193550488ff2ce14/Walk-back-4563122709891497796-0.webp",
+        "ms": 800
+      },
+      "idle": {
+        "file": "193550488ff2ce14/Idle-5151572985805646675-0.webp",
+        "ms": 1333
+      },
+      "hit": {
+        "file": "193550488ff2ce14/Hit-7710023957908110714-0.webp",
+        "ms": 1000
+      }
+    }
+  },
+  "100114006": {
+    "hero": 114,
+    "default": false,
+    "name": "春日野餐-蓝海晴",
+    "photo": "UT_Hero_ProfilePhoto_114_04",
+    "card": true,
+    "fight": {
+      "idle-attack": "skin-100114006-idle-attack.webp",
+      "dodge": "skin-100114006-dodge.webp",
+      "idle-defense": "skin-100114006-idle-defense.webp",
+      "attack-back": "skin-100114006-attack-back.webp",
+      "attack-normal": "skin-100114006-attack-normal.webp",
+      "attack-lite": "skin-100114006-attack-lite.webp",
+      "cheer": "skin-100114006-cheer.webp",
+      "hit": "skin-100114006-hit.webp",
+      "attack-hard": "skin-100114006-attack-hard.webp",
+      "effect": "skin-100114006-effect.webp",
+      "move-start": "skin-100114006-move-start.webp"
+    },
+    "clips": {
+      "cheer": {
+        "file": "df4d6bd043bc255a/Cheer--8661982151509121277-0.webp",
+        "ms": 1000
+      },
+      "idle": {
+        "file": "df4d6bd043bc255a/Idle--5934644053556192203-0.webp",
+        "ms": 1000
+      },
+      "die": {
+        "file": "df4d6bd043bc255a/Die--3827118113776342558-0.webp",
+        "ms": 1100
+      },
+      "hit": {
+        "file": "df4d6bd043bc255a/Hit-3542497928220379739-0.webp",
+        "ms": 933
+      },
+      "walk-back": {
+        "file": "df4d6bd043bc255a/Walk-back-5458117197327795885-0.webp",
+        "ms": 1000
+      }
+    }
+  },
+  "100115001": {
+    "hero": 115,
+    "default": true,
+    "name": "默认造型",
+    "photo": "UT_Hero_ProfilePhoto_115"
+  },
+  "100115002": {
+    "hero": 115,
+    "default": false,
+    "name": "羁绊皮肤-美咲",
+    "photo": "UT_Hero_ProfilePhoto_115_Max",
+    "card": true,
+    "fight": {
+      "idle-defense": "skin-100115002-idle-defense.webp",
+      "attack-effect": "skin-100115002-attack-effect.webp",
+      "hit": "skin-100115002-hit.webp",
+      "attack-bg": "skin-100115002-attack-bg.webp",
+      "idle-back": "skin-100115002-idle-back.webp",
+      "attack": "skin-100115002-attack.webp",
+      "idle-attack": "skin-100115002-idle-attack.webp",
+      "attack-blade": "skin-100115002-attack-blade.webp",
+      "dodge": "skin-100115002-dodge.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "hit": {
+        "file": "f6e1894a0c7d5f45/Hit--4170703423524037736-0.webp",
+        "ms": 1667
+      },
+      "walk-back": {
+        "file": "f6e1894a0c7d5f45/Walk-back--2573135879496655351-0.webp",
+        "ms": 667
+      },
+      "idle": {
+        "file": "f6e1894a0c7d5f45/Idle-1052804758347106709-0.webp",
+        "ms": 1000
+      },
+      "cheer": {
+        "file": "f6e1894a0c7d5f45/Cheer-5399295648761812722-0.webp",
+        "ms": 667
+      },
+      "die": {
+        "file": "f6e1894a0c7d5f45/Die-5472918371476615787-0.webp",
+        "ms": 1000
+      }
+    }
+  },
+  "100115003": {
+    "hero": 115,
+    "default": false,
+    "name": "战斗女仆-美咲",
+    "photo": "UT_Hero_ProfilePhoto_115_01",
+    "card": true,
+    "fight": {
+      "dodge": "skin-100115003-dodge.webp",
+      "idle-attack": "skin-100115003-idle-attack.webp",
+      "attack": "skin-100115003-attack.webp",
+      "hit": "skin-100115003-hit.webp",
+      "idle-defense": "skin-100115003-idle-defense.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "die": {
+        "file": "12a5839b8e189278/Die--6485789691731002990-0.webp",
+        "ms": 700
+      },
+      "walk-back": {
+        "file": "12a5839b8e189278/Walk-back--6329661192077374669-0.webp",
+        "ms": 667
+      },
+      "hit": {
+        "file": "12a5839b8e189278/Hit--5170422602474453111-0.webp",
+        "ms": 1667
+      },
+      "idle": {
+        "file": "12a5839b8e189278/Idle-1673802079273544708-0.webp",
+        "ms": 667
+      },
+      "cheer": {
+        "file": "12a5839b8e189278/Cheer-5138614356325192935-0.webp",
+        "ms": 667
+      }
+    }
+  },
+  "100115004": {
+    "hero": 115,
+    "default": false,
+    "name": "真龙御礼-龙崎美咲",
+    "photo": "UT_Hero_ProfilePhoto_115_02",
+    "card": true,
+    "fight": {
+      "attack": "skin-100115004-attack.webp",
+      "dodge": "skin-100115004-dodge.webp",
+      "idle-defense": "skin-100115004-idle-defense.webp",
+      "hit": "skin-100115004-hit.webp",
+      "idle-attack": "skin-100115004-idle-attack.webp",
+      "attack-hard": "skin-100115004-attack-hard.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "die": {
+        "file": "cdf4f0dc925cf2ae/Die--5712244756088713986-0.webp",
+        "ms": 1600
+      },
+      "cheer": {
+        "file": "cdf4f0dc925cf2ae/Cheer-686232610505000545-0.webp",
+        "ms": 1333
+      },
+      "idle": {
+        "file": "cdf4f0dc925cf2ae/Idle-2561995048040537623-0.webp",
+        "ms": 1333
+      },
+      "walk-back": {
+        "file": "cdf4f0dc925cf2ae/Walk-back-2594701796725916203-0.webp",
+        "ms": 1000
+      },
+      "hit": {
+        "file": "cdf4f0dc925cf2ae/Hit-9056791498366006326-0.webp",
+        "ms": 1000
+      }
+    }
+  },
+  "100115005": {
+    "hero": 115,
+    "default": false,
+    "name": "魔女兵器-美咲",
+    "photo": "UT_Hero_ProfilePhoto_115_03",
+    "card": true,
+    "fight": {
+      "dodge": "skin-100115005-dodge.webp",
+      "hit": "skin-100115005-hit.webp",
+      "idle-attack": "skin-100115005-idle-attack.webp",
+      "idle-defense": "skin-100115005-idle-defense.webp",
+      "attack": "skin-100115005-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "cheer": {
+        "file": "c2e134f63de4602f/Cheer--1971072250301059279-0.webp",
+        "ms": 800
+      },
+      "die": {
+        "file": "c2e134f63de4602f/Die-3093978028390450184-0.webp",
+        "ms": 1000
+      },
+      "idle": {
+        "file": "c2e134f63de4602f/Idle-5087200038423009063-0.webp",
+        "ms": 1000
+      },
+      "walk-back": {
+        "file": "c2e134f63de4602f/Walk-back-8726598892879312656-0.webp",
+        "ms": 800
+      },
+      "hit": {
+        "file": "c2e134f63de4602f/Hit-9082527878570337701-0.webp",
+        "ms": 1000
+      }
+    }
+  },
+  "100115006": {
+    "hero": 115,
+    "default": false,
+    "name": "墨韵圆舞-美咲",
+    "photo": "UT_Hero_ProfilePhoto_115_04",
+    "card": true,
+    "fight": {
+      "idle-attack": "skin-100115006-idle-attack.webp",
+      "dodge": "skin-100115006-dodge.webp",
+      "attack": "skin-100115006-attack.webp",
+      "hit": "skin-100115006-hit.webp",
+      "idle-defense": "skin-100115006-idle-defense.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "idle": {
+        "file": "5384ea28b4585c88/Idle--8800785733057533353-0.webp",
+        "ms": 1333
+      },
+      "die": {
+        "file": "5384ea28b4585c88/Die--3081598182168701588-0.webp",
+        "ms": 1333
+      },
+      "cheer": {
+        "file": "5384ea28b4585c88/Cheer--1334402952002154372-0.webp",
+        "ms": 1000
+      },
+      "walk-back": {
+        "file": "5384ea28b4585c88/Walk-back-1060708606560295022-0.webp",
+        "ms": 800
+      },
+      "hit": {
+        "file": "5384ea28b4585c88/Hit-1073480991512493017-0.webp",
+        "ms": 1000
+      }
+    }
+  },
+  "100116001": {
+    "hero": 116,
+    "default": true,
+    "name": "默认造型",
+    "photo": "UT_Hero_ProfilePhoto_116"
+  },
+  "100116002": {
+    "hero": 116,
+    "default": false,
+    "name": "羁绊皮肤-娜蒂斯",
+    "photo": "UT_Hero_ProfilePhoto_116_Max",
+    "card": true,
+    "fight": {
+      "idle-attack": "skin-100116002-idle-attack.webp",
+      "attack": "skin-100116002-attack.webp",
+      "move-start": "skin-100116002-move-start.webp",
+      "dodge": "skin-100116002-dodge.webp",
+      "fanfare-attack": "skin-100116002-fanfare-attack.webp",
+      "idle-defense": "skin-100116002-idle-defense.webp",
+      "hit": "skin-100116002-hit.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "idle": {
+        "file": "a6ab18f8508d67ad/Idle--5636169398845492409-0.webp",
+        "ms": 1000
+      },
+      "hit": {
+        "file": "a6ab18f8508d67ad/Hit--5318178666187244250-0.webp",
+        "ms": 1000
+      },
+      "die": {
+        "file": "a6ab18f8508d67ad/Die--4616580083986894153-0.webp",
+        "ms": 733
+      },
+      "cheer": {
+        "file": "a6ab18f8508d67ad/Cheer--106341352539998170-0.webp",
+        "ms": 1000
+      },
+      "walk-back": {
+        "file": "a6ab18f8508d67ad/Walk-back-6433367185120028452-0.webp",
+        "ms": 667
+      }
+    }
+  },
+  "100116003": {
+    "hero": 116,
+    "default": false,
+    "name": "祭典礼服-娜蒂斯",
+    "photo": "UT_Hero_ProfilePhoto_116_01",
+    "card": true,
+    "fight": {
+      "dodge": "skin-100116003-dodge.webp",
+      "fanfare-attack": "skin-100116003-fanfare-attack.webp",
+      "hit": "skin-100116003-hit.webp",
+      "idle-defense": "skin-100116003-idle-defense.webp",
+      "move-start": "skin-100116003-move-start.webp",
+      "idle-attack": "skin-100116003-idle-attack.webp",
+      "idle-back": "skin-100116003-idle-back.webp",
+      "attack": "skin-100116003-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "idle": {
+        "file": "da53344a3cbb2bed/Idle--8528526584546659784-0.webp",
+        "ms": 667
+      },
+      "cheer": {
+        "file": "da53344a3cbb2bed/Cheer-607670506983894406-0.webp",
+        "ms": 667
+      },
+      "hit": {
+        "file": "da53344a3cbb2bed/Hit-3092823799047724162-0.webp",
+        "ms": 1067
+      },
+      "walk-back": {
+        "file": "da53344a3cbb2bed/Walk-back-3404920894534228422-0.webp",
+        "ms": 667
+      },
+      "die": {
+        "file": "da53344a3cbb2bed/Die-5651453537652248830-0.webp",
+        "ms": 667
+      }
+    }
+  },
+  "100116004": {
+    "hero": 116,
+    "default": false,
+    "name": "暮色魔女-娜蒂斯",
+    "photo": "UT_Hero_ProfilePhoto_116_02",
+    "card": true,
+    "fight": {
+      "hit": "skin-100116004-hit.webp",
+      "idle-defense": "skin-100116004-idle-defense.webp",
+      "attack": "skin-100116004-attack.webp",
+      "dodge": "skin-100116004-dodge.webp",
+      "idle-attack": "skin-100116004-idle-attack.webp",
+      "move-start": "skin-100116004-move-start.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "walk-back": {
+        "file": "af2e3131bd41a36d/Walk-back--8973977648137668795-0.webp",
+        "ms": 800
+      },
+      "idle": {
+        "file": "af2e3131bd41a36d/Idle--1983249244294475691-0.webp",
+        "ms": 1333
+      },
+      "cheer": {
+        "file": "af2e3131bd41a36d/Cheer-5851623969213442781-0.webp",
+        "ms": 1000
+      },
+      "hit": {
+        "file": "af2e3131bd41a36d/Hit-6252814274330245588-0.webp",
+        "ms": 1000
+      },
+      "die": {
+        "file": "af2e3131bd41a36d/Die-6960555113675309720-0.webp",
+        "ms": 1333
+      }
+    }
+  },
+  "100117001": {
+    "hero": 117,
+    "default": true,
+    "name": "默认造型",
+    "photo": "UT_Hero_ProfilePhoto_117"
+  },
+  "100117002": {
+    "hero": 117,
+    "default": false,
+    "name": "羁绊皮肤-茉莉",
+    "photo": "UT_Hero_ProfilePhoto_117_Max",
+    "card": true,
+    "fight": {
+      "attack-effect": "skin-100117002-attack-effect.webp",
+      "attack": "skin-100117002-attack.webp",
+      "dodge": "skin-100117002-dodge.webp",
+      "idle-attack": "skin-100117002-idle-attack.webp",
+      "hit": "skin-100117002-hit.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "cheer": {
+        "file": "b45ae84edf23eba1/Cheer--4577730391058905993-0.webp",
+        "ms": 1333
+      },
+      "idle": {
+        "file": "b45ae84edf23eba1/Idle--2901173216463156294-0.webp",
+        "ms": 1000
+      },
+      "walk-back": {
+        "file": "b45ae84edf23eba1/Walk-back-973574077298496325-0.webp",
+        "ms": 1267
+      },
+      "die": {
+        "file": "b45ae84edf23eba1/Die-4968880199559691480-0.webp",
+        "ms": 867
+      },
+      "hit": {
+        "file": "b45ae84edf23eba1/Hit-7884087134342243927-0.webp",
+        "ms": 1333
+      }
+    }
+  },
+  "100117003": {
+    "hero": 117,
+    "default": false,
+    "name": "节日盛装-茉莉",
+    "photo": "UT_Hero_ProfilePhoto_117_01",
+    "card": true,
+    "fight": {
+      "idle-attack": "skin-100117003-idle-attack.webp",
+      "dodge": "skin-100117003-dodge.webp",
+      "idle-defense": "skin-100117003-idle-defense.webp",
+      "attack-effect": "skin-100117003-attack-effect.webp",
+      "attack": "skin-100117003-attack.webp",
+      "hit": "skin-100117003-hit.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "walk-back": {
+        "file": "25492a56aaa2c97c/Walk-back--8653326713354171665-0.webp",
+        "ms": 667
+      },
+      "die": {
+        "file": "25492a56aaa2c97c/Die--1372704070383155745-0.webp",
+        "ms": 1167
+      },
+      "idle": {
+        "file": "25492a56aaa2c97c/Idle--691135683144552756-0.webp",
+        "ms": 667
+      },
+      "cheer": {
+        "file": "25492a56aaa2c97c/Cheer-5669163922884692529-0.webp",
+        "ms": 667
+      },
+      "hit": {
+        "file": "25492a56aaa2c97c/Hit-6098724123801146342-0.webp",
+        "ms": 2000
+      }
+    }
+  },
+  "100117004": {
+    "hero": 117,
+    "default": false,
+    "name": "冲浪海岸-茉莉",
+    "photo": "UT_Hero_ProfilePhoto_117_02",
+    "card": true,
+    "fight": {
+      "idle-attack": "skin-100117004-idle-attack.webp",
+      "dodge": "skin-100117004-dodge.webp",
+      "hit": "skin-100117004-hit.webp",
+      "attack": "skin-100117004-attack.webp",
+      "idle-defense": "skin-100117004-idle-defense.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "die": {
+        "file": "e565e6795dfb879c/Die--8140065603857614855-0.webp",
+        "ms": 1167
+      },
+      "idle": {
+        "file": "e565e6795dfb879c/Idle--5449479699778471628-0.webp",
+        "ms": 1000
+      },
+      "hit": {
+        "file": "e565e6795dfb879c/Hit--4883795250357585963-0.webp",
+        "ms": 1000
+      },
+      "cheer": {
+        "file": "e565e6795dfb879c/Cheer-2253107038488888229-0.webp",
+        "ms": 667
+      },
+      "walk-back": {
+        "file": "e565e6795dfb879c/Walk-back-3512316388993572283-0.webp",
+        "ms": 667
+      }
+    }
+  },
+  "100117005": {
+    "hero": 117,
+    "default": false,
+    "name": "后厨能手-茉莉",
+    "photo": "UT_Hero_ProfilePhoto_117_03",
+    "card": true,
+    "fight": {
+      "idle-attack": "skin-100117005-idle-attack.webp",
+      "dodge": "skin-100117005-dodge.webp",
+      "attack": "skin-100117005-attack.webp",
+      "idle-defense": "skin-100117005-idle-defense.webp",
+      "hit": "skin-100117005-hit.webp",
+      "idle-back": "skin-100117005-idle-back.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "walk-back": {
+        "file": "8b65dd68016d9c30/Walk-back--7581276571716219787-0.webp",
+        "ms": 533
+      },
+      "cheer": {
+        "file": "8b65dd68016d9c30/Cheer--5765754853247653053-0.webp",
+        "ms": 500
+      },
+      "die": {
+        "file": "8b65dd68016d9c30/Die--4719786268969440106-0.webp",
+        "ms": 1333
+      },
+      "idle": {
+        "file": "8b65dd68016d9c30/Idle-628467754548646780-0.webp",
+        "ms": 1000
+      },
+      "hit": {
+        "file": "8b65dd68016d9c30/Hit-3724731449484666998-0.webp",
+        "ms": 1000
+      }
+    }
+  },
+  "100117006": {
+    "hero": 117,
+    "default": false,
+    "name": "钢羽森姬-茉莉",
+    "photo": "UT_Hero_ProfilePhoto_117_04",
+    "card": true,
+    "fight": {
+      "attack": "skin-100117006-attack.webp",
+      "dodge": "skin-100117006-dodge.webp",
+      "idle-defense": "skin-100117006-idle-defense.webp",
+      "attack-hard": "skin-100117006-attack-hard.webp",
+      "hit": "skin-100117006-hit.webp",
+      "cheer": "skin-100117006-cheer.webp",
+      "idle-attack": "skin-100117006-idle-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "hit": {
+        "file": "37d8861bc9f1047e/Hit--6363930872716001941-0.webp",
+        "ms": 667
+      },
+      "walk-back": {
+        "file": "37d8861bc9f1047e/Walk-back--3755114895356322501-0.webp",
+        "ms": 1000
+      },
+      "cheer": {
+        "file": "37d8861bc9f1047e/Cheer--3433576516489365811-0.webp",
+        "ms": 1000
+      },
+      "die": {
+        "file": "37d8861bc9f1047e/Die-761412980106589742-0.webp",
+        "ms": 1067
+      },
+      "idle": {
+        "file": "37d8861bc9f1047e/Idle-3741661354212821289-0.webp",
+        "ms": 1000
+      }
+    }
+  },
+  "100118001": {
+    "hero": 118,
+    "default": true,
+    "name": "默认造型",
+    "photo": "UT_Hero_ProfilePhoto_118"
+  },
+  "100118002": {
+    "hero": 118,
+    "default": false,
+    "name": "羁绊皮肤-阿尔",
+    "photo": "UT_Hero_ProfilePhoto_118_Max",
+    "card": true,
+    "fight": {
+      "idle-back": "skin-100118002-idle-back.webp",
+      "attack": "skin-100118002-attack.webp",
+      "idle-attack": "skin-100118002-idle-attack.webp",
+      "idle-defense": "skin-100118002-idle-defense.webp",
+      "hit": "skin-100118002-hit.webp",
+      "dodge": "skin-100118002-dodge.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "cheer": {
+        "file": "e2db3a31b2fac44e/Cheer--8689163863175796913-0.webp",
+        "ms": 867
+      },
+      "walk-back": {
+        "file": "e2db3a31b2fac44e/Walk-back--8063710813079092620-0.webp",
+        "ms": 800
+      },
+      "hit": {
+        "file": "e2db3a31b2fac44e/Hit--6666548857653408948-0.webp",
+        "ms": 667
+      },
+      "die": {
+        "file": "e2db3a31b2fac44e/Die--2214702690492397590-0.webp",
+        "ms": 1167
+      },
+      "idle": {
+        "file": "e2db3a31b2fac44e/Idle--902869924745163715-0.webp",
+        "ms": 1000
+      }
+    }
+  },
+  "100118003": {
+    "hero": 118,
+    "default": false,
+    "name": "番茄酱魔法-阿尔",
+    "photo": "UT_Hero_ProfilePhoto_118_01",
+    "card": true,
+    "fight": {
+      "idle-defense": "skin-100118003-idle-defense.webp",
+      "dodge": "skin-100118003-dodge.webp",
+      "hit": "skin-100118003-hit.webp",
+      "attack": "skin-100118003-attack.webp",
+      "idle-attack": "skin-100118003-idle-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "die": {
+        "file": "4ba42c418a497382/Die--7317695370219063623-0.webp",
+        "ms": 1500
+      },
+      "walk-back": {
+        "file": "4ba42c418a497382/Walk-back--2772338615719295108-0.webp",
+        "ms": 1333
+      },
+      "hit": {
+        "file": "4ba42c418a497382/Hit--647037240646545102-0.webp",
+        "ms": 1000
+      },
+      "cheer": {
+        "file": "4ba42c418a497382/Cheer-5575422744576903013-0.webp",
+        "ms": 1000
+      },
+      "idle": {
+        "file": "4ba42c418a497382/Idle-8924556433705796030-0.webp",
+        "ms": 1333
+      }
+    }
+  },
+  "100119001": {
+    "hero": 119,
+    "default": true,
+    "name": "默认造型",
+    "photo": "UT_Hero_ProfilePhoto_119"
+  },
+  "100119002": {
+    "hero": 119,
+    "default": false,
+    "name": "羁绊皮肤-琉华",
+    "photo": "UT_Hero_ProfilePhoto_119_Max",
+    "card": true,
+    "fight": {
+      "idle-back": "skin-100119002-idle-back.webp",
+      "attack-effect": "skin-100119002-attack-effect.webp",
+      "dodge": "skin-100119002-dodge.webp",
+      "hit": "skin-100119002-hit.webp",
+      "idle-defense": "skin-100119002-idle-defense.webp",
+      "idle-attack": "skin-100119002-idle-attack.webp",
+      "move-start": "skin-100119002-move-start.webp",
+      "attack": "skin-100119002-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "walk-back": {
+        "file": "eb2cb379f395702e/Walk-back--7993132137959845391-0.webp",
+        "ms": 667
+      },
+      "die": {
+        "file": "eb2cb379f395702e/Die--1810280398721491715-0.webp",
+        "ms": 1000
+      },
+      "hit": {
+        "file": "eb2cb379f395702e/Hit--809707484661393633-0.webp",
+        "ms": 1833
+      },
+      "idle": {
+        "file": "eb2cb379f395702e/Idle-6413221075904043906-0.webp",
+        "ms": 1000
+      },
+      "cheer": {
+        "file": "eb2cb379f395702e/Cheer-7699130431538892050-0.webp",
+        "ms": 1000
+      }
+    }
+  },
+  "100119003": {
+    "hero": 119,
+    "default": false,
+    "name": "转角之期-星魅琉华",
+    "photo": "UT_Hero_ProfilePhoto_119_01",
+    "card": true,
+    "fight": {
+      "attack-bg": "skin-100119003-attack-bg.webp",
+      "attack": "skin-100119003-attack.webp",
+      "hit": "skin-100119003-hit.webp",
+      "idle-defense": "skin-100119003-idle-defense.webp",
+      "attack-effect": "skin-100119003-attack-effect.webp",
+      "dodge": "skin-100119003-dodge.webp",
+      "idle-attack": "skin-100119003-idle-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "hit": {
+        "file": "c3870eab0dc5f9a4/Hit--2313595094301588905-0.webp",
+        "ms": 1000
+      },
+      "idle": {
+        "file": "c3870eab0dc5f9a4/Idle--262266376176992291-0.webp",
+        "ms": 1067
+      },
+      "cheer": {
+        "file": "c3870eab0dc5f9a4/Cheer-4104294068189402667-0.webp",
+        "ms": 800
+      },
+      "die": {
+        "file": "c3870eab0dc5f9a4/Die-4221461075137352703-0.webp",
+        "ms": 1667
+      },
+      "walk-back": {
+        "file": "c3870eab0dc5f9a4/Walk-back-4841606251440200171-0.webp",
+        "ms": 667
+      }
+    }
+  },
+  "100119004": {
+    "hero": 119,
+    "default": false,
+    "name": "特别礼物-琉华",
+    "photo": "UT_Hero_ProfilePhoto_119_02",
+    "card": true,
+    "fight": {
+      "attack": "skin-100119004-attack.webp",
+      "cheer": "skin-100119004-cheer.webp",
+      "dodge": "skin-100119004-dodge.webp",
+      "idle-defense": "skin-100119004-idle-defense.webp",
+      "idle-attack": "skin-100119004-idle-attack.webp",
+      "hit": "skin-100119004-hit.webp",
+      "idle-back": "skin-100119004-idle-back.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "idle": {
+        "file": "1c4aad83e70a4dac/Idle--4194663160395439736-0.webp",
+        "ms": 1333
+      },
+      "die": {
+        "file": "1c4aad83e70a4dac/Die--2890697179620038412-0.webp",
+        "ms": 1533
+      },
+      "hit": {
+        "file": "1c4aad83e70a4dac/Hit-2064891404294085470-0.webp",
+        "ms": 1000
+      },
+      "cheer": {
+        "file": "1c4aad83e70a4dac/Cheer-2964427651013699662-0.webp",
+        "ms": 1000
+      },
+      "walk-back": {
+        "file": "1c4aad83e70a4dac/Walk-back-7540586133400594092-0.webp",
+        "ms": 667
+      }
+    }
+  },
+  "100119005": {
+    "hero": 119,
+    "default": false,
+    "name": "仓栗骑士-琉华",
+    "photo": "UT_Hero_ProfilePhoto_119_03",
+    "card": true,
+    "fight": {
+      "idle-defense": "skin-100119005-idle-defense.webp",
+      "idle-attack": "skin-100119005-idle-attack.webp",
+      "dodge": "skin-100119005-dodge.webp",
+      "hit": "skin-100119005-hit.webp",
+      "cheer": "skin-100119005-cheer.webp",
+      "attack": "skin-100119005-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "cheer": {
+        "file": "2d5939c01669a9b2/Cheer--4231075493468656105-0.webp",
+        "ms": 1000
+      },
+      "walk-back": {
+        "file": "2d5939c01669a9b2/Walk-back--1274002063941068316-0.webp",
+        "ms": 667
+      },
+      "hit": {
+        "file": "2d5939c01669a9b2/Hit--1198577379501088923-0.webp",
+        "ms": 1000
+      },
+      "idle": {
+        "file": "2d5939c01669a9b2/Idle-5326364448127334368-0.webp",
+        "ms": 1000
+      },
+      "die": {
+        "file": "2d5939c01669a9b2/Die-8319272769787930562-0.webp",
+        "ms": 1667
+      }
+    }
+  },
+  "100120001": {
+    "hero": 120,
+    "default": true,
+    "name": "默认造型",
+    "photo": "UT_Hero_ProfilePhoto_120"
+  },
+  "100120002": {
+    "hero": 120,
+    "default": false,
+    "name": "羁绊皮肤-南希露",
+    "photo": "UT_Hero_ProfilePhoto_120_Max",
+    "card": true,
+    "fight": {
+      "idle-back": "skin-100120002-idle-back.webp",
+      "idle-attack": "skin-100120002-idle-attack.webp",
+      "attack": "skin-100120002-attack.webp",
+      "hit": "skin-100120002-hit.webp",
+      "dodge": "skin-100120002-dodge.webp",
+      "idle-defense": "skin-100120002-idle-defense.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "die": {
+        "file": "c865f226f8a326db/Die--8818918161499939983-0.webp",
+        "ms": 667
+      },
+      "cheer": {
+        "file": "c865f226f8a326db/Cheer-1183562338800658306-0.webp",
+        "ms": 667
+      },
+      "walk-back": {
+        "file": "c865f226f8a326db/Walk-back-7027824945407783068-0.webp",
+        "ms": 667
+      },
+      "hit": {
+        "file": "c865f226f8a326db/Hit-7442664783684441854-0.webp",
+        "ms": 1500
+      },
+      "idle": {
+        "file": "c865f226f8a326db/Idle-7483182148713520779-0.webp",
+        "ms": 667
+      }
+    }
+  },
+  "100120003": {
+    "hero": 120,
+    "default": false,
+    "name": "雍容盛景-南希露",
+    "photo": "UT_Hero_ProfilePhoto_120_01",
+    "card": true,
+    "fight": {
+      "hit": "skin-100120003-hit.webp",
+      "fanfare-attack": "skin-100120003-fanfare-attack.webp",
+      "dodge": "skin-100120003-dodge.webp",
+      "idle-attack": "skin-100120003-idle-attack.webp",
+      "attack-lite": "skin-100120003-attack-lite.webp",
+      "idle-defense": "skin-100120003-idle-defense.webp",
+      "attack-hard": "skin-100120003-attack-hard.webp"
+    },
+    "clips": {
+      "idle": {
+        "file": "725bb5bdbb143e2f/Idle-2240040367784275045-0.webp",
+        "ms": 1000
+      },
+      "cheer": {
+        "file": "725bb5bdbb143e2f/Cheer-2586136538362104195-0.webp",
+        "ms": 1000
+      },
+      "hit": {
+        "file": "725bb5bdbb143e2f/Hit-2673398270229938127-0.webp",
+        "ms": 2200
+      },
+      "die": {
+        "file": "725bb5bdbb143e2f/Die-5655430109425914922-0.webp",
+        "ms": 667
+      },
+      "walk-back": {
+        "file": "725bb5bdbb143e2f/Walk-back-8504181146804842490-0.webp",
+        "ms": 667
+      }
+    }
+  },
+  "100120004": {
+    "hero": 120,
+    "default": false,
+    "name": "热浪沙滩-南希露",
+    "photo": "UT_Hero_ProfilePhoto_120_02",
+    "card": true,
+    "fight": {
+      "attack": "skin-100120004-attack.webp",
+      "hit": "skin-100120004-hit.webp",
+      "cheer": "skin-100120004-cheer.webp",
+      "move-start": "skin-100120004-move-start.webp",
+      "idle-defense": "skin-100120004-idle-defense.webp",
+      "idle-back": "skin-100120004-idle-back.webp",
+      "dodge": "skin-100120004-dodge.webp",
+      "idle-attack": "skin-100120004-idle-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "hit": {
+        "file": "8fb5f1de175d42dc/Hit--8633888092091858142-0.webp",
+        "ms": 1000
+      },
+      "die": {
+        "file": "8fb5f1de175d42dc/Die--3086980346085777576-0.webp",
+        "ms": 667
+      },
+      "cheer": {
+        "file": "8fb5f1de175d42dc/Cheer-164769281901945318-0.webp",
+        "ms": 1333
+      },
+      "walk-back": {
+        "file": "8fb5f1de175d42dc/Walk-back-232832457652433953-0.webp",
+        "ms": 533
+      },
+      "idle": {
+        "file": "8fb5f1de175d42dc/Idle-7781581963630602010-0.webp",
+        "ms": 1333
+      }
+    }
+  },
+  "100120005": {
+    "hero": 120,
+    "default": false,
+    "name": "餐前魔法-南希露",
+    "photo": "UT_Hero_ProfilePhoto_120_03",
+    "card": true,
+    "fight": {
+      "cheer": "skin-100120005-cheer.webp",
+      "attack": "skin-100120005-attack.webp",
+      "idle-defense": "skin-100120005-idle-defense.webp",
+      "dodge": "skin-100120005-dodge.webp",
+      "hit": "skin-100120005-hit.webp",
+      "idle-attack": "skin-100120005-idle-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "die": {
+        "file": "ce2ec138d0f58162/Die--7196270546751529905-0.webp",
+        "ms": 1033
+      },
+      "cheer": {
+        "file": "ce2ec138d0f58162/Cheer--2430586891655376301-0.webp",
+        "ms": 1000
+      },
+      "walk-back": {
+        "file": "ce2ec138d0f58162/Walk-back--224977041036034628-0.webp",
+        "ms": 1000
+      },
+      "hit": {
+        "file": "ce2ec138d0f58162/Hit-3247306843980035122-0.webp",
+        "ms": 2033
+      },
+      "idle": {
+        "file": "ce2ec138d0f58162/Idle-3417575132823262693-0.webp",
+        "ms": 1333
+      }
+    }
+  },
+  "100120006": {
+    "hero": 120,
+    "default": false,
+    "name": "装备党-南希露",
+    "photo": "UT_Hero_ProfilePhoto_120_04",
+    "card": true,
+    "fight": {
+      "attack": "skin-100120006-attack.webp",
+      "hit": "skin-100120006-hit.webp",
+      "dodge": "skin-100120006-dodge.webp",
+      "effect": "skin-100120006-effect.webp",
+      "idle-back": "skin-100120006-idle-back.webp",
+      "idle-defense": "skin-100120006-idle-defense.webp",
+      "effect-light": "skin-100120006-effect-light.webp",
+      "effect-line": "skin-100120006-effect-line.webp",
+      "cheer": "skin-100120006-cheer.webp",
+      "idle-attack": "skin-100120006-idle-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "hit": {
+        "file": "dccb37f475a3197a/Hit--8340351335562235767-0.webp",
+        "ms": 1000
+      },
+      "walk-back": {
+        "file": "dccb37f475a3197a/Walk-back--5127807250701860791-0.webp",
+        "ms": 800
+      },
+      "idle": {
+        "file": "dccb37f475a3197a/Idle-2022270112977839401-0.webp",
+        "ms": 1000
+      },
+      "die": {
+        "file": "dccb37f475a3197a/Die-2339713861946114049-0.webp",
+        "ms": 667
+      },
+      "cheer": {
+        "file": "dccb37f475a3197a/Cheer-4533774878543823896-0.webp",
+        "ms": 800
+      }
+    }
+  },
+  "100121001": {
+    "hero": 121,
+    "default": true,
+    "name": "默认造型",
+    "photo": "UT_Hero_ProfilePhoto_121"
+  },
+  "100121002": {
+    "hero": 121,
+    "default": false,
+    "name": "羁绊皮肤-凛",
+    "photo": "UT_Hero_ProfilePhoto_121_Max",
+    "card": true,
+    "fight": {
+      "move-start": "skin-100121002-move-start.webp",
+      "hit": "skin-100121002-hit.webp",
+      "idle-defense": "skin-100121002-idle-defense.webp",
+      "dodge": "skin-100121002-dodge.webp",
+      "idle-back": "skin-100121002-idle-back.webp",
+      "attack": "skin-100121002-attack.webp",
+      "idle-attack": "skin-100121002-idle-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "cheer": {
+        "file": "ef5ccd193f86285d/Cheer--7032242529236811765-0.webp",
+        "ms": 533
+      },
+      "walk-back": {
+        "file": "ef5ccd193f86285d/Walk-back--6168659418424173238-0.webp",
+        "ms": 800
+      },
+      "die": {
+        "file": "ef5ccd193f86285d/Die--1498784637508018848-0.webp",
+        "ms": 1333
+      },
+      "idle": {
+        "file": "ef5ccd193f86285d/Idle-1052530291180271079-0.webp",
+        "ms": 1000
+      },
+      "hit": {
+        "file": "ef5ccd193f86285d/Hit-8402279551534071871-0.webp",
+        "ms": 1000
+      }
+    }
+  },
+  "100121003": {
+    "hero": 121,
+    "default": false,
+    "name": "海湾假日-凛",
+    "photo": "UT_Hero_ProfilePhoto_121_01",
+    "card": true,
+    "fight": {
+      "idle-back": "skin-100121003-idle-back.webp",
+      "hit": "skin-100121003-hit.webp",
+      "dodge": "skin-100121003-dodge.webp",
+      "attack": "skin-100121003-attack.webp",
+      "idle-attack": "skin-100121003-idle-attack.webp",
+      "idle-defense": "skin-100121003-idle-defense.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "hit": {
+        "file": "bf046b233d10453a/Hit--5816843718360909444-0.webp",
+        "ms": 1000
+      },
+      "idle": {
+        "file": "bf046b233d10453a/Idle--3933881275970807266-0.webp",
+        "ms": 1000
+      },
+      "walk-back": {
+        "file": "bf046b233d10453a/Walk-back--2083062696226285537-0.webp",
+        "ms": 800
+      },
+      "die": {
+        "file": "bf046b233d10453a/Die--1920974018316310272-0.webp",
+        "ms": 1000
+      },
+      "cheer": {
+        "file": "bf046b233d10453a/Cheer-2388258258692363028-0.webp",
+        "ms": 1000
+      }
+    }
+  },
+  "100121004": {
+    "hero": 121,
+    "default": false,
+    "name": "冬日暖意-凛",
+    "photo": "UT_Hero_ProfilePhoto_121_02",
+    "card": true,
+    "fight": {
+      "dodge": "skin-100121004-dodge.webp",
+      "cheer": "skin-100121004-cheer.webp",
+      "hit": "skin-100121004-hit.webp",
+      "attack": "skin-100121004-attack.webp",
+      "idle-back": "skin-100121004-idle-back.webp",
+      "move-start": "skin-100121004-move-start.webp",
+      "fanfare-attack": "skin-100121004-fanfare-attack.webp",
+      "idle-attack": "skin-100121004-idle-attack.webp",
+      "idle-defense": "skin-100121004-idle-defense.webp"
+    },
+    "attackMs": 1567,
+    "clips": {
+      "hit": {
+        "file": "26f10b71d21618fb/Hit--9105913166734839405-0.webp",
+        "ms": 1367
+      },
+      "walk-back": {
+        "file": "26f10b71d21618fb/Walk-back--8482389382606526519-0.webp",
+        "ms": 1000
+      },
+      "idle": {
+        "file": "26f10b71d21618fb/Idle--5926623472727247854-0.webp",
+        "ms": 1333
+      },
+      "die": {
+        "file": "26f10b71d21618fb/Die--5682979420736801883-0.webp",
+        "ms": 1367
+      },
+      "cheer": {
+        "file": "26f10b71d21618fb/Cheer--4944944308236124114-0.webp",
+        "ms": 700
+      }
+    }
+  },
+  "100121005": {
+    "hero": 121,
+    "default": false,
+    "name": "永恒圣火-凛",
+    "photo": "UT_Hero_ProfilePhoto_121_03",
+    "card": true,
+    "fight": {
+      "attack": "skin-100121005-attack.webp",
+      "effect-line": "skin-100121005-effect-line.webp",
+      "attack-hard": "skin-100121005-attack-hard.webp",
+      "move-start": "skin-100121005-move-start.webp",
+      "idle-defense": "skin-100121005-idle-defense.webp",
+      "effect": "skin-100121005-effect.webp",
+      "idle-attack": "skin-100121005-idle-attack.webp",
+      "hit": "skin-100121005-hit.webp",
+      "cheer": "skin-100121005-cheer.webp",
+      "dodge": "skin-100121005-dodge.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "cheer": {
+        "file": "a6c1401dda8f2c8d/Cheer--1167311239194303609-0.webp",
+        "ms": 1000
+      },
+      "hit": {
+        "file": "a6c1401dda8f2c8d/Hit--1102904013816330083-0.webp",
+        "ms": 1000
+      },
+      "idle": {
+        "file": "a6c1401dda8f2c8d/Idle-6854407302930822538-0.webp",
+        "ms": 1333
+      },
+      "walk-back": {
+        "file": "a6c1401dda8f2c8d/Walk-back-7424228277199197488-0.webp",
+        "ms": 800
+      },
+      "die": {
+        "file": "a6c1401dda8f2c8d/Die-7514370343275459120-0.webp",
+        "ms": 1000
+      }
+    }
+  },
+  "100122001": {
+    "hero": 122,
+    "default": true,
+    "name": "默认造型",
+    "photo": "UT_Hero_ProfilePhoto_122"
+  },
+  "100122002": {
+    "hero": 122,
+    "default": false,
+    "name": "羁绊皮肤-梅加斯",
+    "photo": "UT_Hero_ProfilePhoto_122_Max",
+    "card": true,
+    "fight": {
+      "idle-back": "skin-100122002-idle-back.webp",
+      "attack": "skin-100122002-attack.webp",
+      "idle-attack": "skin-100122002-idle-attack.webp",
+      "idle-defense": "skin-100122002-idle-defense.webp",
+      "dodge": "skin-100122002-dodge.webp",
+      "hit": "skin-100122002-hit.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "idle": {
+        "file": "e01237dc33e1dd11/Idle--6877101588014498231-0.webp",
+        "ms": 667
+      },
+      "walk-back": {
+        "file": "e01237dc33e1dd11/Walk-back--5311665882891718487-0.webp",
+        "ms": 667
+      },
+      "cheer": {
+        "file": "e01237dc33e1dd11/Cheer--1964510029328816125-0.webp",
+        "ms": 667
+      },
+      "hit": {
+        "file": "e01237dc33e1dd11/Hit-891907758871441303-0.webp",
+        "ms": 1500
+      },
+      "die": {
+        "file": "e01237dc33e1dd11/Die-7342695178668902600-0.webp",
+        "ms": 867
+      }
+    }
+  },
+  "100122003": {
+    "hero": 122,
+    "default": false,
+    "name": "海滨救援-梅加斯",
+    "photo": "UT_Hero_ProfilePhoto_122_01",
+    "card": true,
+    "fight": {
+      "hit": "skin-100122003-hit.webp",
+      "effect": "skin-100122003-effect.webp",
+      "attack": "skin-100122003-attack.webp",
+      "dodge": "skin-100122003-dodge.webp",
+      "idle-attack": "skin-100122003-idle-attack.webp",
+      "idle-defense": "skin-100122003-idle-defense.webp",
+      "idle-back": "skin-100122003-idle-back.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "walk-back": {
+        "file": "870c35da9ad07b76/Walk-back--8510947162728367291-0.webp",
+        "ms": 800
+      },
+      "idle": {
+        "file": "870c35da9ad07b76/Idle--2461922854608436942-0.webp",
+        "ms": 1000
+      },
+      "die": {
+        "file": "870c35da9ad07b76/Die-3458719652938053363-0.webp",
+        "ms": 1167
+      },
+      "cheer": {
+        "file": "870c35da9ad07b76/Cheer-6826252455904312317-0.webp",
+        "ms": 1000
+      },
+      "hit": {
+        "file": "870c35da9ad07b76/Hit-8959255900500555656-0.webp",
+        "ms": 1000
+      }
+    }
+  },
+  "100122004": {
+    "hero": 122,
+    "default": false,
+    "name": "魔枪表演-梅加斯",
+    "photo": "UT_Hero_ProfilePhoto_122_02",
+    "card": true,
+    "fight": {
+      "idle-attack": "skin-100122004-idle-attack.webp",
+      "dodge": "skin-100122004-dodge.webp",
+      "hit": "skin-100122004-hit.webp",
+      "idle-defense": "skin-100122004-idle-defense.webp",
+      "move-start": "skin-100122004-move-start.webp",
+      "attack": "skin-100122004-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "idle": {
+        "file": "f2eb004f5160691c/Idle--8953042450244961419-0.webp",
+        "ms": 1333
+      },
+      "hit": {
+        "file": "f2eb004f5160691c/Hit--6184432027370100607-0.webp",
+        "ms": 1000
+      },
+      "die": {
+        "file": "f2eb004f5160691c/Die--1019916956451446202-0.webp",
+        "ms": 1333
+      },
+      "cheer": {
+        "file": "f2eb004f5160691c/Cheer-2466319933979695961-0.webp",
+        "ms": 833
+      },
+      "walk-back": {
+        "file": "f2eb004f5160691c/Walk-back-5547687495786506436-0.webp",
+        "ms": 800
+      }
+    }
+  },
+  "100123001": {
+    "hero": 123,
+    "default": true,
+    "name": "默认造型",
+    "photo": "UT_Hero_ProfilePhoto_123"
+  },
+  "100123002": {
+    "hero": 123,
+    "default": false,
+    "name": "羁绊皮肤-姬梦朝",
+    "photo": "UT_Hero_ProfilePhoto_123_Max",
+    "card": true,
+    "fight": {
+      "dodge": "skin-100123002-dodge.webp",
+      "idle-attack": "skin-100123002-idle-attack.webp",
+      "hit": "skin-100123002-hit.webp",
+      "attack": "skin-100123002-attack.webp",
+      "idle-defense": "skin-100123002-idle-defense.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "die": {
+        "file": "969842b163800526/Die--1644910242032474405-0.webp",
+        "ms": 1500
+      },
+      "walk-back": {
+        "file": "969842b163800526/Walk-back-507489022564985903-0.webp",
+        "ms": 1000
+      },
+      "hit": {
+        "file": "969842b163800526/Hit-4130474535723227217-0.webp",
+        "ms": 2000
+      },
+      "cheer": {
+        "file": "969842b163800526/Cheer-4472189162578667669-0.webp",
+        "ms": 1000
+      },
+      "idle": {
+        "file": "969842b163800526/Idle-8997331768002022205-0.webp",
+        "ms": 2000
+      }
+    }
+  },
+  "100123003": {
+    "hero": 123,
+    "default": false,
+    "name": "滨边时光-姬梦朝",
+    "photo": "UT_Hero_ProfilePhoto_123_01",
+    "card": true,
+    "fight": {
+      "idle-back": "skin-100123003-idle-back.webp",
+      "hit": "skin-100123003-hit.webp",
+      "idle-defense": "skin-100123003-idle-defense.webp",
+      "dodge": "skin-100123003-dodge.webp",
+      "attack": "skin-100123003-attack.webp",
+      "cheer": "skin-100123003-cheer.webp",
+      "idle-attack": "skin-100123003-idle-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "cheer": {
+        "file": "6faffec8785cb132/Cheer--2380723890209251484-0.webp",
+        "ms": 1000
+      },
+      "hit": {
+        "file": "6faffec8785cb132/Hit--1121844417393193819-0.webp",
+        "ms": 1000
+      },
+      "walk-back": {
+        "file": "6faffec8785cb132/Walk-back-600962649857074273-0.webp",
+        "ms": 533
+      },
+      "die": {
+        "file": "6faffec8785cb132/Die-1782770279693917602-0.webp",
+        "ms": 1233
+      },
+      "idle": {
+        "file": "6faffec8785cb132/Idle-5052192723375408431-0.webp",
+        "ms": 1333
+      }
+    }
+  },
+  "100123004": {
+    "hero": 123,
+    "default": false,
+    "name": "祥瑞天章-姬梦朝",
+    "photo": "UT_Hero_ProfilePhoto_123_02",
+    "card": true,
+    "fight": {
+      "dodge": "skin-100123004-dodge.webp",
+      "fanfare-attack": "skin-100123004-fanfare-attack.webp",
+      "attack-hard": "skin-100123004-attack-hard.webp",
+      "hit": "skin-100123004-hit.webp",
+      "idle-attack": "skin-100123004-idle-attack.webp",
+      "move-start": "skin-100123004-move-start.webp",
+      "idle-defense": "skin-100123004-idle-defense.webp",
+      "attack": "skin-100123004-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "cheer": {
+        "file": "8ae833c7b50e26ae/Cheer--7871014835735697227-0.webp",
+        "ms": 1000
+      },
+      "idle": {
+        "file": "8ae833c7b50e26ae/Idle--3660030887187590165-0.webp",
+        "ms": 1333
+      },
+      "die": {
+        "file": "8ae833c7b50e26ae/Die-85426616255848202-0.webp",
+        "ms": 1633
+      },
+      "hit": {
+        "file": "8ae833c7b50e26ae/Hit-250063398740330531-0.webp",
+        "ms": 1000
+      },
+      "walk-back": {
+        "file": "8ae833c7b50e26ae/Walk-back-4346392083499491728-0.webp",
+        "ms": 800
+      }
+    }
+  },
+  "100123005": {
+    "hero": 123,
+    "default": false,
+    "name": "玉兔挥毫-姬梦朝",
+    "photo": "UT_Hero_ProfilePhoto_123_03",
+    "card": true,
+    "fight": {
+      "attack": "skin-100123005-attack.webp",
+      "dodge": "skin-100123005-dodge.webp",
+      "idle-defense": "skin-100123005-idle-defense.webp",
+      "hit": "skin-100123005-hit.webp",
+      "idle-attack": "skin-100123005-idle-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "die": {
+        "file": "908d29a498db9d94/Die--8575166933526030549-0.webp",
+        "ms": 1333
+      },
+      "cheer": {
+        "file": "908d29a498db9d94/Cheer--1008458465428564033-0.webp",
+        "ms": 800
+      },
+      "idle": {
+        "file": "908d29a498db9d94/Idle-2010379732663100200-0.webp",
+        "ms": 1333
+      },
+      "walk-back": {
+        "file": "908d29a498db9d94/Walk-back-3100002780365654372-0.webp",
+        "ms": 667
+      },
+      "hit": {
+        "file": "908d29a498db9d94/Hit-3311401040569006313-0.webp",
+        "ms": 1000
+      }
+    }
+  },
+  "100124001": {
+    "hero": 124,
+    "default": true,
+    "name": "默认造型",
+    "photo": "UT_Hero_ProfilePhoto_124"
+  },
+  "100124002": {
+    "hero": 124,
+    "default": false,
+    "name": "羁绊皮肤-照",
+    "photo": "UT_Hero_ProfilePhoto_124_Max",
+    "card": true,
+    "fight": {
+      "hit": "skin-100124002-hit.webp",
+      "attack": "skin-100124002-attack.webp",
+      "idle-attack": "skin-100124002-idle-attack.webp",
+      "idle-defense": "skin-100124002-idle-defense.webp",
+      "dodge": "skin-100124002-dodge.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "cheer": {
+        "file": "97ac62cdf7b95338/Cheer--3008741892959038978-0.webp",
+        "ms": 1000
+      },
+      "walk-back": {
+        "file": "97ac62cdf7b95338/Walk-back--2425827054080301088-0.webp",
+        "ms": 800
+      },
+      "die": {
+        "file": "97ac62cdf7b95338/Die--1633462392363976825-0.webp",
+        "ms": 1667
+      },
+      "hit": {
+        "file": "97ac62cdf7b95338/Hit--671713925537305913-0.webp",
+        "ms": 1000
+      },
+      "idle": {
+        "file": "97ac62cdf7b95338/Idle-2152204989974552106-0.webp",
+        "ms": 1000
+      }
+    }
+  },
+  "100124003": {
+    "hero": 124,
+    "default": false,
+    "name": "小护士-照",
+    "photo": "UT_Hero_ProfilePhoto_124_01",
+    "card": true,
+    "fight": {
+      "dodge": "skin-100124003-dodge.webp",
+      "idle-attack": "skin-100124003-idle-attack.webp",
+      "hit": "skin-100124003-hit.webp",
+      "attack": "skin-100124003-attack.webp",
+      "idle-defense": "skin-100124003-idle-defense.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "hit": {
+        "file": "a0a2d139f795f4ff/Hit--8076196521069357683-0.webp",
+        "ms": 1000
+      },
+      "die": {
+        "file": "a0a2d139f795f4ff/Die--4718460662468873271-0.webp",
+        "ms": 1333
+      },
+      "cheer": {
+        "file": "a0a2d139f795f4ff/Cheer-6035198212667358817-0.webp",
+        "ms": 1000
+      },
+      "idle": {
+        "file": "a0a2d139f795f4ff/Idle-6374785943398114121-0.webp",
+        "ms": 1000
+      },
+      "walk-back": {
+        "file": "a0a2d139f795f4ff/Walk-back-8321252376586400002-0.webp",
+        "ms": 800
+      }
+    }
+  },
+  "100124004": {
+    "hero": 124,
+    "default": false,
+    "name": "魔旅歌姬-照",
+    "photo": "UT_Hero_ProfilePhoto_124_02",
+    "card": true,
+    "fight": {
+      "cheer": "skin-100124004-cheer.webp",
+      "idle-defense": "skin-100124004-idle-defense.webp",
+      "attack": "skin-100124004-attack.webp",
+      "move-start": "skin-100124004-move-start.webp",
+      "idle-attack": "skin-100124004-idle-attack.webp",
+      "hit": "skin-100124004-hit.webp",
+      "dodge": "skin-100124004-dodge.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "idle": {
+        "file": "5a481924b2e345ef/Idle--7388323491056134263-0.webp",
+        "ms": 1333
+      },
+      "walk-back": {
+        "file": "5a481924b2e345ef/Walk-back-969678653415607846-0.webp",
+        "ms": 800
+      },
+      "cheer": {
+        "file": "5a481924b2e345ef/Cheer-3272056935825291745-0.webp",
+        "ms": 1000
+      },
+      "die": {
+        "file": "5a481924b2e345ef/Die-6490598884504245004-0.webp",
+        "ms": 1333
+      },
+      "hit": {
+        "file": "5a481924b2e345ef/Hit-7491895081988283071-0.webp",
+        "ms": 1000
+      }
+    }
+  },
+  "100124005": {
+    "hero": 124,
+    "default": false,
+    "name": "踏秋寻芳-照",
+    "photo": "UT_Hero_ProfilePhoto_124_03",
+    "card": true,
+    "fight": {
+      "idle-attack": "skin-100124005-idle-attack.webp",
+      "cheer": "skin-100124005-cheer.webp",
+      "effect-light": "skin-100124005-effect-light.webp",
+      "sub": "skin-100124005-sub.webp",
+      "attack": "skin-100124005-attack.webp",
+      "dodge": "skin-100124005-dodge.webp",
+      "idle-defense": "skin-100124005-idle-defense.webp",
+      "hit": "skin-100124005-hit.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "walk-back": {
+        "file": "8bf9748981bf3f34/Walk-back--8455569003437595232-0.webp",
+        "ms": 667
+      },
+      "die": {
+        "file": "8bf9748981bf3f34/Die--7527265096384802790-0.webp",
+        "ms": 967
+      },
+      "cheer": {
+        "file": "8bf9748981bf3f34/Cheer--3949066960105682844-0.webp",
+        "ms": 800
+      },
+      "idle": {
+        "file": "8bf9748981bf3f34/Idle--1553717806826546756-0.webp",
+        "ms": 667
+      },
+      "hit": {
+        "file": "8bf9748981bf3f34/Hit--206650355427095993-0.webp",
+        "ms": 600
+      }
+    }
+  },
+  "100125001": {
+    "hero": 125,
+    "default": true,
+    "name": "默认造型",
+    "photo": "UT_Hero_ProfilePhoto_125"
+  },
+  "100125002": {
+    "hero": 125,
+    "default": false,
+    "name": "羁绊皮肤-摩西",
+    "photo": "UT_Hero_ProfilePhoto_125_Max",
+    "card": true,
+    "fight": {
+      "dodge": "skin-100125002-dodge.webp",
+      "hit": "skin-100125002-hit.webp",
+      "idle-attack": "skin-100125002-idle-attack.webp",
+      "attack": "skin-100125002-attack.webp",
+      "idle-defense": "skin-100125002-idle-defense.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "cheer": {
+        "file": "0a35119a6443f531/Cheer--8723514210666690441-0.webp",
+        "ms": 1000
+      },
+      "hit": {
+        "file": "0a35119a6443f531/Hit--4346412686026673480-0.webp",
+        "ms": 1000
+      },
+      "walk-back": {
+        "file": "0a35119a6443f531/Walk-back--3875693372682227738-0.webp",
+        "ms": 533
+      },
+      "die": {
+        "file": "0a35119a6443f531/Die--894457602747761299-0.webp",
+        "ms": 1167
+      },
+      "idle": {
+        "file": "0a35119a6443f531/Idle--285541432477203862-0.webp",
+        "ms": 1000
+      }
+    }
+  },
+  "100125003": {
+    "hero": 125,
+    "default": false,
+    "name": "特殊委派-摩西",
+    "photo": "UT_Hero_ProfilePhoto_125_01",
+    "card": true,
+    "fight": {
+      "idle-defense": "skin-100125003-idle-defense.webp",
+      "dodge": "skin-100125003-dodge.webp",
+      "idle-back": "skin-100125003-idle-back.webp",
+      "hit": "skin-100125003-hit.webp",
+      "idle-attack": "skin-100125003-idle-attack.webp",
+      "attack": "skin-100125003-attack.webp",
+      "move-start": "skin-100125003-move-start.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "die": {
+        "file": "0f06d07d5e1b5a12/Die--5882587066426915035-0.webp",
+        "ms": 1167
+      },
+      "cheer": {
+        "file": "0f06d07d5e1b5a12/Cheer--1566896514984146867-0.webp",
+        "ms": 800
+      },
+      "hit": {
+        "file": "0f06d07d5e1b5a12/Hit--1246329804125327557-0.webp",
+        "ms": 1000
+      },
+      "idle": {
+        "file": "0f06d07d5e1b5a12/Idle--142691305772738890-0.webp",
+        "ms": 1333
+      },
+      "walk-back": {
+        "file": "0f06d07d5e1b5a12/Walk-back-6676428285706513413-0.webp",
+        "ms": 800
+      }
+    }
+  },
+  "100125004": {
+    "hero": 125,
+    "default": false,
+    "name": "极地之巅-摩西",
+    "photo": "UT_Hero_ProfilePhoto_125_02",
+    "card": true,
+    "fight": {
+      "hit": "skin-100125004-hit.webp",
+      "idle-defense": "skin-100125004-idle-defense.webp",
+      "cheer": "skin-100125004-cheer.webp",
+      "attack": "skin-100125004-attack.webp",
+      "idle-attack": "skin-100125004-idle-attack.webp",
+      "dodge": "skin-100125004-dodge.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "idle": {
+        "file": "7126c94f7aa5db66/Idle--6180257954041796356-0.webp",
+        "ms": 1333
+      },
+      "die": {
+        "file": "7126c94f7aa5db66/Die--5359637544979945735-0.webp",
+        "ms": 1333
+      },
+      "hit": {
+        "file": "7126c94f7aa5db66/Hit--5107551031563129731-0.webp",
+        "ms": 1000
+      },
+      "walk-back": {
+        "file": "7126c94f7aa5db66/Walk-back-3977957907995489339-0.webp",
+        "ms": 667
+      },
+      "cheer": {
+        "file": "7126c94f7aa5db66/Cheer-5923593529908945100-0.webp",
+        "ms": 800
+      }
+    }
+  },
+  "100126001": {
+    "hero": 126,
+    "default": true,
+    "name": "默认造型",
+    "photo": "UT_Hero_ProfilePhoto_126"
+  },
+  "100126002": {
+    "hero": 126,
+    "default": false,
+    "name": "羁绊皮肤-真梦梓",
+    "photo": "UT_Hero_ProfilePhoto_126_Max",
+    "card": true,
+    "fight": {
+      "cheer": "skin-100126002-cheer.webp",
+      "attack": "skin-100126002-attack.webp",
+      "hit": "skin-100126002-hit.webp",
+      "idle-defense": "skin-100126002-idle-defense.webp",
+      "idle-attack": "skin-100126002-idle-attack.webp",
+      "dodge": "skin-100126002-dodge.webp",
+      "move-start": "skin-100126002-move-start.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "die": {
+        "file": "586d4da07799fd53/Die--7827003220849512440-0.webp",
+        "ms": 1333
+      },
+      "hit": {
+        "file": "586d4da07799fd53/Hit--4353594401950245065-0.webp",
+        "ms": 1000
+      },
+      "cheer": {
+        "file": "586d4da07799fd53/Cheer-5335979802359170014-0.webp",
+        "ms": 1000
+      },
+      "idle": {
+        "file": "586d4da07799fd53/Idle-6407083280263880825-0.webp",
+        "ms": 1333
+      },
+      "walk-back": {
+        "file": "586d4da07799fd53/Walk-back-7293894007594105898-0.webp",
+        "ms": 800
+      }
+    }
+  },
+  "100126003": {
+    "hero": 126,
+    "default": false,
+    "name": "冰上舞者-真梦梓",
+    "photo": "UT_Hero_ProfilePhoto_126_01",
+    "card": true,
+    "fight": {
+      "dodge": "skin-100126003-dodge.webp",
+      "cheer": "skin-100126003-cheer.webp",
+      "hit": "skin-100126003-hit.webp",
+      "effect-light": "skin-100126003-effect-light.webp",
+      "idle-attack": "skin-100126003-idle-attack.webp",
+      "attack": "skin-100126003-attack.webp",
+      "effect-line": "skin-100126003-effect-line.webp",
+      "idle-defense": "skin-100126003-idle-defense.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "walk-back": {
+        "file": "7c966a0ec4d9fcf6/Walk-back--9048190435983703037-0.webp",
+        "ms": 1067
+      },
+      "die": {
+        "file": "7c966a0ec4d9fcf6/Die--3601926289367331082-0.webp",
+        "ms": 1500
+      },
+      "hit": {
+        "file": "7c966a0ec4d9fcf6/Hit-4213755206964909861-0.webp",
+        "ms": 1000
+      },
+      "idle": {
+        "file": "7c966a0ec4d9fcf6/Idle-7236192089138720685-0.webp",
+        "ms": 1333
+      },
+      "cheer": {
+        "file": "7c966a0ec4d9fcf6/Cheer-8900280489463290645-0.webp",
+        "ms": 833
+      }
+    }
+  },
+  "100127001": {
+    "hero": 127,
+    "default": true,
+    "name": "默认造型",
+    "photo": "UT_Hero_ProfilePhoto_127"
+  },
+  "100127002": {
+    "hero": 127,
+    "default": false,
+    "name": "羁绊皮肤-邦妮",
+    "photo": "UT_Hero_ProfilePhoto_127_Max",
+    "card": true,
+    "fight": {
+      "idle-attack": "skin-100127002-idle-attack.webp",
+      "idle-defense": "skin-100127002-idle-defense.webp",
+      "dodge": "skin-100127002-dodge.webp",
+      "hit": "skin-100127002-hit.webp",
+      "attack": "skin-100127002-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "hit": {
+        "file": "123ae91ff209b43b/Hit--8157659264703320909-0.webp",
+        "ms": 1000
+      },
+      "walk-back": {
+        "file": "123ae91ff209b43b/Walk-back--7855456588112721595-0.webp",
+        "ms": 800
+      },
+      "die": {
+        "file": "123ae91ff209b43b/Die--3838364711163391178-0.webp",
+        "ms": 1500
+      },
+      "cheer": {
+        "file": "123ae91ff209b43b/Cheer-234561877442355823-0.webp",
+        "ms": 1000
+      },
+      "idle": {
+        "file": "123ae91ff209b43b/Idle-1965606282831431380-0.webp",
+        "ms": 1333
+      }
+    }
+  },
+  "100127003": {
+    "hero": 127,
+    "default": false,
+    "name": "紧急邀约-邦妮",
+    "photo": "UT_Hero_ProfilePhoto_127_01",
+    "card": true,
+    "fight": {
+      "attack": "skin-100127003-attack.webp",
+      "idle-defense": "skin-100127003-idle-defense.webp",
+      "hit": "skin-100127003-hit.webp",
+      "dodge": "skin-100127003-dodge.webp",
+      "idle-attack": "skin-100127003-idle-attack.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "hit": {
+        "file": "ae405b6b34ae70d5/Hit--8818757054044483124-0.webp",
+        "ms": 1000
+      },
+      "walk-back": {
+        "file": "ae405b6b34ae70d5/Walk-back--8540729581937544349-0.webp",
+        "ms": 800
+      },
+      "die": {
+        "file": "ae405b6b34ae70d5/Die--4309215524164815375-0.webp",
+        "ms": 1333
+      },
+      "idle": {
+        "file": "ae405b6b34ae70d5/Idle--4097293242315623085-0.webp",
+        "ms": 1000
+      },
+      "cheer": {
+        "file": "ae405b6b34ae70d5/Cheer-2418442712872101539-0.webp",
+        "ms": 800
+      }
+    }
+  },
+  "100127004": {
+    "hero": 127,
+    "default": false,
+    "name": "小红帽-邦妮",
+    "photo": "UT_Hero_ProfilePhoto_127_02",
+    "card": true,
+    "fight": {
+      "cheer": "skin-100127004-cheer.webp",
+      "dodge": "skin-100127004-dodge.webp",
+      "effect": "skin-100127004-effect.webp",
+      "idle-defense": "skin-100127004-idle-defense.webp",
+      "hit": "skin-100127004-hit.webp",
+      "attack": "skin-100127004-attack.webp",
+      "effect-bg-a": "skin-100127004-effect-bg-a.webp",
+      "idle-attack": "skin-100127004-idle-attack.webp",
+      "effect-bg-b": "skin-100127004-effect-bg-b.webp",
+      "move-start": "skin-100127004-move-start.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "cheer": {
+        "file": "893845a37b2d2e4c/Cheer--7330578326730664569-0.webp",
+        "ms": 800
+      },
+      "die": {
+        "file": "893845a37b2d2e4c/Die--3721318179145422018-0.webp",
+        "ms": 1333
+      },
+      "walk-back": {
+        "file": "893845a37b2d2e4c/Walk-back--3111338509001134746-0.webp",
+        "ms": 800
+      },
+      "hit": {
+        "file": "893845a37b2d2e4c/Hit-194571349798560933-0.webp",
+        "ms": 1000
+      },
+      "idle": {
+        "file": "893845a37b2d2e4c/Idle-5496908441012599753-0.webp",
+        "ms": 1333
+      }
+    }
+  },
+  "100128001": {
+    "hero": 128,
+    "default": true,
+    "name": "默认造型",
+    "photo": "UT_Hero_ProfilePhoto_128"
+  },
+  "100128002": {
+    "hero": 128,
+    "default": false,
+    "name": "羁绊皮肤-玲玲",
+    "photo": "UT_Hero_ProfilePhoto_128_Max",
+    "card": true,
+    "fight": {
+      "idle-defense": "skin-100128002-idle-defense.webp",
+      "idle-attack": "skin-100128002-idle-attack.webp",
+      "attack": "skin-100128002-attack.webp",
+      "hit": "skin-100128002-hit.webp",
+      "attack-effect": "skin-100128002-attack-effect.webp",
+      "dodge": "skin-100128002-dodge.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "walk-back": {
+        "file": "2de9c130e1c934cb/Walk-back--2222224522705390494-0.webp",
+        "ms": 667
+      },
+      "idle": {
+        "file": "2de9c130e1c934cb/Idle--1531158844213630094-0.webp",
+        "ms": 1000
+      },
+      "cheer": {
+        "file": "2de9c130e1c934cb/Cheer-4104840903545414053-0.webp",
+        "ms": 500
+      },
+      "hit": {
+        "file": "2de9c130e1c934cb/Hit-6771306640234051070-0.webp",
+        "ms": 1000
+      },
+      "die": {
+        "file": "2de9c130e1c934cb/Die-8384913831933891812-0.webp",
+        "ms": 1167
+      }
+    }
+  },
+  "100128003": {
+    "hero": 128,
+    "default": false,
+    "name": "安全员-玲玲",
+    "photo": "UT_Hero_ProfilePhoto_128_01",
+    "card": true,
+    "fight": {
+      "idle-attack": "skin-100128003-idle-attack.webp",
+      "cheer": "skin-100128003-cheer.webp",
+      "dodge": "skin-100128003-dodge.webp",
+      "move-start": "skin-100128003-move-start.webp",
+      "attack": "skin-100128003-attack.webp",
+      "hit": "skin-100128003-hit.webp",
+      "effect": "skin-100128003-effect.webp",
+      "idle-defense": "skin-100128003-idle-defense.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "hit": {
+        "file": "933064aa466ef422/Hit--5209109983055726182-0.webp",
+        "ms": 1000
+      },
+      "walk-back": {
+        "file": "933064aa466ef422/Walk-back--3304288496652709072-0.webp",
+        "ms": 800
+      },
+      "idle": {
+        "file": "933064aa466ef422/Idle--925625585153791595-0.webp",
+        "ms": 1333
+      },
+      "die": {
+        "file": "933064aa466ef422/Die-4821556912789996731-0.webp",
+        "ms": 1167
+      },
+      "cheer": {
+        "file": "933064aa466ef422/Cheer-6736237609467214193-0.webp",
+        "ms": 1000
+      }
+    }
+  },
+  "100128004": {
+    "hero": 128,
+    "default": false,
+    "name": "天意骑士-玲玲",
+    "photo": "UT_Hero_ProfilePhoto_128_02",
+    "card": true,
+    "fight": {
+      "hit": "skin-100128004-hit.webp",
+      "idle-defense": "skin-100128004-idle-defense.webp",
+      "idle-attack": "skin-100128004-idle-attack.webp",
+      "attack": "skin-100128004-attack.webp",
+      "dodge": "skin-100128004-dodge.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "idle": {
+        "file": "b9e88da6d7a5a436/Idle--6507619212567805649-0.webp",
+        "ms": 1000
+      },
+      "walk-back": {
+        "file": "b9e88da6d7a5a436/Walk-back--3951861707690417220-0.webp",
+        "ms": 533
+      },
+      "cheer": {
+        "file": "b9e88da6d7a5a436/Cheer-954806276277728616-0.webp",
+        "ms": 1000
+      },
+      "hit": {
+        "file": "b9e88da6d7a5a436/Hit-3424221979570721782-0.webp",
+        "ms": 1000
+      },
+      "die": {
+        "file": "b9e88da6d7a5a436/Die-7195906003796222469-0.webp",
+        "ms": 1333
+      }
+    }
+  },
+  "100129001": {
+    "hero": 129,
+    "default": true,
+    "name": "默认造型",
+    "photo": "UT_Hero_ProfilePhoto_129"
+  },
+  "100129002": {
+    "hero": 129,
+    "default": false,
+    "name": "羁绊皮肤-赛克斯",
+    "photo": "UT_Hero_ProfilePhoto_129_Max",
+    "card": true,
+    "fight": {
+      "dodge": "skin-100129002-dodge.webp",
+      "attack": "skin-100129002-attack.webp",
+      "hit": "skin-100129002-hit.webp",
+      "idle-defense": "skin-100129002-idle-defense.webp",
+      "cheer": "skin-100129002-cheer.webp",
+      "idle-attack": "skin-100129002-idle-attack.webp",
+      "effect": "skin-100129002-effect.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "idle": {
+        "file": "0054a7e6be674af1/Idle--8277764310312463145-0.webp",
+        "ms": 1000
+      },
+      "hit": {
+        "file": "0054a7e6be674af1/Hit--6541432064437375428-0.webp",
+        "ms": 1000
+      },
+      "die": {
+        "file": "0054a7e6be674af1/Die-158863641178527768-0.webp",
+        "ms": 1167
+      },
+      "walk-back": {
+        "file": "0054a7e6be674af1/Walk-back-3907820059718143631-0.webp",
+        "ms": 667
+      },
+      "cheer": {
+        "file": "0054a7e6be674af1/Cheer-8970073059925152655-0.webp",
+        "ms": 667
+      }
+    }
+  },
+  "100129003": {
+    "hero": 129,
+    "default": false,
+    "name": "冬日远行-赛克斯",
+    "photo": "UT_Hero_ProfilePhoto_129_01",
+    "card": true,
+    "fight": {
+      "dodge": "skin-100129003-dodge.webp",
+      "attack": "skin-100129003-attack.webp",
+      "idle-attack": "skin-100129003-idle-attack.webp",
+      "idle-defense": "skin-100129003-idle-defense.webp",
+      "cheer": "skin-100129003-cheer.webp",
+      "hit": "skin-100129003-hit.webp"
+    },
+    "attackMs": 1600,
+    "clips": {
+      "idle": {
+        "file": "789c5c226ee2a0fa/Idle--4061026904416344019-0.webp",
+        "ms": 1000
+      },
+      "die": {
+        "file": "789c5c226ee2a0fa/Die--3307727429295555398-0.webp",
+        "ms": 1000
+      },
+      "hit": {
+        "file": "789c5c226ee2a0fa/Hit-294277249458618630-0.webp",
+        "ms": 1000
+      },
+      "walk-back": {
+        "file": "789c5c226ee2a0fa/Walk-back-3400953430441871233-0.webp",
+        "ms": 667
+      },
+      "cheer": {
+        "file": "789c5c226ee2a0fa/Cheer-7220349648695690432-0.webp",
+        "ms": 1000
+      }
+    }
+  },
+  "100130001": {
+    "hero": 130,
+    "default": true,
+    "name": "默认造型",
+    "photo": "UT_Hero_ProfilePhoto_130"
+  },
+  "100130002": {
+    "hero": 130,
+    "default": false,
+    "name": "羁绊皮肤-苍鲤",
+    "photo": "UT_Hero_ProfilePhoto_130_Max",
+    "card": true
+  },
+  "100301001": {
+    "hero": 301,
+    "default": true,
+    "name": "默认造型",
+    "photo": "UT_Hero_ProfilePhoto_301"
+  },
+  "100301003": {
+    "hero": 301,
+    "default": false,
+    "name": "网络主播-超天酱",
+    "photo": "UT_Hero_ProfilePhoto_301_01",
+    "card": true,
+    "fight": {
+      "cheer": "skin-100301003-cheer.webp",
+      "attack-normal": "skin-100301003-attack-normal.webp",
+      "hit": "skin-100301003-hit.webp",
+      "dodge": "skin-100301003-dodge.webp",
+      "attack-hard": "skin-100301003-attack-hard.webp",
+      "idle-attack": "skin-100301003-idle-attack.webp",
+      "idle-defense": "skin-100301003-idle-defense.webp"
+    },
+    "clips": {
+      "die": {
+        "file": "1ac84a1a4dd8df58/Die-13979807349687753-0.webp",
+        "ms": 2000
+      },
+      "walk-back": {
+        "file": "1ac84a1a4dd8df58/Walk-back-1492745097416499067-0.webp",
+        "ms": 667
+      },
+      "idle": {
+        "file": "1ac84a1a4dd8df58/Idle-3639230396109726575-0.webp",
+        "ms": 1000
+      },
+      "hit": {
+        "file": "1ac84a1a4dd8df58/Hit-5739439142985077009-0.webp",
+        "ms": 1967
+      },
+      "cheer": {
+        "file": "1ac84a1a4dd8df58/Cheer-8715428796750277508-0.webp",
+        "ms": 1000
+      }
+    }
+  },
+  "100301002": {
+    "hero": 302,
+    "default": true,
+    "name": "默认造型",
+    "photo": "UT_Hero_ProfilePhoto_302"
+  },
+  "100301004": {
+    "hero": 302,
+    "default": false,
+    "name": "休闲日常-糖糖",
+    "photo": "UT_Hero_ProfilePhoto_302_01",
+    "card": true,
+    "fight": {
+      "attack-lite": "skin-100301004-attack-lite.webp",
+      "idle-attack": "skin-100301004-idle-attack.webp",
+      "dodge": "skin-100301004-dodge.webp",
+      "attack-effect": "skin-100301004-attack-effect.webp",
+      "cheer": "skin-100301004-cheer.webp",
+      "idle-defense": "skin-100301004-idle-defense.webp",
+      "hit": "skin-100301004-hit.webp",
+      "move-start": "skin-100301004-move-start.webp",
+      "attack-hard": "skin-100301004-attack-hard.webp"
+    },
+    "clips": {
+      "cheer": {
+        "file": "c1cb9c57af945f44/Cheer--5659969915928783892-0.webp",
+        "ms": 1000
+      },
+      "walk-back": {
+        "file": "c1cb9c57af945f44/Walk-back--2824612794151863318-0.webp",
+        "ms": 1300
+      },
+      "idle": {
+        "file": "c1cb9c57af945f44/Idle--349637110016087173-0.webp",
+        "ms": 933
+      },
+      "hit": {
+        "file": "c1cb9c57af945f44/Hit-262929723974120024-0.webp",
+        "ms": 933
+      },
+      "die": {
+        "file": "c1cb9c57af945f44/Die-5965410691072965569-0.webp",
+        "ms": 1533
+      }
+    }
+  },
+  "100303001": {
+    "hero": 303,
+    "default": true,
+    "name": "默认造型",
+    "photo": "UT_Hero_ProfilePhoto_303"
+  },
+  "100304001": {
+    "hero": 304,
+    "default": true,
+    "name": "默认造型",
+    "photo": "UT_Hero_ProfilePhoto_304"
+  },
+  "100305001": {
+    "hero": 305,
+    "default": true,
+    "name": "默认造型",
+    "photo": "UT_Hero_ProfilePhoto_305"
+  },
+  "100306001": {
+    "hero": 306,
+    "default": true,
+    "name": "默认造型",
+    "photo": "UT_Hero_ProfilePhoto_306"
+  },
+  "100307001": {
+    "hero": 307,
+    "default": true,
+    "name": "默认造型",
+    "photo": "UT_Hero_ProfilePhoto_307"
+  },
+  "100308001": {
+    "hero": 308,
+    "default": true,
+    "name": "默认造型",
+    "photo": "UT_Hero_ProfilePhoto_308"
+  }
+}

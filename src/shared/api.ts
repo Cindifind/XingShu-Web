@@ -278,6 +278,7 @@ export interface PveObjective {
 }
 
 export interface GameSnapshot {
+  ownedSkins?: number[];
   mapMissions?: Record<string, PveObjective>;
   gameProgress?: number;
   gameMaxProgress?: number;

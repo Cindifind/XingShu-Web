@@ -197,7 +197,19 @@ export const PlayPage: React.FC = () => {
 
   // ------------------------------------------------------------ 对局链路（SSE + POST）
   const live = useGameLive(sessionKey);
-  const snapshotGame = live.game;
+  // Only decorate the local render snapshot. Never mutate live.game or outgoing actions.
+  const [privateSkin, setPrivateSkin] = useState<{room:number; player:number; hero:number; item:number}>();
+  const snapshotGame = useMemo(() => {
+    const game = live.game;
+    if (!game || !privateSkin || game.roomId !== privateSkin.room || game.myPlayerId !== privateSkin.player) return game;
+    return {...game, players:game.players.map(p => p.id === privateSkin.player && p.heroId === privateSkin.hero
+      ? {...p,useAdorn:privateSkin.item} : p)};
+  }, [live.game,privateSkin]);
+  useEffect(() => {
+    const g = live.game;
+    if (g && (!g.roomId || g.state < 10 || g.state > 25 || g.roomId !== privateSkin?.room ||
+      (g.state === 10 && !g.players.some(p=>p.id===g.myPlayerId && p.heroAffirmed)))) setPrivateSkin(undefined);
+  }, [live.game,privateSkin]);
   const logs = live.logs;
   const sseState = live.sseState;
   const busy = live.busy;
@@ -1561,9 +1573,13 @@ export const PlayPage: React.FC = () => {
 
   const pickPreview = forcePreview && params.get('panel') === 'heroes';
   if (pickPreview || (!isPreviewMode && [10,15,20].includes(liveGame?.state ?? -1))) {
-    return <HeroPick key={pickPreview ? 'preview' : liveGame?.roomId}
-      game={pickPreview ? null : liveGame} heroes={heroes} pve={pickPreview ? params.get('pve') !== '0' : pve}
-      busy={!pickPreview && busy} act={liveAct} connectionError={pickPreview ? '' : lastError} />;
+    return <ReducedMotion.Provider value={motion.reduced}><HeroPick key={pickPreview ? 'preview' : liveGame?.roomId}
+      onPrivateSkin={(hero,item) => {
+        const g = live.game;
+        if (!pickPreview && g) setPrivateSkin(item ? {room:g.roomId,player:g.myPlayerId,hero,item} : undefined);
+      }}
+      game={pickPreview ? null : live.game} heroes={heroes} pve={pickPreview ? params.get('pve') !== '0' : pve}
+      busy={!pickPreview && busy} act={liveAct} connectionError={pickPreview ? '' : lastError} /></ReducedMotion.Provider>;
   }
 
   return (

@@ -1,0 +1,536 @@
+{
+  "101": {
+    "walk": true
+  },
+  "100101002": {
+    "portrait": true,
+    "walk": true
+  },
+  "100101003": {
+    "portrait": true,
+    "walk": true
+  },
+  "100101004": {
+    "portrait": true,
+    "walk": true
+  },
+  "102": {
+    "walk": true
+  },
+  "100102002": {
+    "portrait": true,
+    "walk": true
+  },
+  "100102003": {
+    "portrait": true,
+    "walk": true
+  },
+  "100102004": {
+    "portrait": true,
+    "walk": true
+  },
+  "100102005": {
+    "portrait": true,
+    "walk": true
+  },
+  "100102006": {
+    "portrait": true,
+    "walk": true
+  },
+  "103": {
+    "walk": true
+  },
+  "100103002": {
+    "portrait": true,
+    "walk": true
+  },
+  "100103003": {
+    "portrait": true,
+    "walk": true
+  },
+  "100103004": {
+    "portrait": true,
+    "walk": true
+  },
+  "100103005": {
+    "portrait": true,
+    "walk": true
+  },
+  "104": {
+    "walk": true
+  },
+  "100104002": {
+    "portrait": true,
+    "walk": true
+  },
+  "100104003": {
+    "portrait": true,
+    "walk": true
+  },
+  "100104004": {
+    "portrait": true,
+    "walk": true
+  },
+  "100104005": {
+    "portrait": true,
+    "walk": true
+  },
+  "105": {
+    "walk": true
+  },
+  "100105002": {
+    "portrait": true,
+    "walk": true
+  },
+  "100105003": {
+    "portrait": true,
+    "walk": true
+  },
+  "106": {
+    "walk": true
+  },
+  "100106002": {
+    "portrait": true,
+    "walk": true
+  },
+  "100106003": {
+    "portrait": true,
+    "walk": true
+  },
+  "100106004": {
+    "portrait": true,
+    "walk": true
+  },
+  "107": {
+    "walk": true
+  },
+  "100107002": {
+    "portrait": true,
+    "walk": true
+  },
+  "100107003": {
+    "portrait": true,
+    "walk": true
+  },
+  "100107004": {
+    "portrait": true,
+    "walk": true
+  },
+  "100107005": {
+    "portrait": true,
+    "walk": true
+  },
+  "100107006": {
+    "portrait": true,
+    "walk": true
+  },
+  "100107007": {
+    "portrait": true,
+    "walk": true
+  },
+  "108": {
+    "walk": true
+  },
+  "100108002": {
+    "portrait": true,
+    "walk": true
+  },
+  "100108003": {
+    "portrait": true,
+    "walk": true
+  },
+  "100108004": {
+    "portrait": true,
+    "walk": true
+  },
+  "100108005": {
+    "portrait": true,
+    "walk": true
+  },
+  "100108006": {
+    "portrait": true,
+    "walk": true
+  },
+  "109": {
+    "walk": true
+  },
+  "100109002": {
+    "portrait": true,
+    "walk": true
+  },
+  "100109003": {
+    "portrait": true,
+    "walk": true
+  },
+  "110": {
+    "walk": true
+  },
+  "100110002": {
+    "portrait": true,
+    "walk": true
+  },
+  "111": {
+    "walk": true
+  },
+  "100111002": {
+    "portrait": true,
+    "walk": true
+  },
+  "112": {
+    "walk": true
+  },
+  "100112002": {
+    "portrait": true,
+    "walk": true
+  },
+  "100112003": {
+    "portrait": true,
+    "walk": true
+  },
+  "100112004": {
+    "portrait": true,
+    "walk": true
+  },
+  "100112005": {
+    "portrait": true,
+    "walk": true
+  },
+  "113": {
+    "walk": true
+  },
+  "100113002": {
+    "portrait": true,
+    "walk": true
+  },
+  "100113003": {
+    "portrait": true,
+    "walk": true
+  },
+  "100113004": {
+    "portrait": true,
+    "walk": true
+  },
+  "100113005": {
+    "portrait": true,
+    "walk": true
+  },
+  "100113006": {
+    "portrait": true,
+    "walk": true
+  },
+  "114": {
+    "walk": true
+  },
+  "100114002": {
+    "portrait": true,
+    "walk": true
+  },
+  "100114003": {
+    "portrait": true,
+    "walk": true
+  },
+  "100114004": {
+    "portrait": true,
+    "walk": true
+  },
+  "100114005": {
+    "portrait": true,
+    "walk": true
+  },
+  "100114006": {
+    "portrait": true,
+    "walk": true
+  },
+  "115": {
+    "walk": true
+  },
+  "100115002": {
+    "portrait": true,
+    "walk": true
+  },
+  "100115003": {
+    "portrait": true,
+    "walk": true
+  },
+  "100115004": {
+    "portrait": true,
+    "walk": true
+  },
+  "100115005": {
+    "portrait": true,
+    "walk": true
+  },
+  "100115006": {
+    "portrait": true,
+    "walk": true
+  },
+  "116": {
+    "walk": true
+  },
+  "100116002": {
+    "portrait": true,
+    "walk": true
+  },
+  "100116003": {
+    "portrait": true,
+    "walk": true
+  },
+  "100116004": {
+    "portrait": true,
+    "walk": true
+  },
+  "117": {
+    "walk": true
+  },
+  "100117002": {
+    "portrait": true,
+    "walk": true
+  },
+  "100117003": {
+    "portrait": true,
+    "walk": true
+  },
+  "100117004": {
+    "portrait": true,
+    "walk": true
+  },
+  "100117005": {
+    "portrait": true,
+    "walk": true
+  },
+  "100117006": {
+    "portrait": true,
+    "walk": true
+  },
+  "118": {
+    "walk": true
+  },
+  "100118002": {
+    "portrait": true,
+    "walk": true
+  },
+  "100118003": {
+    "portrait": true,
+    "walk": true
+  },
+  "119": {
+    "walk": true
+  },
+  "100119002": {
+    "portrait": true,
+    "walk": true
+  },
+  "100119003": {
+    "portrait": true,
+    "walk": true
+  },
+  "100119004": {
+    "portrait": true,
+    "walk": true
+  },
+  "100119005": {
+    "portrait": true,
+    "walk": true
+  },
+  "120": {
+    "walk": true
+  },
+  "100120002": {
+    "portrait": true,
+    "walk": true
+  },
+  "100120003": {
+    "portrait": true,
+    "walk": true
+  },
+  "100120004": {
+    "portrait": true,
+    "walk": true
+  },
+  "100120005": {
+    "portrait": true,
+    "walk": true
+  },
+  "100120006": {
+    "portrait": true,
+    "walk": true
+  },
+  "121": {
+    "walk": true
+  },
+  "100121002": {
+    "portrait": true,
+    "walk": true
+  },
+  "100121003": {
+    "portrait": true,
+    "walk": true
+  },
+  "100121004": {
+    "portrait": true,
+    "walk": true
+  },
+  "100121005": {
+    "portrait": true,
+    "walk": true
+  },
+  "122": {
+    "walk": true
+  },
+  "100122002": {
+    "portrait": true,
+    "walk": true
+  },
+  "100122003": {
+    "portrait": true,
+    "walk": true
+  },
+  "100122004": {
+    "portrait": true,
+    "walk": true
+  },
+  "123": {
+    "walk": true
+  },
+  "100123002": {
+    "portrait": true,
+    "walk": true
+  },
+  "100123003": {
+    "portrait": true,
+    "walk": true
+  },
+  "100123004": {
+    "portrait": true,
+    "walk": true
+  },
+  "100123005": {
+    "portrait": true,
+    "walk": true
+  },
+  "124": {
+    "walk": true
+  },
+  "100124002": {
+    "portrait": true,
+    "walk": true
+  },
+  "100124003": {
+    "portrait": true,
+    "walk": true
+  },
+  "100124004": {
+    "portrait": true,
+    "walk": true
+  },
+  "100124005": {
+    "portrait": true,
+    "walk": true
+  },
+  "125": {
+    "walk": true
+  },
+  "100125002": {
+    "portrait": true,
+    "walk": true
+  },
+  "100125003": {
+    "portrait": true,
+    "walk": true
+  },
+  "100125004": {
+    "portrait": true,
+    "walk": true
+  },
+  "126": {
+    "walk": true
+  },
+  "100126002": {
+    "portrait": true,
+    "walk": true
+  },
+  "100126003": {
+    "portrait": true,
+    "walk": true
+  },
+  "127": {
+    "walk": true
+  },
+  "100127002": {
+    "portrait": true,
+    "walk": true
+  },
+  "100127003": {
+    "portrait": true,
+    "walk": true
+  },
+  "100127004": {
+    "portrait": true,
+    "walk": true
+  },
+  "128": {
+    "walk": true
+  },
+  "100128002": {
+    "portrait": true,
+    "walk": true
+  },
+  "100128003": {
+    "portrait": true,
+    "walk": true
+  },
+  "100128004": {
+    "portrait": true,
+    "walk": true
+  },
+  "129": {
+    "walk": true
+  },
+  "100129002": {
+    "portrait": true,
+    "walk": true
+  },
+  "100129003": {
+    "portrait": true,
+    "walk": true
+  },
+  "130": {
+    "walk": true
+  },
+  "100130002": {
+    "portrait": true,
+    "walk": true
+  },
+  "301": {
+    "walk": true
+  },
+  "100301003": {
+    "portrait": true,
+    "walk": true
+  },
+  "302": {
+    "walk": true
+  },
+  "100301004": {
+    "portrait": true,
+    "walk": true
+  },
+  "303": {
+    "walk": true
+  },
+  "304": {
+    "walk": true
+  },
+  "305": {
+    "walk": true
+  },
+  "306": {
+    "walk": true
+  },
+  "307": {
+    "walk": true
+  },
+  "308": {
+    "walk": true
+  }
+}

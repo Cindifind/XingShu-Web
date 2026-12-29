@@ -1,3 +1,4 @@
+import { skinFor, skinCard } from '../shared/wardrobe';
 import { PveHud } from './PveHud';
 import { AudioSettings } from './GameAudio';
 import photos from '../shared/hudPhotos.json';
@@ -60,9 +61,8 @@ interface ArenaProps extends BoardCanvasProps {
 
 const profilePhotos: Record<string, string> = photos;
 function playerPortrait(p: GamePlayerSnapshot) {
-  const skin = String(p.useAdorn);
   const id = Number(p.heroId);
-  return Number(skin.slice(3,6)) === id && profilePhotos[skin] || profilePhotos[id];
+  return skinFor(id,p.useAdorn)?.photo || profilePhotos[id];
 }
 
 const colors = ['#ff4b50', '#aff337', '#4ca7ff', '#ffbf2d'];
@@ -73,7 +73,7 @@ function seatColor(index: number) {
 function Hero({ player }: { player: GamePlayerSnapshot }) {
   const [missing, setMissing] = useState<number>();
   return player.heroId && player.heroId !== missing
-    ? <img data-hero={player.heroId} src={assetUrl(`art/heroes/${player.heroId}.webp`)} alt="" draggable={false} onError={() => setMissing(player.heroId)} />
+    ? <img data-hero={player.heroId} src={skinCard(player.heroId,player.useAdorn) ?? assetUrl(`art/heroes/${player.heroId}.webp`)} alt="" draggable={false} onError={() => setMissing(player.heroId)} />
     : <span className="hero-fallback">P{(player.slot ?? 0) + 1}</span>;
 }
 
@@ -240,7 +240,7 @@ export function MatchArena({
                 {people.map((p, i) => (
                   <span key={p.id} className={`arena-piece${jump && step?.id === p.id ? ' jumping' : ''}${p.id === curPlayerId ? ' current' : ''}`}
                     style={{ ...seatColor(p.slot ?? players.indexOf(p)), ...(step?.id === p.id ? jump : {}), left: `${50 + (i - (people.length - 1) / 2) * 41}%` }}>
-                    <BoardHero player={p} moving={step?.id === p.id} cheering={!hasEmote && emote > 0 && p.id === me?.id}>
+                    <BoardHero player={p} moving={step?.id === p.id} forward={!!(start && focus && project(focus).y > project(start).y)} cheering={!hasEmote && emote > 0 && p.id === me?.id}>
                       <Hero player={p} />
                     </BoardHero>
                     {step?.id === p.id && step.remaining != null ? <span className="arena-left">剩 {step.remaining} 步</span>
