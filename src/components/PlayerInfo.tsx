@@ -7,6 +7,7 @@ import { BuffIcon, buffLabel, statuses } from './Buffs';
 import profiles from '../shared/playerProfiles.json';
 import chips from '../shared/chipIcons.json';
 import { chipTone } from '../shared/chipQuality';
+import { skinCard } from '../shared/wardrobe';
 import '../styles/playerInfo.css';
 
 type Skill = HeroSkillInfo & { description?: string };
@@ -56,8 +57,8 @@ export function PlayerInfo({player:p,players,myId,onSelect,skills,activeId,pve,p
         <div className="pi-top">
           <div className="pi-identity">
             <div className="pi-profile">
-              <div className="pi-portrait">{p.heroId && <img src={assetUrl('art/heroes/'+p.heroId+'.webp')} alt=""/>}</div>
-              <div><small>{hero?.title || '参战角色'}{pve && p.lv ? ' · Lv.'+p.lv : ''}</small><h2>{name}</h2>
+              <div className="pi-portrait">{p.heroId && <img src={skinCard(p.heroId,p.useAdorn) ?? assetUrl('art/heroes/'+p.heroId+'.webp')} alt=""/>}</div>
+              <div><small>{hero?.title || '参战角色'}{pve && p.pveLevel ? ' · Lv.'+p.pveLevel : ''}</small><h2>{name}</h2>
                 <div className="pi-resources"><Heart/>{p.hp ?? '—'}/{p.maxHp ?? '—'} <Star/>{p.star ?? 0} <Coins/>{p.gold ?? 0}</div>
               </div>
             </div>

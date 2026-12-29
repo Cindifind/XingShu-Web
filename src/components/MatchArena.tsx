@@ -1,4 +1,4 @@
-import { skinFor, skinCard } from '../shared/wardrobe';
+import { skinFor, skinCard, readyArt } from '../shared/wardrobe';
 import { PveHud } from './PveHud';
 import { AudioSettings } from './GameAudio';
 import photos from '../shared/hudPhotos.json';
@@ -62,7 +62,7 @@ interface ArenaProps extends BoardCanvasProps {
 const profilePhotos: Record<string, string> = photos;
 function playerPortrait(p: GamePlayerSnapshot) {
   const id = Number(p.heroId);
-  return skinFor(id,p.useAdorn)?.photo || profilePhotos[id];
+  return skinFor(id,p.useAdorn)?.photo || skinFor(id,p.standingPainting)?.photo || profilePhotos[id];
 }
 
 const colors = ['#ff4b50', '#aff337', '#4ca7ff', '#ffbf2d'];
@@ -75,6 +75,15 @@ function Hero({ player }: { player: GamePlayerSnapshot }) {
   return player.heroId && player.heroId !== missing
     ? <img data-hero={player.heroId} src={skinCard(player.heroId,player.useAdorn) ?? assetUrl(`art/heroes/${player.heroId}.webp`)} alt="" draggable={false} onError={() => setMissing(player.heroId)} />
     : <span className="hero-fallback">P{(player.slot ?? 0) + 1}</span>;
+}
+
+function LocalPortrait({player}:{player:GamePlayerSnapshot}) {
+  const hero = player.heroId;
+  const paint = hero && readyArt(hero,player.useAdorn).paint;
+  const [failed,setFailed] = useState<string>();
+  if (!paint || paint===failed) return <Hero player={player}/>;
+  return <img className="arena-paint" key={paint} src={paint} alt="" draggable={false}
+    onError={()=>setFailed(paint)}/>;
 }
 
 function project(node: ResolvedBoardNode) {
@@ -124,6 +133,13 @@ export function MatchArena({
   const me = players.find(p => p.id === myPlayerId);
   const hasEmote = me?.heroId && [101,102,103,104,105,106,107,108,109,110,112,113,114,115,116,117,119,120,124].includes(me.heroId);
   const nodes = board?.nodes ?? [];
+  const bounds = React.useMemo(()=>{
+    const points = (board?.nodes ?? []).map(project);
+    const xs=points.map(p=>p.x), ys=points.map(p=>p.y);
+    return {x:[Math.min(...xs),Math.max(...xs)],y:[Math.min(...ys),Math.max(...ys)]};
+  },[board?.nodes]);
+  const seats = React.useMemo(() => players.map((p,i) => ({p,seat:p.slot ?? i}))
+    .sort((a,b) => a.seat - b.seat), [players]);
   const directions = [...(actionableByNode ?? [])].filter(([, a]) => a.id.startsWith('@move:')).map(([id]) => id);
   const steps = me && (me.moveRemain ?? movement?.moveRemain?.[me.id]);
   const preview = !step && me?.nodeId != null && directions.length && steps != null && steps > 0
@@ -182,11 +198,9 @@ export function MatchArena({
           if (!start.moved && Math.hypot(x - pan.current.x * start.unit, y - pan.current.y * start.unit) < 6) return;
           e.currentTarget.setPointerCapture(e.pointerId);
           start.moved = true;
-          const points = nodes.map(project);
           const clamp = (axis: 'x' | 'y', delta: number) => {
-            const coords = points.map(point => point[axis]);
-            return Math.max(origin[axis] - Math.max(...coords),
-              Math.min(origin[axis] - Math.min(...coords), delta / start.unit));
+            const [min,max] = bounds[axis];
+            return Math.max(origin[axis] - max,Math.min(origin[axis] - min,delta / start.unit));
           };
           move(clamp('x', x), clamp('y', y));
         }}
@@ -229,6 +243,7 @@ export function MatchArena({
                   setInspected(aiming ? null : node.id);
                   onNodeClick?.(node.id);
                 }}>
+                {people.some(p=>p.id===curPlayerId) && <span className="arena-beacon" aria-hidden="true" style={seatColor(actor?.slot ?? 0)}><i/></span>}
                 <span className="arena-disc">
                   {icon ? <img src={assetUrl(`platform-tiles/${icon}.webp`)} alt="" draggable={false} /> : node.label}
                 </span>
@@ -239,7 +254,9 @@ export function MatchArena({
                 {preview && directions.includes(node.id) && <span className="arena-arrow">▼</span>}
                 {people.map((p, i) => (
                   <span key={p.id} className={`arena-piece${jump && step?.id === p.id ? ' jumping' : ''}${p.id === curPlayerId ? ' current' : ''}`}
-                    style={{ ...seatColor(p.slot ?? players.indexOf(p)), ...(step?.id === p.id ? jump : {}), left: `${50 + (i - (people.length - 1) / 2) * 41}%` }}>
+                    style={{ ...seatColor(p.slot ?? players.indexOf(p)), ...(step?.id === p.id ? jump : {}),
+                      zIndex:p.id===curPlayerId?2:1,
+                      left: `${50 + (i - (people.length - 1) / 2) * 46}%` }}>
                     <BoardHero player={p} moving={step?.id === p.id} forward={!!(start && focus && project(focus).y > project(start).y)} cheering={!hasEmote && emote > 0 && p.id === me?.id}>
                       <Hero player={p} />
                     </BoardHero>
@@ -274,7 +291,7 @@ export function MatchArena({
                 <span key={n} className={n === round ? 'now' : n < round ? 'past' : ''}>{n === round ? <Crown size={19} /> : n}</span>
               ))}
             </div>
-            <strong><img src={hud('turn')} alt=""/>{banner}</strong>
+            <strong key={curPlayerId}><img src={hud('turn')} alt=""/>{banner}</strong>
           </div>
           <button className="arena-location" type="button" onClick={() => onPanel('map')}>
             <img src={hud('map')} alt=""/> <span>{board?.mapTitle.split(' (')[0] || '地图加载中'}{isPreviewMode && <small>试玩</small>}</span>
@@ -282,8 +299,7 @@ export function MatchArena({
 
       </>}
       <div className="arena-party">
-        {players.map((p, i) => {
-          const seat = p.slot ?? i;
+        {seats.map(({p,seat}) => {
           const target = targets.find(t => t.kind === 'unit' && t.id === p.id);
           const name = label(p);
           const star = p.star ?? 0;
@@ -298,7 +314,7 @@ export function MatchArena({
               </span>
               <StatBurst player={p} />
               <BuffStrip unit={p} />
-              <span className="arena-seat">P{seat + 1}</span>
+              <span className="arena-seat" aria-label={`第${seat+1}位`}>{['1st','2nd','3rd','4th'][seat] ?? seat+1}</span>
               <span className="arena-hp"><b>{p.hp ?? '?'}</b>/{p.maxHp ?? '?'}</span>
               <span className="arena-name" style={{backgroundImage:`url(${hud('name')})`}}>{name}</span>
               <span className="arena-money" style={{borderImageSource:`url(${hud('bar')})`}}>
@@ -333,9 +349,9 @@ export function MatchArena({
       </div>
 
       {me && <div className="arena-hero">
-        <img className="arena-base" src={hud('base')} alt=""/><div className="arena-portrait"><Hero player={me} /></div>
+        <img className="arena-base" src={hud('base')} alt=""/><div className="arena-portrait"><LocalPortrait player={me} /></div>
         <div className="arena-stats" style={{backgroundImage:`url(${hud('stats')})`}}><span><img src={assetUrl('art/player/attack.webp')} alt="攻击"/>{me.attack ?? me.atk ?? '?'}</span><span><img src={assetUrl('art/player/defense.webp')} alt="防御"/>{me.defense ?? me.def ?? '?'}</span></div>
-        <button type="button" onClick={() => onPlayer(me.id)}><img src={hud('medal')} alt=""/>角色详情</button>
+        <button type="button" onClick={() => onPlayer(me.id)}><img src={hud('medal')} alt=""/>{pve?'查看筹码':'角色详情'}</button>
       </div>}
       {children}
 

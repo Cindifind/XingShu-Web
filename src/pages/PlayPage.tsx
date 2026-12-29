@@ -177,6 +177,7 @@ const DEMO_PLAYERS: GamePlayerSnapshot[] = [
 /** 描述里的 Unity 富文本标记（[color=#94FF46]、[Astral=Buff:...]、<img...>）原样显示会露标签 */
 function cleanDesc(text?: string): string {
   return String(text || '')
+    .replace(/\{(?:range|damage|stack)=([^{}]+)\}/gi, '$1')
     .replace(/\[\/?(?:color|Astral)[^\]]*\]/gi, '')
     .replace(/<img[^>]*>/gi, '');
 }
@@ -1302,7 +1303,9 @@ function BoardPage({sessionKey,setSessionKey,live,forcePreview,setForcePreview,r
 
   // ------------------------------------------------------------ 展示数据
   const [eventFilter, setEventFilter] = useState<string>('all');
-  const displayPlayers = isPreviewMode ? demoPlayers : liveGame?.players || [];
+  // BattleProperty.level is Hero.Lv. Keep the preview star field as a fallback.
+  const displayPlayers = useMemo(() => (isPreviewMode ? demoPlayers : liveGame?.players ?? [])
+    .map(p => p.lv == null ? p : {...p,star:p.lv}), [isPreviewMode,demoPlayers,liveGame?.players]);
   const displayMonsters = isPreviewMode ? [] : liveGame?.monsters || [];
   const displayLogs = isPreviewMode ? demoLogs : logs;
 

@@ -334,16 +334,16 @@ export const CardDock: React.FC<CardDockProps> = ({
                   onError={() => setFailedArt(prev => ({ ...prev, [card.cardId]: true }))} /> :
                 <span className="arena-blank">{tag}</span>}
               {(armed || detailId === card.uid) && <CardMotion id={card.cardId} />}
-              <b>{card.cost}</b>
+              <b aria-label={`费用 ${card.cost}`}>{card.cost}</b>
               <strong>{card.name}</strong>
-              <small>{card.needsTarget ? '选择目标' : tag}</small>
+              <small><span>{card.description || (card.needsTarget ? '选择目标' : tag)}</span></small>
             </button>
           );
         })}
       </div>
       {detail && !held ? (
         <div className="arena-card-info">
-          <strong>{detail.name} · {detail.cost} 点</strong>
+          <strong>{detail.name} · {cardTypeLabel(detail.cardType)} · {detail.cost} 点</strong>
           <span>{detail.description}</span>
           <span>{!detail.playable ? detail.reason : '点击选中，再次点击打出'}</span>
         </div>

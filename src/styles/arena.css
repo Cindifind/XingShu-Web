@@ -24,8 +24,7 @@
 .arena-stage::after {
   z-index: 1;
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(ellipse at 50% 48%, transparent 15%, #180f2233 74%, #160d2685),
-    linear-gradient(#20081845, transparent 28%, transparent 72%, #1b061948);
+  background: radial-gradient(ellipse at 50% 48%, transparent 52%, #21071936);
 }
 .arena button { cursor: pointer; }
 .arena button:disabled { cursor: default; }
@@ -50,7 +49,7 @@
 }
 .arena-scenery {
   position:absolute; max-width:none; pointer-events:none; user-select:none;
-  transition:left .42s ease, top .42s ease; filter:brightness(.86) saturate(.93);
+  transition:left .42s ease, top .42s ease; filter:brightness(1.06) saturate(1.09);
 }
 .arena-stage.aiming { --step: 7em; }
 .arena-stage.aiming .arena-plane { top: 47%; }
@@ -65,7 +64,7 @@
   position: absolute; inset: 0; display: grid; place-items: center; transform: scaleY(.76);
   background: linear-gradient(145deg,#fff9e5,#b1dafa 38%,#466178 78%,#cdeeff);
   border-radius: 50%; border: 1px solid #24374c; color: #1f2137;
-  box-shadow: 0 2px #364558, 0 .52em #75879c, 0 .63em #364050, 0 .88em .45em #2f182881;
+  box-shadow: 0 .16em #465573,0 .49em #8594a7,0 .57em #30344b,0 .8em .6em #30152578;
 }
 .arena-disc img { width: 91%; border-radius: 50%; box-shadow: 0 0 0 2px #513037; }
 .arena-tile:is(:hover,.inspected) .arena-disc { filter: brightness(1.16); outline: 3px solid #fff8c0; }
@@ -81,10 +80,6 @@
 .arena-piece.current::before {
   content: ''; position: absolute; bottom: 102%; width: 27%; height: 13%;
   background: var(--seat); clip-path: polygon(0 0,50% 25%,100% 0,50% 100%);
-}
-.arena-piece.current::after {
-  content: ''; position: absolute; bottom: -31%; width: 100%; height: 48%;
-  border-bottom: .42em solid var(--seat); border-radius: 50%;
 }
 .hero-fallback { font-size: 2em; background: var(--seat,#444); color: white; text-shadow: var(--edge); border-radius: 20%; padding: .25em; }
 .arena-tile small,.arena-enemy { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); background: #291725ed; color: white; border-radius: 2em; padding: 2px 7px; font-size: max(12px,1em); }
@@ -383,7 +378,7 @@ video.arena-spine { width: calc(100% - .7em); height: 66%; object-fit: cover; }
   to { translate: 0 0; }
 }
 .arena-piece.jumping::before { display: none; }
-.arena-piece.jumping::after { animation: land var(--stride) ease-out; }
+.motion-on .arena-stage.moving .arena-beacon { animation: land var(--stride) ease-out; }
 @keyframes land { 0%,70% { opacity: 0; scale: .45; } 90% { opacity: 1; scale: 1.35; } }
 .arena-piece .arena-emote {
   position: absolute; left: 88%; top: -16%; width: 92%; height: auto;
