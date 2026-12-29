@@ -140,3 +140,8 @@
  .rl-tools:has(button[title="复制房间号"]) {flex-wrap:wrap;justify-content:flex-end}
  .rl-dialog .rl-settings button {min-width:0}
 }
+.rl-tools {flex-wrap:wrap;max-width:100%}
+.rl .rl-team-id:not(.xs-card *) {white-space:normal;overflow-wrap:anywhere;max-width:100%}
+.rl-dialog .rl-join-team {width:100%;margin-top:1em}
+.rl-settings small {line-height:1.6;color:#fff0b6}
+.rl-player strong {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

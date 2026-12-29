@@ -282,7 +282,14 @@ export interface PveObjective {
   targets?: { targetNum?: number; targetId?: number[]; targetType?: number }[];
 }
 
+export interface MatchTeam {
+  id:string; mode:number; mapId:number; difficulty:number; state:number; leaderId:number;
+  players?:{id:number;nick:string;ready:boolean}[];
+  estimatedWaitTime?:number;
+}
 export interface GameSnapshot {
+  matchTeam?:MatchTeam|null;
+  matchInvite?:{id:string;name:string}|null;
   settingsRevision?: number;
   unlockedDifficulty?: number;
   isMatchRoom?: boolean;

@@ -22,7 +22,7 @@ import { PveVote } from '../components/PveHud';
 import { RelicContestPanel } from '../components/RelicContestPanel';
 import { PendingPanel } from '../components/PendingPanel';
 import { HeroPick } from '../components/HeroPick';
-import { RoomWait } from '../components/RoomLobby';
+import { LiveLobby, RoomWait } from '../components/RoomLobby';
 import { RoomPhasePanel } from '../components/RoomPhasePanel';
 import {
   api,
@@ -39,7 +39,7 @@ import {
   type HeroCatalogEntry,
   type RoomOptionsResponse,
 } from '../shared/api';
-import { gateHref } from '../shared/links';
+import { gateHref, playHref } from '../shared/links';
 import {
   abilityCheck,
   abilityOfCard,
@@ -188,16 +188,35 @@ function battleCostOfCard(c: HandCardSnapshot): number {
 }
 
 export const PlayPage: React.FC = () => {
+  const params = new URLSearchParams(window.location.search);
+  const [sessionKey,setSessionKey]=useState(()=>params.get('key') || '');
+  const live=useGameLive(sessionKey);
+  const [forcePreview,setForcePreview]=useState(()=>params.get('mode')==='preview');
+  const [roomOptions, setRoomOptions] = useState<RoomOptionsResponse | null>(null);
+  useEffect(()=>{
+    api.getRoomOptions().then(res=>{if(res?.ok)setRoomOptions(res);}).catch(()=>{});
+  },[sessionKey]);
+  if (!forcePreview && !live.game?.roomId) {
+    if (live.snapshot?.connected) return <LiveLobby key={sessionKey} sessionKey={sessionKey} live={live}
+      options={roomOptions} back={()=>window.location.assign(gateHref(sessionKey))}/>;
+    return <TopNavShell activeTab="play" sessionKey={sessionKey} onSessionChange={setSessionKey}
+      wsState={live.sseState} linkKind="sse" connectedOnline={false}>
+      <section className="xs-card" role="status">{!live.snapshot && !live.lastError ? '正在同步房间…' : live.lastError || '登录游戏后即可进入房间大厅。'}
+        <a className="xs-btn" href={gateHref(sessionKey)}>返回联机设置</a></section>
+    </TopNavShell>;
+  }
+  return <BoardPage {...{sessionKey,setSessionKey,live,forcePreview,setForcePreview,roomOptions}}/>;
+};
+
+function BoardPage({sessionKey,setSessionKey,live,forcePreview,setForcePreview,roomOptions}:{
+  sessionKey:string;setSessionKey:(key:string)=>void;live:ReturnType<typeof useGameLive>;
+  forcePreview:boolean;setForcePreview:(on:boolean)=>void;roomOptions:RoomOptionsResponse|null;
+}) {
   const motion = useArenaMotion();
   const params = new URLSearchParams(window.location.search);
+  const [previewScene,setPreviewScene]=useState(()=>params.get('scene')||'Map_023');
   const previewHero = params.get('hero');
   const previewId = previewHero === '130-max' ? '130' : previewHero;
-  const [sessionKey, setSessionKey] = useState<string>(() => params.get('key') || '');
-  const [forcePreview, setForcePreview] = useState<boolean>(() => params.get('mode') === 'preview');
-  const [previewScene, setPreviewScene] = useState<string>(() => params.get('scene') || 'Map_023');
-
-  // ------------------------------------------------------------ 对局链路（SSE + POST）
-  const live = useGameLive(sessionKey);
   // Only decorate the local render snapshot. Never mutate live.game or outgoing actions.
   const [privateSkin, setPrivateSkin] = useState<{room:number; player:number; hero:number; item:number}>();
   const snapshotGame = useMemo(() => {
@@ -227,7 +246,6 @@ export const PlayPage: React.FC = () => {
   const [abilities, setAbilities] = useState<AbilitiesResponse | null>(null);
   const [heroes, setHeroes] = useState<HeroCatalogEntry[] | null>(null);
   const [skillTable, setSkillTable] = useState<Record<string, { name?: string; cooldown?: number; heroId?: number }> | null>(null);
-  const [roomOptions, setRoomOptions] = useState<RoomOptionsResponse | null>(null);
   const modes = roomOptions?.modes ?? null;
 
   useEffect(() => {
@@ -241,7 +259,7 @@ export const PlayPage: React.FC = () => {
       setHeroes(res.heroes || []);
       setSkillTable(res.skillTable || {});
     }).catch(() => {});
-    api.getRoomOptions().then((res) => { if (res?.ok) setRoomOptions(res); }).catch(() => {});
+
   }, []);
 
   // ------------------------------------------------------------ 提示条
@@ -1432,8 +1450,8 @@ export const PlayPage: React.FC = () => {
           </button>
         ) : null}
         {!inLiveRoom ? (
-          <a className="xs-btn xs-btn-sm xs-btn-primary" href={gateHref(sessionKey)}>
-            前往网关开房
+          <a className="xs-btn xs-btn-sm xs-btn-primary" href={playHref(sessionKey)}>
+            前往房间大厅
           </a>
         ) : null}
         {!isPreviewMode && (hasLiveBoard || inLiveRoom) ? (
@@ -1574,15 +1592,9 @@ export const PlayPage: React.FC = () => {
     );
 
   const waiting = !forcePreview && !!live.game?.roomId && [0,1].includes(Number(live.game.state));
-  const wasInRoom = useRef(false);
-  useEffect(()=>{
-    if (!live.game || forcePreview || !live.snapshot?.connected) return;
-    if (wasInRoom.current && !live.game.roomId) window.location.replace(gateHref(sessionKey));
-    wasInRoom.current = !!live.game.roomId;
-  },[live.game,live.snapshot?.connected,forcePreview,sessionKey]);
   if (waiting && live.game) return <RoomWait key={live.game.roomId} options={roomOptions} game={live.game} busy={busy} act={liveAct}
     error={lastError || live.game.lastError?.msg || ''}
-    back={()=>{const url=new URL(gateHref(sessionKey),location.href);url.searchParams.set('manage','1');window.location.assign(url);}}/>;
+    back={()=>window.location.assign(gateHref(sessionKey))}/>;
   const pickPreview = forcePreview && params.get('panel') === 'heroes';
   if (pickPreview || (!isPreviewMode && [10,15,20].includes(liveGame?.state ?? -1))) {
     return <ReducedMotion.Provider value={motion.reduced}><HeroPick key={pickPreview ? 'preview' : liveGame?.roomId}
