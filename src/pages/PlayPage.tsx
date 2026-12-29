@@ -22,6 +22,7 @@ import { PveVote } from '../components/PveHud';
 import { RelicContestPanel } from '../components/RelicContestPanel';
 import { PendingPanel } from '../components/PendingPanel';
 import { HeroPick } from '../components/HeroPick';
+import { RoomWait } from '../components/RoomLobby';
 import { RoomPhasePanel } from '../components/RoomPhasePanel';
 import {
   api,
@@ -36,7 +37,7 @@ import {
   type GamePlayerSnapshot,
   type HandCardSnapshot,
   type HeroCatalogEntry,
-  type RoomModeSpec,
+  type RoomOptionsResponse,
 } from '../shared/api';
 import { gateHref } from '../shared/links';
 import {
@@ -226,7 +227,8 @@ export const PlayPage: React.FC = () => {
   const [abilities, setAbilities] = useState<AbilitiesResponse | null>(null);
   const [heroes, setHeroes] = useState<HeroCatalogEntry[] | null>(null);
   const [skillTable, setSkillTable] = useState<Record<string, { name?: string; cooldown?: number; heroId?: number }> | null>(null);
-  const [modes, setModes] = useState<RoomModeSpec[] | null>(null);
+  const [roomOptions, setRoomOptions] = useState<RoomOptionsResponse | null>(null);
+  const modes = roomOptions?.modes ?? null;
 
   useEffect(() => {
     loadBoardsCatalog().then(setCatalog);
@@ -239,7 +241,7 @@ export const PlayPage: React.FC = () => {
       setHeroes(res.heroes || []);
       setSkillTable(res.skillTable || {});
     }).catch(() => {});
-    api.getRoomOptions().then((res) => { if (res?.ok) setModes(res.modes || []); }).catch(() => {});
+    api.getRoomOptions().then((res) => { if (res?.ok) setRoomOptions(res); }).catch(() => {});
   }, []);
 
   // ------------------------------------------------------------ 提示条
@@ -1571,6 +1573,16 @@ export const PlayPage: React.FC = () => {
       </>
     );
 
+  const waiting = !forcePreview && !!live.game?.roomId && [0,1].includes(Number(live.game.state));
+  const wasInRoom = useRef(false);
+  useEffect(()=>{
+    if (!live.game || forcePreview || !live.snapshot?.connected) return;
+    if (wasInRoom.current && !live.game.roomId) window.location.replace(gateHref(sessionKey));
+    wasInRoom.current = !!live.game.roomId;
+  },[live.game,live.snapshot?.connected,forcePreview,sessionKey]);
+  if (waiting && live.game) return <RoomWait key={live.game.roomId} options={roomOptions} game={live.game} busy={busy} act={liveAct}
+    error={lastError || live.game.lastError?.msg || ''}
+    back={()=>{const url=new URL(gateHref(sessionKey),location.href);url.searchParams.set('manage','1');window.location.assign(url);}}/>;
   const pickPreview = forcePreview && params.get('panel') === 'heroes';
   if (pickPreview || (!isPreviewMode && [10,15,20].includes(liveGame?.state ?? -1))) {
     return <ReducedMotion.Provider value={motion.reduced}><HeroPick key={pickPreview ? 'preview' : liveGame?.roomId}
@@ -1656,7 +1668,6 @@ export const PlayPage: React.FC = () => {
             {controls}
             <RoomPhasePanel
               game={liveGame}
-              me={mePlayer}
               sessionKey={sessionKey}
               busy={busy}
               onAct={act}

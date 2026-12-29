@@ -55,6 +55,7 @@ export interface RoomModeSpec {
 }
 
 export interface RoomMapSpec {
+  maxDifficulty?: number;
   id: number;
   mode: number;
   name: string;
@@ -69,6 +70,9 @@ export interface RoomOptionsResponse {
 }
 
 export interface LobbyRoomItem {
+  roomName?: string;
+  speedType?: number;
+  timePlan?: number;
   roomId: number;
   mode: number;
   modeName: string;
@@ -152,6 +156,7 @@ export interface GamePlayerSnapshot extends StatusSnapshot {
   pveLevel?: number;
   ready?: boolean;
   roomReady?: boolean;
+  standingPainting?: number;
   isBot?: boolean;
   /** /api/game 会补上「是不是我」：前端不必自己比 myPlayerId */
   isSelf?: boolean;
@@ -278,6 +283,12 @@ export interface PveObjective {
 }
 
 export interface GameSnapshot {
+  settingsRevision?: number;
+  unlockedDifficulty?: number;
+  isMatchRoom?: boolean;
+  masterId?: number;
+  roomName?: string;
+  isPwd?: boolean;
   ownedSkins?: number[];
   mapMissions?: Record<string, PveObjective>;
   gameProgress?: number;

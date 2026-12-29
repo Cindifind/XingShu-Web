@@ -1,7 +1,7 @@
 import React from 'react';
-import { DoorOpen, Play, Plus, Users } from 'lucide-react';
+import { DoorOpen, Plus, Users } from 'lucide-react';
 
-import type { GamePlayerSnapshot, GameSnapshot } from '../shared/api';
+import type { GameSnapshot } from '../shared/api';
 import { gateHref } from '../shared/links';
 
 /**
@@ -9,7 +9,7 @@ import { gateHref } from '../shared/links';
  *
  * <p>对局之外的所有「点一下就能往下走」的状态机都在这里：
  *  · 没有房间 → 回网关建房 / 加房（GatePage 已经有完整表单，这里只给入口）；
- *  · state=1  → 准备 / 开局 / 退出；
+ *  · state=1 由独立的 RoomWait 处理；
  *  · state=10 由独立的 HeroPick 选人界面处理；
  *  · state=30 → 结算后退出房间。
  *
@@ -17,7 +17,6 @@ import { gateHref } from '../shared/links';
  */
 export interface RoomPhasePanelProps {
   game: GameSnapshot | null;
-  me: GamePlayerSnapshot | null;
   sessionKey: string;
   busy: boolean;
   onAct: (body: Record<string, unknown>) => void;
@@ -25,7 +24,6 @@ export interface RoomPhasePanelProps {
 
 export const RoomPhasePanel: React.FC<RoomPhasePanelProps> = ({
   game,
-  me,
   sessionKey,
   busy,
   onAct,
@@ -35,7 +33,6 @@ export const RoomPhasePanel: React.FC<RoomPhasePanelProps> = ({
   const inMatch = state === 25;
   if (inMatch || state === 10) return null;
 
-  const isReady = Boolean(me?.ready);
   const goCreate = () => {
     window.location.href = gateHref(sessionKey);
   };
@@ -56,11 +53,11 @@ export const RoomPhasePanel: React.FC<RoomPhasePanelProps> = ({
     return (
       <section className="xs-card">
         {head}
-        <p className="xs-act-hint">选模式建房 / 加入别人的房间在网关页完成，建好之后回到本页就能直接准备、选英雄。</p>
+        <p className="xs-act-hint">进入房间大厅，创建房间或和朋友一起游戏。</p>
         <div className="xs-act-row">
           <button type="button" className="xs-btn xs-btn-sm xs-btn-primary" onClick={goCreate}>
             <DoorOpen size={12} />
-            去网关开房 / 加房
+            进入房间大厅
           </button>
         </div>
       </section>
@@ -68,35 +65,7 @@ export const RoomPhasePanel: React.FC<RoomPhasePanelProps> = ({
   }
 
   let body: React.ReactNode = null;
-  if (state === 1 || state === 0) {
-    body = (
-      <>
-        <p className="xs-act-hint">
-          {game?.mapName || '等待地图信息'}
-          {game?.modeName ? ` · ${game.modeName}` : ''}
-          {game?.watchCode ? ` · 观战码 ${game.watchCode}` : ''}
-          。所有人准备后由房主开局。
-        </p>
-        <div className="xs-act-row">
-          <button
-            type="button"
-            className={`xs-btn xs-btn-sm${isReady ? '' : ' xs-btn-primary'}`}
-            disabled={busy}
-            onClick={() => onAct({ action: 'ready', isReady: !isReady })}
-          >
-            {isReady ? '取消准备' : '准备'}
-          </button>
-          <button type="button" className="xs-btn xs-btn-sm xs-btn-primary" disabled={busy} onClick={() => onAct({ action: 'start', isAddBot: true })}>
-            <Play size={12} />
-            带机器人开局
-          </button>
-          <button type="button" className="xs-btn xs-btn-sm" disabled={busy} onClick={() => onAct({ action: 'exitRoom', exitType: 3 })}>
-            退出房间
-          </button>
-        </div>
-      </>
-    );
-  } else if (state === 30) {
+  if (state === 30) {
     const winer = game?.gameFinish?.winer;
     body = (
       <>
