@@ -1351,7 +1351,12 @@ function BoardPage({sessionKey,setSessionKey,live,forcePreview,setForcePreview,r
   const [trial, setTrial] = useState('');
   const [trialRound, setTrialRound] = useState(0);
   const [demoFight,setDemoFight] = useState(() => params.get('battle') === '1' && params.get('mode') === 'preview');
-  const liveFight = useFightPresentation(liveGame?.battle, myActions, liveGame?.roomId);
+  // A broadcast challenge is visible to defenders too. Only the requester may answer it.
+  const observedChallenge = !myActions.length && (!liveGame?.battle?.attacker || liveGame.battle.isEnd)
+    ? liveGame?.pending?.find(a=>a.name==='AskBattleC2S' && a.playerId && a.playerId!==myId && !a.isMine)
+    : undefined;
+  const fightActions = observedChallenge ? [observedChallenge] : myActions;
+  const liveFight = useFightPresentation(liveGame?.battle, fightActions, liveGame?.roomId);
   const fighting = isPreviewMode ? demoFight : inMatch && liveFight.visible;
   const pendingKey = inMatch ? modalActions.map(a => `${a.name}-${a.sn}`).join(',') : '';
   useEffect(() => {
@@ -1644,7 +1649,7 @@ function BoardPage({sessionKey,setSessionKey,live,forcePreview,setForcePreview,r
             key={isPreviewMode ? 'demo' : String(liveFight.battle?.battleId ?? 'ask')}
             mode={liveGame?.mode} pve={pve} players={displayPlayers} monsters={displayMonsters}
             myId={isPreviewMode ? demoPlayers[0].id : myId}
-            pending={isPreviewMode ? [] : myActions} battle={isPreviewMode ? null : liveFight.battle}
+            pending={isPreviewMode ? [] : fightActions} battle={isPreviewMode ? null : liveFight.battle}
             demo={isPreviewMode} close={() => setDemoFight(false)} busy={!isPreviewMode && busy} act={act} />}
           <CardDock
             preview={isPreviewMode}

@@ -1,0 +1,1389 @@
+{
+  "music": [
+    107,
+    1150701,
+    1170701,
+    1200601,
+    1210701,
+    1230601
+  ],
+  "skins": {
+    "100101001": {
+      "bust": [
+        "bust-101-0.webp",
+        "bust-101-1.webp"
+      ],
+      "hero": 101,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100101002": {
+      "bust": [
+        "bust-100101002-0.webp",
+        "bust-100101002-1.webp"
+      ],
+      "hero": 101,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100101003": {
+      "bust": [
+        "bust-100101003-0.webp",
+        "bust-100101003-1.webp"
+      ],
+      "hero": 101,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100101004": {
+      "bust": [
+        "bust-100101004-0.webp",
+        "bust-100101004-1.webp"
+      ],
+      "hero": 101,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100102001": {
+      "bust": [
+        "bust-102-0.webp",
+        "bust-102-1.webp"
+      ],
+      "hero": 102,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100102002": {
+      "bust": [
+        "bust-100102002-0.webp",
+        "bust-100102002-1.webp"
+      ],
+      "hero": 102,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100102003": {
+      "bust": [
+        "bust-100102003-0.webp",
+        "bust-100102003-1.webp"
+      ],
+      "hero": 102,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100102004": {
+      "bust": [
+        "bust-100102004-0.webp",
+        "bust-100102004-1.webp"
+      ],
+      "hero": 102,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100102005": {
+      "bust": [
+        "bust-100102005-0.webp",
+        "bust-100102005-1.webp"
+      ],
+      "hero": 102,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100102006": {
+      "bust": [
+        "bust-100102006-0.webp",
+        "bust-100102006-1.webp"
+      ],
+      "hero": 102,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100103001": {
+      "bust": [
+        "bust-103-0.webp",
+        "bust-103-1.webp"
+      ],
+      "hero": 103,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100103002": {
+      "bust": [
+        "bust-100103002-0.webp",
+        "bust-100103002-1.webp"
+      ],
+      "hero": 103,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100103003": {
+      "bust": [
+        "bust-100103003-0.webp",
+        "bust-100103003-1.webp"
+      ],
+      "hero": 103,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100103004": {
+      "bust": [
+        "bust-100103004-0.webp",
+        "bust-100103004-1.webp"
+      ],
+      "hero": 103,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100103005": {
+      "bust": [
+        "bust-100103005-0.webp",
+        "bust-100103005-1.webp"
+      ],
+      "hero": 103,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100104001": {
+      "bust": [
+        "bust-104-0.webp",
+        "bust-104-1.webp"
+      ],
+      "hero": 104,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100104002": {
+      "bust": [
+        "bust-100104002-0.webp",
+        "bust-100104002-1.webp"
+      ],
+      "hero": 104,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100104003": {
+      "bust": [
+        "bust-100104003-0.webp",
+        "bust-100104003-1.webp"
+      ],
+      "hero": 104,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100104004": {
+      "bust": [
+        "bust-100104004-0.webp",
+        "bust-100104004-1.webp"
+      ],
+      "hero": 104,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100104005": {
+      "bust": [
+        "bust-100104005-0.webp",
+        "bust-100104005-1.webp"
+      ],
+      "hero": 104,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100105001": {
+      "bust": [
+        "bust-105-0.webp",
+        "bust-105-1.webp"
+      ],
+      "hero": 105,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100105002": {
+      "bust": [
+        "bust-100105002-0.webp",
+        "bust-100105002-1.webp"
+      ],
+      "hero": 105,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100105003": {
+      "bust": [
+        "bust-100105003-0.webp",
+        "bust-100105003-1.webp"
+      ],
+      "hero": 105,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100106001": {
+      "bust": [
+        "bust-106-0.webp",
+        "bust-106-1.webp"
+      ],
+      "hero": 106,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100106002": {
+      "bust": [
+        "bust-100106002-0.webp",
+        "bust-100106002-1.webp"
+      ],
+      "hero": 106,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100106003": {
+      "bust": [
+        "bust-100106003-0.webp",
+        "bust-100106003-1.webp"
+      ],
+      "hero": 106,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100106004": {
+      "bust": [
+        "bust-100106004-0.webp",
+        "bust-100106004-1.webp"
+      ],
+      "hero": 106,
+      "music": 107,
+      "stage": "FightBackGround_106004"
+    },
+    "100107001": {
+      "bust": [
+        "bust-107-0.webp",
+        "bust-107-1.webp"
+      ],
+      "hero": 107,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100107002": {
+      "bust": [
+        "bust-100107002-0.webp",
+        "bust-100107002-1.webp"
+      ],
+      "hero": 107,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100107003": {
+      "bust": [
+        "bust-100107003-0.webp",
+        "bust-100107003-1.webp"
+      ],
+      "hero": 107,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100107004": {
+      "bust": [
+        "bust-100107004-0.webp",
+        "bust-100107004-1.webp"
+      ],
+      "hero": 107,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100107005": {
+      "bust": [
+        "bust-100107005-0.webp",
+        "bust-100107005-1.webp"
+      ],
+      "hero": 107,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100107006": {
+      "bust": [
+        "bust-100107006-0.webp",
+        "bust-100107006-1.webp"
+      ],
+      "hero": 107,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100107007": {
+      "bust": [
+        "bust-100107007-0.webp",
+        "bust-100107007-1.webp"
+      ],
+      "hero": 107,
+      "music": 107,
+      "stage": "FightBackGround_107007"
+    },
+    "100108001": {
+      "bust": [
+        "bust-108-0.webp",
+        "bust-108-1.webp"
+      ],
+      "hero": 108,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100108002": {
+      "bust": [
+        "bust-100108002-0.webp",
+        "bust-100108002-1.webp"
+      ],
+      "hero": 108,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100108003": {
+      "bust": [
+        "bust-100108003-0.webp",
+        "bust-100108003-1.webp"
+      ],
+      "hero": 108,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100108004": {
+      "bust": [
+        "bust-100108004-0.webp",
+        "bust-100108004-1.webp"
+      ],
+      "hero": 108,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100108005": {
+      "bust": [
+        "bust-100108005-0.webp",
+        "bust-100108005-1.webp"
+      ],
+      "hero": 108,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100108006": {
+      "bust": [
+        "bust-100108006-0.webp",
+        "bust-100108006-1.webp"
+      ],
+      "hero": 108,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100109001": {
+      "bust": [
+        "bust-109-0.webp",
+        "bust-109-1.webp"
+      ],
+      "hero": 109,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100109002": {
+      "bust": [
+        "bust-100109002-0.webp",
+        "bust-100109002-1.webp"
+      ],
+      "hero": 109,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100109003": {
+      "bust": [
+        "bust-100109003-0.webp",
+        "bust-100109003-1.webp"
+      ],
+      "hero": 109,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100110001": {
+      "bust": [
+        "bust-110-0.webp",
+        "bust-110-1.webp"
+      ],
+      "hero": 110,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100110002": {
+      "bust": [
+        "bust-100110002-0.webp",
+        "bust-100110002-1.webp"
+      ],
+      "hero": 110,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100111001": {
+      "bust": [
+        "bust-111-0.webp",
+        "bust-111-1.webp"
+      ],
+      "hero": 111,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100111002": {
+      "bust": [
+        "bust-100111002-0.webp",
+        "bust-100111002-1.webp"
+      ],
+      "hero": 111,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100112001": {
+      "bust": [
+        "bust-112-0.webp",
+        "bust-112-1.webp"
+      ],
+      "hero": 112,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100112002": {
+      "bust": [
+        "bust-100112002-0.webp",
+        "bust-100112002-1.webp"
+      ],
+      "hero": 112,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100112003": {
+      "bust": [
+        "bust-100112003-0.webp",
+        "bust-100112003-1.webp"
+      ],
+      "hero": 112,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100112004": {
+      "bust": [
+        "bust-100112004-0.webp",
+        "bust-100112004-1.webp"
+      ],
+      "hero": 112,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100112005": {
+      "bust": [
+        "bust-100112005-0.webp",
+        "bust-100112005-1.webp"
+      ],
+      "hero": 112,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100113001": {
+      "bust": [
+        "bust-113-0.webp",
+        "bust-113-1.webp"
+      ],
+      "hero": 113,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100113002": {
+      "bust": [
+        "bust-100113002-0.webp",
+        "bust-100113002-1.webp"
+      ],
+      "hero": 113,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100113003": {
+      "bust": [
+        "bust-100113003-0.webp",
+        "bust-100113003-1.webp"
+      ],
+      "hero": 113,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100113004": {
+      "bust": [
+        "bust-100113004-0.webp",
+        "bust-100113004-1.webp"
+      ],
+      "hero": 113,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100113005": {
+      "bust": [
+        "bust-100113005-0.webp",
+        "bust-100113005-1.webp"
+      ],
+      "hero": 113,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100113006": {
+      "bust": [
+        "bust-100113006-0.webp",
+        "bust-100113006-1.webp"
+      ],
+      "hero": 113,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100114001": {
+      "bust": [
+        "bust-114-0.webp",
+        "bust-114-1.webp"
+      ],
+      "hero": 114,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100114002": {
+      "bust": [
+        "bust-100114002-0.webp",
+        "bust-100114002-1.webp"
+      ],
+      "hero": 114,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100114003": {
+      "bust": [
+        "bust-100114003-0.webp",
+        "bust-100114003-1.webp"
+      ],
+      "hero": 114,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100114004": {
+      "bust": [
+        "bust-100114004-0.webp",
+        "bust-100114004-1.webp"
+      ],
+      "hero": 114,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100114005": {
+      "bust": [
+        "bust-100114005-0.webp",
+        "bust-100114005-1.webp"
+      ],
+      "hero": 114,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100114006": {
+      "bust": [
+        "bust-100114006-0.webp",
+        "bust-100114006-1.webp"
+      ],
+      "hero": 114,
+      "music": 107,
+      "stage": "FightBackGround_114006"
+    },
+    "100115001": {
+      "bust": [
+        "bust-115-0.webp",
+        "bust-115-1.webp"
+      ],
+      "hero": 115,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100115002": {
+      "bust": [
+        "bust-100115002-0.webp",
+        "bust-100115002-1.webp"
+      ],
+      "hero": 115,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100115003": {
+      "bust": [
+        "bust-100115003-0.webp",
+        "bust-100115003-1.webp"
+      ],
+      "hero": 115,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100115004": {
+      "bust": [
+        "bust-100115004-0.webp",
+        "bust-100115004-1.webp"
+      ],
+      "hero": 115,
+      "music": 1150701,
+      "stage": "FightBackGround_115004"
+    },
+    "100115005": {
+      "bust": [
+        "bust-100115005-0.webp",
+        "bust-100115005-1.webp"
+      ],
+      "hero": 115,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100115006": {
+      "bust": [
+        "bust-100115006-0.webp",
+        "bust-100115006-1.webp"
+      ],
+      "hero": 115,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100116001": {
+      "bust": [
+        "bust-116-0.webp",
+        "bust-116-1.webp"
+      ],
+      "hero": 116,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100116002": {
+      "bust": [
+        "bust-100116002-0.webp",
+        "bust-100116002-1.webp"
+      ],
+      "hero": 116,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100116003": {
+      "bust": [
+        "bust-100116003-0.webp",
+        "bust-100116003-1.webp"
+      ],
+      "hero": 116,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100116004": {
+      "bust": [
+        "bust-100116004-0.webp",
+        "bust-100116004-1.webp"
+      ],
+      "hero": 116,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100117001": {
+      "bust": [
+        "bust-117-0.webp",
+        "bust-117-1.webp"
+      ],
+      "hero": 117,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100117002": {
+      "bust": [
+        "bust-100117002-0.webp",
+        "bust-100117002-1.webp"
+      ],
+      "hero": 117,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100117003": {
+      "bust": [
+        "bust-100117003-0.webp",
+        "bust-100117003-1.webp"
+      ],
+      "hero": 117,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100117004": {
+      "bust": [
+        "bust-100117004-0.webp",
+        "bust-100117004-1.webp"
+      ],
+      "hero": 117,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100117005": {
+      "bust": [
+        "bust-100117005-0.webp",
+        "bust-100117005-1.webp"
+      ],
+      "hero": 117,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100117006": {
+      "bust": [
+        "bust-100117006-0.webp",
+        "bust-100117006-1.webp"
+      ],
+      "hero": 117,
+      "music": 1170701,
+      "stage": "FightBackGround_117006"
+    },
+    "100118001": {
+      "bust": [
+        "bust-118-0.webp",
+        "bust-118-1.webp"
+      ],
+      "hero": 118,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100118002": {
+      "bust": [
+        "bust-100118002-0.webp",
+        "bust-100118002-1.webp"
+      ],
+      "hero": 118,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100118003": {
+      "bust": [
+        "bust-100118003-0.webp",
+        "bust-100118003-1.webp"
+      ],
+      "hero": 118,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100119001": {
+      "bust": [
+        "bust-119-0.webp",
+        "bust-119-1.webp"
+      ],
+      "hero": 119,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100119002": {
+      "bust": [
+        "bust-100119002-0.webp",
+        "bust-100119002-1.webp"
+      ],
+      "hero": 119,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100119003": {
+      "bust": [
+        "bust-100119003-0.webp",
+        "bust-100119003-1.webp"
+      ],
+      "hero": 119,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100119004": {
+      "bust": [
+        "bust-100119004-0.webp",
+        "bust-100119004-1.webp"
+      ],
+      "hero": 119,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100119005": {
+      "bust": [
+        "bust-100119005-0.webp",
+        "bust-100119005-1.webp"
+      ],
+      "hero": 119,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100120001": {
+      "bust": [
+        "bust-120-0.webp",
+        "bust-120-1.webp"
+      ],
+      "hero": 120,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100120002": {
+      "bust": [
+        "bust-100120002-0.webp",
+        "bust-100120002-1.webp"
+      ],
+      "hero": 120,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100120003": {
+      "bust": [
+        "bust-100120003-0.webp",
+        "bust-100120003-1.webp"
+      ],
+      "hero": 120,
+      "music": 1200601,
+      "stage": "FightBackGround_120003"
+    },
+    "100120004": {
+      "bust": [
+        "bust-100120004-0.webp",
+        "bust-100120004-1.webp"
+      ],
+      "hero": 120,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100120005": {
+      "bust": [
+        "bust-100120005-0.webp",
+        "bust-100120005-1.webp"
+      ],
+      "hero": 120,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100120006": {
+      "bust": [
+        "bust-100120006-0.webp",
+        "bust-100120006-1.webp"
+      ],
+      "hero": 120,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100121001": {
+      "bust": [
+        "bust-121-0.webp",
+        "bust-121-1.webp"
+      ],
+      "hero": 121,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100121002": {
+      "bust": [
+        "bust-100121002-0.webp",
+        "bust-100121002-1.webp"
+      ],
+      "hero": 121,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100121003": {
+      "bust": [
+        "bust-100121003-0.webp",
+        "bust-100121003-1.webp"
+      ],
+      "hero": 121,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100121004": {
+      "bust": [
+        "bust-100121004-0.webp",
+        "bust-100121004-1.webp"
+      ],
+      "hero": 121,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100121005": {
+      "bust": [
+        "bust-100121005-0.webp",
+        "bust-100121005-1.webp"
+      ],
+      "hero": 121,
+      "music": 1210701,
+      "stage": "FightBackGround_121_03"
+    },
+    "100122001": {
+      "bust": [
+        "bust-122-0.webp",
+        "bust-122-1.webp"
+      ],
+      "hero": 122,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100122002": {
+      "bust": [
+        "bust-100122002-0.webp",
+        "bust-100122002-1.webp"
+      ],
+      "hero": 122,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100122003": {
+      "bust": [
+        "bust-100122003-0.webp",
+        "bust-100122003-1.webp"
+      ],
+      "hero": 122,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100122004": {
+      "bust": [
+        "bust-100122004-0.webp",
+        "bust-100122004-1.webp"
+      ],
+      "hero": 122,
+      "music": 107,
+      "stage": "FightBackGround_122002"
+    },
+    "100123001": {
+      "bust": [
+        "bust-123-0.webp",
+        "bust-123-1.webp"
+      ],
+      "hero": 123,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100123002": {
+      "bust": [
+        "bust-100123002-0.webp",
+        "bust-100123002-1.webp"
+      ],
+      "hero": 123,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100123003": {
+      "bust": [
+        "bust-100123003-0.webp",
+        "bust-100123003-1.webp"
+      ],
+      "hero": 123,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100123004": {
+      "bust": [
+        "bust-100123004-0.webp",
+        "bust-100123004-1.webp"
+      ],
+      "hero": 123,
+      "music": 1230601,
+      "stage": "FightBackGround_123004"
+    },
+    "100123005": {
+      "bust": [
+        "bust-100123005-0.webp",
+        "bust-100123005-1.webp"
+      ],
+      "hero": 123,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100124001": {
+      "bust": [
+        "bust-124-0.webp",
+        "bust-124-1.webp"
+      ],
+      "hero": 124,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100124002": {
+      "bust": [
+        "bust-100124002-0.webp",
+        "bust-100124002-1.webp"
+      ],
+      "hero": 124,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100124003": {
+      "bust": [
+        "bust-100124003-0.webp",
+        "bust-100124003-1.webp"
+      ],
+      "hero": 124,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100124004": {
+      "bust": [
+        "bust-100124004-0.webp",
+        "bust-100124004-1.webp"
+      ],
+      "hero": 124,
+      "music": 107,
+      "stage": "FightBackGround_124002"
+    },
+    "100124005": {
+      "bust": [
+        "bust-100124005-0.webp",
+        "bust-100124005-1.webp"
+      ],
+      "hero": 124,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100125001": {
+      "bust": [
+        "bust-125-0.webp",
+        "bust-125-1.webp"
+      ],
+      "hero": 125,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100125002": {
+      "bust": [
+        "bust-100125002-0.webp",
+        "bust-100125002-1.webp"
+      ],
+      "hero": 125,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100125003": {
+      "bust": [
+        "bust-100125003-0.webp",
+        "bust-100125003-1.webp"
+      ],
+      "hero": 125,
+      "music": 107,
+      "stage": "FightBackGround_125003"
+    },
+    "100125004": {
+      "bust": [
+        "bust-100125004-0.webp",
+        "bust-100125004-1.webp"
+      ],
+      "hero": 125,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100126001": {
+      "bust": [
+        "bust-126-0.webp",
+        "bust-126-1.webp"
+      ],
+      "hero": 126,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100126002": {
+      "bust": [
+        "bust-100126002-0.webp",
+        "bust-100126002-1.webp"
+      ],
+      "hero": 126,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100126003": {
+      "bust": [
+        "bust-100126003-0.webp",
+        "bust-100126003-1.webp"
+      ],
+      "hero": 126,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100127001": {
+      "bust": [
+        "bust-127-0.webp",
+        "bust-127-1.webp"
+      ],
+      "hero": 127,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100127002": {
+      "bust": [
+        "bust-100127002-0.webp",
+        "bust-100127002-1.webp"
+      ],
+      "hero": 127,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100127003": {
+      "bust": [
+        "bust-100127003-0.webp",
+        "bust-100127003-1.webp"
+      ],
+      "hero": 127,
+      "music": 107,
+      "stage": "FightBackGround_127003"
+    },
+    "100127004": {
+      "bust": [
+        "bust-100127004-0.webp",
+        "bust-100127004-1.webp"
+      ],
+      "hero": 127,
+      "music": 107,
+      "stage": "FightBackGround_127004"
+    },
+    "100128001": {
+      "bust": [
+        "bust-128-0.webp",
+        "bust-128-1.webp"
+      ],
+      "hero": 128,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100128002": {
+      "bust": [
+        "bust-100128002-0.webp",
+        "bust-100128002-1.webp"
+      ],
+      "hero": 128,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100128003": {
+      "bust": [
+        "bust-100128003-0.webp",
+        "bust-100128003-1.webp"
+      ],
+      "hero": 128,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100128004": {
+      "bust": [
+        "bust-100128004-0.webp",
+        "bust-100128004-1.webp"
+      ],
+      "hero": 128,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100129001": {
+      "bust": [
+        "bust-129-0.webp",
+        "bust-129-1.webp"
+      ],
+      "hero": 129,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100129002": {
+      "bust": [
+        "bust-100129002-0.webp",
+        "bust-100129002-1.webp"
+      ],
+      "hero": 129,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100129003": {
+      "bust": [
+        "bust-100129003-0.webp",
+        "bust-100129003-1.webp"
+      ],
+      "hero": 129,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100130001": {
+      "bust": [
+        "bust-130-0.webp",
+        "bust-130-1.webp"
+      ],
+      "hero": 130,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100130002": {
+      "bust": [
+        "bust-100130002-0.webp",
+        "bust-100130002-1.webp"
+      ],
+      "hero": 130,
+      "music": 107,
+      "stage": "FightBackGround_130002"
+    },
+    "100301001": {
+      "bust": [
+        "bust-301-0.webp",
+        "bust-301-1.webp"
+      ],
+      "hero": 301,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100301002": {
+      "bust": [
+        "bust-302-0.webp",
+        "bust-302-1.webp"
+      ],
+      "hero": 302,
+      "music": 107,
+      "stage": "FightBackGround"
+    },
+    "100301003": {
+      "bust": [
+        "bust-100301003-0.webp",
+        "bust-100301003-1.webp"
+      ],
+      "hero": 301,
+      "music": 107,
+      "stage": "FightBackGround_301_01"
+    },
+    "100301004": {
+      "bust": [
+        "bust-100301004-0.webp",
+        "bust-100301004-1.webp"
+      ],
+      "hero": 302,
+      "music": 107,
+      "stage": "FightBackGround_302_01"
+    },
+    "100303001": {
+      "bust": [
+        "bust-303-0.webp",
+        "bust-303-1.webp"
+      ],
+      "hero": 303,
+      "music": 107,
+      "stage": "FightBackGround_303"
+    },
+    "100304001": {
+      "bust": [
+        "bust-304-0.webp",
+        "bust-304-1.webp"
+      ],
+      "hero": 304,
+      "music": 107,
+      "stage": "FightBackGround_304"
+    },
+    "100305001": {
+      "bust": [
+        "bust-305-0.webp",
+        "bust-305-1.webp"
+      ],
+      "hero": 305,
+      "music": 107,
+      "stage": "FightBackGround_306"
+    },
+    "100306001": {
+      "bust": [
+        "bust-306-0.webp",
+        "bust-306-1.webp"
+      ],
+      "hero": 306,
+      "music": 107,
+      "stage": "FightBackGround_306"
+    },
+    "100307001": {
+      "bust": [
+        "bust-307-0.webp",
+        "bust-307-1.webp"
+      ],
+      "hero": 307,
+      "music": 107,
+      "stage": "FightBackGround_306"
+    },
+    "100308001": {
+      "bust": [
+        "bust-308-0.webp",
+        "bust-308-1.webp"
+      ],
+      "hero": 308,
+      "music": 107,
+      "stage": "FightBackGround_306"
+    }
+  },
+  "stages": {
+    "FightBackGround": {
+      "bg": "FightBackGround-bg.webp",
+      "floor": "FightBackGround-floor.webp"
+    },
+    "FightBackGround_106004": {
+      "bg": "FightBackGround-bg.webp",
+      "floor": "FightBackGround-floor.webp"
+    },
+    "FightBackGround_107007": {
+      "bg": "FightBackGround-bg.webp",
+      "decor": "20260211-200057-decor.webp",
+      "floor": "FightBackGround-floor.webp"
+    },
+    "FightBackGround_114006": {
+      "bg": "FightBackGround-bg.webp",
+      "decor": "FightBackGround_114006-decor.webp",
+      "floor": "FightBackGround-floor.webp"
+    },
+    "FightBackGround_115004": {
+      "bg": "FightBackGround_115004-bg.webp",
+      "front": "stage-115-front.webp"
+    },
+    "FightBackGround_117006": {
+      "bg": "FightBackGround-bg.webp",
+      "clips": [
+        "VFightBG_117_04_01.webm",
+        "VFightBG_117_04_02.webm"
+      ],
+      "floor": "FightBackGround-floor.webp"
+    },
+    "FightBackGround_120003": {
+      "bg": "FightBackGround_120003-bg.webp",
+      "floor": "FightBackGround_120003-floor.webp"
+    },
+    "FightBackGround_121_03": {
+      "bg": "sky-121.webp",
+      "floor": "FightBackGround_121_03-floor.webp"
+    },
+    "FightBackGround_122002": {
+      "bg": "FightBackGround-bg.webp",
+      "decor": "20260211-200057-decor.webp",
+      "floor": "FightBackGround-floor.webp"
+    },
+    "FightBackGround_123004": {
+      "bg": "FightBackGround_123004-bg.webp",
+      "clips": [
+        "VFightBG_123_02.webm"
+      ],
+      "floor": "FightBackGround_123004-floor.webp"
+    },
+    "FightBackGround_124002": {
+      "bg": "FightBackGround-bg.webp",
+      "decor": "20260211-200057-decor.webp",
+      "floor": "FightBackGround-floor.webp"
+    },
+    "FightBackGround_125003": {
+      "bg": "FightBackGround-bg.webp",
+      "floor": "FightBackGround-floor.webp"
+    },
+    "FightBackGround_127003": {
+      "bg": "FightBackGround-bg.webp",
+      "floor": "FightBackGround-floor.webp"
+    },
+    "FightBackGround_127004": {
+      "bg": "FightBackGround-bg.webp",
+      "floor": "FightBackGround-floor.webp"
+    },
+    "FightBackGround_301_01": {
+      "bg": "FightBackGround-bg.webp",
+      "floor": "FightBackGround_301_01-floor.webp"
+    },
+    "FightBackGround_302_01": {
+      "bg": "FightBackGround-bg.webp",
+      "floor": "FightBackGround_302_01-floor.webp"
+    },
+    "FightBackGround_303": {
+      "bg": "FightBackGround-bg.webp",
+      "floor": "FightBackGround-floor.webp"
+    },
+    "FightBackGround_304": {
+      "bg": "FightBackGround-bg.webp",
+      "floor": "FightBackGround-floor.webp"
+    },
+    "FightBackGround_306": {
+      "bg": "FightBackGround-bg.webp",
+      "decor": "FightBG-001-decor.webp",
+      "floor": "FightBackGround-floor.webp"
+    }
+  }
+}

@@ -51,17 +51,17 @@ export function updateAudio(value: Partial<Settings>) {
 }
 
 let scene = 1020;
-let battle = false;
+let battle = 0;
 export function setScene(id: number) {
   scene = id;
   switchTrack();
 }
-export function setBattle(active: boolean) {
-  battle = active;
+export function setBattle(active: boolean, track = 107) {
+  battle = active ? track : 0;
   switchTrack();
 }
 function switchTrack() {
-  const next = battle ? 107 : scene;
+  const next = battle || scene;
   if (current === next) return;
   // 战斗占用独立音轨，保留地图播放位置。离开场景即释放旧音轨。
   for (const [id, track] of music) {
