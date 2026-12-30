@@ -1,0 +1,107 @@
+{
+  "FightBackGround_107007": {
+    "name": "VFight_107_05_02",
+    "speed": 1.0,
+    "order": -7,
+    "x": 0.0,
+    "y": 6.0,
+    "w": 24.0,
+    "h": 9.5
+  },
+  "FightBackGround_122002": {
+    "name": "VFight_122_02_01",
+    "speed": 1.0,
+    "order": -7,
+    "x": 0.0,
+    "y": 6.0,
+    "w": 24.0,
+    "h": 9.5
+  },
+  "FightBackGround_123004": {
+    "name": "VFightBG_123_02",
+    "speed": 1.0,
+    "order": -6,
+    "x": -0.6000000238418579,
+    "y": 8.0,
+    "w": 22.0,
+    "h": 13.0
+  },
+  "FightBackGround_124002": {
+    "name": "VFight_124_02_01",
+    "speed": 1.0,
+    "order": -7,
+    "x": 0.0,
+    "y": 6.0,
+    "w": 24.0,
+    "h": 9.5
+  },
+  "FightBackGround_302_01": {
+    "name": "VFight_302_move",
+    "speed": 1.0,
+    "order": -5,
+    "x": -3.5,
+    "y": 6.0,
+    "w": 8.630000114440918,
+    "h": 6.0
+  },
+  "Hero107_05_FightAttack": {
+    "name": "VFight_107_05_01",
+    "speed": 1.0,
+    "order": -6,
+    "x": 3.0999999046325684,
+    "y": 5.78000020980835,
+    "w": -23.0,
+    "h": 9.5,
+    "start": 0.0,
+    "duration": 4.1,
+    "follow": true
+  },
+  "Hero124_02_FightAttack": {
+    "name": "VFight_124_02_02",
+    "speed": 1.0,
+    "order": -6,
+    "x": 3.0999999046325684,
+    "y": 5.78000020980835,
+    "w": -23.0,
+    "h": 9.5,
+    "start": 0.0,
+    "duration": 2.933333333333333,
+    "follow": true
+  },
+  "Hero302_01_FightAttackHard": {
+    "name": "VFight_302_atk_02",
+    "speed": 1.0,
+    "order": -4,
+    "x": -4.0,
+    "y": 6.0,
+    "w": 8.630000114440918,
+    "h": 6.0,
+    "start": 0.0,
+    "duration": 2.5,
+    "follow": false
+  },
+  "Hero302_01_FightAttack": {
+    "name": "VFight_302_atk_01",
+    "speed": 1.0,
+    "order": -4,
+    "x": -4.0,
+    "y": 6.0,
+    "w": 8.630000114440918,
+    "h": 6.0,
+    "start": 0.0,
+    "duration": 1.6333333333333333,
+    "follow": false
+  },
+  "Hero302_01_FightWin": {
+    "name": "VFight_302_cheer",
+    "speed": 1.0,
+    "order": -4,
+    "x": -4.0,
+    "y": 6.0,
+    "w": 8.630000114440918,
+    "h": 6.0,
+    "start": 0.0,
+    "duration": 0.7333333333333333,
+    "follow": false
+  }
+}

@@ -2,6 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { GamePlayerSnapshot, GameSnapshot } from '../shared/api';
 import { assetUrl } from '../shared/config';
 
+import {gait,moveSpeed,initialFacing,travel,type Facing} from '../shared/stride';
 import { ReducedMotion } from '../shared/arenaMotion';
 const spineCards: Record<number,number> = {
   20001: 20001, 21012: 20001, 20013: 20013, 21013: 20013, 21002: 21002, 21003: 21003,
@@ -50,10 +51,10 @@ export function CardMotion({ id }: { id: number }) {
 
 type Move = GameSnapshot['lastMove'];
 type Dice = GameSnapshot['lastDice'];
-type Step = { id: number; from: number; to: number; remaining?: number; duration: number };
+type Step = { id: number; from: number; to: number; remaining?: number; duration: number; facing?:Facing; turning?:boolean; started?:number; speed?:number };
 
 // A snapshot may be delivered repeatedly. Animate changes only, never replay the initial state.
-export function useMotion(players: GamePlayerSnapshot[], move: Move, dice: Dice, scene?: string, myId?: number, history?: GameSnapshot['motionEvents']) {
+export function useMotion(players: GamePlayerSnapshot[], move: Move, dice: Dice, scene?: string, myId?: number, history?: GameSnapshot['motionEvents'],speedType?:number) {
   const reduced = React.useContext(ReducedMotion);
   const [step, setStep] = useState<Step | null>(null);
   const [roll, setRoll] = useState<Dice>(null);
@@ -61,6 +62,9 @@ export function useMotion(players: GamePlayerSnapshot[], move: Move, dice: Dice,
   const seq = history?.at(-1)?.seq ?? 0;
   const previous = useRef({ players, move, dice, scene, seq });
   const timers = useRef(new Set<number>());
+  const [headings,setHeadings]=useState<Record<number,Facing>>({});
+  const planned=useRef(new Map<number,{face:Facing;to:number;until:number;started:number}>());
+  const map=scene?.split('/')[0];
   const until = useRef(0);
   const movingUntil = useRef(0);
   function schedule(delay: number, fn: () => void) {
@@ -87,6 +91,8 @@ export function useMotion(players: GamePlayerSnapshot[], move: Move, dice: Dice,
     previous.current = { players, move, dice, scene, seq };
     if (prev.scene !== scene || !scene || reduced || seq < prev.seq) {
       clearSteps();
+      planned.current.clear();
+      setHeadings({});
       setStep(null);
       setRoll(null);
       setSpent(undefined);
@@ -118,18 +124,42 @@ export function useMotion(players: GamePlayerSnapshot[], move: Move, dice: Dice,
       const id = segment.playerId;
       let from = segment.from ?? prev.players.find(p => p.id === id)?.nodeId;
       if (from == null) continue;
-      const duration = Math.max(95, Math.min(230, Math.floor(1550 / route.length)));
-      const remaining = segment.remaining;
-      if (anchor) {
-        setStep({ id, from, to: from, duration, remaining: remaining == null ? undefined : remaining + route.length });
+      const speed=moveSpeed(speedType);
+      const player=players.find(p=>p.id===id);
+      const before=prev.players.find(p=>p.id===id);
+      const {addition}=gait(player);
+      const remaining=segment.remaining;
+      const prior=planned.current.get(id);
+      let facing=prior?.to===from?prior.face:initialFacing(map,before,from);
+      let started=prior?.to===from && prior.until>=cursor?prior.started:cursor;
+      const fallback=Math.max(95, Math.min(230, Math.floor(1550 / route.length)));
+      if(anchor){
+        setStep({id,from,to:from,duration:fallback,facing,remaining:remaining==null?undefined:remaining+route.length});
       }
-      anchor = false;
-      for (const [i, to] of route.entries()) {
-        const frame = { id, from, to, duration, remaining: remaining == null ? undefined : remaining + route.length - i - 1 };
-        schedule(cursor - now, () => setStep(frame));
-        cursor += duration;
-        from = to;
+      anchor=false;
+      for(const [i,to] of route.entries()){
+        if(to===from)continue;
+        const next=travel(map,from,to,speed,addition);
+        const face=next??facing;
+        const duration=next?.duration??fallback;
+        const left=remaining==null?undefined:remaining+route.length-i-1;
+        if(face.mirror!==facing.mirror){
+          const turn:Step={id,from,to:from,turning:true,facing:face,duration:1000/(3*speed),
+            remaining:left==null?undefined:left+1};
+          schedule(cursor-now,()=>setStep(turn));
+          cursor+=turn.duration;
+        }
+        if(face.front!==facing.front || (i===0 && started>=now))started=cursor;
+        const frame:Step={id,from,to,facing:face,duration,started,speed:speed*addition,remaining:left};
+        schedule(cursor-now,()=>{
+          setHeadings(old=>({...old,[id]:face}));
+          setStep(frame);
+        });
+        cursor+=duration;
+        facing=face;
+        from=to;
       }
+      planned.current.set(id,{face:facing,to:from,until:cursor,started});
       const finish = cursor;
       movingUntil.current = finish;
       schedule(finish - now, () => { if (movingUntil.current === finish) setStep(null); });
@@ -148,8 +178,8 @@ export function useMotion(players: GamePlayerSnapshot[], move: Move, dice: Dice,
         }
       }
     }
-  }, [players, move, dice, scene, myId, reduced, history, seq]);
-  return { step, roll, spent };
+  }, [players, move, dice, scene, myId, reduced, history, seq,map,speedType]);
+  return { step, roll, spent,headings };
 }
 
 const dots = [[4], [0,8], [0,4,8], [0,2,6,8], [0,2,4,6,8], [0,2,3,5,6,8]];

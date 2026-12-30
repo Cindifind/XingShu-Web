@@ -1,3 +1,4 @@
+import type { LibraryView } from '../shared/libraryBoard';
 import { skinFor, skinCard, readyArt } from '../shared/wardrobe';
 import { PveHud } from './PveHud';
 import { AudioSettings } from './GameAudio';
@@ -9,6 +10,7 @@ import {
   Minimize, Skull, X, ZoomIn, ZoomOut,
 } from 'lucide-react';
 import type { useArenaMotion } from '../shared/arenaMotion';
+import {moveSpeed,initialFacing} from '../shared/stride';
 import { BoardHero, canCheer } from './BoardHero';
 import sceneLayers from '../shared/sceneLayers.json';
 import { assetUrl } from '../shared/config';
@@ -125,7 +127,13 @@ export function MatchArena({
   const { plane, pan, move, reset } = useBoardPan(fps);
   const [inspected, setInspected] = useState<number | null>(null);
   const drag = useRef<{ x: number; y: number; unit: number; moved: boolean } | null>(null);
-  const { step, roll, spent } = useMotion(players, lastMove ?? null, dice ?? null, board ? board.sceneKey + '/' + movement?.roomId : undefined, myPlayerId, movement?.motionEvents);
+  const { step, roll, spent,headings } = useMotion(players, lastMove ?? null, dice ?? null, board ? board.sceneKey + '/' + movement?.roomId : undefined, myPlayerId, movement?.motionEvents,movement?.speedType);
+  function pieceMotion(p:GamePlayerSnapshot){
+    const current=step?.id===p.id?step:null;
+    const facing=current?.facing??headings[p.id]??initialFacing(board?.sceneKey,p);
+    return {moving:!!current && current.from!==current.to,turning:current?.turning,facing,
+      started:current?.started,speed:current?.speed??moveSpeed(movement?.speedType)};
+  }
   const curPlayerId = step?.id ?? turnId;
   const [emote, setEmote] = useState(0);
   const emoteIndex = useRef(0);
@@ -161,6 +169,35 @@ export function MatchArena({
   const showPve = pve || !!movement?.gameMaxProgress || Object.keys(movement?.clues || {}).length > 0
     || Object.keys(movement?.mapMissions || {}).length > 0;
   const firstRound = Math.max(1, round - 4);
+  const isLibrary = board?.sceneKey === 'Map_023' && board.layoutMode === 'official_grid';
+  const [webgl, setWebgl] = useState(() => {
+    try { return localStorage.getItem('xingshu.library.webgl') !== 'off'; } catch { return true; }
+  });
+  const [failed, setFailed] = useState(false);
+  const enableLibrary = !!(isLibrary && webgl && !failed && focus);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const scene = useRef<ReturnType<typeof import('../shared/libraryBoard').mountLibrary> | null>(null);
+  const view: LibraryView = { focus: focus?.id ?? 0, from:step?.from, pan, fps, reduced:motion.reduced, duration:step?.duration || 380 };
+  const viewRef = useRef(view);
+  React.useLayoutEffect(() => {
+    viewRef.current=view;
+    scene.current?.refresh();
+  });
+  useEffect(() => {
+    if (!enableLibrary) return;
+    let cancelled=false;
+    import('../shared/libraryBoard').then(({mountLibrary})=>{
+      if (cancelled || !canvas.current || !plane.current) return;
+      scene.current=mountLibrary(canvas.current,plane.current,viewRef,()=>setFailed(true));
+    }).catch(error=>{
+      if (!cancelled) { console.warn('无法加载三维棋盘',error); setFailed(true); }
+    });
+    return () => {
+      cancelled=true;
+      scene.current?.dispose();
+      scene.current=null;
+    };
+  },[enableLibrary, plane]);
   const menu = panel === 'menu';
 
   function center() {
@@ -186,6 +223,7 @@ export function MatchArena({
       {sceneUrl && <div className="arena-edge" style={{ backgroundImage: 'url("' + sceneUrl + '")' }} />}
       <div style={{ '--stride': step ? step.duration + 'ms' : undefined } as React.CSSProperties} className={`arena-stage${step ? ' moving' : ''}${wide ? ' wide' : ''}${aiming ? ' aiming' : ''}`}
         onPointerDown={e => {
+          if (enableLibrary && !e.isPrimary && e.pointerType === 'touch') { drag.current=null; return; }
           if (e.button !== 0 || !e.isPrimary || !nodes.length) return;
           const unit = e.currentTarget.querySelector('.arena-plane')?.getBoundingClientRect().width;
           if (unit) drag.current = { x: e.clientX - pan.current.x * unit, y: e.clientY - pan.current.y * unit, unit, moved: false };
@@ -213,13 +251,14 @@ export function MatchArena({
           else if (e.target === e.currentTarget) setInspected(null);
           drag.current = null;
         }}>
+        {enableLibrary && <canvas ref={canvas} className="arena-library" aria-hidden="true"/>}
         <div className="arena-plane" ref={plane}>
-          {preview && <svg className="arena-route" viewBox="0 0 1 1" aria-hidden="true">
+          {preview && <svg key={String(enableLibrary)} className="arena-route" viewBox="0 0 1 1" aria-hidden="true">
             {preview.edges.map(([a, b]) => {
               const from = nodes.find(n => n.id === a), to = nodes.find(n => n.id === b);
               if (!from || !to) return null;
               const p = project(from), q = project(to);
-              return <line key={a + '/' + b} x1={p.x - origin.x} y1={p.y - origin.y}
+              return <line data-from={a} data-to={b} key={a + '/' + b} x1={p.x - origin.x} y1={p.y - origin.y}
                 x2={q.x - origin.x} y2={q.y - origin.y} />;
             })}
           </svg>}
@@ -228,6 +267,11 @@ export function MatchArena({
               width: layer.w * 100 + '%', height: layer.h * 100 + '%' }} />}
           {nodes.map(node => {
             const pos = project(node);
+            const projected = enableLibrary ? {
+              '--screen-x': `var(--lx${node.id})`, '--screen-y': `var(--ly${node.id})`,
+              '--size': `var(--ls${node.id})`,
+              '--hop-x': `var(--jx${start?.id ?? node.id})`, '--hop-y': `var(--jy${start?.id ?? node.id})`,
+            } as React.CSSProperties : undefined;
             const people = players.filter(p => (step?.id === p.id ? step.to : p.nodeId) === node.id);
             const enemy = monsters.find(m => (step?.id === m.id ? step.to : m.nodeId) === node.id && (m.hp ?? 1) > 0);
             const action = actionableByNode?.get(node.id);
@@ -238,7 +282,7 @@ export function MatchArena({
               <button type="button" key={node.id} aria-label={action?.desc || caption} title={caption}
                 className={`arena-tile${action ? ' legal' : ''}${picked ? ' picked' : ''}${node.id === inspected ? ' inspected' : ''}`}
                 tabIndex={action ? 0 : -1}
-                style={{ left: `calc(var(--step) * ${pos.x - origin.x})`, top: `calc(var(--step) * ${pos.y - origin.y})`, zIndex: Math.round(pos.y * 100) + 5000 }}
+                style={{ ...projected, left: `calc(var(--step) * ${pos.x - origin.x})`, top: `calc(var(--step) * ${pos.y - origin.y})`, zIndex: Math.round(pos.y * 100) + 5000 }}
                 onClick={() => {
                   setInspected(aiming ? null : node.id);
                   onNodeClick?.(node.id);
@@ -253,11 +297,13 @@ export function MatchArena({
                 {preview?.ends.has(node.id) && <span className="arena-end">预计落点</span>}
                 {preview && directions.includes(node.id) && <span className="arena-arrow">▼</span>}
                 {people.map((p, i) => (
-                  <span key={p.id} className={`arena-piece${jump && step?.id === p.id ? ' jumping' : ''}${p.id === curPlayerId ? ' current' : ''}`}
+                  <span key={p.id} data-land={node.id} data-index={i+1} data-count={people.length}
+                    data-hero-id={p.heroId} data-skin-id={skinFor(p.heroId,p.useAdorn)?p.useAdorn:p.standingPainting}
+                    className={`arena-piece${jump && step?.id === p.id ? ' jumping' : ''}${p.id === curPlayerId ? ' current' : ''}`}
                     style={{ ...seatColor(p.slot ?? players.indexOf(p)), ...(step?.id === p.id ? jump : {}),
                       zIndex:p.id===curPlayerId?2:1,
                       left: `${50 + (i - (people.length - 1) / 2) * 46}%` }}>
-                    <BoardHero player={p} moving={step?.id === p.id} forward={!!(start && focus && project(focus).y > project(start).y)} cheering={!hasEmote && emote > 0 && p.id === me?.id}>
+                    <BoardHero player={p} {...pieceMotion(p)} cheering={!hasEmote && emote > 0 && p.id === me?.id}>
                       <Hero player={p} />
                     </BoardHero>
                     {step?.id === p.id && step.remaining != null ? <span className="arena-left">剩 {step.remaining} 步</span>
@@ -266,8 +312,8 @@ export function MatchArena({
                   </span>
                 ))}
                 {enemy?.heroId && !people.length && (
-                  <span className="arena-creature">
-                    <BoardHero player={enemy} moving={step?.id === enemy.id} cheering={false}>{null}</BoardHero>
+                  <span className={'arena-creature'+(jump && step?.id===enemy.id?' jumping':'')} style={step?.id===enemy.id?jump:undefined}>
+                    <BoardHero player={enemy} {...pieceMotion(enemy)} cheering={false}>{null}</BoardHero>
                   </span>
                 )}
                 {enemy && <span className="arena-enemy"><Skull size={17} />{enemy.hp}</span>}
@@ -374,6 +420,16 @@ export function MatchArena({
               <option value="off">关闭</option>
             </select>
           </label>
+          {isLibrary && <label className="arena-motion-setting">
+            <span>图书馆地图 <small>{failed ? '三维加载失败，已回退' : '仅影响棋盘显示'}</small></span>
+            <select value={webgl && !failed ? 'on' : 'off'} onChange={e=>{
+              const value=e.target.value;
+              setFailed(false); setWebgl(value==='on'); center();
+              try { localStorage.setItem('xingshu.library.webgl',value); } catch { /* Session only */ }
+            }}>
+              <option value="on">三维 WebGL2</option><option value="off">平面地图</option>
+            </select>
+          </label>}
           <AudioSettings />
           <fieldset className="arena-fps">
             <legend>界面帧率上限</legend>

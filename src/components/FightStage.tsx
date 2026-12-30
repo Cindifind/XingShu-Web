@@ -1,10 +1,19 @@
+import { StrideSprite } from './StrideSprite';
+import { strideSet, moveSpeed, type Sheet } from '../shared/stride';
+import client from '../shared/actorLayout.json';
+import { ForestStage, FightMovies, StageObjects } from './FightLayers';
+import { chainClip, useFightCamera } from '../shared/fightCamera';
+import cameraData from '../shared/fightCamera.json';
+import { motionLayout, fightLayout, attackDuration, fightTrack, applyHit } from '../shared/motionLayout';
 import { skinFor, skinCard } from '../shared/wardrobe';
 import { setBattle, playSound } from '../shared/audio';
 import { FightBuffs } from './Buffs';
-import { useContext, useEffect, useRef, useState } from 'react';
+import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { GameBattleRole, GameBattleSnapshot, GamePlayerSnapshot, GameMonsterSnapshot, PendingAction } from '../shared/api';
 import { motionKey, ReducedMotion } from '../shared/arenaMotion';
 import { assetUrl } from '../shared/config';
+import {actorLayout as getActorLayout} from '../shared/motionLayout';
+import {StagePlanes, AttackLayers, AttackParticles, scheduledEffect} from './FightLayers';
 import sceneData from '../shared/fightScene.json';
 import busts from '../shared/fightBust.json';
 import motions from '../shared/fightMotion.json';
@@ -13,7 +22,7 @@ import board from '../shared/boardMotion.json';
 import '../styles/fight.css';
 
 const anim: Record<string, Record<string, string>> = motions;
-const idle: Record<string, Partial<Record<'idle' | 'hit', {file: string}>>> = board;
+const idle: Record<string, Partial<Record<'idle' | 'hit', {file: string;ms:number}>>> = board;
 const art = (file: string) => assetUrl('art/fight/' + file);
 const buttons = {
   '--pk-up': `url(${assetUrl('art/hud/move.webp')})`,
@@ -29,55 +38,103 @@ type Props = {
   battle?: GameBattleSnapshot | null;
   busy: boolean;
   mode?: number;
+  speedType?: number;
   pve?: boolean;
   act: (body: Record<string, unknown>) => void;
   demo?: boolean;
   close: () => void;
+  onPlaybackEnd?: () => void;
+  canSkip?: boolean;
+  startingHp?: number;
 };
 
+// BattleShowDirector checks the victim after applying only the primary HP delta.
+function resolveChain(role:GameBattleRole|undefined,players:Unit[],hp?:number){
+  if(!role?.chainAttacker || (hp??Infinity)+(role.incHp??0)<=0)return;
+  const actor=players.find(p=>p.id===Number(role.chainAttacker));
+  if(!actor)return;
+  const item=adorn(actor);
+  const data=chainClip(actor.heroId,item);
+  return data?.track.file && data.track.hits.length ? {...data,actor,item,file:data.track.file} : undefined;
+}
+
+function attackBranch(hero:number|undefined,point:number,attacker:Unit|undefined,defender:Unit|undefined,players:Unit[]){
+  if(hero===302 && adorn(attacker)===100301004){
+    const stacks=Object.values(attacker?.buffs??{}).reduce((n,b)=>
+      n+((b.buffId===3020101 || b.buffId===3021101)?b.progress??0:0),0);
+    if(stacks>=4)return 4;
+  }
+  if(hero===304 || hero===305){
+    const partner=hero===304?303:306;
+    return Number(defender?.heroId!==partner && players.some(p=>p.heroId===partner));
+  }
+  if(hero===307)return Number(Object.values(defender?.buffs??{}).some(b=>
+    (b.buffId===3071202 || b.buffId===3071402) && (b.progress??0)>-1));
+  if(hero===308)return Number(players.some(p=>p.heroId===307 && attacker?.teamId!=null && p.teamId===attacker.teamId));
+  return point;
+}
+
 // Keep the same actors mounted through the last frame, even if the room clears battle.
-export function useFightPresentation(battle: Props['battle'], pending: PendingAction[], roomId?: number) {
+export function useFightPresentation(battle: Props['battle'], pending: PendingAction[], roomId?: number, players: Unit[] = [], monsters: GameMonsterSnapshot[] = []) {
   const prompt = pending.some(a => steps.includes(a.name || ''));
   const active = !!(battle?.attacker && battle.defender && !battle.isEnd);
   const id = battle ? [roomId, battle.battleId ?? [battle.attacker?.playerId, battle.defender?.playerId].join('-')].join('/') : '';
-  const last = useRef<{id: string; battle: GameBattleSnapshot} | null>(null);
-  const [finish, setFinish] = useState<GameBattleSnapshot | null>(null);
-  const ending = !!battle?.isEnd && last.current?.id === id && !!id && !prompt;
-  const finalBattle = ending && battle ? {
-    ...battle, attacker: battle.attacker ?? last.current?.battle.attacker,
-    defender: battle.defender ?? last.current?.battle.defender,
-  } : null;
-  useEffect(() => {
-    if (active && battle) last.current = {id, battle};
-    if (active || prompt) setFinish(null);
-    else if (ending && battle) {
-      last.current = null;
-      setFinish(finalBattle);
+  type Replay={roomId?:number;battle:GameBattleSnapshot;players:Unit[];monsters:GameMonsterSnapshot[];hp?:number};
+  const last=useRef<{id:string;battle:GameBattleSnapshot;hp?:number} | null>(null);
+  const [queue,setQueue]=useState<Replay[]>([]);
+  const targetId=battle?.defender?.playerId;
+  const targetHp=players.find(p=>p.id===targetId)?.hp ?? monsters.find(p=>p.id===targetId)?.hp;
+  const previous=last.current;
+  // Only replay a result for a battle we actually observed. Repeated SSE snapshots
+  // and an old result still attached to the next prompt must not replay it again.
+  const ending=!!battle?.isEnd && previous?.id===id && !!id;
+  const final=ending ? {
+    roomId,players,monsters,hp:previous.hp,
+    battle:{...battle,uiChoice:battle.uiChoice??previous.battle.uiChoice,attacker:battle.attacker??previous.battle.attacker,
+      defender:battle.defender??previous.battle.defender},
+  } : undefined;
+  useLayoutEffect(()=>{
+    last.current=null;
+    setQueue([]);
+  },[roomId]);
+  useLayoutEffect(()=>{
+    if(active && battle){
+      const hp=(last.current?.id===id?last.current.hp:undefined)??targetHp;
+      last.current={id,battle,hp};
+    }else if(final && last.current?.id===id){
+      last.current=null;
+      setQueue(q=>[...q,final]);
     }
-  }, [active, prompt, ending, battle, id, finalBattle]);
-  const nextAction = pending.length > 0;
-  useEffect(() => {
-    if (!finish) return;
-    const timer = window.setTimeout(() => setFinish(null), nextAction ? 950 : 2150);
-    return () => clearTimeout(timer);
-  }, [finish, nextAction]);
-  useEffect(() => {
-    setFinish(null);
-  }, [roomId]);
+  },[active,battle,id,targetHp,final]);
+  const replay=(queue[0]?.roomId===roomId?queue[0]:undefined)??final;
+  const complete=useCallback(()=>{
+    setQueue(q=>q[0]===replay?q.slice(1):q);
+  },[replay]);
   return {
-    visible: prompt || (!nextAction && active) || ending || !!finish,
-    battle: active || prompt ? battle : finalBattle ?? finish ?? battle,
+    visible:!!replay || prompt || (active && !pending.length),
+    battle:replay?.battle??battle,
+    replay,complete,
   };
 }
 
-function Fighter({ unit, role, attack, action, roll, used, impact }: {
+function adorn(unit?:Unit){
+  return skinFor(unit?.heroId,unit?.useAdorn) ? unit?.useAdorn : unit?.standingPainting;
+}
+function attackFile(files?:Record<string,string>){
+  return files?.attack ?? files?.['attack-normal'] ?? files?.['attack-lite'] ?? files?.['attack-hard'];
+}
+
+type Approach={sheet:Sheet;started:number;speed:number;once:boolean};
+function Fighter({ approach, unit, role, attack, action, roll, used, impact, track, damageOverride }: {
+  approach?:Approach;damageOverride?:number;track?: ReturnType<typeof fightTrack>;
   unit?: Unit; role?: GameBattleRole; attack: boolean; action: string; impact: boolean; roll?: number; used?: boolean;
 }) {
   const reduced = useContext(ReducedMotion);
   const id = role?.heroId || unit?.heroId;
   const side = attack ? 'attack' : 'defense';
-  const key = motionKey(id, unit?.useAdorn);
-  const skin = skinFor(id,unit?.useAdorn);
+  const item=adorn(unit);
+  const key = motionKey(id, item);
+  const skin = skinFor(id,item);
   const files = skin?.fight ?? anim[key];
   const hp = unit?.hp ?? role?.hp;
   const [startHp,setStartHp] = useState(hp);
@@ -85,22 +142,48 @@ function Fighter({ unit, role, attack, action, roll, used, impact }: {
     if (startHp == null && hp != null) setStartHp(hp);
   }, [hp,startHp]);
   const lost = Math.max(0, (startHp ?? 0) - (hp ?? startHp ?? 0), -Number(role?.incHp || 0));
-  const damage = impact ? lost : 0;
-  const reaction = damage ? 'hit' : action;
-  const striking = attack && action === 'attack' && !damage;
+  const damage = impact ? damageOverride??lost : 0;
+  const [showDamage,setShowDamage]=useState(false);
+  useEffect(()=>{
+    if(!damage){setShowDamage(false);return}
+    const visible=track?.hits.find(h=>h.light.show);
+    const delay=track && visible && !reduced ? visible.time-track.hits[0].time : 0;
+    const timer=window.setTimeout(()=>setShowDamage(true),delay*1000);
+    return ()=>clearTimeout(timer);
+  },[damage,track,reduced]);
+  const requested = damage ? 'hit' : action;
+  const origin=useRef<HTMLDivElement>(null);
+  useEffect(()=>{
+    if(attack || !track || !origin.current || reduced || !damage || hp===0)return;
+    return applyHit(origin.current,track,damage);
+  },[attack,track,reduced,damage,hp]);
+  const [settled, setSettled] = useState<string>();
+  const [loaded, setLoaded] = useState<string>();
+  const reaction = settled===requested ? 'idle-'+side : requested;
+  const striking = attack && reaction === 'attack';
   const fx = !reduced && striking && files
-    ? ['effect','effect-line','attack-effect','attack-hard-vfx','move-effect'].filter(k => files[k]) : [];
+    ? ['effect','effect-line','attack-effect','attack-hard-vfx','move-effect'].filter(k => files[k] && !scheduledEffect(files[k]) && (!k.startsWith('attack-hard') || track?.file===files['attack-hard'])) : [];
   const name = unit?.nick || unit?.name || unit?.heroName || (attack ? '进攻方' : '防守方');
-  const clip = files?.[reaction] ?? (reaction === 'attack'
-    ? files?.['attack-normal'] ?? files?.['attack-lite'] ?? files?.['attack-hard'] : undefined);
+  const clip = reaction==='attack' ? track?.file ?? attackFile(files) : files?.[reaction];
   const fallback = (skin?.clips ?? idle[key])?.[reaction === 'hit' ? 'hit' : 'idle'];
   const standby = files?.['idle-' + side] || files?.['idle-' + (attack ? 'defense' : 'attack')];
-  const portrait = skinCard(id,unit?.useAdorn) || id && assetUrl(id === 130 ? 'art/motion/' + key + '-still.webp' : 'art/heroes/' + id + '.webp');
+  const portrait = skinCard(id,item) || id && assetUrl(id === 130 ? 'art/motion/' + key + '-still.webp' : 'art/heroes/' + id + '.webp');
   const candidates = reduced ? [portrait] : [clip && art(clip),
     reaction === 'hit' && fallback && assetUrl('art/motion/' + fallback.file),
     standby && art(standby), idle[key]?.idle && assetUrl('art/motion/' + idle[key]!.idle!.file), portrait];
   const [failed,setFailed] = useState<string[]>([]);
   const src = candidates.find((url): url is string => !!url && !failed.includes(url));
+  const layout=motionLayout(src,id,item,side);
+  useEffect(()=>{
+    setSettled(undefined);
+  },[requested,id,item]);
+  useEffect(()=>{
+    if(reduced || !src || src!==loaded || reaction.startsWith('idle-')) return;
+    const ms=attackDuration(clip) || (reaction==='hit' && fallback?.ms);
+    if(!ms) return;
+    const timer=window.setTimeout(()=>setSettled(reaction),ms);
+    return ()=>clearTimeout(timer);
+  },[src,loaded,reduced,reaction,clip,fallback?.ms]);
   const value = attack ? role?.atk ?? unit?.attack ?? unit?.atk : role?.def ?? unit?.defense ?? unit?.def;
   const low = attack ? role?.minAtk : role?.minDef;
   const high = attack ? role?.maxAtk : role?.maxDef;
@@ -114,16 +197,19 @@ function Fighter({ unit, role, attack, action, roll, used, impact }: {
       <i>♥</i>{hp ?? '—'}<small>/{unit?.maxHp ?? role?.maxHp ?? '—'}</small>
     </span>
     {unit && <FightBuffs unit={unit} />}
-    <div className="fight-actor" data-motion={reaction}>
-      {src ? <img key={reaction} src={src} alt="" draggable={false} onError={()=>setFailed(prev=>[...prev,src])}/> : <strong>?</strong>}
+    <div ref={origin} className="fight-actor" data-motion={reaction}>
+      {approach && !failed.includes(approach.sheet.file) ?
+        <StrideSprite {...approach} hero={id} item={item} mirror={client.flips.AttackActor} battle
+          onError={()=>setFailed(prev=>[...prev,approach.sheet.file])}/> :
+        src ? <img key={reaction} className={layout ? "frame-aligned" : undefined} style={layout} src={src} onLoad={()=>setLoaded(src)} alt="" draggable={false} onError={()=>setFailed(prev=>[...prev,src])}/> : <strong>?</strong>}
       {fx.map(k => <img className="fight-layer" key={k} src={art(files[k])} alt="" />)}
-      {!reduced && striking && <i className="fight-arc" aria-hidden="true"/>}
-      {impact && (!attack || damage > 0) && <span className={'fight-response response-' + reaction} aria-hidden="true">
+      {!reduced && striking && !clip && <i className="fight-arc" aria-hidden="true"/>}
+      {impact && !reaction.startsWith('idle-') && (!attack || damage > 0) && <span className={'fight-response response-' + reaction} aria-hidden="true">
         {reaction === 'hit' ? '✦' : reaction === 'dodge' ? '闪避' : '防御'}
       </span>}
       {roll != null && roll > 0 && <b key={roll} className="fight-roll"
         style={{backgroundImage:`url(${art('point'+(unit?.slot ?? 4)+'.webp')})`}}>{roll}</b>}
-      {damage > 0 && <b className="fight-damage" style={{backgroundImage:`url(${art("burst.webp")})`}}>−{damage}</b>}
+      {damage > 0 && showDamage && <b className="fight-damage" style={{backgroundImage:`url(${art("burst.webp")})`}}>−{damage}</b>}
     </div>
     {used && <img className="fight-ready" alt="已出牌" src={art("ready.webp")} />}
   </section>;
@@ -178,13 +264,6 @@ function Challenge({attacker, foe, observer, monster, pve, pursuit, counter, loc
   </div>;
 }
 
-function StageMovie({clips}:{clips:string[]}) {
-  const [index,next]=useState(0);
-  return <video key={clips[index]} className="fight-decor" autoPlay muted playsInline
-    loop={index===clips.length-1} src={art(clips[index])}
-    onEnded={()=>next(i=>Math.min(i+1,clips.length-1))}/>;
-}
-
 // VFight contains FightReady at 200ms and ActiveAttackerAppear at 700ms.
 // The overlay never blocks input. Slow decoders fall through to the live stage.
 function FightIntro({done}:{done:()=>void}) {
@@ -192,7 +271,7 @@ function FightIntro({done}:{done:()=>void}) {
     onEnded={done} onError={done} aria-hidden="true"/>;
 }
 
-export function FightStage({players,monsters,myId,pending,battle,busy,act,demo,close,pve,mode:mapType}:Props) {
+export function FightStage({players,monsters,myId,pending,battle,busy,act,demo,close,pve,mode:mapType,speedType,onPlaybackEnd,canSkip,startingHp}:Props) {
   const [step,setStep] = useState(0);
   const [dodge,setDodge] = useState(false);
   const [played,setPlayed] = useState(false);
@@ -215,7 +294,27 @@ export function FightStage({players,monsters,myId,pending,battle,busy,act,demo,c
     : nearby.length === 1 ? nearby[0] : undefined;
   const atk: Unit | undefined = ask || demo ? initiator : resolve(battle?.attacker);
   const def: Unit | undefined = ask || demo ? foe : resolve(battle?.defender);
-  const ended = demo ? step===4 : !phase && battle?.isEnd;
+  const reduced = useContext(ReducedMotion);
+  const actorId=battle?.attacker?.heroId || atk?.heroId;
+  const strides=strideSet(actorId,adorn(atk));
+  const speed=moveSpeed(speedType);
+  const approaching=!demo && !ask && !reduced && !!battle?.uiChoice;
+  const [approach,setApproach]=useState<Approach>();
+  const [completedIntro,setCompletedIntro]=useState<Sheet>();
+  useLayoutEffect(()=>{
+    setCompletedIntro(undefined);
+    setApproach(undefined);
+    if(!approaching || !strides)return;
+    const intro=strides['move-start'],loop=strides.move;
+    const started=performance.now();
+    const run=()=>setApproach(loop?{sheet:loop,speed,started:performance.now(),once:false}:undefined);
+    if(!intro){run();return}
+    setApproach({sheet:intro,speed,started,once:true});
+    const timer=window.setTimeout(()=>{setCompletedIntro(intro);run()},intro.meta[4]/speed);
+    return ()=>clearTimeout(timer);
+  },[approaching,strides,speed]);
+  const result=demo ? step===4 : !phase && battle?.isEnd;
+  const ended=result && !(approaching && strides?.['move-start'] && completedIntro!==strides['move-start']);
   const evade = demo ? dodge : battle?.uiChoice?.dodge ?? battle?.defender?.dodge;
   const cannotDodge = Boolean(data.dodgeNoAvailable || data.noDodge);
   const attackPoint = demo ? 5 : Number(battle?.attacker?.point || battle?.uiRolls?.[String(atk?.id)] || 0);
@@ -235,7 +334,6 @@ export function FightStage({players,monsters,myId,pending,battle,busy,act,demo,c
     else if (phase===steps[3]) act({action:'battleChoice',dodge:yes,expectedSn:request?.sn});
     else if (phase===steps[2]) act({action:'battleDice',expectedSn:request?.sn});
   }
-  const reduced = useContext(ReducedMotion);
   const skin = visual(atk);
   const stageKey=skin?.stage ?? 'FightBackGround';
   const stage=platforms[stageKey] ?? platforms.FightBackGround;
@@ -245,13 +343,27 @@ export function FightStage({players,monsters,myId,pending,battle,busy,act,demo,c
   const [finished,setFinished]=useState(false);
   const [skipIntro] = useState(()=>!ask && !demo && (!!battle?.isEnd || !!battle?.attacker?.point || !!battle?.uiChoice));
   const instant = reduced || skipIntro || !!ended || finished;
-  const duration = skinFor(battle?.attacker?.heroId || atk?.heroId,atk?.useAdorn)?.attackMs ?? (timings as Record<string,number>)[motionKey(battle?.attacker?.heroId || atk?.heroId, atk?.useAdorn)] ?? 900;
+  const actorSkin=skinFor(actorId,adorn(atk));
+  const actorKey=motionKey(actorId,adorn(atk));
+  const track=fightTrack(actorId,adorn(atk),attackBranch(actorId,attackPoint,atk,def,players));
+  const strike=track?.file ?? attackFile(actorSkin?.fight ?? anim[actorKey]);
+  const duration=attackDuration(strike) || actorSkin?.attackMs || (timings as Record<string,number>)[actorKey] || 900;
+  useEffect(()=>{
+    if(ask || ended || reduced || !strike)return;
+    const preload=document.createElement('link');
+    preload.rel='preload'; preload.as='image'; preload.href=art(strike);
+    document.head.appendChild(preload);
+    return ()=>preload.remove();
+  },[ask,ended,reduced,strike]);
+  const defensePoint=demo ? (dodge?6:4) : Number(battle?.defender?.point || battle?.uiRolls?.[String(def?.id)] || 0);
+  const avoided=evade && (attackPoint===6 ? defensePoint===6 : defensePoint>attackPoint);
+  const contactTime=avoided ? track?.dodge : track?.hits[0]?.time;
   const [contact, setContact] = useState(false);
   useEffect(() => {
     if (!ended) { setContact(false); return; }
-    const timer = window.setTimeout(() => setContact(true), reduced ? 0 : Math.min(520, duration * .4));
+    const timer = window.setTimeout(() => setContact(true), reduced ? 0 : contactTime!=null ? contactTime*1000 : duration);
     return () => clearTimeout(timer);
-  }, [ended, duration, reduced]);
+  }, [ended, duration, reduced, contactTime]);
   const impact = !!ended && (contact || reduced);
   useEffect(()=>{
     if (ask) {
@@ -299,36 +411,113 @@ export function FightStage({players,monsters,myId,pending,battle,busy,act,demo,c
   useEffect(() => {
     if (impact) playSound(evade ? 203 : attackPoint === 6 ? 503 : 504);
   }, [impact, evade, attackPoint]);
+  const initialHp=useRef(startingHp??(ended?undefined:def?.hp));
+  useEffect(()=>{
+    if(!ended && def?.hp!=null && initialHp.current==null)initialHp.current=def.hp;
+  },[ended,def?.hp]);
+  const damage=demo ? dodge?0:played?3:1 : Math.max(Math.abs(Number(battle?.defender?.incHp || 0)),
+    (initialHp.current??0)-(def?.hp??initialHp.current??0));
+  const chain=ended && !reduced && !demo?resolveChain(battle?.defender,players,initialHp.current):undefined;
+  const chainDamage=Math.max(0,-Number(battle?.defender?.chainAttackDamage??0));
+  const [chainPhase,setChainPhase]=useState<'waiting'|'enter'|'hit'|'done'>('waiting');
+  const chainClipData=chain?.clip,chainTrack=chain?.track;
+  useEffect(()=>{
+    setChainPhase('waiting');
+    if(!chainClipData || !chainTrack)return;
+    const timers=[
+      window.setTimeout(()=>setChainPhase('enter'),duration),
+      window.setTimeout(()=>setChainPhase('hit'),duration+chainTrack.hits[0].time*1000),
+      window.setTimeout(()=>setChainPhase('done'),duration+chainClipData.duration*1000),
+    ];
+    return ()=>timers.forEach(clearTimeout);
+  },[chainClipData,chainTrack,duration]);
+  const entering=!!chain && chainPhase==='enter';
+  const secondary=!!chain && (chainPhase==='hit'||chainPhase==='done');
+  const primaryDamage=chain?Math.max(0,-(battle?.defender?.incHp??0)):damage;
+  const dead=demo ? !!def?.hp && def.hp<=damage : (def?.hp ?? battle?.defender?.hp ?? Infinity)<=0 ||
+    (initialHp.current!=null && initialHp.current+Number(battle?.defender?.incHp || 0)-(chain?chainDamage:0)<=0);
+  const camera=useFightCamera({hero:actorId,item:adorn(atk),track,duration,damage:primaryDamage,dead,chain,chainDamage,
+    detach:phase===steps[2] || phase===steps[3] || (!demo && attackPoint>0) || !!ended,
+    approach:!!battle?.uiChoice || !!ended,ended:!!ended,avoided:!!avoided,disabled:ask||reduced});
+  // The camera owns the timeline clock. Give late-decoding WebP clips time to
+  // settle too, but always release the UI on missing assets or a suspended tab.
+  const chainMs=(chainClipData?.duration??0)*1000;
+  useEffect(()=>{
+    if(!ended || !onPlaybackEnd || demo)return;
+    const el=camera.current;
+    const tail=dead?cameraData.steps.BattleStep_ExHit.duration+cameraData.steps.BattleStep_SoloWin.duration
+      :cameraData.steps.BattleStep_Draw.duration;
+    const limit=Math.max(2150,duration+chainMs+tail*1000);
+    const hasCamera=!!el && !reduced && !!getActorLayout(actorId,adorn(atk));
+    let frame=0;
+    const check=()=>{
+      if(el?.dataset.playbackComplete==='true' &&
+          !el.querySelector('.fight-actor:is([data-motion="attack"],[data-motion="hit"],[data-motion="dodge"],[data-motion="cheer"]),.fight-chain,video.fight-timeline-video:not([hidden])')){
+        onPlaybackEnd();
+      }else frame=requestAnimationFrame(check);
+    };
+    if(hasCamera)frame=requestAnimationFrame(check);
+    const guard=window.setTimeout(onPlaybackEnd,reduced?2150:limit+(hasCamera?2000:0));
+    return ()=>{cancelAnimationFrame(frame);clearTimeout(guard)};
+  },[ended,onPlaybackEnd,demo,camera,duration,chainMs,dead,reduced,actorId,atk]);
+  const [won,setWon]=useState(false);
+  useEffect(()=>{
+    const stage=camera.current;
+    setWon(!!stage?.dataset.solo);
+    const win=()=>setWon(true);
+    stage?.addEventListener('fightwin',win);
+    return ()=>stage?.removeEventListener('fightwin',win);
+  },[ask,ended,camera]);
   if (ask) return <Challenge key={request?.sn} attacker={initiator} observer={observer} monster={!!foe && monsters.some(m=>m.id===foe.id)} foe={foe} pve={pve} pursuit={!!data.isPursuit} counter={!!data.fightBack}
     locked={locked} disabled={busy} choose={choose}/>;
   const pair = battle;
   const demoDef = demo && ended && def && !dodge && def.hp != null
     ? {...def,hp:Math.max(0,def.hp-(played ? 3 : 1))} : def;
-  const floor=stage.front ? undefined : (stage.floor ?? platforms.FightBackGround.floor);
-  return <div className={'fight-stage'+(cardReady?' fight-cards':'')+(impact?' fight-impact':'')}
+  const originX=(getActorLayout(actorId,adorn(atk))?.attack??0)*.001;
+  const special=stageKey.slice('FightBackGround_'.length);
+  const forest=stageKey==='FightBackGround_117006';
+  const floor=forest || stage.front || ['120003','121_03'].includes(special) ? undefined : (stage.floor ?? platforms.FightBackGround.floor);
+  return <div ref={camera} className={'fight-stage'+(cardReady?' fight-cards':'')+(impact?' fight-impact':'')}
     data-platform={stageKey} data-ready={onStage} data-revealed={instant||revealed}>
+    <img className="fight-wall" src={art(stage.bg)} alt=""/>
     <div className="fight-scene" aria-hidden="true">
-      <img className="fight-wall" src={art(stage.bg)} alt=""/>
-      {stage.decor && <img className="fight-decor" src={art(stage.decor)} alt=""/>}
-      {!reduced && onStage && stage.clips && <StageMovie key={stageKey} clips={stage.clips}/>}
+      {forest && onStage && <ForestStage track={track} ended={!!ended} reduced={reduced}/>}
+      {!reduced && onStage && <StagePlanes stage={stageKey} track={track} ended={!!ended} won={won}
+        origin={originX}/>}
+      <StageObjects won={won} stage={stageKey} track={track} ended={!!ended} moving={!!battle?.uiChoice} reduced={reduced} front={false}/>
       {floor && <div className={'fight-platform'+(floor.includes('121_03')||floor.includes('120003')?' single':'')}>
         <img src={art(floor)} alt=""/><img src={art(floor)} alt=""/>
       </div>}
-      {stage.front && <img className="fight-front" src={art(stage.front)} alt=""/>}
+      {ended && !reduced && <AttackLayers origin={originX} track={track} front={false}/>}
     </div>
+    {!reduced && <AttackParticles track={track} ended={!!ended} origin={originX} front={false}/>}
+    {ended && !reduced && <AttackLayers origin={originX} track={track} front/>}
+    {!reduced && <AttackParticles track={track} ended={!!ended} origin={originX} front/>}
+    {!reduced && <FightMovies track={track} ended={!!ended}/>}
+    <StageObjects won={won} stage={stageKey} track={track} ended={!!ended} moving={!!battle?.uiChoice} reduced={reduced} front/>
+    {result && canSkip && onPlaybackEnd && <button type="button" className="fight-skip-replay"
+      onClick={onPlaybackEnd}>跳过动画 ›</button>}
     {!instant && <FightIntro done={()=>setFinished(true)}/>}
-    <h2 aria-live="polite">{demo && <small>试玩</small>}{label}</h2>
+    <h2 aria-live="polite">{demo && <small>试玩</small>}{chain && chainPhase!=='done'?(entering||secondary?'连携攻击':'攻击中'):label}</h2>
     {!cardReady && <div className="fight-values">
       <strong style={{backgroundImage:`url(${art('red.webp')})`}}>攻击方　{atk?.nick || atk?.name || atk?.heroName}</strong>
       <strong style={{backgroundImage:`url(${art('blue.webp')})`}}>{def?.nick || def?.name || def?.heroName}　防守方</strong>
     </div>}
-    <div className="fight-pair">
-      <Fighter attack impact={impact} unit={atk} role={pair?.attacker} action={ended?'attack':'idle-attack'}
+    <div className="fight-pair" style={fightLayout(actorId,adorn(atk))}>
+      <Fighter attack approach={approaching && !ended?approach:undefined} track={track} impact={impact} unit={atk} role={pair?.attacker} action={won?'cheer':ended?'attack':'idle-attack'}
         roll={demo && step<3?undefined:attackPoint}
         used={played || !!pair?.cardUseState?.[String(atk?.id)]}/>
       {!instant && !revealed && <strong className="fight-vs">VS</strong>}
-      <Fighter attack={false} impact={impact} unit={impact ? demoDef : def} role={pair?.defender} action={impact ? evade ? 'dodge' : 'guard' : 'idle-defense'}
-        roll={demo && ended?(dodge?6:4):pair?.uiRolls?.[String(pair.defender?.playerId ?? 0)] ?? Number(pair?.defender?.point)}
+      {chain && (entering || chainPhase==='hit') && <div className="fight-actor fight-chain" aria-hidden="true">
+        <img src={art(chain.file)} alt="" className="frame-aligned"
+          style={motionLayout(art(chain.file),chain.actor.heroId,chain.item,'attack')}/>
+      </div>}
+      <Fighter key={secondary?'chain':'main'} attack={false} track={secondary?chainTrack:avoided?undefined:track}
+        damageOverride={secondary?chainDamage:chain?primaryDamage:undefined}
+        impact={impact && !entering} unit={chain && def && initialHp.current!=null?
+          {...def,hp:Math.max(0,initialHp.current-(impact?primaryDamage:0)-(secondary?chainDamage:0))}:impact ? demoDef : def}
+        role={pair?.defender} action={entering || !impact?'idle-defense':avoided && !secondary?'dodge':'guard'}
+        roll={demo && !ended?undefined:defensePoint}
         used={!!pair?.cardUseState?.[String(def?.id)]}/>
     </div>
     <div className="fight-controls" style={buttons}>

@@ -85,7 +85,7 @@
 .arena-tile small,.arena-enemy { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); background: #291725ed; color: white; border-radius: 2em; padding: 2px 7px; font-size: max(12px,1em); }
 .arena-creature { position: absolute; inset: -60% -20% 47%; pointer-events: none; filter: var(--outline); }
 .arena-creature img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
-.arena-creature:has(img) + .arena-enemy { bottom: 16%; }
+.arena-creature:has(img,.stride-sprite) + .arena-enemy { bottom: 16%; }
 .arena-enemy { bottom: 65%; background: #97122c; display: flex; align-items: center; gap: 5px; }
 
 /* Round and map chrome */
@@ -369,14 +369,18 @@
 video.arena-spine { width: calc(100% - .7em); height: 66%; object-fit: cover; }
 .arena-card:has(.arena-spine.loaded) > img { visibility: hidden; }
 .arena-stage.moving :is(.arena-tile,.arena-scenery) { transition: left var(--stride) linear, top var(--stride) linear; }
-.arena-piece.jumping { animation: hop var(--stride) linear both; }
-@keyframes hop {
-  from { translate: calc(var(--dx) * var(--step)) calc(var(--dy) * var(--step)); }
-  25% { translate: calc(var(--dx) * .75 * var(--step)) calc((var(--dy) * .75 - .18) * var(--step)); }
-  50% { translate: calc(var(--dx) * .5 * var(--step)) calc((var(--dy) * .5 - .24) * var(--step)); }
-  75% { translate: calc(var(--dx) * .25 * var(--step)) calc((var(--dy) * .25 - .18) * var(--step)); }
-  to { translate: 0 0; }
+.board-facing {position:absolute;inset:0;display:flex;align-items:end;justify-content:center;--face:1;transform:scaleX(var(--face))}
+.board-facing[data-facing=right] {--face:-1}
+.board-facing[data-turning=true] {animation:board-turn var(--stride) cubic-bezier(.25,.46,.45,.94) both}
+@keyframes board-turn {from {transform:scaleX(calc(-1 * var(--face)))} to {transform:scaleX(var(--face))}}
+.arena-piece.jumping,.arena-creature.jumping {animation:board-walk var(--stride) linear both}
+@keyframes board-walk {
+  from {translate:calc(var(--dx) * var(--step)) calc(var(--dy) * var(--step))}
+  to {translate:0 0}
 }
+.arena-creature .stride-sprite {height:100%;pointer-events:none}
+.arena-piece .stride-sprite {position:absolute;left:50%;bottom:var(--frame-foot);height:var(--frame-height);
+  transform:translateX(var(--frame-anchor));pointer-events:none}
 .arena-piece.jumping::before { display: none; }
 .motion-on .arena-stage.moving .arena-beacon { animation: land var(--stride) ease-out; }
 @keyframes land { 0%,70% { opacity: 0; scale: .45; } 90% { opacity: 1; scale: 1.35; } }
@@ -492,3 +496,30 @@ video.arena-spine { width: calc(100% - .7em); height: 66%; object-fit: cover; }
 .arena-reaction.fx-heal::before {clip-path:none; background:none; border-radius:50%; border:.1em solid currentColor; box-shadow:0 0 .45em currentColor}
 @keyframes arena-float {0%{scale:.35} 20%{scale:1.22} 65%{opacity:1} 100%{translate:-50% -135%;opacity:0}}
 @keyframes arena-spark {0%{scale:.15} 100%{scale:1.45;opacity:0}}
+
+/* While the library streams, keep the ordinary board fully interactive. */
+.arena-library { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; visibility:hidden; }
+.arena-stage[data-library] .arena-library { visibility:inherit; }
+.arena-stage[data-library] .arena-scenery { display:none; }
+.arena-stage[data-library] .arena-plane {
+  transform:none !important;
+  width:calc(var(--step) * var(--library-zoom,1));
+  height:calc(var(--step) * var(--library-zoom,1));
+}
+.arena-stage[data-library] .arena-piece { height:154%; }
+.arena-stage[data-library] .jumping { --step:calc(var(--library-unit) * 1px); }
+.arena-stage[data-library] .arena-tile {
+  left:var(--screen-x) !important; top:var(--screen-y) !important;
+  width:calc(var(--size) * .93); transition:none;
+}
+.arena-stage[data-library] .jumping { --dx:var(--hop-x) !important; --dy:var(--hop-y) !important; }
+
+/* One board step spans 21.2 scene units. The library supplies the projected unit at each actor. */
+.arena-piece { --world-unit:calc(var(--step) / 21.2); }
+.arena-stage[data-library] .arena-piece[data-layout] {
+  --world-unit:var(--actor-unit); left:calc(50% + var(--actor-dx)) !important; bottom:calc(50% - var(--actor-dy));
+}
+.arena-piece .arena-motion.frame-aligned {
+  position:absolute; left:50%; bottom:var(--frame-foot); transform:translateX(var(--frame-anchor));
+  height:var(--frame-height); width:auto; max-width:none;
+}

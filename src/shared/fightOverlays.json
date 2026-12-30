@@ -1,0 +1,545 @@
+{
+  "Hero306_FightAttack_hard": [
+    {
+      "file": "306-effect-line.webp",
+      "start": 0.0,
+      "order": -1,
+      "duration": 2.3333333333333335,
+      "follow": true,
+      "x": 6.806925895633221,
+      "y": 1.6633273985357286,
+      "w": 19.855795540081978,
+      "h": 5.797892837163925,
+      "rotation": 180.0,
+      "flip": true
+    },
+    {
+      "file": "306-effect.webp",
+      "start": 0.0,
+      "order": 3,
+      "duration": 2.2333333333333334,
+      "follow": true,
+      "x": 5.233499266682148,
+      "y": 3.7679747628159523,
+      "w": 25.780644624337196,
+      "h": 11.859097093295098,
+      "rotation": 180.0,
+      "flip": true
+    }
+  ],
+  "Hero302_FightAttack": [
+    {
+      "file": "302-effect.webp",
+      "start": 0.0,
+      "order": 2,
+      "duration": 4.833333333333333,
+      "follow": false,
+      "x": 6.588999831676485,
+      "y": 2.317379133338928,
+      "w": 30.14112809442997,
+      "h": 18.44637012339115,
+      "rotation": 180.0,
+      "flip": true
+    }
+  ],
+  "Hero123_FightAttack": [
+    {
+      "file": "123-effect.webp",
+      "start": 0.0,
+      "order": -1,
+      "duration": 2.1,
+      "follow": false,
+      "x": 9.848000371456145,
+      "y": 3.636000144481659,
+      "w": 7.161290684564114,
+      "h": 6.273290649278164,
+      "rotation": 180.0,
+      "flip": true
+    }
+  ],
+  "Hero120_FightAttack": [
+    {
+      "file": "120-attack-effect.webp",
+      "start": 3.5,
+      "order": 1,
+      "duration": 1.6666666666666667,
+      "follow": true,
+      "x": 13.27650074989736,
+      "y": 3.0108853666365145,
+      "w": 16.39415249866605,
+      "h": 8.459383089711666,
+      "rotation": 180.0,
+      "flip": true
+    }
+  ],
+  "Hero101_01_FightAttack": [
+    {
+      "file": "skin-100101003-attack-effect.webp",
+      "start": 0.0,
+      "order": -1,
+      "duration": 0.9833333333333333,
+      "follow": true,
+      "x": 7.5665524999999985,
+      "y": 4.1678425,
+      "w": 19.300685,
+      "h": 9.458105,
+      "rotation": 180.0,
+      "flip": true
+    }
+  ],
+  "Hero101_02_FightAttack": [
+    {
+      "file": "skin-100101004-effect.webp",
+      "start": 0.03333333333333333,
+      "order": -1,
+      "duration": 0.9999999999999999,
+      "follow": false,
+      "x": 9.367096904632568,
+      "y": 2.7499999999999996,
+      "w": 8.346774,
+      "h": 15.120968,
+      "rotation": 180.0,
+      "flip": true
+    },
+    {
+      "file": "skin-100101004-attack-bg.webp",
+      "start": 0.0,
+      "order": -1,
+      "duration": 3.8666666666666667,
+      "follow": false,
+      "x": 11.379999404632569,
+      "y": 1.3527415000000005,
+      "w": 21.169355,
+      "h": 9.483871,
+      "rotation": 180.0,
+      "flip": true
+    }
+  ],
+  "Hero102_01_FightAttack": [
+    {
+      "file": "skin-100102003-effect.webp",
+      "start": 0.9333333333333333,
+      "order": -1,
+      "duration": 1.8333333333333333,
+      "follow": true,
+      "x": 6.9850005,
+      "y": 2.5327415,
+      "w": 24.425403,
+      "h": 7.229919,
+      "rotation": 180.0,
+      "flip": true
+    }
+  ],
+  "Hero104_01_FightAttack": [
+    {
+      "file": "skin-100104003-attack-effect.webp",
+      "start": 3.033333333333333,
+      "order": 2,
+      "duration": 1.5666666666666664,
+      "follow": false,
+      "x": 9.52929972230947,
+      "y": 3.689998969141364,
+      "w": 18.599757403138877,
+      "h": 19.294354618193864,
+      "rotation": 180.0,
+      "flip": true
+    }
+  ],
+  "Hero108_01_FightAttack": [
+    {
+      "file": "skin-100108003-car-fast.webp",
+      "start": 1.5166666666666666,
+      "order": 1,
+      "duration": 0.08333333333333333,
+      "follow": true,
+      "x": -98.7099995,
+      "y": 1.598589,
+      "w": 12.116935,
+      "h": 4.119758,
+      "rotation": 180.0,
+      "flip": true
+    }
+  ],
+  "Hero108_04_FightAttack": [
+    {
+      "file": "skin-100108006-effect.webp",
+      "start": 0.0,
+      "order": -1,
+      "duration": 4.2,
+      "follow": true,
+      "x": 5.854911164667548,
+      "y": 6.441710369184673,
+      "w": 25.881351075545666,
+      "h": 15.114708356790661,
+      "rotation": 180.0,
+      "flip": true
+    }
+  ],
+  "Hero109_01_FightAttack": [
+    {
+      "file": "skin-100109003-effect.webp",
+      "start": 0.0,
+      "order": -1,
+      "duration": 1.6333333333333333,
+      "follow": false,
+      "x": 8.815000772446037,
+      "y": 3.406786756769061,
+      "w": 23.09878918809104,
+      "h": 7.299217606636762,
+      "rotation": 180.0,
+      "flip": true
+    }
+  ],
+  "Hero111_Max_FightAttack": [
+    {
+      "file": "skin-100111002-attack-effect.webp",
+      "start": 0.0,
+      "order": -1,
+      "duration": 3.5,
+      "follow": true,
+      "x": 5.478332920601964,
+      "y": -0.25474500328302374,
+      "w": 18.145600469851257,
+      "h": 2.3856759667453766,
+      "rotation": 180.0,
+      "flip": true
+    }
+  ],
+  "Hero112_03_FightAttack": [
+    {
+      "file": "skin-100112005-attack-effect.webp",
+      "start": 0.0,
+      "order": -2,
+      "duration": 4.0,
+      "follow": true,
+      "x": 5.780880740501044,
+      "y": 6.031381325729371,
+      "w": 22.20895177021766,
+      "h": 12.970027823151112,
+      "rotation": 180.0,
+      "flip": true
+    }
+  ],
+  "Hero113_02_FightAttack": [
+    {
+      "file": "skin-100113004-effect.webp",
+      "start": 0.0,
+      "order": -1,
+      "duration": 5.533333333333333,
+      "follow": false,
+      "x": 6.240000499999999,
+      "y": 3.5130640000000004,
+      "w": 20.080645,
+      "h": 8.594516,
+      "rotation": 180.0,
+      "flip": true
+    }
+  ],
+  "Hero114_Max_FightAttack_hard": [
+    {
+      "file": "skin-100114002-attack-hard-vfx.webp",
+      "start": 3.8833333333333333,
+      "order": -1,
+      "duration": 1.2499999999999996,
+      "follow": true,
+      "x": 6.145,
+      "y": 5.8258265,
+      "w": 24.405242,
+      "h": 12.983589,
+      "rotation": 180.0,
+      "flip": true
+    }
+  ],
+  "Hero114_01_FightAttack": [
+    {
+      "file": "skin-100114003-effect.webp",
+      "start": 0.0,
+      "order": -1,
+      "duration": 1.4333333333333333,
+      "follow": false,
+      "x": 11.449480539555072,
+      "y": 3.5098193792327645,
+      "w": 5.352652724982262,
+      "h": 8.311572215115309,
+      "rotation": 180.0,
+      "flip": true
+    }
+  ],
+  "Hero114_02_FightAttack_hard": [
+    {
+      "file": "skin-100114004-attack-hard-vfx.webp",
+      "start": 2.8333333333333335,
+      "order": -2,
+      "duration": 2.466666666666667,
+      "follow": false,
+      "x": 2.528999437473656,
+      "y": 3.6336740688289404,
+      "w": 33.56854894861436,
+      "h": 17.58991936668992,
+      "rotation": 180.0,
+      "flip": true
+    }
+  ],
+  "Hero114_02_FightAttack_lite": [
+    {
+      "file": "skin-100114004-effect.webp",
+      "start": 2.8333333333333335,
+      "order": -2,
+      "duration": 2.766666666666666,
+      "follow": false,
+      "x": 2.528999437473656,
+      "y": 2.8832425751577615,
+      "w": 33.56854894861436,
+      "h": 8.727822220479727,
+      "rotation": 180.0,
+      "flip": true
+    }
+  ],
+  "Hero115_Max_FightAttack": [
+    {
+      "file": "skin-100115002-attack-bg.webp",
+      "start": 0.26666666666666666,
+      "order": -1,
+      "duration": 2.683333333333333,
+      "follow": false,
+      "x": 4.599999952316287,
+      "y": 2.9540320000000007,
+      "w": 27.82258,
+      "h": 15.914516,
+      "rotation": 180.0,
+      "flip": true
+    },
+    {
+      "file": "skin-100115002-attack-blade.webp",
+      "start": 0.5333333333333333,
+      "order": 3,
+      "duration": 0.7833333333333333,
+      "follow": false,
+      "x": 2.5999994046325696,
+      "y": 4.984354499999999,
+      "w": 25.201613,
+      "h": 14.112903,
+      "rotation": 180.0,
+      "flip": true
+    }
+  ],
+  "Hero117_01_FightAttack": [
+    {
+      "file": "skin-100117003-attack-effect.webp",
+      "start": 4.066666666666666,
+      "order": -1,
+      "duration": 0.8666666666666671,
+      "follow": false,
+      "x": 9.0955245,
+      "y": 4.219999502980232,
+      "w": 7.793629,
+      "h": 8.084677,
+      "rotation": 180.0,
+      "flip": true
+    }
+  ],
+  "Hero119_Max_FightAttack": [
+    {
+      "file": "skin-100119002-attack-effect.webp",
+      "start": 0.0,
+      "order": -1,
+      "duration": 3.7333333333333334,
+      "follow": false,
+      "x": 4.795200061798095,
+      "y": 3.8353002434273957,
+      "w": 32.22580635130978,
+      "h": 9.79664567425418,
+      "rotation": 180.0,
+      "flip": true
+    }
+  ],
+  "Hero120_04_FightAttack": [
+    {
+      "file": "skin-100120006-effect-light.webp",
+      "start": 2.9,
+      "order": -3,
+      "duration": 0.7333333333333347,
+      "follow": true,
+      "x": 8.01600031852722,
+      "y": 4.8774180000000005,
+      "w": 30.967743630547524,
+      "h": 14.451612,
+      "rotation": 180.0,
+      "flip": true
+    },
+    {
+      "file": "skin-100120006-effect-line.webp",
+      "start": 0.0,
+      "order": -2,
+      "duration": 3.2333333333333334,
+      "follow": true,
+      "x": 8.951040781356454,
+      "y": -0.34078754239189624,
+      "w": 16.676854666922807,
+      "h": 1.5342708797729017,
+      "rotation": 180.0,
+      "flip": true
+    },
+    {
+      "file": "skin-100120006-effect.webp",
+      "start": 0.0,
+      "order": 2,
+      "duration": 3.5,
+      "follow": true,
+      "x": 7.539120097160338,
+      "y": 2.8963481233266593,
+      "w": 19.52346790760851,
+      "h": 7.4970115806176665,
+      "rotation": 180.0,
+      "flip": true
+    }
+  ],
+  "Hero121_03_FightAttack": [
+    {
+      "file": "skin-100121005-effect.webp",
+      "start": 0.6666666666666666,
+      "order": 2,
+      "duration": 1.7666666666666666,
+      "follow": true,
+      "x": 12.947999437670111,
+      "y": 4.95767755726397,
+      "w": 14.709678584510089,
+      "h": 12.650322502678634,
+      "rotation": 180.0,
+      "flip": true
+    }
+  ],
+  "Hero121_03_FightAttackHard": [
+    {
+      "file": "skin-100121005-effect-line.webp",
+      "start": 2.933333333333333,
+      "order": 2,
+      "duration": 2.433333333333333,
+      "follow": true,
+      "x": 10.802000005245208,
+      "y": 4.785878699708462,
+      "w": 24.350806154923916,
+      "h": 13.539048841337681,
+      "rotation": 180.0,
+      "flip": true
+    }
+  ],
+  "Hero122_01_FightAttack": [
+    {
+      "file": "skin-100122003-effect.webp",
+      "start": 4.0,
+      "order": -1,
+      "duration": 1.1666666666666667,
+      "follow": false,
+      "x": 6.976000784741223,
+      "y": 3.342579999999999,
+      "w": 21.22580671628916,
+      "h": 22.287096,
+      "rotation": 180.0,
+      "flip": true
+    }
+  ],
+  "Hero124_03_FightAttack": [
+    {
+      "file": "skin-100124005-sub.webp",
+      "start": 0.7,
+      "order": 1,
+      "duration": 3.066666666666667,
+      "follow": true,
+      "x": 9.301138899706244,
+      "y": 3.7242123055520056,
+      "w": 13.172298685757875,
+      "h": 10.27439278841114,
+      "rotation": 180.0,
+      "flip": true
+    }
+  ],
+  "Hero126_01_FightAttack": [
+    {
+      "file": "skin-100126003-effect-light.webp",
+      "start": 0.0,
+      "order": -1,
+      "duration": 2.033333333333333,
+      "follow": true,
+      "x": 5.734260073900221,
+      "y": 4.647337403892517,
+      "w": 20.47681495189476,
+      "h": 10.1565001308918,
+      "rotation": 180.0,
+      "flip": true
+    },
+    {
+      "file": "skin-100126003-effect-line.webp",
+      "start": 0.0,
+      "order": 2,
+      "duration": 1.2,
+      "follow": true,
+      "x": 9.330660786248803,
+      "y": 0.8133130160788298,
+      "w": 9.520039886689425,
+      "h": 3.0844924597513677,
+      "rotation": 180.0,
+      "flip": true
+    }
+  ],
+  "Hero128_Max_FightAttack": [
+    {
+      "file": "skin-100128002-attack-effect.webp",
+      "start": 0.0,
+      "order": -1,
+      "duration": 1.9666666666666666,
+      "follow": true,
+      "x": 3.3965993777736427,
+      "y": 5.7076207395569085,
+      "w": 22.155242865525484,
+      "h": 11.166242723904848,
+      "rotation": 180.0,
+      "flip": true
+    }
+  ],
+  "Hero128_01_FightAttack": [
+    {
+      "file": "skin-100128003-effect.webp",
+      "start": 0.0,
+      "order": 1,
+      "duration": 4.666666666666667,
+      "follow": true,
+      "x": 8.499999,
+      "y": 6.7095959999999994,
+      "w": 24.395162,
+      "h": 16.295968,
+      "rotation": 180.0,
+      "flip": true
+    }
+  ],
+  "Hero129_Max_FightAttack": [
+    {
+      "file": "skin-100129002-effect.webp",
+      "start": 0.0,
+      "order": -1,
+      "duration": 3.966666666666667,
+      "follow": true,
+      "x": 9.312020016908646,
+      "y": 3.400268493370891,
+      "w": 16.824556152826307,
+      "h": 12.921259306522607,
+      "rotation": 180.0,
+      "flip": true
+    }
+  ],
+  "Hero302_01_FightAttackHard": [
+    {
+      "file": "skin-100301004-attack-effect.webp",
+      "start": 0.0,
+      "order": -1,
+      "duration": 2.1666666666666665,
+      "follow": true,
+      "x": -1.3659564366960524,
+      "y": 3.11600297806406,
+      "w": 18.582055068725584,
+      "h": 19.768147411410332,
+      "rotation": 180.0,
+      "flip": true
+    }
+  ]
+}

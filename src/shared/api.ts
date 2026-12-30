@@ -121,6 +121,7 @@ export interface CardCatalogEntry {
 }
 
 export interface StatusSnapshot {
+  teamId?: number;
   buffs?: Record<string, { buffId: number; progress?: number; keepRound?: number }>;
   cureNum?: number;
   salaryNum?: number;
@@ -234,6 +235,9 @@ export interface PendingAction {
 
 /** 战斗一方（Battle.BattleRole）：cost 是剩余资源点数，不是已用点数。 */
 export interface GameBattleRole {
+  chainAttacker?: number;
+  chainAttackDamage?: number;
+  incHp?: number;
   atk?: number;
   def?: number;
   minAtk?: number;

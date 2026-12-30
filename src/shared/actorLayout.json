@@ -1,0 +1,3525 @@
+{
+  "threshold": 7,
+  "camera": {
+    "halfHeight": 8.0,
+    "x": -3.0517578125e-05,
+    "y": 2.75
+  },
+  "flips": {
+    "AttackActor": true,
+    "ChainAttackActor": true,
+    "VictimActor": false
+  },
+  "libraryHeight": 3.700000047683716,
+  "actors": {
+    "100101001": {
+      "hero": 101,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero101_FightAttack"
+      },
+      "approach": "BattleStep_Approach",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "101": {
+      "hero": 101,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero101_FightAttack"
+      },
+      "approach": "BattleStep_Approach",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100101002": {
+      "hero": 101,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero101_Max_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100101003": {
+      "hero": 101,
+      "scale": [
+        2.0,
+        1.0
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero101_01_FightAttack"
+      },
+      "approach": "BattleStep_Approach_Mid",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100101004": {
+      "hero": 101,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero101_02_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100102001": {
+      "hero": 102,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero102_FightAttack"
+      },
+      "approach": "BattleStep_Approach",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "102": {
+      "hero": 102,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero102_FightAttack"
+      },
+      "approach": "BattleStep_Approach",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100102002": {
+      "hero": 102,
+      "scale": [
+        1.3320000171661377,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero102_Max_FightAttack"
+      },
+      "approach": "BattleStep_Approach",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100102003": {
+      "hero": 102,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero102_01_FightAttack"
+      },
+      "approach": "BattleStep_Approach_VLD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100102004": {
+      "hero": 102,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero102_02_FightAttack"
+      },
+      "approach": "BattleStep_Approach",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100102005": {
+      "hero": 102,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero102_03_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100102006": {
+      "hero": 102,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero102_04_FightAttack"
+      },
+      "approach": "BattleStep_Approach_SD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100103001": {
+      "hero": 103,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        250,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero103_FightAttack"
+      },
+      "approach": "BattleStep_Approach",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "103": {
+      "hero": 103,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        250,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero103_FightAttack"
+      },
+      "approach": "BattleStep_Approach",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100103002": {
+      "hero": 103,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        250,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero103_Max_FightAttack"
+      },
+      "approach": "BattleStep_Approach",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100103003": {
+      "hero": 103,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        250,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero103_01_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100103004": {
+      "hero": 103,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        250,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero103_02_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100103005": {
+      "hero": 103,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        250,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero103_03_FightAttack"
+      },
+      "approach": "BattleStep_Approach",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100104001": {
+      "hero": 104,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero104_FightAttack"
+      },
+      "approach": "BattleStep_Approach",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "104": {
+      "hero": 104,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero104_FightAttack"
+      },
+      "approach": "BattleStep_Approach",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100104002": {
+      "hero": 104,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero104_Max_FightAttack"
+      },
+      "approach": "BattleStep_Approach_104Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100104003": {
+      "hero": 104,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero104_01_FightAttack"
+      },
+      "approach": "BattleStep_Approach_VLD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100104004": {
+      "hero": 104,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero104_02_FightAttack"
+      },
+      "approach": "BattleStep_Approach_VLD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100104005": {
+      "hero": 104,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero104_03_FightAttack"
+      },
+      "approach": "BattleStep_Approach_VLD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100105001": {
+      "hero": 105,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero105_FightAttack"
+      },
+      "approach": "BattleStep_Approach",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "105": {
+      "hero": 105,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero105_FightAttack"
+      },
+      "approach": "BattleStep_Approach",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100105002": {
+      "hero": 105,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero105_Max_FightAttack"
+      },
+      "approach": "BattleStep_Approach",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100105003": {
+      "hero": 105,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero105_01_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100106001": {
+      "hero": 106,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero106_FightAttack"
+      },
+      "approach": "BattleStep_Approach",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "106": {
+      "hero": 106,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero106_FightAttack"
+      },
+      "approach": "BattleStep_Approach",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100106002": {
+      "hero": 106,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero106_Max_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100106003": {
+      "hero": 106,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero106_01_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100106004": {
+      "hero": 106,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero106_02_FightAttack"
+      },
+      "approach": "BattleStep_Approach_NoMove",
+      "detach": "BattleStep_Detach_10602",
+      "attack": -3500,
+      "defense": 3500
+    },
+    "100107001": {
+      "hero": 107,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero107_FightAttack"
+      },
+      "approach": "BattleStep_Approach",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "107": {
+      "hero": 107,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero107_FightAttack"
+      },
+      "approach": "BattleStep_Approach",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100107002": {
+      "hero": 107,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero107_Max_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100107003": {
+      "hero": 107,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero107_01_FightAttack"
+      },
+      "approach": "BattleStep_Approach_SD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100107004": {
+      "hero": 107,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero107_02_FightAttack"
+      },
+      "approach": "BattleStep_Approach_107_02",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100107005": {
+      "hero": 107,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero107_03_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100107006": {
+      "hero": 107,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero107_04_FightAttack"
+      },
+      "approach": "BattleStep_Approach_VLD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100107007": {
+      "hero": 107,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero107_05_FightAttack"
+      },
+      "approach": "BattleStep_Approach_VLD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100108001": {
+      "hero": 108,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero108_FightAttack"
+      },
+      "approach": "BattleStep_Approach",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "108": {
+      "hero": 108,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero108_FightAttack"
+      },
+      "approach": "BattleStep_Approach",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100108002": {
+      "hero": 108,
+      "scale": [
+        2.0,
+        1.0
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero108_Max_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100108003": {
+      "hero": 108,
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero108_01_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100108004": {
+      "hero": 108,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero108_02_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100108005": {
+      "hero": 108,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero108_03_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100108006": {
+      "hero": 108,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero108_04_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100109001": {
+      "hero": 109,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero109_FightAttack"
+      },
+      "approach": "BattleStep_Approach",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "109": {
+      "hero": 109,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero109_FightAttack"
+      },
+      "approach": "BattleStep_Approach",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100109002": {
+      "hero": 109,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero109_Max_FightAttack"
+      },
+      "approach": "BattleStep_Approach_LD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100109003": {
+      "hero": 109,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero109_01_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100110001": {
+      "hero": 110,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero110_FightAttack"
+      },
+      "approach": "BattleStep_Approach",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "110": {
+      "hero": 110,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero110_FightAttack"
+      },
+      "approach": "BattleStep_Approach",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100110002": {
+      "hero": 110,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero110_Max_FightAttack"
+      },
+      "approach": "BattleStep_Approach_Mid",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100111001": {
+      "hero": 111,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero111_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "111": {
+      "hero": 111,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero111_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100111002": {
+      "hero": 111,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero111_Max_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100112001": {
+      "hero": 112,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero112_FightAttack"
+      },
+      "approach": "BattleStep_Approach",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "112": {
+      "hero": 112,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero112_FightAttack"
+      },
+      "approach": "BattleStep_Approach",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100112002": {
+      "hero": 112,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero112_Max_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100112003": {
+      "hero": 112,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero112_01_FightAttack"
+      },
+      "approach": "BattleStep_Approach_SD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100112004": {
+      "hero": 112,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero112_02_FightAttack"
+      },
+      "approach": "BattleStep_Approach_VLD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100112005": {
+      "hero": 112,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero112_03_FightAttack"
+      },
+      "approach": "BattleStep_Approach_SD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100113001": {
+      "hero": 113,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero113_FightAttack"
+      },
+      "approach": "BattleStep_Approach",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "113": {
+      "hero": 113,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero113_FightAttack"
+      },
+      "approach": "BattleStep_Approach",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100113002": {
+      "hero": 113,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero113_Max_FightAttack"
+      },
+      "approach": "BattleStep_Approach_113Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100113003": {
+      "hero": 113,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero113_01_FightAttack"
+      },
+      "approach": "BattleStep_Approach_113Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100113004": {
+      "hero": 113,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero113_02_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100113005": {
+      "hero": 113,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero113_03_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100113006": {
+      "hero": 113,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero113_04_FightAttack"
+      },
+      "approach": "BattleStep_Approach_VLD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100114001": {
+      "hero": 114,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero114_FightAttack"
+      },
+      "approach": "BattleStep_Approach_Mid",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "114": {
+      "hero": 114,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero114_FightAttack"
+      },
+      "approach": "BattleStep_Approach_Mid",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100114002": {
+      "hero": 114,
+      "scale": [
+        2.0,
+        1.0
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "1": "Hero114_Max_FightAttack_lite",
+        "2": "Hero114_Max_FightAttack_normal",
+        "3": "Hero114_Max_FightAttack_normal",
+        "4": "Hero114_Max_FightAttack_normal",
+        "5": "Hero114_Max_FightAttack_normal",
+        "6": "Hero114_Max_FightAttack_hard"
+      },
+      "approach": "BattleStep_Approach_114_Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100114003": {
+      "hero": 114,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero114_01_FightAttack"
+      },
+      "approach": "BattleStep_Approach_Mid",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100114004": {
+      "hero": 114,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "1": "Hero114_02_FightAttack_lite",
+        "2": "Hero114_02_FightAttack_lite",
+        "3": "Hero114_02_FightAttack_lite",
+        "4": "Hero114_02_FightAttack_hard",
+        "5": "Hero114_02_FightAttack_hard",
+        "6": "Hero114_02_FightAttack_hard"
+      },
+      "approach": "BattleStep_Approach_Mid",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100114005": {
+      "hero": 114,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero114_03_FightAttack"
+      },
+      "approach": "BattleStep_Approach",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100114006": {
+      "hero": 114,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "1": "Hero114_04_FightAttack_lite",
+        "2": "Hero114_04_FightAttack_lite",
+        "3": "Hero114_04_FightAttack_normal",
+        "4": "Hero114_04_FightAttack_normal",
+        "5": "Hero114_04_FightAttack_normal",
+        "6": "Hero114_04_FightAttack_hard"
+      },
+      "approach": "BattleStep_Approach_114_04",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100115001": {
+      "hero": 115,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero115_FightAttack"
+      },
+      "approach": "BattleStep_Approach_Mid",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "115": {
+      "hero": 115,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero115_FightAttack"
+      },
+      "approach": "BattleStep_Approach_Mid",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100115002": {
+      "hero": 115,
+      "scale": [
+        2.0,
+        1.0
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero115_Max_FightAttack"
+      },
+      "approach": "BattleStep_Approach_SD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100115003": {
+      "hero": 115,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero115_01_FightAttack"
+      },
+      "approach": "BattleStep_Approach_115_01",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100115004": {
+      "hero": 115,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "1": "Hero115_02_FightAttack",
+        "2": "Hero115_02_FightAttack",
+        "3": "Hero115_02_FightAttack",
+        "4": "Hero115_02_FightAttack_hard",
+        "5": "Hero115_02_FightAttack_hard",
+        "6": "Hero115_02_FightAttack_hard"
+      },
+      "approach": "BattleStep_Approach_VLD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100115005": {
+      "hero": 115,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero115_03_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100115006": {
+      "hero": 115,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero115_04_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100116001": {
+      "hero": 116,
+      "scale": [
+        1.2000000476837158,
+        1.0
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero116_FightAttack"
+      },
+      "approach": "BattleStep_Approach_Mid",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "116": {
+      "hero": 116,
+      "scale": [
+        1.2000000476837158,
+        1.0
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero116_FightAttack"
+      },
+      "approach": "BattleStep_Approach_Mid",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100116002": {
+      "hero": 116,
+      "scale": [
+        1.2000000476837158,
+        1.0
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero116_Max_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100116003": {
+      "hero": 116,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero116_01_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100116004": {
+      "hero": 116,
+      "scale": [
+        2.0,
+        1.2999999523162842
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero116_02_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100117001": {
+      "hero": 117,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero117_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "117": {
+      "hero": 117,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero117_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100117002": {
+      "hero": 117,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero117_Max_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100117003": {
+      "hero": 117,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero117_01_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100117004": {
+      "hero": 117,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero117_02_FightAttack"
+      },
+      "approach": "BattleStep_Approach_Mid",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100117005": {
+      "hero": 117,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero117_03_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100117006": {
+      "hero": 117,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "1": "Hero117_04_FightAttack",
+        "2": "Hero117_04_FightAttack",
+        "3": "Hero117_04_FightAttack",
+        "4": "Hero117_04_FightAttack_hard",
+        "5": "Hero117_04_FightAttack_hard",
+        "6": "Hero117_04_FightAttack_hard"
+      },
+      "approach": "BattleStep_Approach_VLD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100118001": {
+      "hero": 118,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero118_FightAttack"
+      },
+      "approach": "BattleStep_Approach_SD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "118": {
+      "hero": 118,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero118_FightAttack"
+      },
+      "approach": "BattleStep_Approach_SD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100118002": {
+      "hero": 118,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero118_Max_FightAttack"
+      },
+      "approach": "BattleStep_Approach_VLD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100118003": {
+      "hero": 118,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero118_01_FightAttack"
+      },
+      "approach": "BattleStep_Approach_SD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100119001": {
+      "hero": 119,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero119_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "119": {
+      "hero": 119,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero119_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100119002": {
+      "hero": 119,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero119_Max_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100119003": {
+      "hero": 119,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero119_01_FightAttack"
+      },
+      "approach": "BattleStep_Approach_VLD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100119004": {
+      "hero": 119,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero119_02_FightAttack"
+      },
+      "approach": "BattleStep_Approach_VLD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100119005": {
+      "hero": 119,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero119_03_FightAttack"
+      },
+      "approach": "BattleStep_Approach_VLD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100120001": {
+      "hero": 120,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero120_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "120": {
+      "hero": 120,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero120_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100120002": {
+      "hero": 120,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero120_Max_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100120003": {
+      "hero": 120,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "1": "Hero120_01_FightAttack_lite",
+        "2": "Hero120_01_FightAttack_lite",
+        "3": "Hero120_01_FightAttack_lite",
+        "4": "Hero120_01_FightAttack_hard",
+        "5": "Hero120_01_FightAttack_hard",
+        "6": "Hero120_01_FightAttack_hard"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100120004": {
+      "hero": 120,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero120_02_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100120005": {
+      "hero": 120,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero120_03_FightAttack"
+      },
+      "approach": "BattleStep_Approach_Mid",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100120006": {
+      "hero": 120,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero120_04_FightAttack"
+      },
+      "approach": "BattleStep_Approach_Mid",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100121001": {
+      "hero": 121,
+      "scale": [
+        2.0199999809265137,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero121_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "121": {
+      "hero": 121,
+      "scale": [
+        2.0199999809265137,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero121_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100121002": {
+      "hero": 121,
+      "scale": [
+        2.0199999809265137,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero121_Max_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100121003": {
+      "hero": 121,
+      "scale": [
+        2.0199999809265137,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero121_01_FightAttack"
+      },
+      "approach": "BattleStep_Approach_SD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100121004": {
+      "hero": 121,
+      "scale": [
+        2.0199999809265137,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero121_02_FightAttack"
+      },
+      "approach": "BattleStep_Approach_VLD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100121005": {
+      "hero": 121,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "1": "Hero121_03_FightAttack",
+        "2": "Hero121_03_FightAttack",
+        "3": "Hero121_03_FightAttack",
+        "4": "Hero121_03_FightAttackHard",
+        "5": "Hero121_03_FightAttackHard",
+        "6": "Hero121_03_FightAttackHard"
+      },
+      "approach": "BattleStep_Approach_NoMoveFarCam",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100122001": {
+      "hero": 122,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero122_FightAttack"
+      },
+      "approach": "BattleStep_Approach_107_02",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "122": {
+      "hero": 122,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero122_FightAttack"
+      },
+      "approach": "BattleStep_Approach_107_02",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100122002": {
+      "hero": 122,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero122_Max_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100122003": {
+      "hero": 122,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero122_01_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100122004": {
+      "hero": 122,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero122_02_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100123001": {
+      "hero": 123,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero123_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "123": {
+      "hero": 123,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero123_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100123002": {
+      "hero": 123,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero123_Max_FightAttack"
+      },
+      "approach": "BattleStep_Approach_VLD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100123003": {
+      "hero": 123,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero123_01_FightAttack"
+      },
+      "approach": "BattleStep_Approach_SD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100123004": {
+      "hero": 123,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "1": "Hero123_02_FightAttack",
+        "2": "Hero123_02_FightAttack",
+        "3": "Hero123_02_FightAttack",
+        "4": "Hero123_02_FightAttackHard",
+        "5": "Hero123_02_FightAttackHard",
+        "6": "Hero123_02_FightAttackHard"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100123005": {
+      "hero": 123,
+      "scale": [
+        2.0,
+        1.3329999446868896
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero123_03_FightAttack"
+      },
+      "approach": "BattleStep_Approach_Mid",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100124001": {
+      "hero": 124,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero124_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "124": {
+      "hero": 124,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero124_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100124002": {
+      "hero": 124,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero124_Max_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100124003": {
+      "hero": 124,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero124_01_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100124004": {
+      "hero": 124,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero124_02_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100124005": {
+      "hero": 124,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero124_03_FightAttack"
+      },
+      "approach": "BattleStep_Approach_VLD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100125001": {
+      "hero": 125,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero125_FightAttack"
+      },
+      "approach": "BattleStep_Approach_Mid",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "125": {
+      "hero": 125,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero125_FightAttack"
+      },
+      "approach": "BattleStep_Approach_Mid",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100125002": {
+      "hero": 125,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero125_Max_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100125003": {
+      "hero": 125,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero125_01_FightAttack"
+      },
+      "approach": "BattleStep_Approach_NoMove",
+      "detach": "BattleStep_Detach_12501",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100125004": {
+      "hero": 125,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero125_02_FightAttack"
+      },
+      "approach": "BattleStep_Approach_VLD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100126001": {
+      "hero": 126,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero126_FightAttack"
+      },
+      "approach": "BattleStep_Approach_VLD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "126": {
+      "hero": 126,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero126_FightAttack"
+      },
+      "approach": "BattleStep_Approach_VLD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100126002": {
+      "hero": 126,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero126_Max_FightAttack"
+      },
+      "approach": "BattleStep_Approach_Mid",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100126003": {
+      "hero": 126,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero126_01_FightAttack"
+      },
+      "approach": "BattleStep_Approach_VLD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100127001": {
+      "hero": 127,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero127_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "127": {
+      "hero": 127,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero127_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100127002": {
+      "hero": 127,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero127_Max_FightAttack"
+      },
+      "approach": "BattleStep_Approach_VLD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100127003": {
+      "hero": 127,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero127_01_FightAttack"
+      },
+      "approach": "BattleStep_Approach_VLD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100127004": {
+      "hero": 127,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero127_02_FightAttack"
+      },
+      "approach": "BattleStep_Approach_NoMove",
+      "detach": "BattleStep_Detach_10602",
+      "attack": -4000,
+      "defense": 4000
+    },
+    "100128001": {
+      "hero": 128,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero128_FightAttack"
+      },
+      "approach": "BattleStep_Approach_VLD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "128": {
+      "hero": 128,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero128_FightAttack"
+      },
+      "approach": "BattleStep_Approach_VLD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100128002": {
+      "hero": 128,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero128_Max_FightAttack"
+      },
+      "approach": "BattleStep_Approach_VLD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100128003": {
+      "hero": 128,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero128_01_FightAttack"
+      },
+      "approach": "BattleStep_Approach_VLD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100128004": {
+      "hero": 128,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero128_02_FightAttack"
+      },
+      "approach": "BattleStep_Approach_VLD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100129001": {
+      "hero": 129,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero129_FightAttack"
+      },
+      "approach": "BattleStep_Approach_SD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "129": {
+      "hero": 129,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero129_FightAttack"
+      },
+      "approach": "BattleStep_Approach_SD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100129002": {
+      "hero": 129,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero129_Max_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100129003": {
+      "hero": 129,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero129_01_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100130001": {
+      "hero": 130,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero130_FightAttack"
+      },
+      "approach": "BattleStep_Approach_Mid",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "130": {
+      "hero": 130,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero130_FightAttack"
+      },
+      "approach": "BattleStep_Approach_Mid",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100130002": {
+      "hero": 130,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero130_Max_FightAttack"
+      },
+      "approach": "BattleStep_Approach_NoMove",
+      "detach": "BattleStep_Detach_10602",
+      "attack": -3500,
+      "defense": 3500
+    },
+    "100301001": {
+      "hero": 301,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero301_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "301": {
+      "hero": 301,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero301_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100301003": {
+      "hero": 301,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero301_01_FightAttack_normal",
+        "9": "Hero301_01_FightAttack_hard"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100301002": {
+      "hero": 302,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero302_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "302": {
+      "hero": 302,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero302_FightAttack"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100301004": {
+      "hero": 302,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero302_01_FightAttack",
+        "4": "Hero302_01_FightAttackHard"
+      },
+      "approach": "BattleStep_Approach_302_01",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100303001": {
+      "hero": 303,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "1": "Hero303_FightAttack_lite",
+        "2": "Hero303_FightAttack_normal",
+        "3": "Hero303_FightAttack_normal",
+        "4": "Hero303_FightAttack_normal",
+        "5": "Hero303_FightAttack_normal",
+        "6": "Hero303_FightAttack_hard"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "303": {
+      "hero": 303,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "1": "Hero303_FightAttack_lite",
+        "2": "Hero303_FightAttack_normal",
+        "3": "Hero303_FightAttack_normal",
+        "4": "Hero303_FightAttack_normal",
+        "5": "Hero303_FightAttack_normal",
+        "6": "Hero303_FightAttack_hard"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100304001": {
+      "hero": 304,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero304_FightAttack",
+        "1": "Hero304_FightAttack_hard"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "304": {
+      "hero": 304,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero304_FightAttack",
+        "1": "Hero304_FightAttack_hard"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100305001": {
+      "hero": 305,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero305_FightAttack_normal",
+        "1": "Hero305_FightAttack_hard"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "305": {
+      "hero": 305,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero305_FightAttack_normal",
+        "1": "Hero305_FightAttack_hard"
+      },
+      "approach": "BattleStep_Approach_101Max",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100306001": {
+      "hero": 306,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "1": "Hero306_FightAttack_lite",
+        "2": "Hero306_FightAttack_lite",
+        "3": "Hero306_FightAttack_normal",
+        "4": "Hero306_FightAttack_normal",
+        "5": "Hero306_FightAttack_hard",
+        "6": "Hero306_FightAttack_hard"
+      },
+      "approach": "BattleStep_Approach_SD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "306": {
+      "hero": 306,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "1": "Hero306_FightAttack_lite",
+        "2": "Hero306_FightAttack_lite",
+        "3": "Hero306_FightAttack_normal",
+        "4": "Hero306_FightAttack_normal",
+        "5": "Hero306_FightAttack_hard",
+        "6": "Hero306_FightAttack_hard"
+      },
+      "approach": "BattleStep_Approach_SD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100307001": {
+      "hero": 307,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero307_FightAttack_normal",
+        "1": "Hero307_FightAttack_hard"
+      },
+      "approach": "BattleStep_Approach_VLD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "307": {
+      "hero": 307,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero307_FightAttack_normal",
+        "1": "Hero307_FightAttack_hard"
+      },
+      "approach": "BattleStep_Approach_VLD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "100308001": {
+      "hero": 308,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero308_FightAttack_normal",
+        "1": "Hero308_FightAttack_hard"
+      },
+      "approach": "BattleStep_Approach_VLD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    },
+    "308": {
+      "hero": 308,
+      "scale": [
+        2.0,
+        1.3320000171661377
+      ],
+      "offset": [
+        250,
+        200,
+        -250
+      ],
+      "tracks": {
+        "0": "Hero308_FightAttack_normal",
+        "1": "Hero308_FightAttack_hard"
+      },
+      "approach": "BattleStep_Approach_VLD",
+      "detach": "BattleStep_Detach",
+      "attack": -2500,
+      "defense": 2500
+    }
+  }
+}

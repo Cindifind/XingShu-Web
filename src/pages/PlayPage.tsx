@@ -1356,9 +1356,9 @@ function BoardPage({sessionKey,setSessionKey,live,forcePreview,setForcePreview,r
     ? liveGame?.pending?.find(a=>a.name==='AskBattleC2S' && a.playerId && a.playerId!==myId && !a.isMine)
     : undefined;
   const fightActions = observedChallenge ? [observedChallenge] : myActions;
-  const liveFight = useFightPresentation(liveGame?.battle, fightActions, liveGame?.roomId);
+  const liveFight = useFightPresentation(liveGame?.battle, fightActions, liveGame?.roomId, displayPlayers, displayMonsters);
   const fighting = isPreviewMode ? demoFight : inMatch && liveFight.visible;
-  const pendingKey = inMatch ? modalActions.map(a => `${a.name}-${a.sn}`).join(',') : '';
+  const pendingKey = inMatch && !liveFight.replay ? modalActions.map(a => `${a.name}-${a.sn}`).join(',') : '';
   useEffect(() => {
     setPanel(pendingKey ? 'pending' : null);
   }, [pendingKey, arena, isPreviewMode, sessionKey]);
@@ -1647,9 +1647,13 @@ function BoardPage({sessionKey,setSessionKey,live,forcePreview,setForcePreview,r
         >
           {fighting && <FightStage
             key={isPreviewMode ? 'demo' : String(liveFight.battle?.battleId ?? 'ask')}
-            mode={liveGame?.mode} pve={pve} players={displayPlayers} monsters={displayMonsters}
+            mode={liveGame?.mode} speedType={liveGame?.speedType} pve={pve}
+            players={liveFight.replay?.players??displayPlayers} monsters={liveFight.replay?.monsters??displayMonsters}
             myId={isPreviewMode ? demoPlayers[0].id : myId}
-            pending={isPreviewMode ? [] : fightActions} battle={isPreviewMode ? null : liveFight.battle}
+            startingHp={liveFight.replay?.hp}
+            onPlaybackEnd={liveFight.replay?liveFight.complete:undefined}
+            canSkip={fightActions.length>0}
+            pending={isPreviewMode || liveFight.replay ? [] : fightActions} battle={isPreviewMode ? null : liveFight.battle}
             demo={isPreviewMode} close={() => setDemoFight(false)} busy={!isPreviewMode && busy} act={act} />}
           <CardDock
             preview={isPreviewMode}

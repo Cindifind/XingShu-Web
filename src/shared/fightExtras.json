@@ -1,0 +1,62 @@
+{
+  "Hero130_FightWin": {
+    "hits": [],
+    "dodge": null,
+    "elements": [
+      {
+        "key": "130maxobj1",
+        "state": "Fight-obj-cheer",
+        "start": 0.0,
+        "duration": 1.3
+      }
+    ]
+  },
+  "Hero130_Max_FightWin": {
+    "hits": [],
+    "dodge": null,
+    "elements": [
+      {
+        "key": "130maxobj1",
+        "state": "Fight-obj-cheer",
+        "start": 0.0,
+        "duration": 0.9666666666666667
+      }
+    ]
+  },
+  "Hero106_02_FightMoveStart": {
+    "hits": [],
+    "dodge": null,
+    "elements": [
+      {
+        "key": "10602obj1",
+        "state": "Dark",
+        "start": 0.0,
+        "duration": 1.5
+      },
+      {
+        "key": "10602obj2",
+        "state": "MoveStart",
+        "start": 0.0,
+        "duration": 1.5
+      },
+      {
+        "key": "10602bg",
+        "state": "In",
+        "start": 0.5666666666666667,
+        "duration": 0.5
+      }
+    ]
+  },
+  "Hero127_01_FightMoveStart": {
+    "hits": [],
+    "dodge": null,
+    "elements": [
+      {
+        "key": "12701Car",
+        "state": "movestart",
+        "start": 0.0,
+        "duration": 0.7666666666666667
+      }
+    ]
+  }
+}

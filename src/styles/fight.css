@@ -5,16 +5,43 @@
 .arena:has(.fight-stage[data-revealed=false]) .arena-dock { visibility:hidden; }
 .arena:has(.fight-stage) .arena-menu-overlay { z-index:3; }
 .fight-stage:not(.fight-cards) ~ .arena-dock { display:none; }
+.fight-skip-replay {
+  position:absolute;right:2%;top:2%;z-index:6;padding:.45em .9em;border:2px solid #17111e;
+  border-radius:2em;background:#fff5d6;color:#17111e;font-size:max(14px,1.15em);font-weight:900;cursor:pointer;
+}
+.fight-skip-replay:hover,.fight-skip-replay:focus-visible {background:#ffda55}
 .fight-stage {
   position:absolute; inset:0; overflow:hidden; color:white; text-align:center;
   pointer-events:auto;
   font-size:min(1vw,1.78dvh); font-weight:900; text-shadow:0 2px #16101b;
 }
 .fight-scene,.fight-intro,.fight-wall,.fight-decor {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.fight-scene {background:#100f14;overflow:hidden}
+.fight-scene {overflow:hidden}
 .fight-stage[data-platform="FightBackGround_306"] .fight-decor {opacity:.2;mix-blend-mode:screen}
 .fight-stage[data-platform="FightBackGround_114006"] .fight-decor {object-fit:contain;height:72%;top:4%}
 .fight-intro {object-fit:fill;z-index:5}
+.fight-objects {position:absolute;inset:0;pointer-events:none}
+.fight-particles {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fight-particles[data-ready=true] ~ .cloud-fallback > * {display:none}
+.fight-particles[data-front=true] {z-index:1}
+/* A stage nested inside the transformed scene already inherits camera motion. */
+.fight-scene .fight-objects .fight-particles {transform:scale(calc(1 / var(--cam-zoom,1))) translate(calc(-1 * var(--cam-x,0) * var(--scene-unit)),calc(-1 * var(--cam-y,0) * var(--scene-unit)))}
+.fight-garden {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fight-garden[data-ready="true"] + .fight-objects {visibility:hidden}
+.fight-cloud {background-size:100% 100%;background-repeat:repeat-x}
+@keyframes fight-cloud-scroll {to {background-position-x:var(--cloud-width)}}
+.fight-objects.front {z-index:1;--scene-unit:calc(var(--cam-zoom,1) * var(--ortho-unit,6.25) * 1cqh);
+  transform:translate(calc(var(--cam-x,0) * var(--scene-unit)),calc(var(--cam-y,0) * var(--scene-unit))) scale(var(--cam-zoom,1))}
+.fight-object {--unit:calc(var(--ortho-unit,6.25) * 1cqh);position:absolute;translate:-50% -50%;max-width:none;pointer-events:none}
+.fight-stage .fight-timeline-video[hidden]{display:none}
+.forest-spine,.forest-spine .spine-player,.forest-spine canvas {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fight-scene:has(.forest-spine) {overflow:visible}
+.forest-effects {position:absolute;inset:0}
+.forest-element {scale:-1 1;--base:calc(var(--ortho-unit) * 1cqh);position:absolute;translate:-50% -50%;pointer-events:none}
+.fight-timeline-video {position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;z-index:1}
+.fight-timeline-video[data-layer=quad] {object-fit:cover}
+.fight-timeline-video[data-layer=ui] {z-index:2}
+.fight-stage[data-dice-hidden] :is(.fight-roll,.fight-health,.fight-ready,.fight-stat,.fight-buffs,.fight-values,h2) {visibility:hidden}
 .fight-wall {object-fit:fill}
 .fight-front {position:absolute;bottom:24%;left:-6%;width:112%;height:65%;object-fit:fill}
 .pk-wait {position:absolute;bottom:10%;left:50%;transform:translateX(-50%);font-size:max(15px,1.7em);z-index:3;color:white;text-shadow:0 2px 4px black}
@@ -70,8 +97,14 @@
 }
 .fight-controls button img { height:1.5em; }
 .fight-damage { position:absolute; top:2%; left:50%; translate:-50%; font-size:max(22px,4em); color:#ff3156; -webkit-text-stroke:.06em #250914; }
-.motion-on .fight-damage { animation:fight-damage .4s ease-out; }
-@keyframes fight-damage { from { scale:1.65; opacity:0; } }
+.fight-defense .fight-damage {left:80%}
+.fight-attack .fight-damage {left:20%}
+.motion-on .fight-damage { animation:fight-damage 1.05s ease-out both; }
+@keyframes fight-damage {
+  0% { scale:1.35; opacity:0; }
+  15%,65% { scale:1; opacity:1; }
+  100% { translate:-50% -35%; opacity:0; }
+}
 @media (prefers-reduced-motion:reduce) {
   .motion-on .fight-unit,.motion-on .fight-damage { animation:none; }
 }
@@ -133,7 +166,7 @@
 .fight-cards .fight-health { bottom:0; }
 .motion-on .pk-bust { animation:pk-entry .33s ease-out; }
 .motion-on .fight-roll { animation:die-entry .38s ease-out; }
-.motion-on .fight-impact .fight-pair:has([data-motion="hit"]) { animation:clash .34s ease-out; }
+.motion-on .fight-impact .fight-pair:not([style]):has([data-motion="hit"]) { animation:clash .34s ease-out; }
 @keyframes pk-entry { from { opacity:0; translate:13% 0; } }
 @keyframes die-entry { from { scale:.35; rotate:-145deg; } }
 @keyframes clash { 40% { translate:1.3% -1%; } 70% { translate:-1% 0; } }
@@ -196,13 +229,13 @@
   100% { rotate:46deg; scale:1.24; opacity:0; }
 }
 @keyframes fight-lunge {
-  12% { translate:-5% 0; }
-  44% { translate:30% -4%; }
-  60% { translate:24% 0; }
+  12% { translate:-1.2vw 0; }
+  44% { translate:8vw -1.2dvh; }
+  60% { translate:6vw 0; }
 }
 @keyframes fight-recoil {
-  14% { translate:15% -6%; filter:brightness(2.1) drop-shadow(0 0 1em #ff7043); }
-  50% { translate:7% 0; }
+  14% { translate:2vw -1dvh; filter:brightness(2.1) drop-shadow(0 0 1em #ff7043); }
+  50% { translate:1vw 0; }
 }
 @keyframes fight-evade {
   35% { translate:23% -8%; filter:drop-shadow(-2em 0 .4em #87eaff88); }
@@ -216,4 +249,65 @@
 }
 @media (prefers-reduced-motion:reduce) {
   .motion-on .fight-actor[data-motion] > img,.motion-on .fight-arc,.motion-on .fight-response { animation:none; }
+}
+
+.fight-stage .fight-unit .fight-actor {position:absolute;height:min(30dvh,25vw);bottom:6%;left:0}
+/* Use the battle viewport and Unity orthographic camera, independently of HUD sizing. */
+.fight-stage {container-type:size;background:#100f14}
+/* Keep the finite background plate covering the viewport during pans and pullbacks. */
+.fight-stage[data-camera] :is(.fight-wall,.fight-scene) {
+  --scene-unit:calc(var(--cam-zoom) * var(--ortho-unit) * 1cqh);
+}
+.fight-stage[data-camera] .fight-wall {
+  --cover:max(1,var(--cam-zoom));
+  --dx:calc((var(--cover) - 1) * 50cqw);
+  --dy:calc((var(--cover) - 1) * 50cqh);
+  transform:translate(clamp(calc(-1 * var(--dx)),calc(var(--cam-x) * var(--scene-unit)),var(--dx)),
+    clamp(calc(-1 * var(--dy)),calc(var(--cam-y) * var(--scene-unit)),var(--dy))) scale(var(--cover));
+}
+.fight-stage[data-camera] .fight-scene:not(:has(.forest-spine,.fight-garden[data-ready="true"])),.fight-stage[data-camera] .forest-effects {
+  transform:translate(calc(var(--cam-x) * var(--scene-unit)),calc(var(--cam-y) * var(--scene-unit))) scale(var(--cam-zoom));
+  overflow:visible;
+}
+.fight-pair[style] {--world-unit:calc(var(--base-unit) * var(--cam-zoom,1))}
+.fight-stage .fight-pair[style] {
+  inset-inline:0; bottom:calc(50% - var(--camera-y) * var(--base-unit));
+}
+.fight-stage .fight-pair[style] .fight-unit {width:50%;animation:none}
+.fight-stage .fight-pair[style] .fight-actor {bottom:0}
+.fight-pair[style] .fight-roll {left:auto;right:0;top:0;translate:0 -100%}
+.fight-pair[style] .fight-defense .fight-roll {left:0;right:auto}
+.fight-pair[style] .fight-response {left:var(--actor-origin);right:auto}
+.fight-pair[style] .fight-damage {top:0}
+.fight-stage .fight-chain {position:absolute;left:0;bottom:0;width:100%;height:100%;pointer-events:none;
+  --actor-origin:calc(50% + (var(--chain-x) + var(--cam-x,0)) * var(--world-unit));--rise:var(--chain-y)}
+.fight-attack {--actor-origin:calc(100% + (var(--attack-x) + var(--move-a,0) + var(--cam-x,0)) * var(--world-unit))}
+.fight-defense {--actor-origin:calc((var(--defense-x) + var(--move-b,0) + var(--cam-x,0)) * var(--world-unit));--rise:var(--fly-y,0)}
+.fight-stage .fight-actor {
+  --ground-shift:calc(var(--camera-y) * var(--base-unit) - (var(--camera-y) + var(--cam-y,0) - var(--rise,0)) * var(--world-unit));
+}
+.fight-stage .fight-actor>.stride-sprite {position:absolute}
+.fight-stage .fight-actor>.stride-sprite,
+.fight-stage .fight-actor>img.frame-aligned:not(.fight-layer) {
+  inset:auto auto calc(var(--frame-foot) + var(--ground-shift)) var(--actor-origin); width:auto; height:var(--frame-height); max-width:none;
+  translate:calc(var(--hit-x,0) * var(--world-unit)) calc(-1 * var(--hit-y,0) * var(--world-unit));
+  transform:translateX(var(--frame-anchor)) scaleX(var(--frame-flip)); pointer-events:none; animation:none;
+}
+.motion-on .fight-actor[data-motion=attack]>img:not(.fight-layer) {
+  animation-duration:min(1.875s,var(--frame-duration,.78s));
+}
+.fight-stat,.fight-health,.fight-ready {z-index:1}
+.fight-extra,.fight-stall,.fight-stall img {position:absolute;object-fit:contain;pointer-events:none}
+.fight-extra.bar-back,.fight-extra.bar-front {left:0;top:9%;width:100%;height:65%}
+.fight-extra.woods {width:110%;left:-5%;height:62%;top:5%}
+.fight-extra.sofa {width:88%;left:6%;height:64%;bottom:30%}
+.fight-extra.table {width:25%;left:37.5%;bottom:27%}
+.fight-stall {height:57%;width:72%;left:14%;bottom:34%}
+.fight-stall img {inset:0;width:100%;height:100%}
+.fight-stall img.stall-actor {height:44%;width:30%;top:23%;left:35%}
+.fight-extra.fish {width:11%;top:14%;animation:swim 12s linear infinite}
+.fight-extra.fish-b {width:7%;animation-delay:-6s;top:26%}
+@keyframes swim {from{left:-15%}to{left:110%}}
+@media(max-aspect-ratio:1/1){
+  .fight-stage .fight-unit .fight-actor {height:30vw;bottom:0}
 }

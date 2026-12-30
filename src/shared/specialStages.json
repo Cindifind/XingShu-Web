@@ -1,0 +1,1419 @@
+{
+  "FightBackGround_106004": [
+    {
+      "name": "AnimationPrefab1",
+      "order": -4,
+      "target": "10602obj1",
+      "states": {
+        "Fight-object": {
+          "file": "special/106004-AnimationPrefab1-Fight-object.webp",
+          "ms": 33,
+          "loop": false,
+          "x": -6.397100037336349,
+          "y": 3.8503957996219396,
+          "w": 13.584069175064563,
+          "h": 8.56059761032462,
+          "rotation": 180.0,
+          "flip": true
+        },
+        "Dark": {
+          "file": "special/106004-AnimationPrefab1-Dark.webp",
+          "ms": 1167,
+          "loop": false,
+          "x": -6.403760037422181,
+          "y": 3.8556219016892914,
+          "w": 13.597426471236705,
+          "h": 8.5501827021904,
+          "rotation": 180.0,
+          "flip": true
+        },
+        "Light": {
+          "file": "special/106004-AnimationPrefab1-Light.webp",
+          "ms": 1300,
+          "loop": false,
+          "x": -6.403760037422181,
+          "y": 3.8556219016892914,
+          "w": 13.597426471236705,
+          "h": 8.5501827021904,
+          "rotation": 180.0,
+          "flip": true
+        }
+      },
+      "initial": "Fight-object"
+    },
+    {
+      "name": "AnimationPrefab2",
+      "order": -3,
+      "target": "10602obj2",
+      "states": {
+        "Fight-move": null,
+        "MoveStart": {
+          "file": "special/106004-AnimationPrefab2-MoveStart.webp",
+          "ms": 2000,
+          "loop": false,
+          "x": 5.724100784875512,
+          "y": 2.0745061107351783,
+          "w": 11.34009270214534,
+          "h": 5.0731991213808065,
+          "rotation": 180.0,
+          "flip": true
+        },
+        "Move": {
+          "file": "special/106004-AnimationPrefab2-Move.webp",
+          "ms": 2767,
+          "loop": true,
+          "x": 4.911580108404159,
+          "y": 3.956622800990939,
+          "w": 12.40865375191641,
+          "h": 8.8510482060678,
+          "rotation": 180.0,
+          "flip": true
+        },
+        "Attack": {
+          "file": "special/106004-AnimationPrefab2-Attack.webp",
+          "ms": 1333,
+          "loop": false,
+          "x": 5.817340120077134,
+          "y": 1.904205912540436,
+          "w": 11.286664849456786,
+          "h": 4.721015652842045,
+          "rotation": 180.0,
+          "flip": true
+        }
+      },
+      "initial": "Fight-move"
+    }
+  ],
+  "FightBackGround_107007": [
+    {
+      "name": "Fight_bg1",
+      "order": 0,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/107007-Fight_bg1.webp",
+          "x": -0.0001584644223449061,
+          "y": 7.632477014084974,
+          "w": 43.420183572572626,
+          "h": 18.675347390134476,
+          "rotation": 180.0,
+          "flip": true
+        }
+      },
+      "initial": "idle"
+    }
+  ],
+  "FightBackGround_114006": [
+    {
+      "name": "Fight_bg1",
+      "order": -2,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/114006-Fight_bg1.webp",
+          "x": 1.3975904694366932,
+          "y": 7.268321602470501,
+          "w": 24.754207130037784,
+          "h": 14.994988283698486,
+          "rotation": 1.018626316347075e-14,
+          "flip": false
+        }
+      },
+      "initial": "idle"
+    }
+  ],
+  "FightBackGround_115004": [
+    {
+      "name": "FightBG_fang",
+      "order": -6,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/115004-FightBG_fang.webp",
+          "x": -1.53981891707582,
+          "y": 7.329010708748111,
+          "w": 49.676435937350966,
+          "h": 21.57002555659148,
+          "rotation": 7.30159956948295e-15,
+          "flip": false
+        }
+      },
+      "initial": "idle"
+    },
+    {
+      "name": "hetun",
+      "order": -4,
+      "target": "",
+      "states": {
+        "Hetun": {
+          "file": "special/115004-hetun-Hetun.webp",
+          "ms": 667,
+          "loop": true,
+          "x": 13.328001567522595,
+          "y": 2.8289999347925185,
+          "w": 2.520000634253372,
+          "h": 2.0719999647140503,
+          "rotation": -0.0,
+          "flip": false
+        }
+      },
+      "initial": "Hetun"
+    },
+    {
+      "name": "daiyu",
+      "order": -4,
+      "target": "",
+      "states": {
+        "Daiyu": {
+          "file": "special/115004-daiyu-Daiyu.webp",
+          "ms": 1233,
+          "loop": true,
+          "x": -14.486151678756386,
+          "y": 4.681818972297675,
+          "w": 7.783863213592933,
+          "h": 4.916122765956608,
+          "rotation": -0.0,
+          "flip": false
+        }
+      },
+      "initial": "Daiyu"
+    }
+  ],
+  "FightBackGround_120003": [
+    {
+      "name": "FightBG_shui",
+      "order": -15,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/120003-FightBG_shui.webp",
+          "x": -4.332447825015482,
+          "y": 2.9645085953022865,
+          "w": 14.520005861934596,
+          "h": 1.8350383887757082,
+          "rotation": 2.1251820752738933e-15,
+          "flip": false
+        }
+      },
+      "initial": "idle"
+    },
+    {
+      "name": "FightBG_jing4",
+      "order": -14,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/120003-FightBG_jing4.webp",
+          "x": 0.6551694133043782,
+          "y": 6.559404701192558,
+          "w": 46.43465129028344,
+          "h": 23.902110988976727,
+          "rotation": 8.65589245817781e-15,
+          "flip": false
+        }
+      },
+      "initial": "idle"
+    },
+    {
+      "name": "FightBG_jing3",
+      "order": -13,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/120003-FightBG_jing3.webp",
+          "x": -0.6424697433870898,
+          "y": 6.0181060670484,
+          "w": 8.362716420622755,
+          "h": 4.943963655833821,
+          "rotation": 9.941357260260027e-15,
+          "flip": false
+        }
+      },
+      "initial": "idle"
+    },
+    {
+      "name": "FightBG_jing2",
+      "order": -12,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/120003-FightBG_jing2.webp",
+          "x": -5.727468243702046,
+          "y": 4.987494569099487,
+          "w": 9.003960569033916,
+          "h": 4.155801816334971,
+          "rotation": 7.761381408243679e-15,
+          "flip": false
+        }
+      },
+      "initial": "idle"
+    },
+    {
+      "name": "FightBG_jing1",
+      "order": -9,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/120003-FightBG_jing1.webp",
+          "x": 1.0000584547510263,
+          "y": 3.3580342107982797,
+          "w": 16.016944598145265,
+          "h": 3.4479872813446915,
+          "rotation": 3.619959933011045e-15,
+          "flip": false
+        }
+      },
+      "initial": "idle"
+    },
+    {
+      "name": "FightBG_diban",
+      "order": -8,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/120003-FightBG_diban.webp",
+          "x": 1.4651528079823883,
+          "y": -0.7156892352678077,
+          "w": 41.85218488530442,
+          "h": 5.756825041291793,
+          "rotation": 2.3130375194052003e-15,
+          "flip": false
+        }
+      },
+      "initial": "idle"
+    },
+    {
+      "name": "FightBG_yan",
+      "order": -8,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/120003-FightBG_yan.webp",
+          "x": 1.0001118789231835,
+          "y": 8.175268930468919,
+          "w": 30.655479593588378,
+          "h": 12.142295290768843,
+          "rotation": 6.660555589530723e-15,
+          "flip": false
+        }
+      },
+      "initial": "idle"
+    },
+    {
+      "name": "FightBG_fang",
+      "order": -7,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/120003-FightBG_fang.webp",
+          "x": 1.0001093009506548,
+          "y": 7.3531548614699735,
+          "w": 29.949100189948627,
+          "h": 11.2925943432099,
+          "rotation": 6.340561665777412e-15,
+          "flip": false
+        }
+      },
+      "initial": "idle"
+    },
+    {
+      "name": "FightBG_chuang_R",
+      "order": -6,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/120003-FightBG_chuang_R.webp",
+          "x": 12.107555189215422,
+          "y": 5.479678917236745,
+          "w": 14.62701068035499,
+          "h": 7.003255271300429,
+          "rotation": 8.05122864367173e-15,
+          "flip": false
+        }
+      },
+      "initial": "idle"
+    },
+    {
+      "name": "FightBG_chuang_L",
+      "order": -6,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/120003-FightBG_chuang_L.webp",
+          "x": -9.792448325448202,
+          "y": 5.479678917236745,
+          "w": 14.62701068035499,
+          "h": 7.003255271300429,
+          "rotation": 8.05122864367173e-15,
+          "flip": false
+        }
+      },
+      "initial": "idle"
+    },
+    {
+      "name": "FightBG_penzai2",
+      "order": -5,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/120003-FightBG_penzai2.webp",
+          "x": -6.5974925265844835,
+          "y": 4.001633374067607,
+          "w": 2.350979270890182,
+          "h": 5.561361723252102,
+          "rotation": 3.9778657822692976e-14,
+          "flip": false
+        }
+      },
+      "initial": "idle"
+    },
+    {
+      "name": "FightBG_zhuozi2",
+      "order": -5,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/120003-FightBG_zhuozi2.webp",
+          "x": 12.10001805835666,
+          "y": 2.9382771727784784,
+          "w": 4.500250051032451,
+          "h": 3.613565154771813,
+          "rotation": 1.3502588301155102e-14,
+          "flip": false
+        }
+      },
+      "initial": "idle"
+    },
+    {
+      "name": "FightBG_zhuozi1",
+      "order": -5,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/120003-FightBG_zhuozi1.webp",
+          "x": -9.679985265794805,
+          "y": 2.9138925651755203,
+          "w": 4.383406903783024,
+          "h": 3.5197439476041428,
+          "rotation": 1.350258952282813e-14,
+          "flip": false
+        }
+      },
+      "initial": "idle"
+    },
+    {
+      "name": "FightBG_penzai1",
+      "order": -5,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/120003-FightBG_penzai1.webp",
+          "x": 8.82250985994165,
+          "y": 3.9566334169829513,
+          "w": 2.350979270890182,
+          "h": 5.561361723252102,
+          "rotation": 3.9778657822692976e-14,
+          "flip": false
+        }
+      },
+      "initial": "idle"
+    }
+  ],
+  "FightBackGround_121_03": [
+    {
+      "name": "sky",
+      "order": -22,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/121_03-sky.webp",
+          "x": -0.05700051709394728,
+          "y": 1.4169994149976854,
+          "w": 73.31933562468645,
+          "h": 39.55950481703053,
+          "rotation": -0.0,
+          "flip": false
+        }
+      },
+      "initial": "idle"
+    },
+    {
+      "name": "Fight_121_03_CloudBlue",
+      "order": -19,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/121_03-Fight_121_03_CloudBlue.webp",
+          "x": 0.34418779428868973,
+          "y": 11.37909678437029,
+          "w": 52.63881188480931,
+          "h": 22.10948278160903,
+          "rotation": 179.9678968353543,
+          "flip": true,
+          "speed": -0.30000001192092896,
+          "additive": false
+        }
+      },
+      "initial": "idle"
+    },
+    {
+      "name": "cloud_back",
+      "order": -10,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/121_03-cloud_back.webp",
+          "x": 0.061295070206419666,
+          "y": -1.2285504910181115,
+          "w": 49.497555285878626,
+          "h": 15.201518003236341,
+          "rotation": -0.09688453939932552,
+          "flip": false,
+          "speed": 0.004999999888241291,
+          "additive": false
+        }
+      },
+      "initial": "idle"
+    },
+    {
+      "name": "zhu1",
+      "order": -9,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/121_03-zhu1.webp",
+          "x": 16.11343910956953,
+          "y": 4.2009812501819646,
+          "w": 4.166293483480481,
+          "h": 15.623600563051804,
+          "rotation": -0.0,
+          "flip": false
+        }
+      },
+      "initial": "idle"
+    },
+    {
+      "name": "fog_back",
+      "order": -9,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/121_03-fog_back.webp",
+          "x": -1.3121628350801515,
+          "y": -3.123625109286135,
+          "w": 85.17994598059778,
+          "h": 24.147763015023166,
+          "rotation": 0.02166623476379679,
+          "flip": false,
+          "speed": 0.019999999552965164,
+          "additive": true
+        }
+      },
+      "initial": "idle"
+    },
+    {
+      "name": "zhu2",
+      "order": -8,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/121_03-zhu2.webp",
+          "x": -16.744047394503806,
+          "y": 0.3086752520636085,
+          "w": 6.982764958462708,
+          "h": 12.277279161588938,
+          "rotation": -0.0,
+          "flip": false
+        }
+      },
+      "initial": "idle"
+    },
+    {
+      "name": "ti1",
+      "order": -6,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/121_03-ti1.webp",
+          "x": 17.310010535161144,
+          "y": -2.6094472098361465,
+          "w": 11.53965437948145,
+          "h": 4.466962985605722,
+          "rotation": -0.0,
+          "flip": false
+        }
+      },
+      "initial": "idle"
+    },
+    {
+      "name": "ti2",
+      "order": -6,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/121_03-ti2.webp",
+          "x": -16.131727580858588,
+          "y": 7.7343525977507745,
+          "w": 21.785270170669982,
+          "h": 13.467061252474739,
+          "rotation": -0.0,
+          "flip": false
+        }
+      },
+      "initial": "idle"
+    },
+    {
+      "name": "tai",
+      "order": -5,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/121_03-tai.webp",
+          "x": -0.0540002468748559,
+          "y": -2.3330002814868305,
+          "w": 29.571717463141,
+          "h": 9.111207870723618,
+          "rotation": -0.0,
+          "flip": false
+        }
+      },
+      "initial": "idle"
+    },
+    {
+      "name": "BGB_GUGU",
+      "order": -1,
+      "target": "BGB_GUGU",
+      "states": {
+        "Fight-bgb-gugu": {
+          "file": "special/121_03-BGB_GUGU-Fight-bgb-gugu.webp",
+          "ms": 3367,
+          "loop": true,
+          "x": -0.10815933861577487,
+          "y": 1.6544166390962598,
+          "w": 10.044464277447938,
+          "h": 1.0573123096261023,
+          "rotation": -0.0,
+          "flip": false
+        },
+        "gugurun": {
+          "file": "special/121_03-BGB_GUGU-gugurun.webp",
+          "ms": 500,
+          "loop": false,
+          "x": -3.231699378870368,
+          "y": 4.517753139997482,
+          "w": 16.308897654180765,
+          "h": 6.776550087332726,
+          "rotation": -0.0,
+          "flip": false
+        }
+      },
+      "initial": "Fight-bgb-gugu"
+    },
+    {
+      "name": "BGF_GUGU",
+      "order": 2,
+      "target": "BGF_GUGU",
+      "states": {
+        "Fight-bgf-gugu": {
+          "file": "special/121_03-BGF_GUGU-Fight-bgf-gugu.webp",
+          "ms": 3367,
+          "loop": true,
+          "x": 1.3363563232222797,
+          "y": -0.7464597425137758,
+          "w": 15.93022070530057,
+          "h": 1.806747467284441,
+          "rotation": -0.0,
+          "flip": false
+        },
+        "gugurun": {
+          "file": "special/121_03-BGF_GUGU-gugurun.webp",
+          "ms": 567,
+          "loop": false,
+          "x": 1.3186800169944766,
+          "y": 3.371085310551047,
+          "w": 15.894830796844483,
+          "h": 9.422420269431353,
+          "rotation": -0.0,
+          "flip": false
+        }
+      },
+      "initial": "Fight-bgf-gugu"
+    }
+  ],
+  "FightBackGround_122002": [
+    {
+      "name": "Fight_bg1",
+      "order": 0,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/122002-Fight_bg1.webp",
+          "x": -0.0001584644223449061,
+          "y": 7.632477014084974,
+          "w": 43.420183572572626,
+          "h": 18.675347390134476,
+          "rotation": 180.0,
+          "flip": true
+        }
+      },
+      "initial": "idle"
+    }
+  ],
+  "FightBackGround_124002": [
+    {
+      "name": "Fight_bg1",
+      "order": 0,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/124002-Fight_bg1.webp",
+          "x": -0.0001584644223449061,
+          "y": 7.632477014084974,
+          "w": 43.420183572572626,
+          "h": 18.675347390134476,
+          "rotation": 180.0,
+          "flip": true
+        }
+      },
+      "initial": "idle"
+    }
+  ],
+  "FightBackGround_125003": [
+    {
+      "name": "sofa_BG",
+      "order": -5,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/125003-sofa_BG.webp",
+          "x": 0.23000051152703282,
+          "y": 4.86779972076416,
+          "w": 15.693999099731446,
+          "h": 9.73559944152832,
+          "rotation": -0.0,
+          "flip": false
+        }
+      },
+      "initial": "idle"
+    },
+    {
+      "name": "table",
+      "order": 1,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/125003-table.webp",
+          "x": 3.170966920151841e-07,
+          "y": 0.7099999189376831,
+          "w": 6.649999618530273,
+          "h": 2.6599998474121094,
+          "rotation": -0.0,
+          "flip": false
+        }
+      },
+      "initial": "idle"
+    }
+  ],
+  "FightBackGround_127003": [
+    {
+      "name": "AnimationPrefab1",
+      "order": 1,
+      "target": "12701Car",
+      "states": {
+        "idle": null,
+        "movestart": {
+          "file": "special/127003-AnimationPrefab1-movestart.webp",
+          "ms": 833,
+          "loop": false,
+          "x": -10.21112002849579,
+          "y": 2.6023950335383415,
+          "w": 13.704282176613809,
+          "h": 5.542452071428299,
+          "rotation": 180.0,
+          "flip": true,
+          "path": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.126,
+              0.0
+            ],
+            [
+              0.468,
+              0.0
+            ],
+            [
+              0.972,
+              0.0
+            ],
+            [
+              1.584,
+              0.0
+            ],
+            [
+              2.25,
+              0.0
+            ],
+            [
+              2.916,
+              0.0
+            ],
+            [
+              3.528,
+              0.0
+            ],
+            [
+              4.032,
+              0.0
+            ],
+            [
+              4.374,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ]
+          ]
+        },
+        "attack": {
+          "file": "special/127003-AnimationPrefab1-attack.webp",
+          "ms": 2533,
+          "loop": false,
+          "x": -1.8994392553790798,
+          "y": 3.330665376923919,
+          "w": 18.913511799747706,
+          "h": 6.418019638712168,
+          "rotation": 180.0,
+          "flip": true,
+          "path": [
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ],
+            [
+              4.5,
+              0.0
+            ]
+          ]
+        }
+      },
+      "initial": "idle"
+    }
+  ],
+  "FightBackGround_127004": [
+    {
+      "name": "Image1",
+      "order": -3,
+      "target": "10602obj2",
+      "states": {
+        "idle": {
+          "file": "special/127004-Image1.webp",
+          "x": 2.1060920892675767,
+          "y": 4.782161615103149,
+          "w": 26.97300034761429,
+          "h": 13.986000180244446,
+          "rotation": 180.0,
+          "flip": true
+        }
+      },
+      "initial": "idle"
+    },
+    {
+      "name": "AnimationPrefab1",
+      "order": 2,
+      "target": "127_02_obj1",
+      "states": {
+        "Fight-effect-bg-a": {
+          "file": "special/127004-AnimationPrefab1-Fight-effect-bg-a.webp",
+          "ms": 33,
+          "loop": false,
+          "x": 4.251891684461833,
+          "y": 4.936246728618979,
+          "w": 16.78625316033268,
+          "h": 12.235622953686475,
+          "rotation": 180.0,
+          "flip": true
+        },
+        "Fight-effect": {
+          "file": "special/127004-AnimationPrefab1-Fight-effect.webp",
+          "ms": 3133,
+          "loop": false,
+          "x": 3.2511800515651683,
+          "y": 4.800678430871844,
+          "w": 24.75052102297211,
+          "h": 14.02072408869195,
+          "rotation": 180.0,
+          "flip": true
+        }
+      },
+      "initial": "Fight-effect-bg-a"
+    }
+  ],
+  "FightBackGround_130002": [
+    {
+      "name": "bg2",
+      "order": -5,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/130002-bg2.webp",
+          "x": -2.1600000858306885,
+          "y": 5.030000514678959,
+          "w": 14.31900018453598,
+          "h": 8.964360115528107,
+          "rotation": 180.0,
+          "flip": true
+        }
+      },
+      "initial": "idle"
+    },
+    {
+      "name": "AnimationPrefab1",
+      "order": -4,
+      "target": "130maxobj1",
+      "states": {
+        "Fight-obj-idle-attack": {
+          "file": "special/130002-AnimationPrefab1-Fight-obj-idle-attack.webp",
+          "ms": 967,
+          "loop": true,
+          "x": -2.036399984359741,
+          "y": 4.896659866571426,
+          "w": 4.6087200593948365,
+          "h": 5.394600069522857,
+          "rotation": 180.0,
+          "flip": true
+        },
+        "Fight-obj-attack": {
+          "file": "special/130002-AnimationPrefab1-Fight-obj-attack.webp",
+          "ms": 633,
+          "loop": false,
+          "x": -1.8832199823856353,
+          "y": 4.883339866399766,
+          "w": 4.915080063343048,
+          "h": 5.394600069522857,
+          "rotation": 180.0,
+          "flip": true
+        },
+        "Fight-obj-cheer": {
+          "file": "special/130002-AnimationPrefab1-Fight-obj-cheer.webp",
+          "ms": 967,
+          "loop": true,
+          "x": -2.3027999877929686,
+          "y": 4.916639866828919,
+          "w": 4.022640051841736,
+          "h": 5.434560070037842,
+          "rotation": 180.0,
+          "flip": true
+        },
+        "Fight-obj-attack-b": null,
+        "hide": null
+      },
+      "initial": "Fight-obj-idle-attack"
+    },
+    {
+      "name": "bg1",
+      "order": -3,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/130002-bg1.webp",
+          "x": -2.400000552673346,
+          "y": 4.350000311126714,
+          "w": 14.279040184020998,
+          "h": 8.844480113983154,
+          "rotation": 180.0,
+          "flip": true
+        }
+      },
+      "initial": "idle"
+    }
+  ],
+  "FightBackGround_303": [
+    {
+      "name": "B",
+      "order": -5,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/303-B.webp",
+          "x": 0.3369993977546528,
+          "y": 3.9450001279115683,
+          "w": 21.94500070810318,
+          "h": 8.512000274658204,
+          "rotation": -0.0,
+          "flip": false
+        }
+      },
+      "initial": "idle"
+    },
+    {
+      "name": "F",
+      "order": 2,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/303-F.webp",
+          "x": 0.3369993977546528,
+          "y": 3.9450001279115683,
+          "w": 21.94500070810318,
+          "h": 8.512000274658204,
+          "rotation": -0.0,
+          "flip": false
+        }
+      },
+      "initial": "idle"
+    }
+  ],
+  "FightBackGround_304": [
+    {
+      "name": "B",
+      "order": -5,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/304-B.webp",
+          "x": 0.34699938821790965,
+          "y": 4.125000135064125,
+          "w": 21.94500070810318,
+          "h": 8.512000274658204,
+          "rotation": -0.0,
+          "flip": false
+        }
+      },
+      "initial": "idle"
+    },
+    {
+      "name": "F",
+      "order": -1,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/304-F.webp",
+          "x": 0.34699938821790965,
+          "y": 4.125000135064125,
+          "w": 21.94500070810318,
+          "h": 8.512000274658204,
+          "rotation": -0.0,
+          "flip": false
+        }
+      },
+      "initial": "idle"
+    }
+  ],
+  "FightBackGround_306": [
+    {
+      "name": "B_R",
+      "order": -9,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/306-B_R.webp",
+          "x": -14.629999931335448,
+          "y": 4.0140005850791916,
+          "w": 29.216000435352328,
+          "h": 27.32800040721893,
+          "rotation": 180.0,
+          "flip": true
+        }
+      },
+      "initial": "idle"
+    },
+    {
+      "name": "B_L",
+      "order": -9,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/306-B_L.webp",
+          "x": 14.579999740600584,
+          "y": 4.0140005850791916,
+          "w": 29.216000435352328,
+          "h": 27.32800040721893,
+          "rotation": -0.0,
+          "flip": false
+        }
+      },
+      "initial": "idle"
+    },
+    {
+      "name": "F",
+      "order": -8,
+      "target": "",
+      "states": {
+        "idle": {
+          "file": "special/306-F.webp",
+          "x": 4.88281257730705e-07,
+          "y": -2.7060001736879347,
+          "w": 49.02400073051453,
+          "h": 12.528000186681748,
+          "rotation": -0.0,
+          "flip": false
+        }
+      },
+      "initial": "idle"
+    }
+  ]
+}

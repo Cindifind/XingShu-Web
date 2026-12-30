@@ -1364,6 +1364,10 @@
       "bg": "FightBackGround-bg.webp",
       "floor": "FightBackGround-floor.webp"
     },
+    "FightBackGround_130002": {
+      "bg": "FightBackGround-bg.webp",
+      "floor": "FightBackGround-floor.webp"
+    },
     "FightBackGround_301_01": {
       "bg": "FightBackGround-bg.webp",
       "floor": "FightBackGround_301_01-floor.webp"
