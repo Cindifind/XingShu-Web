@@ -2,7 +2,7 @@ import type { LibraryView } from '../shared/libraryBoard';
 import { skinFor, skinCard, readyArt } from '../shared/wardrobe';
 import { PveHud } from './PveHud';
 import { AudioSettings } from './GameAudio';
-import photos from '../shared/hudPhotos.json';
+import { PlayerInfo, seatColor } from './PursuitPlayerInfo';
 import { BuffStrip } from './Buffs';
 import React, { useEffect, useRef, useState } from 'react';
 import {
@@ -49,17 +49,6 @@ interface ArenaProps extends BoardCanvasProps {
   onTarget: (candidate: TargetCandidateChip) => void;
   message: string;
   children: React.ReactNode;
-}
-
-const profilePhotos: Record<string, string> = photos;
-function playerPortrait(p: GamePlayerSnapshot) {
-  const id = Number(p.heroId);
-  return skinFor(id,p.useAdorn)?.photo || skinFor(id,p.standingPainting)?.photo || profilePhotos[id];
-}
-
-const colors = ['#ff4b50', '#aff337', '#4ca7ff', '#ffbf2d'];
-function seatColor(index: number) {
-  return { '--seat': colors[index % colors.length] } as React.CSSProperties;
 }
 
 function Hero({ player }: { player: GamePlayerSnapshot }) {
@@ -388,30 +377,15 @@ export function MatchArena({
         {seats.map(({p,seat}) => {
           const target = targets.find(t => t.kind === 'unit' && t.id === p.id);
           const name = label(p);
-          const star = p.star ?? 0;
-          const photo = playerPortrait(p);
           return (
             <button type="button" key={p.id} style={seatColor(seat)}
               className={`arena-person${p.id === curPlayerId ? ' current' : ''}${target ? ' legal' : ''}${target?.picked ? ' picked' : ''}`}
               title={target ? '选择目标 · ' + name : name + ' · 查看角色详情'}
               onClick={() => target ? onTarget(target) : onPlayer(p.id)}>
-              <span className="arena-face">
-                {photo ? <img className="arena-profile-photo" src={hud(photo)} alt="" draggable={false}/> : <Hero player={p}/>}
-              </span>
-              <StatBurst player={p} />
-              <BuffStrip unit={p} />
-              <span className="arena-seat" aria-label={`第${seat+1}位`}>{['1st','2nd','3rd','4th'][seat] ?? seat+1}</span>
-              <span className="arena-hp"><b>{p.hp ?? '?'}</b>/{p.maxHp ?? '?'}</span>
-              <span className="arena-name" style={{backgroundImage:`url(${hud('name')})`}}>{name}</span>
-              <span className="arena-money" style={{borderImageSource:`url(${hud('bar')})`}}>
-                <i className="arena-bar-fill" style={{maskImage:`url(${hud('dots-0')})`}}/>
-                <i className="arena-bar-edge" style={{borderImageSource:`url(${hud('bar-edge')})`}}/>
-                <img src={assetUrl('art/market/coin.webp')} alt="星币"/><b>{p.gold ?? 0}</b>
-                <span aria-label={`${star} 颗星`}>
-                  {[1, 2, 3].map(k => <img key={k} src={hud(k <= star ? 'star-'+(seat%4) : 'star-empty')} alt=""/>)}
-                  {star > 3 && <b>×{star}</b>}
-                </span>
-              </span>
+              <PlayerInfo p={p} name={name} seat={seat} fallback={<Hero player={p}/>}>
+                <StatBurst player={p} />
+                <BuffStrip unit={p} />
+              </PlayerInfo>
               {target && <img className="arena-select" src={hud('select')} alt=""/>}
             </button>
           );
@@ -497,4 +471,3 @@ export function MatchArena({
     </div>
   );
 }
-
