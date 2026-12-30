@@ -122,6 +122,7 @@ export interface CardCatalogEntry {
 
 export interface StatusSnapshot {
   teamId?: number;
+  notSelect?: boolean;
   buffs?: Record<string, { buffId: number; progress?: number; keepRound?: number }>;
   cureNum?: number;
   salaryNum?: number;
@@ -147,6 +148,7 @@ export interface GamePlayerSnapshot extends StatusSnapshot {
   nodeId?: number;
   hp?: number;
   maxHp?: number;
+  beBornNodeId?: number;
   star?: number;
   gold?: number;
   attack?: number;
@@ -195,6 +197,9 @@ export interface GamePlayerSnapshot extends StatusSnapshot {
 }
 
 export interface GameMonsterSnapshot extends StatusSnapshot {
+  monsterType?: number;
+  monsterIndex?: number;
+  canCounter?: boolean;
   id: number;
   name?: string;
   title?: string;
@@ -291,7 +296,16 @@ export interface MatchTeam {
   players?:{id:number;nick:string;ready:boolean}[];
   estimatedWaitTime?:number;
 }
+export type FriendEntry = {
+  playerId:string; name?:string; note?:string; lv?:number; isOnline?:boolean; isBusy?:boolean; time?:number;
+};
+export type RoomInvite = FriendEntry & {
+  roomId:string; roomName?:string; valid:boolean; playerCount?:number; mapId?:number;
+};
 export interface GameSnapshot {
+  friends?:FriendEntry[];
+  friendRequests?:FriendEntry[];
+  roomInvites?:RoomInvite[];
   matchTeam?:MatchTeam|null;
   matchInvite?:{id:string;name:string}|null;
   settingsRevision?: number;

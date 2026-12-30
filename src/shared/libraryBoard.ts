@@ -110,6 +110,25 @@ export function mountLibrary(canvas:HTMLCanvasElement, plane:HTMLDivElement,
       plane.style.setProperty('--jx'+id,String((pos.x-center.x)/unit))
       plane.style.setProperty('--jy'+id,String((pos.y-center.y)/unit))
     }
+    // MoveArrow.UpdateArrow: offset in the horizontal plane, then lift above the tile.
+    plane.querySelectorAll<HTMLElement>('.move-arrow').forEach(el=>{
+      const a=lands.get(Number(el.dataset.from)),b=lands.get(Number(el.dataset.to))
+      if(!a||!b)return
+      point.subVectors(b,a)
+      point.y=0
+      point.normalize().multiplyScalar(20).add(a)
+      point.y+=10
+      const depth=-point.clone().applyMatrix4(camera.matrixWorldInverse).z
+      point.project(camera)
+      const x=(point.x+1)*width*.5-anchorX,y=(1-point.y)*height*.5-anchorY
+      el.style.setProperty('--arrow-x',x+'px')
+      el.style.setProperty('--arrow-y',y+'px')
+      el.style.setProperty('--arrow-size',unit*distance/Math.max(depth,distance*.4)+'px')
+      point.set(b.x,a.y+10,b.z).project(camera)
+      const targetX=(point.x+1)*width*.5,targetY=(1-point.y)*height*.5
+      point.set(a.x,a.y+10,a.z).project(camera)
+      el.style.setProperty('--angle',Math.atan2(targetX-(point.x+1)*width*.5,(1-point.y)*height*.5-targetY)+'rad')
+    })
     plane.querySelectorAll<SVGLineElement>('.arena-route line').forEach(line=>{
       const a=positions.get(Number(line.dataset.from)),b=positions.get(Number(line.dataset.to))
       if(!a||!b)return

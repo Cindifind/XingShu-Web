@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode, type CSSProperties } from 'react';
 import { ArrowLeft, ArrowRight, Check, ChevronLeft, ChevronRight, Copy, Crown, DoorOpen, Lock, Plus, RefreshCw, Search, Settings, Users, X, Zap } from 'lucide-react';
+import { FriendsPanel, inboxCount } from './FriendsPanel';
 import { useRoomCreation } from './useRoomCreation';
 import { useGameAudio } from './GameAudio';
 import { api, type GameLive, type MatchTeam, type GameSnapshot, type LobbyRoomItem, type RoomOptionsResponse } from '../shared/api';
@@ -46,17 +47,25 @@ export function LiveLobby({live,sessionKey,options,back}:LobbyProps) {
   const team=live.game?.matchTeam;
   useGameAudio(live.game);
   const error=live.lastError || live.game?.lastError?.msg || '';
-  if (team) return <MatchLobby key={team.id} team={team} me={live.snapshot?.accountId} options={options}
+  if (team) return <MatchLobby game={live.game} key={team.id} team={team} me={live.snapshot?.accountId} options={options}
     act={live.act} error={error} busy={live.busy} back={back}/>;
-  return <RoomBrowser sessionKey={sessionKey} options={options} invite={live.game?.matchInvite}
+  return <RoomBrowser game={live.game} sessionKey={sessionKey} options={options} invite={live.game?.matchInvite}
     busy={live.busy||creating} act={live.act} create={createForm} selectMode={handleSelectMode} back={back} error={error}/>;
 }
-type BrowserProps = Live & {sessionKey:string;options:RoomOptionsResponse|null;invite:GameSnapshot['matchInvite'];back:()=>void;create:ReactNode;selectMode:(mode:number)=>void};
+type BrowserProps = Live & {game?:GameSnapshot|null;sessionKey:string;options:RoomOptionsResponse|null;invite:GameSnapshot['matchInvite'];back:()=>void;create:ReactNode;selectMode:(mode:number)=>void};
 
-export function RoomBrowser({options,invite,sessionKey,act,busy,back,create,selectMode,error}:BrowserProps) {
+export function RoomBrowser({game,options,invite,sessionKey,act,busy,back,create,selectMode,error}:BrowserProps) {
   const modes=options?.modes??[];
   const map = useMaps();
   const [mode,setMode] = useState(4);
+  const [social,setSocial]=useState(false);
+  const count=inboxCount(game);
+  const loaded=useRef(false);
+  useEffect(()=>{
+    if(busy||loaded.current)return;
+    loaded.current=true;
+    void act({action:'refreshFriendInbox'});
+  },[act,busy]);
   const [rooms,setRooms] = useState<LobbyRoomItem[]>([]);
   const [revision,refresh] = useState(0);
   const [pending,setPending] = useState(true);
@@ -89,12 +98,16 @@ export function RoomBrowser({options,invite,sessionKey,act,busy,back,create,sele
   const close=()=>{show(undefined);setPassword('');setNote('');};
   const feedback=note || error;
   return <Shell title="房间大厅" scene={map(82017)} back={back} tools={<>
+    <button className="rl-friends" onClick={()=>setSocial(true)}><Users/>好友{count>0&&<b>{count}</b>}</button>
     <button className="rl-main" disabled={busy||!options} onClick={()=>{setNote('');show('match');}}><Users/>组队匹配</button>
     <button onClick={()=>{setCode('');show('search');}}><Search/>输入房号</button>
     <button disabled={pending} onClick={()=>refresh(n=>n+1)}><RefreshCw/>刷新</button>
   </>}>
     <nav>{modes.map(m=><button key={m.id} aria-pressed={mode===m.id}
       onClick={()=>{if(m.id!==mode){setMode(m.id);setPage(0);setRooms([]);}}}>{m.name}</button>)}</nav>
+    {social && <Modal label="好友与邀请" close={()=>setSocial(false)}>
+      <FriendsPanel game={game} busy={busy} act={act} error={error}/>
+    </Modal>}
     {invite && <button className="rl-light" disabled={busy} onClick={()=>{setCode(invite.id);show('joinTeam');}}>
       {invite.name} 邀请你加入匹配队伍 · 查看邀请</button>}
     <div className="rl-summary"><span role="status">{feedback || (!modes.length && "暂时无法获取模式，请返回后重试") || (pending?'正在查找房间…':'共 '+shown.length+' 个房间')}</span>
@@ -214,6 +227,7 @@ function SettingsForm({game,options,act,busy,close}:Pick<WaitProps,'game'|'act'|
 
 export function RoomWait({game,options,act,busy,error,back}:WaitProps) {
   const map=useMaps();
+  const [social,setSocial]=useState(false);
   const [confirm,ask]=useState<'leave'|'bots'|'settings'>();
   const [note,notify]=useState('');
   const mode=game.mapType||game.mode;
@@ -269,7 +283,8 @@ export function RoomWait({game,options,act,busy,error,back}:WaitProps) {
             <span>{photo?<img alt="" src={assetUrl('art/hud/'+photo+'.webp')}/>:<>P{i+1}</>}</span>
             <strong>{p.nick || '玩家 '+(i+1)}{p===me&&<small>我</small>}</strong>
             <b className={master?'master':p.ready||p.isBot?'ready':''}>{master?<><Crown/>房主</>:p.isBot?'人机':p.ready?<><Check/>已准备</>:'未准备'}</b>
-          </div> : <button className="rl-vacant" onClick={copy} key={'empty'+i}><Plus/>复制房号邀请好友</button>;
+          </div> : <button className="rl-vacant" disabled={busy||game.isMatchRoom||game.state!==1}
+            onClick={()=>setSocial(true)} key={'empty'+i}><Plus/>{game.isMatchRoom?'等待匹配':'邀请好友'}</button>;
         })}
       </section>
     </div>
@@ -279,6 +294,9 @@ export function RoomWait({game,options,act,busy,error,back}:WaitProps) {
       {host?<button className="rl-main" disabled={busy||!canStart} onClick={()=>missing?ask('bots'):send({action:'start',isAddBot:false})}>开始游戏<ArrowRight/></button>:
         <button className="rl-main" disabled={busy||!me||!game.masterId} onClick={()=>send({action:'ready',isReady:!me?.ready})}>{me?.ready?'取消准备':'准备'}<Check/></button>}
     </footer>
+    {social && <Modal label="邀请好友进房" close={()=>setSocial(false)}>
+      <FriendsPanel game={game} busy={busy} act={act} error={error}/>
+    </Modal>}
     {confirm==='settings' && editable && options && <Modal label="房间设置" close={()=>ask(undefined)}>
       <SettingsForm game={game} options={options} act={act} busy={busy} close={()=>ask(undefined)}/>
     </Modal>}
@@ -320,13 +338,12 @@ function MatchSettings({options,initialMode,team,busy,submit}:{
   </form>;
 }
 
-function MatchLobby({team,me,options,busy,error,act,back}:Live & {
-  team:MatchTeam;me?:number;options:RoomOptionsResponse|null;back:()=>void;
+function MatchLobby({game,team,me,options,busy,error,act,back}:Live & {
+  game?:GameSnapshot|null;team:MatchTeam;me?:number;options:RoomOptionsResponse|null;back:()=>void;
 }) {
   const map=useMaps();
   const [dialog,show]=useState<'settings'|'invite'|'exit'>();
   const [note,setNote]=useState('');
-  const [uid,setUid]=useState('');
   const [seconds,tick]=useState(0);
   const matching=team.state===2;
   const waiting=team.state===1;
@@ -351,7 +368,6 @@ function MatchLobby({team,me,options,busy,error,act,back}:Live & {
     const msg=await act({action,teamId:team.id,...extra});
     if(msg){setNote(msg);return;}
     show(undefined);
-    if(action==='inviteMatchTeam')setNote('已发送邀请请求');
   }
   async function copy(){
     try {await navigator.clipboard.writeText(team.id);setNote('队伍号已复制');}
@@ -392,13 +408,12 @@ function MatchLobby({team,me,options,busy,error,act,back}:Live & {
           <Check/>{self?.ready?'取消准备':'准备'}</button>}
     </footer>
     {dialog&&<Modal label={dialog==='settings'?'匹配设置':dialog==='invite'?'邀请队友':'退出队伍'} close={()=>show(undefined)}>
-      {(note||error)&&<p role="alert">{note||error}</p>}
+      {dialog!=='invite'&&(note||error)&&<p role="alert">{note||error}</p>}
       {dialog==='settings'&&options&&<MatchSettings options={options} initialMode={team.mode} team={team} busy={busy} submit={b=>send('changeMatchTeam',b)}/>}
-      {dialog==='invite'&&<form onSubmit={e=>{e.preventDefault();void send('inviteMatchTeam',{playerId:uid});}}>
-        <label>玩家 UID<input required autoFocus inputMode="numeric" pattern="[0-9]{1,19}" value={uid} onChange={e=>setUid(e.target.value.trim())}/></label>
-        <button disabled={busy} className="rl-main">发送邀请</button>
-        <button type="button" onClick={copy}><Copy/>复制队伍号</button>
-      </form>}
+      {dialog==='invite'&&<>
+        <FriendsPanel game={game} busy={busy} act={act} error={error}/>
+        <footer><button type="button" onClick={copy}><Copy/>复制队伍号</button></footer>
+      </>}
       {dialog==='exit'&&<><p>{matching?'正在匹配中，退出会影响队友的排队。确定退出？':'确定退出当前匹配队伍？'}</p><footer><button onClick={()=>show(undefined)}>取消</button>
         <button className="rl-main" disabled={busy} onClick={()=>send('exitMatchTeam')}>确定退出</button></footer></>}
     </Modal>}

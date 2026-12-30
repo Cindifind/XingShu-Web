@@ -145,3 +145,24 @@
 .rl-dialog .rl-join-team {width:100%;margin-top:1em}
 .rl-settings small {line-height:1.6;color:#fff0b6}
 .rl-player strong {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.rl .rl-friends b {min-width:1.55em;padding:0 .3em;background:#eb3657;color:#fff;border:2px solid var(--ink);border-radius:1em}
+.rl-dialog:has(.friend-panel) {width:min(94vw,550px)}
+.friend-panel {display:grid;gap:.8em;margin:.9em 0;min-width:0}
+.friend-panel nav {margin:0;gap:.3em}
+.friend-panel nav button:not(.xs-card *) {padding:.55em .4em}
+.friend-actions,.friend-list>div {display:flex;align-items:center;gap:.7em}
+.friend-actions {justify-content:space-between}
+.friend-actions input {flex:1;min-width:0;font:inherit;border:2px solid var(--ink);padding:.55em .7em;border-radius:.7em;color:var(--ink);background:#fff9ed}
+.friend-list {display:grid;align-content:start;gap:.55em;max-height:45dvh;overflow:auto;padding-bottom:.4em}
+.friend-list>div {background:#403952;border:2px solid #191424;padding:.75em;border-radius:.85em}
+.friend-name {flex:1;display:grid;min-width:0;gap:.17em;overflow-wrap:anywhere}
+.friend-name small {color:#ded8ef;font-size:.78em;font-weight:600}
+.friend-online {color:var(--mint)}
+.rl .friend-list button:not(.xs-card *) {min-width:auto;font-size:.92em;padding:.48em .75em}
+.friend-panel p {text-align:center;margin:.4em 0}
+@media(max-width:520px){
+  .friend-panel nav button:not(.xs-card *) {font-size:12px}
+  .friend-list>div {gap:.4em;padding:.55em}
+  .friend-list button svg {display:none}
+}

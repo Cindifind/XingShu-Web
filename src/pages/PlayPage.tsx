@@ -56,7 +56,7 @@ import {
   skillLeftCd,
   skillSetOf,
   targetUnits,
-  unitCandidates,
+  unitCandidates, remoteChallenge,
   unitPickError,
   type AbilitySelection,
   type TargetUnit,
@@ -71,6 +71,8 @@ import {
 } from '../shared/boardEngine';
 
 const windowActions: Record<string, string> = {
+  pursuit:'PursuitC2S', monsterPursuit:'MonsterPursuitC2S',
+  move:'MoveC2S', choiceDirection:'ChoiceDirectionC2S',
   throwDice: 'ThrowDiceC2S', battleDice: 'BattleThrowDiceC2S', battleCard: 'BattleUseCardC2S',
   battleChoice: 'BattleChoiceC2S', askBattle: 'AskBattleC2S',
 };
@@ -84,7 +86,7 @@ const windowActions: Record<string, string> = {
  *  · 兜底：POST /api/send（原始协议，values 必须自带 info.sn）。
  *
  * <p>交互对齐官方客户端：点手牌只是「举起」，去棋盘点单位 / 地块选目标，
- * 最后按主圆钮「打出 / 释放」才真正发 UseEffectCardC2S。移动窗口里点粉色圈
+ * 最后按主圆钮「打出 / 释放」才真正发 UseEffectCardC2S。移动窗口里点方向箭头
  * 的格子直接发 MoveC2S / ChoiceDirectionC2S。
  */
 
@@ -746,7 +748,7 @@ function BoardPage({sessionKey,setSessionKey,live,forcePreview,setForcePreview,r
         toggleNodeTargets(node, units.map((u) => u.id));
         return;
       }
-      toast('这一步先选方向：点棋盘上粉色虚线圈的格子');
+      toast('请点击角色旁的方向箭头');
       return;
     }
 
@@ -769,7 +771,7 @@ function BoardPage({sessionKey,setSessionKey,live,forcePreview,setForcePreview,r
       // 单目标一键直出：点中唯一合法单位或地块时直接发出，省去折返再点「打出」
       const isSingleUnit = wantsUnit && !wantsNode && ab.units!.min === 1 && ab.units!.max === 1 && allowed.length === 1;
       const isSingleNode = wantsNode && !wantsUnit && ab.nodes!.min === 1 && ab.nodes!.max === 1 && nodeOk;
-      if (quickCast && !skillCardRule && isSingleUnit) {
+      if (quickCast && !skillCardRule && isSingleUnit && !remoteChallenge(heldSkillId)) {
         releaseSelected({ targets: [allowed[0].id], targetNodes: [] });
         return;
       }
@@ -1049,7 +1051,7 @@ function BoardPage({sessionKey,setSessionKey,live,forcePreview,setForcePreview,r
     if (busy) return;
     if (cand.shadowUid) { chooseShadow(cand.shadowUid); return; }
     if (cand.kind === 'unit') {
-      if (!previewOnly && quickCast && isSingleTargetAb) {
+      if (!previewOnly && quickCast && isSingleTargetAb && !remoteChallenge(heldSkillId)) {
         releaseSelected({ targets: [cand.id], targetNodes: [] });
         return;
       }
@@ -1113,8 +1115,10 @@ function BoardPage({sessionKey,setSessionKey,live,forcePreview,setForcePreview,r
       return {
         kind: 'skill',
         ref: heldSkillRow.sid,
+        maxUnits:ab?.units?.max??undefined,
         label: heldSkillRow.name,
-        summary: heldSkillId === 11102 ? '选择一个影子传送，随后吸收全部影子'
+        summary: remoteChallenge(heldSkillId) ? (heldSkillId===12001?'选择六格以外的对手':'选择一只怪物发动远程侵入')
+          : heldSkillId === 11102 ? '选择一个影子传送，随后吸收全部影子'
           : skillCardRule ? `${heldSkillId === 11903 ? '可选攻击或防御牌' : '选择手牌'} · ${skillCards.length}/${skillCardRule.max ?? handCards.length}`
           : ab ? abilitySummary(ab, pve) : '确认发动技能',
         canRelease: chk.ok && heldSkillRow.usable && !skillCardError && (heldSkillId !== 11102 || !!selectedShadow),
@@ -1199,10 +1203,13 @@ function BoardPage({sessionKey,setSessionKey,live,forcePreview,setForcePreview,r
       return { label: '刷新方向', sub: '未获取到路径', note: '重新同步对局', ready: true, run: refresh };
     }
     if (has('ChoiceDirectionC2S')) {
-      return { label: '点棋盘', sub: '粉圈格 = 选方向', note: '点击粉圈选择方向', ready: false, run: () => {} };
+      return { label: '点棋盘', sub: '选择方向', note: '点击箭头选择方向', ready: false, run: () => {} };
     }
     if (has('MoveC2S')) {
       return { label: '点棋盘', sub: '选择方向', note: '点击箭头选择移动方向', ready: false, run: () => {} };
+    }
+    if (has('PursuitC2S') || has('MonsterPursuitC2S')) {
+      return {label:'突击',sub:'选择目标',note:'选择追击目标或离开',ready:false,run:()=>{}};
     }
     if (myActions.length) {
       return {
@@ -1341,7 +1348,8 @@ function BoardPage({sessionKey,setSessionKey,live,forcePreview,setForcePreview,r
     'BattleChoiceC2S',
     'RelicContendC2S', 'RelicContendPkEndC2S', 'VoteC2S',
   ]);
-  const modalActions = myActions.filter((a) => !DOCK_HANDLED_PROTOS.has(String(a.name || '')));
+  const pursuit=myActions.find(a=>a.sn && (a.name==='MonsterPursuitC2S'||a.name==='PursuitC2S'));
+  const modalActions = myActions.filter((a) => a!==pursuit && !DOCK_HANDLED_PROTOS.has(String(a.name || '')));
   const aimingBoard = Boolean(!isPreviewMode && (movePending || (activeAb && activeAb.use === 'normal' && nodeActionMap.size > 0)));
   const selectedNodeSet = useMemo(() => new Set(selectedShadow ? [selectedShadow.node] : pickedNodes), [pickedNodes, selectedShadow]);
   const selectedUnitSet = useMemo(() => new Set(pickedUnits), [pickedUnits]);
@@ -1629,7 +1637,7 @@ function BoardPage({sessionKey,setSessionKey,live,forcePreview,setForcePreview,r
         game={liveGame} busy={busy} onAct={act} />}
       {arena ? (
         <ReducedMotion.Provider value={motion.reduced}>
-        <MatchArena motion={motion} pve={pve}
+        <MatchArena motion={motion} pve={pve} moveSn={walking && !battleView && rejectionCode!==11023?movePending?.sn:undefined} moveBlocked={busy || !!battleView}
           key={isPreviewMode ? 'preview' : liveGame?.roomId}
           {...boardProps}
           round={roundNum}
@@ -1644,6 +1652,11 @@ function BoardPage({sessionKey,setSessionKey,live,forcePreview,setForcePreview,r
           onPanel={setPanel}
           panelContent={panelContent}
           hasPending={Boolean(pendingKey)}
+          pursuit={inMatch && !fighting && pursuit?.sn ? {sn:pursuit.sn,monsters:pursuit.name==='MonsterPursuitC2S',busy,
+            submit:id=>act(pursuit.name==='MonsterPursuitC2S'
+              ?{action:'monsterPursuit',selectId:id,expectedSn:pursuit.sn}
+              :{action:'pursuit',selectPlayerId:id,expectedSn:pursuit.sn})}:undefined}
+          targetFocus={remoteChallenge(heldSkillId)?targetCandidates.find(c=>c.picked)?.unit?.nodeId:undefined}
         >
           {fighting && <FightStage
             key={isPreviewMode ? 'demo' : String(liveFight.battle?.battleId ?? 'ask')}

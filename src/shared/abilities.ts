@@ -182,7 +182,31 @@ function countText(min: number, max: number | null): string {
   return `${min}-${max} 个`;
 }
 
-/** 当前有哪些单位可以作为这张卡 / 这个技能的目标（已过关系 + 距离） */
+export function remoteChallenge(id?:number){
+  return id===12001 || id===12002 || id===12003;
+}
+
+// LandLogic.GetVailPursuitMonster and Skill_12002 share the same exclusions.
+export function pursuitTargets(game:GameSnapshot,myId:number,monsters:boolean,remote=false){
+  const me=game.players.find(p=>p.id===myId);
+  if(!me)return [];
+  const distances=remote && !monsters?distanceFromMe(game,myId):null;
+  return (monsters?(game.monsters??[]):game.players).filter(p=>{
+    if(!p.id || p.id===myId || (p.hp??0)<=0 || p.nodeId==null)return false;
+    if(me.teamId!=null && p.teamId===me.teamId)return false;
+    const land=game.lands?.find(n=>(n.nodeId??n.node_id??n.id)===p.nodeId);
+    if((land?.landType??land?.type??game.mapNodes?.[p.nodeId]?.type)===13)return false;
+    if(distances){
+      // Skill_12001 excludes the first six steps and buff 1030101.
+      if(Object.values(p.buffs??{}).some(b=>b.buffId===1030101))return false;
+      const steps=distances.get(p.nodeId);
+      return steps==null || steps>6;
+    }
+    return !p.notSelect;
+  });
+}
+
+/** 当前可以作为卡牌或技能目标的单位。 */
 export function unitCandidates(
   ab: AbilityCondition | null,
   game: GameSnapshot,
@@ -190,6 +214,10 @@ export function unitCandidates(
   myPlayerId: number,
 ): TargetUnit[] {
   if (!ab || !ab.units || ab.units.max === 0) return [];
+  if(ab.kind==='skill' && remoteChallenge(ab.id)){
+    const ids=new Set(pursuitTargets(game,myPlayerId,ab.id!==12001,true).map(p=>p.id));
+    return targetUnits(game).filter(u=>ids.has(u.id));
+  }
   const dist = distanceFromMe(game, myPlayerId);
   return targetUnits(game).filter((u) => {
     if (u.dead) return false;
@@ -365,6 +393,11 @@ export function abilityCheck(
     }
     if (rule.max != null && pickedUnits.length > rule.max) {
       return { ok: false, reason: `${ab.name}：最多选 ${rule.max} 个${relationName(rule.relation, pve)}` };
+    }
+    if(ab.kind==='skill' && remoteChallenge(ab.id)){
+      const legal=unitCandidates(ab,game,pve,myPlayerId);
+      if(picked.targets.length!==1 || !legal.some(u=>u.id===picked.targets[0]))
+        return {ok:false,reason:'目标状态已变化，请重新选择'};
     }
     const bad = pickedUnits.find(
       (u) => !relationMatches(rule.relation, u, pve) || u.dead || !withinRange(u.nodeId, ab.range, dist),

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Check, Crosshair, X } from 'lucide-react';
 import type { GamePlayerSnapshot, GameMonsterSnapshot } from '../shared/api';
+import {remoteChallenge} from '../shared/abilities';
 import { TargetPicker } from './TargetPicker';
 import { CardMotion } from './ArenaEffects';
 import { assetUrl } from '../shared/config';
@@ -215,8 +216,8 @@ export const CardDock: React.FC<CardDockProps> = ({
         </div>
       )}
       {/* 举牌选目标 & 快捷目标栏（只要举牌就紧贴手牌上方弹出，零视线跳动） */}
-      {held?.kind === 'card' && !battle && targetCandidates.length > 0
-        && targetCandidates.every(c => c.kind === 'unit') ? (
+      {held && !battle && ((held.kind==='skill' && remoteChallenge(held.ref)) ||
+        (held.kind==='card' && targetCandidates.length>0 && targetCandidates.every(c=>c.kind==='unit'))) ? (
         <TargetPicker key={held.ref} held={held} candidates={targetCandidates} busy={busy}
           onPick={candidate => onPickTargetCandidate(candidate, true)}
           onClear={onClearTargets} onCancel={onCancelHeld} onConfirm={onRelease} />

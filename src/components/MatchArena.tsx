@@ -22,23 +22,9 @@ import type { TargetCandidateChip } from './CardDock';
 
 import { frameRates, useArenaFrames, useBoardPan, useFrameRate } from '../shared/arenaFrames';
 
-// Merge paths reaching the same directed edge at the same depth.
-function previewRoute(graph: GameSnapshot['mapGraph'], start: number, choices: number[], steps: number) {
-  const edges = new Map<string, [number, number]>();
-  const ends = new Set<number>();
-  let layer = choices.map(to => [start, to]);
-  for (let i = 1; i <= steps && layer.length; i++) {
-    const next = new Map<string, number[]>();
-    for (const [from, to] of layer) {
-      edges.set(from + '/' + to, [from, to]);
-      const options = (graph[to] ?? []).filter(id => id !== from && id !== to);
-      if (i === steps) ends.add(to);
-      else for (const id of options) next.set(to + '/' + id, [to, id]);
-    }
-    layer = [...next.values()];
-  }
-  return { edges: [...edges.values()], ends };
-}
+import {PursuitPicker,type Pursuit} from './TargetPicker';
+import {MoveArrow} from './MoveArrow';
+import {directionPreview,directionTimes} from '../shared/directionPreview';
 
 const hud = (id: string) => assetUrl('art/hud/' + id + '.webp');
 
@@ -49,6 +35,10 @@ interface ArenaProps extends BoardCanvasProps {
   motion: ReturnType<typeof useArenaMotion>;
   round: number;
   movement?: GameSnapshot;
+  pursuit?:Pursuit;
+  targetFocus?:number;
+  moveSn?:number;
+  moveBlocked?:boolean;
   dice?: GameSnapshot['lastDice'];
   panel: ArenaPanel | null;
   onPanel: (panel: ArenaPanel | null) => void;
@@ -116,7 +106,7 @@ function Sheet({ title, close, children }: { title: string; close: () => void; c
 const titles = { players: '角色详情', logs: '对局记录', map: '地图说明', pending: '回合选择' };
 
 export function MatchArena({
-  pve, board, players, monsters, lastMove, dice, movement, curPlayerId: turnId, myPlayerId, manifest, round, isPreviewMode,
+  pve, pursuit, targetFocus, moveSn, moveBlocked, board, players, monsters, lastMove, dice, movement, curPlayerId: turnId, myPlayerId, manifest, round, isPreviewMode,
   actionableByNode, aiming, selectedNodeIds, selectedUnitIds, onNodeClick, targets, onTarget,
   motion, panel, onPanel, onPlayer, panelContent, hasPending, message, children,
 }: ArenaProps) {
@@ -148,12 +138,46 @@ export function MatchArena({
   },[board?.nodes]);
   const seats = React.useMemo(() => players.map((p,i) => ({p,seat:p.slot ?? i}))
     .sort((a,b) => a.seat - b.seat), [players]);
-  const directions = [...(actionableByNode ?? [])].filter(([, a]) => a.id.startsWith('@move:')).map(([id]) => id);
-  const steps = me && (me.moveRemain ?? movement?.moveRemain?.[me.id]);
-  const preview = !step && me?.nodeId != null && directions.length && steps != null && steps > 0
-    ? previewRoute(movement?.mapGraph ?? {}, me.nodeId, directions, steps)
-    : null;
-  const focus = nodes.find(n => n.id === (step?.to ?? (aiming || emote ? me?.nodeId : actor?.nodeId))) ?? nodes[0];
+  const [suggest,setSuggest]=useState(()=>{try{return localStorage.getItem('xingshu.roadSuggest')!=='off'}catch{return true}});
+  const [hover,setHover]=useState<{root?:number;end?:number}>({});
+  const directions = React.useMemo(()=>[...(actionableByNode??[])].filter(([,a])=>a.id.startsWith('@move:')).map(([id])=>id),[actionableByNode]);
+  const fromId=me?.nodeId;
+  const steps=me && (movement?.moveRemain?.[me.id]??me.moveRemain);
+  const preview=React.useMemo(()=>!step && !roll && me && movement && fromId!=null && directions.length
+    ? directionPreview(movement,nodes,me,fromId,directions,steps??0,suggest):null,
+    [step,roll,me,movement,nodes,fromId,directions,steps,suggest]);
+  const timeout=movement && moveSn && ![5,6,10].includes(movement.mode) && preview && directions.length>1
+    ? directionTimes[movement.timePlan]:undefined;
+  const [seconds,setSeconds]=useState<number>();
+  const first=directions[0];
+  const choiceRef=useRef(onNodeClick);
+  const chosen=useRef(false);
+  function selectDirection(id:number){
+    if(!choiceRef.current)return;
+    chosen.current=true;
+    setSeconds(undefined);
+    choiceRef.current(id);
+  }
+  React.useLayoutEffect(()=>{choiceRef.current=moveBlocked?undefined:onNodeClick});
+  useEffect(()=>{
+    chosen.current=false;
+    setHover({});
+    setSeconds(timeout);
+    if(!timeout)return;
+    const deadline=performance.now()+timeout*1000;
+    const timer=window.setInterval(()=>{
+      if(chosen.current){window.clearInterval(timer);return}
+      const left=Math.max(0,Math.ceil((deadline-performance.now())/1000));
+      setSeconds(left);
+      if(!left){
+        window.clearInterval(timer);
+        choiceRef.current?.(first);
+      }
+    },200);
+    return ()=>window.clearInterval(timer);
+  },[moveSn,timeout,first,fromId]);
+  const [cameraTarget,focusTarget]=useState<number>();
+  const focus = nodes.find(n => n.id === (step?.to ?? (pursuit?cameraTarget:targetFocus) ?? (preview || aiming || emote ? me?.nodeId : actor?.nodeId))) ?? nodes[0];
   const start = step && nodes.find(n => n.id === step.from);
   const jump = step && start && focus && step.from !== step.to ? {
     '--dx': project(start).x - project(focus).x,
@@ -254,14 +278,24 @@ export function MatchArena({
         {enableLibrary && <canvas ref={canvas} className="arena-library" aria-hidden="true"/>}
         <div className="arena-plane" ref={plane}>
           {preview && <svg key={String(enableLibrary)} className="arena-route" viewBox="0 0 1 1" aria-hidden="true">
-            {preview.edges.map(([a, b]) => {
+            {preview.edges.map(({from:a,to:b,roots,ends}) => {
+              const dim=hover.root!=null?!roots.has(hover.root):hover.end!=null && !ends.has(hover.end);
               const from = nodes.find(n => n.id === a), to = nodes.find(n => n.id === b);
               if (!from || !to) return null;
               const p = project(from), q = project(to);
-              return <line data-from={a} data-to={b} key={a + '/' + b} x1={p.x - origin.x} y1={p.y - origin.y}
+              return <line className={dim?"route-muted":undefined} data-from={a} data-to={b} key={a + '/' + b} x1={p.x - origin.x} y1={p.y - origin.y}
                 x2={q.x - origin.x} y2={q.y - origin.y} />;
             })}
           </svg>}
+          {preview && fromId!=null && directions.map(id=>{
+            const a=nodes.find(n=>n.id===fromId),b=nodes.find(n=>n.id===id);
+            if(!a || !b)return null;
+            const p=project(a),q=project(b);
+            return <MoveArrow key={id} from={fromId} to={id} start={{x:p.x-origin.x,y:p.y-origin.y}}
+              end={{x:q.x-origin.x,y:q.y-origin.y}} recommended={preview.recommended.has(id)}
+              star={preview.star} reduced={motion.reduced} label={'选择方向 #'+id+' '+b.label}
+              highlight={on=>setHover(on?{root:id}:{})} choose={()=>selectDirection(id)}/>;
+          })}
           {layer && <img className="arena-scenery" alt="" draggable={false} src={sceneUrl}
             style={{ left: (layer.x - origin.x) * 100 + '%', top: (layer.y - origin.y) * 100 + '%',
               width: layer.w * 100 + '%', height: layer.h * 100 + '%' }} />}
@@ -280,10 +314,16 @@ export function MatchArena({
             const caption = `#${node.id} ${node.label}${enemy ? ' · ' + (enemy.name || '怪物') + ' HP ' + enemy.hp : ''}`;
             return (
               <button type="button" key={node.id} aria-label={action?.desc || caption} title={caption}
-                className={`arena-tile${action ? ' legal' : ''}${picked ? ' picked' : ''}${node.id === inspected ? ' inspected' : ''}`}
+                className={`arena-tile${action?.id.startsWith('@move:') ? ' direction-land' : action ? ' legal' : ''}${picked ? ' picked' : ''}${node.id === inspected ? ' inspected' : ''}`}
                 tabIndex={action ? 0 : -1}
                 style={{ ...projected, left: `calc(var(--step) * ${pos.x - origin.x})`, top: `calc(var(--step) * ${pos.y - origin.y})`, zIndex: Math.round(pos.y * 100) + 5000 }}
+                onPointerEnter={()=>{if(preview?.ends.has(node.id))setHover({end:node.id})}}
+                onPointerLeave={()=>{if(preview)setHover({})}}
                 onClick={() => {
+                  if(action?.id.startsWith('@move:')){
+                    if(preview)selectDirection(node.id);
+                    return;
+                  }
                   setInspected(aiming ? null : node.id);
                   onNodeClick?.(node.id);
                 }}>
@@ -294,8 +334,8 @@ export function MatchArena({
                 {!!movement?.shadowTiles?.[node.id]?.length && <span className="arena-shadow-mark">
                   影{movement.shadowTiles[node.id].length > 1 ? ' ×' + movement.shadowTiles[node.id].length : ''}
                 </span>}
-                {preview?.ends.has(node.id) && <span className="arena-end">预计落点</span>}
-                {preview && directions.includes(node.id) && <span className="arena-arrow">▼</span>}
+                {preview?.ends.has(node.id) && <span className="route-stop" aria-hidden="true"/>}
+                {preview?.upgrades.has(node.id) && <span className="arena-end">★ 可升星</span>}
                 {people.map((p, i) => (
                   <span key={p.id} data-land={node.id} data-index={i+1} data-count={people.length}
                     data-hero-id={p.heroId} data-skin-id={skinFor(p.heroId,p.useAdorn)?p.useAdorn:p.standingPainting}
@@ -307,7 +347,7 @@ export function MatchArena({
                       <Hero player={p} />
                     </BoardHero>
                     {step?.id === p.id && step.remaining != null ? <span className="arena-left">剩 {step.remaining} 步</span>
-                      : preview && me?.id === p.id && steps != null && <span className="arena-left">剩 {steps} 步</span>}
+                      : preview && me?.id === p.id && steps != null && steps>0 && <span className="arena-left">剩 {steps} 步</span>}
                     {!motion.reduced && hasEmote && emote > 0 && p.id === me?.id && <img key={emote} className="arena-emote" src={assetUrl(`art/emotes/${p.heroId === 124 && emote % 2 === 0 ? '124-13' : p.heroId}.webp`)} alt="角色表情" />}
                   </span>
                 ))}
@@ -317,7 +357,7 @@ export function MatchArena({
                   </span>
                 )}
                 {enemy && <span className="arena-enemy"><Skull size={17} />{enemy.hp}</span>}
-                {(action || wide) && <small>#{node.id}</small>}
+                {((action && !action.id.startsWith('@move:')) || wide) && <small>#{node.id}</small>}
               </button>
             );
           })}
@@ -400,10 +440,16 @@ export function MatchArena({
         <button type="button" onClick={() => onPlayer(me.id)}><img src={hud('medal')} alt=""/>{pve?'查看筹码':'角色详情'}</button>
       </div>}
       {children}
+      {pursuit && movement && me && !step && !roll && <PursuitPicker key={pursuit.sn}
+        game={movement} me={me.id} action={pursuit} focus={focusTarget}/>}
 
       {hasPending && <button type="button" className="arena-pending" onClick={() => onPanel('pending')}>待处理</button>}
       {board && round > 0 && <div key={`${board.sceneKey}-${round}`} className="arena-announce" style={{backgroundImage:`url(${hud('banner')})`}} role="status">第 {round} 轮 开始！</div>}
-      {message ? <div className="arena-message" role="status">{message}</div> : info && (
+      {message ? <div className="arena-message" role="status">{message}</div> : preview && directions.length>1 ?
+        <div className="arena-message move-hint" role="status">
+          {preview.recommended.size?'金色箭头可通往升星点':'点击箭头选择方向'}
+          {timeout && seconds?' · '+seconds+' 秒后自动选 #'+first:''}
+        </div> : info && (
         <button type="button" className="arena-message" onClick={() => setInspected(null)}>
           #{info.id} · {info.label}　{info.description}
         </button>
@@ -412,6 +458,13 @@ export function MatchArena({
       {menu && <div className="arena-menu-overlay" onClick={() => onPanel(null)}>
         <div onClick={e => e.stopPropagation()}>
           <button type="button" className="xs-btn" onClick={() => onPanel(null)}><X size={16} />返回棋盘</button>
+          <label className="arena-motion-setting">
+            <span>升星路线推荐</span>
+            <select value={suggest?'on':'off'} onChange={e=>{
+              setSuggest(e.target.value==='on');
+              try{localStorage.setItem('xingshu.roadSuggest',e.target.value)}catch{/* Session only */}
+            }}><option value="on">开启</option><option value="off">关闭</option></select>
+          </label>
           <label className="arena-motion-setting">
             <span>对局动画 <small>{motion.reduced ? '已关闭' : '已开启'}</small></span>
             <select value={motion.mode} onChange={e => motion.changeMode(e.target.value)}>
