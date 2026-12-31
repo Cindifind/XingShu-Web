@@ -368,7 +368,7 @@ export interface GameSnapshot {
   /** 账号养成（PVE 技能 id / 潜能突破判定）：{ "112": {lv,pveLevel,talents} } */
   pveRoles?: Record<string, { lv?: number; pveLevel?: number; talents?: number[] }>;
   talentUp?: Record<string, unknown>;
-  gameFinish?: { winer?: number; t?: string } | null;
+  gameFinish?: { roomId?: number; finishTime?: number; winer?: number; t?: string } | null;
   cardInHandLimit?: number;
 }
 

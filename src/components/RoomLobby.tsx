@@ -42,6 +42,50 @@ function Modal({children,close,label}:{children:ReactNode;close:()=>void;label:s
 }
 type Live = {busy:boolean;act:(body:Record<string,unknown>)=>Promise<string>;error:string};
 type LobbyProps = {live:GameLive;sessionKey:string;options:RoomOptionsResponse|null;back:()=>void};
+export function Settlement({game,act,busy,connected,back}:Pick<Live,'act'|'busy'> & {
+  game:GameSnapshot; connected:boolean; back:()=>void;
+}) {
+  const scene=useMaps();
+  const requested=useRef(false);
+  const [slow,setSlow]=useState(false);
+  const [error,setError]=useState('');
+  const {roomId,isMatchRoom,gameFinish}=game;
+  const winner=game.players.find(p=>p.id===gameFinish?.winer);
+  const target=isMatchRoom?'匹配大厅':'房间 #'+roomId;
+  useEffect(()=>{
+    if (!connected) { requested.current=false; return; }
+    if (requested.current || busy) return;
+    requested.current=true;
+    void act({action:'returnAfterGame',roomId}).then(setError);
+  },[act,busy,connected,roomId]);
+  // The first sync can race the server switching RUNNING to WAIT. Retry once
+  // after that transition, never poll or loop on repeated SSE snapshots.
+  useEffect(()=>{
+    if (!connected) return;
+    const retry=window.setTimeout(()=>{
+      if (!isMatchRoom && requested.current) void act({action:'returnAfterGame',roomId}).then(setError);
+    },3000);
+    const timer=window.setTimeout(()=>setSlow(true),6000);
+    return ()=>{window.clearTimeout(retry);window.clearTimeout(timer);};
+  },[act,roomId,isMatchRoom,connected]);
+  const syncError=game.lastError?.proto==='SyncRoomC2S' ? game.lastError.msg : '';
+  const message=error || syncError;
+  return <Shell title="对局结束" scene={scene(game.mapId)} back={back} tools={null}>
+    <section className="rl-settlement" role="status">
+      <h2>{winner ? '获胜者 · '+(winner.nick || winner.heroName || winner.id) : '本局已结束'}</h2>
+      <p>{!connected?'正在等待重新连接…':message || (slow?'仍在等待房间同步':'正在返回'+target+'…')}</p>
+      {(slow || message) && connected && <>
+        <button disabled={busy} onClick={()=>void act({action:'returnAfterGame',roomId}).then(setError)}>
+          <RefreshCw/>重新同步
+        </button>
+        {!isMatchRoom && <button disabled={busy} onClick={()=>void act({action:'exitRoom',exitType:3,settledRoomId:roomId}).then(setError)}>
+          <DoorOpen/>退出房间
+        </button>}
+      </>}
+    </section>
+  </Shell>;
+}
+
 export function LiveLobby({live,sessionKey,options,back}:LobbyProps) {
   const {createForm,handleSelectMode,creating}=useRoomCreation(live,options);
   const team=live.game?.matchTeam;

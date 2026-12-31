@@ -22,7 +22,8 @@ import { PveVote } from '../components/PveHud';
 import { RelicContestPanel } from '../components/RelicContestPanel';
 import { PendingPanel } from '../components/PendingPanel';
 import { HeroPick } from '../components/HeroPick';
-import { LiveLobby, RoomWait } from '../components/RoomLobby';
+import { LiveLobby, RoomWait, Settlement } from '../components/RoomLobby';
+import { isSettled } from '../shared/settlement';
 import { RoomPhasePanel } from '../components/RoomPhasePanel';
 import {
   api,
@@ -207,6 +208,10 @@ export const PlayPage: React.FC = () => {
       <section className="xs-card" role="status">{!live.snapshot && !live.lastError ? '正在同步房间…' : live.lastError || '登录游戏后即可进入房间大厅。'}
         <a className="xs-btn" href={gateHref(sessionKey)}>返回联机设置</a></section>
     </TopNavShell>;
+  }
+  if (!forcePreview && live.game && isSettled(live.game)) {
+    return <Settlement key={sessionKey+'-'+live.game.roomId} game={live.game} act={live.act}
+      busy={live.busy} connected={!!live.snapshot?.connected} back={()=>window.location.assign(gateHref(sessionKey))}/>;
   }
   return <BoardPage {...{sessionKey,setSessionKey,live,forcePreview,setForcePreview,roomOptions}}/>;
 };

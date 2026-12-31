@@ -166,3 +166,7 @@
   .friend-list>div {gap:.4em;padding:.55em}
   .friend-list button svg {display:none}
 }
+
+.rl-settlement {align-self:center;text-align:center;width:min(100%,32em);padding:2em 1em;background:#181529ee;border:3px solid var(--ink);border-radius:1em;color:white}
+.rl-settlement h2 {color:var(--mint)}
+.rl-settlement button {margin:.3em}
